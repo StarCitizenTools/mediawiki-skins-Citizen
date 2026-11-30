@@ -180,6 +180,8 @@
 		width: 2rem;
 		height: 100%;
 		padding: 0;
+		// Lets the icon below measure the button's height with cqh
+		container-type: size;
 		appearance: none;
 		cursor: pointer;
 		background: transparent;
@@ -187,8 +189,18 @@
 		border-radius: var( --border-radius-medium );
 		.hideOverflowButton();
 
+		// Keep the icon in view on elements taller than the viewport: it
+		// sticks to the middle of the viewport, clamped to the button (and
+		// so to the element). min() keeps short elements as they were: the
+		// icon stays centred and only moves when the element is partly
+		// scrolled out of view.
 		&::before {
+			position: sticky;
+			top: ~'calc( min( 50vh, 50cqh ) - 1.625rem )';
+			bottom: ~'calc( min( 50vh, 50cqh ) - 1.625rem )';
 			width: 1.25rem;
+			height: 1.25rem;
+			margin-block: 1rem;
 		}
 
 		&-left {
