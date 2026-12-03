@@ -521,7 +521,11 @@ class SkinCitizen extends SkinMustache {
 	 * you can't nest <a> elements in <a> elements
 	 */
 	private static function prepareStickyHeaderTagline( string $tagline ): string {
-		return preg_replace( '/<a\s+href="([^"]+)"[^>]*>(.*?)<\/a>/', '<span>$2</span>', $tagline ) ?? $tagline;
+		return preg_replace(
+			[ '/<a\b[^>]*>/i', '/<\/a\s*>/i' ],
+			[ '<span>', '</span>' ],
+			$tagline
+		) ?? $tagline;
 	}
 
 	/**
