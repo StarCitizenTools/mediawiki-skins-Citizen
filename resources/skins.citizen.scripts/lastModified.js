@@ -28,8 +28,9 @@ function formatTimeAgo( date, nowMs, rtf, divisions ) {
 
 	for ( let i = 0; i < divisions.length; i++ ) {
 		const division = divisions[ i ];
-		if ( Math.abs( duration ) < division.amount ) {
-			return rtf.format( Math.round( duration ), division.name );
+		const rounded = Math.round( duration );
+		if ( Math.abs( rounded ) < division.amount ) {
+			return rtf.format( rounded, division.name );
 		}
 		duration /= division.amount;
 	}
