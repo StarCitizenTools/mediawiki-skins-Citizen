@@ -16,7 +16,7 @@ use MessageLocalizer;
  */
 class CitizenComponentFooterTest extends MediaWikiUnitTestCase {
 
-	public function provideFooterPortlets(): array {
+	public static function provideFooterPortlets(): array {
 		return [
 			'footer portlets with places and icons' => [
 				[
