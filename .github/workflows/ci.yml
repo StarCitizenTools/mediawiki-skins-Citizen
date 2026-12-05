@@ -119,6 +119,10 @@ jobs:
     with:
       project-type: skin
       project-name: Citizen
+      # The oldest MediaWiki in skin.json's `requires`, on its minimum PHP.
+      # MediaWiki refuses to load the skin on anything older.
+      mw-branch: REL1_47
+      php-version: "8.3"
       skip-cache: ${{ github.event_name == 'schedule' }}
       runner: ubuntu-24.04-arm
 
@@ -136,6 +140,14 @@ jobs:
     with:
       project-type: skin
       project-name: Citizen
+      # Only MediaWiki versions skin.json's `requires` accepts: older ones
+      # refuse to load the skin at all.
+      matrix: >
+        [
+          {"mw": "REL1_47", "php": "8.3", "coverage": "xdebug", "experimental": false},
+          {"mw": "REL1_47", "php": "8.5", "coverage": "none", "experimental": false},
+          {"mw": "master", "php": "8.6", "coverage": "none", "experimental": true}
+        ]
       skip-cache: ${{ github.event_name == 'schedule' }}
       runner: ubuntu-24.04-arm
 
