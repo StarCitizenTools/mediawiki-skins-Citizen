@@ -44,7 +44,7 @@ class CitizenComponentBodyContentTest extends MediaWikiIntegrationTestCase {
 		$this->assertEquals( $expectedHtml, $data['html-body-content'], $message );
 	}
 
-	public function provideSectioningCases(): iterable {
+	public static function provideSectioningCases(): iterable {
 		yield 'Simple sectioning' => [
 			'Simple sectioning',
 			'<div class="mw-parser-output"><h2>Foo</h2><p>Bar</p><h2>Baz</h2><p>Quux</p></div>',
