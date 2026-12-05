@@ -9,7 +9,7 @@ Ready to give your wiki a fresh look? Follow these steps to install Citizen.
 
 ## Requirements
 
-* [MediaWiki](https://www.mediawiki.org) 1.43.0 or later
+* [MediaWiki](https://www.mediawiki.org) 1.47.0 or later
 
 ::: details Using older versions of MediaWiki?
 
@@ -17,6 +17,7 @@ Please use one of the following legacy releases:
 
 | Citizen version | MediaWiki version |
 | :--- | :--- |
+| [3.25.2](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/releases/tag/v3.25.2) | 1.43.0 – 1.46.x |
 | [2.40.2](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/releases/tag/v2.40.2) | 1.39.4 – 1.42.7 |
 | [1.17.9](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/releases/tag/v1.17.9) | 1.35.2 – 1.39.3 |
 

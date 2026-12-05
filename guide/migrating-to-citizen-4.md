@@ -5,7 +5,7 @@ description: Preview the Citizen 4 changes and migrate your wiki before the rele
 
 # Migrating to Citizen 4
 
-Citizen 4 will be released some time after MediaWiki 1.47 LTS. Use the [preview channel](../contribute/preview-channel.md) to test the changes.
+Citizen 4 will be released some time after MediaWiki 1.47 LTS, and requires MediaWiki 1.47 or later. Wikis on MediaWiki 1.43–1.46 can stay on [Citizen 3.25.2](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/releases/tag/v3.25.2), the last release that supports them. Use the [preview channel](../contribute/preview-channel.md) to test the changes.
 
 ## What's changing
 
