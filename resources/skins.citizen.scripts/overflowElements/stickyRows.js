@@ -31,9 +31,10 @@ function resolveBandRows( element ) {
 
 /**
  * Whether a scroll container sits between the element and the root.
- * A CSS view timeline binds to the nearest ancestor scroll container,
- * so such elements must use the JS drive. Reads computed styles —
- * callers batch this ahead of DOM writes.
+ * A CSS view timeline and a sticky box both bind to the nearest
+ * ancestor scroll container, so such elements must use the JS drive
+ * and an unstuck nav icon. Reads computed styles — callers batch this
+ * ahead of DOM writes.
  *
  * @param {HTMLElement} element
  * @param {Window} window

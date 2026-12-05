@@ -11,10 +11,13 @@
  * @param {boolean} params.isPointerDevice
  * @param {string[]} params.inheritedClasses
  * @param {string|null} params.floatDirection
+ * @param {boolean} [params.inScrollContainer] Whether a scroll container
+ *  sits between the element and the root
  * @return {{wrapper: HTMLElement, content: HTMLElement, nav: HTMLElement|null}|null}
  */
 function createOverflowWrapper( {
-	document, mw, element, isPointerDevice, inheritedClasses, floatDirection
+	document, mw, element, isPointerDevice, inheritedClasses, floatDirection,
+	inScrollContainer = false
 } ) {
 	if ( !element || !element.parentNode ) {
 		mw.log.error(
@@ -44,6 +47,10 @@ function createOverflowWrapper( {
 		// as the skin-standard float treatment on the wrapper
 		if ( floatDirection ) {
 			wrapper.classList.add( `citizen-overflow-wrapper--float${ floatDirection }` );
+		}
+
+		if ( inScrollContainer ) {
+			wrapper.classList.add( 'citizen-overflow-wrapper--in-scroll-container' );
 		}
 
 		let nav = null;

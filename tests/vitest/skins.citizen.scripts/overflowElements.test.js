@@ -19,7 +19,9 @@ function createMockWindow( overrides = {} ) {
 		requestAnimationFrame: vi.fn( ( cb ) => cb() ),
 		getComputedStyle: vi.fn( ( el ) => ( {
 			float: el.style.getPropertyValue( 'float' ) || 'none',
-			direction: 'ltr'
+			direction: 'ltr',
+			overflowX: el.style.overflowX || 'visible',
+			overflowY: el.style.overflowY || 'visible'
 		} ) ),
 		addEventListener: vi.fn(),
 		removeEventListener: vi.fn(),
@@ -389,6 +391,73 @@ describe( 'overflowElements', () => {
 			expect( wrappers[ 1 ].classList.contains( 'citizen-overflow-wrapper--floatleft' ) ).toBe( true );
 			expect( mw.log.error ).toHaveBeenCalledWith(
 				expect.stringContaining( '[Citizen] Error occurred while detecting float direction' )
+			);
+		} );
+	} );
+
+	describe( 'scroll container detection', () => {
+		const SCROLL_CONTAINER_CLASS = 'citizen-overflow-wrapper--in-scroll-container';
+
+		function initPage( html, windowOverrides = {} ) {
+			const bodyContent = createBodyContent( html );
+			const observers = createMockObservers();
+			const win = createMockWindow( {
+				matchMedia: vi.fn( () => ( { matches: true } ) ),
+				...windowOverrides
+			} );
+			init( {
+				document,
+				window: win,
+				mw,
+				IntersectionObserver: observers.IntersectionObserver,
+				ResizeObserver: observers.ResizeObserver,
+				bodyContent,
+				config: createConfig()
+			} );
+			return { bodyContent, win };
+		}
+
+		it( 'should flag only the wrappers that sit inside a scroll container', () => {
+			const { bodyContent } = initPage(
+				'<div style="overflow-y: auto"><table class="wikitable"></table></div>' +
+				'<table class="wikitable"></table>'
+			);
+
+			const wrappers = bodyContent.querySelectorAll( '.citizen-overflow-wrapper' );
+			expect( wrappers[ 0 ].classList.contains( SCROLL_CONTAINER_CLASS ) ).toBe( true );
+			expect( wrappers[ 1 ].classList.contains( SCROLL_CONTAINER_CLASS ) ).toBe( false );
+		} );
+
+		it( 'should skip the check when the element gets no nav buttons or sticky band', () => {
+			const { bodyContent, win } = initPage(
+				'<div style="overflow-y: auto"><table class="wikitable"></table></div>',
+				{ matchMedia: vi.fn( () => ( { matches: false } ) ) }
+			);
+
+			expect( bodyContent.querySelector( '.citizen-overflow-wrapper' )
+				.classList.contains( SCROLL_CONTAINER_CLASS ) ).toBe( false );
+			// Only the float detection read the table; no ancestor was read
+			const readElements = win.getComputedStyle.mock.calls.map( ( [ el ] ) => el );
+			expect( readElements ).toEqual( [ bodyContent.querySelector( 'table' ) ] );
+		} );
+
+		it( 'should treat a failed check as a scroll container', () => {
+			const { bodyContent } = initPage(
+				'<div id="ancestor"><table class="wikitable"></table></div>',
+				{
+					getComputedStyle: vi.fn( ( el ) => {
+						if ( el.id === 'ancestor' ) {
+							throw new Error( 'monkey-patched' );
+						}
+						return { float: 'none', direction: 'ltr', overflowX: 'visible', overflowY: 'visible' };
+					} )
+				}
+			);
+
+			expect( bodyContent.querySelector( '.citizen-overflow-wrapper' )
+				.classList.contains( SCROLL_CONTAINER_CLASS ) ).toBe( true );
+			expect( mw.log.error ).toHaveBeenCalledWith(
+				expect.stringContaining( '[Citizen] Error occurred while detecting a scroll container' )
 			);
 		} );
 	} );

@@ -191,16 +191,27 @@
 
 		// Keep the icon in view on elements taller than the viewport: it
 		// sticks to the middle of the viewport, clamped to the button (and
-		// so to the element). min() keeps short elements as they were: the
-		// icon stays centred and only moves when the element is partly
-		// scrolled out of view.
+		// so to the element). On elements shorter than the viewport, min()
+		// centres the icon on the element and moves it only once the
+		// element is partly out of view. The insets are measured to the
+		// icon's own box, so they take off half the icon and nothing else.
 		&::before {
+			--citizen-overflow-nav-icon-size: 1.25rem;
 			position: sticky;
-			top: ~'calc( min( 50vh, 50cqh ) - 1.625rem )';
-			bottom: ~'calc( min( 50vh, 50cqh ) - 1.625rem )';
-			width: 1.25rem;
-			height: 1.25rem;
+			top: ~'calc( min( 50vh, 50cqh ) - var( --citizen-overflow-nav-icon-size ) / 2 )';
+			bottom: ~'calc( min( 50vh, 50cqh ) - var( --citizen-overflow-nav-icon-size ) / 2 )';
+			width: var( --citizen-overflow-nav-icon-size );
+			height: var( --citizen-overflow-nav-icon-size );
+			// Stops the icon short of the element's top and bottom edges
 			margin-block: 1rem;
+		}
+
+		// A sticky box is positioned against its nearest scroll container,
+		// and the insets above assume that is the viewport. Inside any
+		// other one they can push the icon out of view, so it stays centred
+		// on the element there instead.
+		.citizen-overflow-wrapper--in-scroll-container > .citizen-overflow-nav > &::before {
+			position: static;
 		}
 
 		&-left {
