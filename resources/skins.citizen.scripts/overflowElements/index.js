@@ -16,7 +16,7 @@ const STICKY_MARKER_SELECTOR = '.citizen-overflow-sticky-header';
 class OverflowElement {
 	constructor( {
 		document, window, mw, element, isPointerDevice,
-		floatDirection, stickyMode, stickyRegistry, config
+		floatDirection, inScrollContainer, stickyMode, stickyRegistry, config
 	} ) {
 		this.document = document;
 		this.window = window;
@@ -24,6 +24,7 @@ class OverflowElement {
 		this.element = element;
 		this.isPointerDevice = isPointerDevice;
 		this.floatDirection = floatDirection;
+		this.inScrollContainer = inScrollContainer;
 		this.stickyMode = stickyMode;
 		this.stickyRegistry = stickyRegistry;
 		this.config = config;
@@ -136,7 +137,8 @@ class OverflowElement {
 			element: this.element,
 			isPointerDevice: this.isPointerDevice,
 			inheritedClasses: this.config.wgCitizenOverflowInheritedClasses,
-			floatDirection: this.floatDirection
+			floatDirection: this.floatDirection,
+			inScrollContainer: this.inScrollContainer
 		} );
 		if ( !refs ) {
 			return false;
@@ -263,12 +265,26 @@ function init( {
 		// resolved strictly from the element's own rows/children by
 		// createStickyRows, so a marker inside a nested table selects a
 		// mode but resolves no band.
-		let stickyMode = null;
-		if ( el.querySelector( STICKY_MARKER_SELECTOR ) ) {
-			stickyMode = ( supportsViewTimeline && !hasScrollContainerAncestor( el, window ) ) ?
-				MODE_CSS : MODE_JS;
+		const hasStickyMarker = !!el.querySelector( STICKY_MARKER_SELECTOR );
+		// Only the nav icon and the sticky band depend on this, so it is
+		// skipped when the element gets neither. A failed check counts as
+		// a scroll container: what that selects works in any context.
+		let inScrollContainer = false;
+		if ( isPointerDevice || hasStickyMarker ) {
+			try {
+				inScrollContainer = hasScrollContainerAncestor( el, window );
+			} catch ( error ) {
+				inScrollContainer = true;
+				mw.log.error(
+					`[Citizen] Error occurred while detecting a scroll container: ${ error.message }`
+				);
+			}
 		}
-		candidates.push( { element: el, floatDirection, stickyMode } );
+		let stickyMode = null;
+		if ( hasStickyMarker ) {
+			stickyMode = ( supportsViewTimeline && !inScrollContainer ) ? MODE_CSS : MODE_JS;
+		}
+		candidates.push( { element: el, floatDirection, inScrollContainer, stickyMode } );
 	} );
 
 	// Shared drive for JS-mode sticky bands: one passive scroll listener
@@ -315,10 +331,10 @@ function init( {
 	};
 
 	const initialized = [];
-	candidates.forEach( ( { element, floatDirection, stickyMode } ) => {
+	candidates.forEach( ( { element, floatDirection, inScrollContainer, stickyMode } ) => {
 		const instance = new OverflowElement( {
 			document, window, mw, element, isPointerDevice,
-			floatDirection, stickyMode, stickyRegistry, config
+			floatDirection, inScrollContainer, stickyMode, stickyRegistry, config
 		} );
 		if ( instance.init() ) {
 			initialized.push( instance );
