@@ -2,6 +2,36 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.25.2](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/compare/v3.25.1...v3.25.2) (2026-12-05)
+
+
+### Bug Fixes
+
+* **commandPalette:** 🐛 keep the header icon color consistent ([7ba778d](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/7ba778dde06e327287e7099ec3abdc5adab526d4))
+* **lastModified:** 🐛 show the next time unit at the edge between two units ([93a1bd4](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/93a1bd40730e8230830cf7a448098732fc532c13))
+* **OverflowElements:** 🐛 keep nav arrows in view on tall elements ([2883e70](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/2883e7082ea97dd1016bda70c55f5fe1e43e5589))
+* **pageFooter:** 🐛 keep the "Last modified" label after saving with VisualEditor ([6fb746b](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/6fb746bf0c4de2010cccf161fb49eff0b1f065f3))
+* **pageHeading:** 🐛 add missing unicode modifier to title parenthesis pattern ([68468eb](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/68468ebee51623fef55d1f6b87a43f02e3c99c72))
+* **pageHeading:** 🐛 match only the final parenthetical suffix of the title ([c2ad163](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/c2ad163ba37a6e9018bf9c5669eaf33386d44819))
+* **pageHeading:** 🐛 use the viewer's date preferences for the user registration date ([fb6f467](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/fb6f467403cc161dd91e0ba71320b3a489e90063))
+* **pagetools:** 🐛 dim the mobile contents button behind page action dropdowns ([614ac33](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/614ac337ea16b892c69f97cb3e2658ca73d142b1))
+* **print:** 🐛 wrap long code lines instead of cutting them off ([3c82df8](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/3c82df83083734cecf2847d61743d9db24e592bd))
+* **sections:** 🐛 announce section edit links as links ([9d88c62](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/9d88c62ea6d4e9a2a4e0a04ad191fd88fafd1851))
+* **sections:** 🐛 don't toggle a section when a link in its heading is clicked ([94ad8a2](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/94ad8a2523f72bac38d6156bc1be4bf7909ce6ae))
+* **sections:** 🐛 stop the collapsed chevron showing a stray border in Firefox ([cbe76d9](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/cbe76d9e327c65eb6daa6bb0919ce76f710e1b95))
+* **stickyHeader:** 🐛 move title in the correct direction on hover in RTL ([66ae8ee](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/66ae8ee0a55cff1666513e6ebe91b2aed529429f))
+* **stickyHeader:** 🐛 stop external links in the tagline from breaking the header ([be07e6d](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/be07e6dbb0b1b63cf02263f8bcf789b12fa88540))
+* **tableOfContents:** 🐛 announce table of contents entries as links ([abf3b93](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/abf3b932542ae2a6cd6ace1efcc95feacecc70a2))
+* **tableOfContents:** 🐛 keep table of contents after saving with few headings ([382ead6](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/382ead629ce30d29a36b6ec4abec725ee823ac8d))
+* **tableOfContents:** 🐛 keep the mobile contents indicator aligned with long headings ([6f35005](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/6f350051d98f1146a552a9e5c2d5769bdf4fcf4b))
+* **tests:** , which would put a test-only change in the changelog, and ([439f82b](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/439f82bb5a3b927aa2459a7b45b2e78c383d640a))
+* **VisualEditor:** 🐛 hide the mobile contents button ([02ae05b](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/02ae05b7eed51dd65eb9cbc66ad770955ee069ff))
+
+
+### Performance Improvements
+
+* **commandPalette:** ⚡️ request fewer thumbnail sizes in file mode ([fed4d40](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/fed4d40b6655b8e9d2fe97ab8c271696345cdc3c)), closes [#2159](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/issues/2159)
+
 ## [3.25.1](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/compare/v3.25.0...v3.25.1) (2026-10-28)
 
 
