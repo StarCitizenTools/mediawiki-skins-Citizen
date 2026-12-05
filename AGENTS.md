@@ -2,7 +2,7 @@
 
 ## Overview
 
-Citizen is a MediaWiki skin (requires MW 1.43+) built on `SkinMustache`. It uses PHP for server-side rendering, Mustache templates, LESS for styles, and vanilla JS/Vue 3 for client-side interactivity via MediaWiki's ResourceLoader.
+Citizen is a MediaWiki skin (requires MW 1.47+) built on `SkinMustache`. It uses PHP for server-side rendering, Mustache templates, LESS for styles, and vanilla JS/Vue 3 for client-side interactivity via MediaWiki's ResourceLoader.
 
 ## Verification
 
@@ -95,7 +95,7 @@ To add a new skill, create `.agents/skills/<name>/SKILL.md` with frontmatter (`n
 
 ### Codex
 
-- Use the Codex version bundled with MediaWiki — do not assume a specific version. The minimum is v1.14.0 (bundled with MW 1.43), but newer MW versions may provide a newer Codex.
+- Use the Codex version bundled with MediaWiki — do not assume a specific version. The minimum is v2.7.0 (bundled with MW 1.47), but newer MW versions may provide a newer Codex.
 - Codex components requiring JS must be listed in `skin.json` under the appropriate `CodexModule`
 - A module's `codex.js` is generated at request time and has no on-disk counterpart, so Vitest resolves the components' `require( '…/codex.js' )` to `tests/vitest/mocks/codex.js`. Register stubs with `setCodexStubs()` **before** importing the component — it destructures at module-evaluation time.
 

@@ -5,7 +5,7 @@
 
 [![Contributors](https://img.shields.io/github/contributors/StarCitizenTools/mediawiki-skins-Citizen?style=flat-square&logo=github)](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/graphs/contributors)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square&logo=GNU)](https://www.gnu.org/licenses/gpl-3.0)
-[![MediaWiki: >=1.43.0](https://img.shields.io/badge/MediaWiki-%3E%3D1.43.0-%2336c?style=flat-square&logo=Wikipedia)](https://www.mediawiki.org)
+[![MediaWiki: >=1.47.0](https://img.shields.io/badge/MediaWiki-%3E%3D1.47.0-%2336c?style=flat-square&logo=Wikipedia)](https://www.mediawiki.org)
 [![Translations](https://img.shields.io/badge/translations-translatewiki-%23013467?style=flat-square&logo=GoogleTranslate)](https://translatewiki.net/w/i.php?title=Special:Translate&group=mwgithub-star-citizen)
 </p>
 </div>
@@ -50,11 +50,12 @@ Check out the [configuration documentation](https://mwcitizen.skin/config/) for 
 
 ## Requirements
 
-- [MediaWiki](https://www.mediawiki.org) 1.43.0 or later
+- [MediaWiki](https://www.mediawiki.org) 1.47.0 or later
 - For the legacy versions, check the other release branches:
 
 Version | MediaWiki version
 :--- | :---
+[3.25.2](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/releases/tag/v3.25.2) | 1.43.0 – 1.46.x
 [2.40.2](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/releases/tag/v2.40.2) | 1.39.4 – 1.42.7
 [1.17.9](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/releases/tag/v1.17.9) | 1.35.2 – 1.39.3
 

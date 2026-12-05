@@ -192,6 +192,9 @@ class ResourceLoaderHooks {
 			),
 			$context
 		);
+		// False positive: Context::getLanguage() only returns a code that passed
+		// isValidBuiltInCode(), which taint-check cannot see.
+		// @phan-suppress-next-line SecurityCheck-SQLInjection
 		return $provider->getOverrides( $context->getLanguage() );
 	}
 }
