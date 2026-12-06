@@ -10,6 +10,7 @@ Ready to give your wiki a fresh look? Follow these steps to install Citizen.
 ## Requirements
 
 * [MediaWiki](https://www.mediawiki.org) 1.47.0 or later
+* Readers need Chrome or Edge 123, Firefox 120, Safari 17.5, or later
 
 ::: details Using older versions of MediaWiki?
 

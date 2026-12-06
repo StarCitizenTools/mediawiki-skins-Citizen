@@ -441,7 +441,7 @@ If you have custom commands registered with the previous API, you'll need to upd
 * The `onCommandSelect` property has been renamed to `onResultSelect`
 * The `type` property on the command object is no longer needed (set it on individual result items instead)
 
-The old hook name still works but will log a deprecation warning. Please migrate to the new name.
+Citizen 4 removed the old hook name, so a command registered through it no longer appears.
 
 **Before:**
 

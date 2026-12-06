@@ -27,6 +27,7 @@ Ready to give your wiki a fresh look? Follow these steps to install Citizen.
 ## Requirements
 
 * [MediaWiki](https://www.mediawiki.org) 1.47.0 or later
+* Readers need Chrome or Edge 123, Firefox 120, Safari 17.5, or later
 
 ::: details Using older versions of MediaWiki?
 
@@ -315,27 +316,6 @@ $wgCitizenHeaderPositionMobile = 'bottom';
 
 **Values**: `'top'`, `'bottom'`
 
-### `$wgCitizenThemeDefault`
-
-::: warning Deprecated
-Set the default with the `skin-theme` preference's [`default` field](../features/preferences.md#defaults) in `MediaWiki:Citizen-preferences.json` instead. This config keeps working until Citizen 4 as a fallback — the JSON value wins when both are set.
-:::
-
-Sets the default color theme for new visitors.
-
-```php [LocalSettings.php]
-$wgCitizenThemeDefault = 'auto';
-```
-
-**Values**:
-
-* `'auto'`: Matches the user's system or browser preference
-* `'light'`: Always starts in light mode
-* `'dark'`: Always starts in dark mode
-* `'black'`: Always starts in the Black theme
-
-The option also accepts any theme value registered on the wiki, e.g. `'ocean'` for a [custom theme](../customization/theming.md#creating-a-theme). The config itself is not gated — but the Black theme and custom themes ride the [preview channel](../contribute/preview-channel.md) until Citizen 4. Outside the preview, `'black'` falls back to an equivalent dark rendering, and custom themes won't render correctly.
-
 ### `$wgCitizenEnableCollapsibleSections`
 
 Allows users to collapse and expand sections on pages, making long articles easier to navigate.
@@ -402,17 +382,17 @@ $wgCitizenThemeColor = '#0d0e12';
 Preview features are production-quality, but their shape may change during the cycle. Changes are announced in the release notes.
 :::
 
-Version-scoped switch for the [preview channel](../guide/migrating-to-citizen-4). Set it to the upcoming major release number to run that preview ahead of release. During the current cycle the number is `4`, which enables the new color token pipeline (`skins.citizen.tokens.new`) — exactly one token module ships per request, and `<html>` gets the `citizen-v4` generation class.
+Version-scoped switch for the [preview channel](../contribute/preview-channel.md). Set it to the upcoming major release number to run that preview ahead of release. During the current cycle the number is `5`, which gives `<html>` the `citizen-v5` generation class. No feature is in preview yet.
 
 ```php [LocalSettings.php]
 $wgCitizenPreview = 0;
 ```
 
-**Values**: `0` (stable, default), `4` (preview Citizen 4). Any other value behaves like `0`, so a stale setting never enrolls the wiki in a later cycle.
+**Values**: `0` (stable, default), `5` (preview Citizen 5). Any other value behaves like `0`, so a stale setting never enrolls the wiki in a later cycle — `4`, from the Citizen 4 preview, now does nothing.
 
 The channel can also be toggled per-browser without editing `LocalSettings.php`:
 
-* Append `?citizenpreview=4` to any wiki URL to opt in for the current browser. The choice persists in a 24-hour cookie.
+* Append `?citizenpreview=5` to any wiki URL to opt in for the current browser. The choice persists in a 24-hour cookie.
 * Append `?citizenpreview=0` to opt back out.
 
 When neither the URL parameter nor the cookie is present, `$wgCitizenPreview` decides.
@@ -1141,7 +1121,7 @@ If you have custom commands registered with the previous API, you'll need to upd
 * The `onCommandSelect` property has been renamed to `onResultSelect`
 * The `type` property on the command object is no longer needed (set it on individual result items instead)
 
-The old hook name still works but will log a deprecation warning. Please migrate to the new name.
+Citizen 4 removed the old hook name, so a command registered through it no longer appears.
 
 **Before:**
 
@@ -1422,25 +1402,23 @@ The panel is lazy-loaded, so it doesn't ship in the initial page bundle. Configu
 
 ## Built-in preferences
 
-These are the preferences Citizen ships, and the keys, values and message keys an override has to name. The widget column uses the types under [Widget types](#widget-types), the default column is explained under [Defaults](#defaults), and the channel column refers to the [preview channel](../contribute/preview-channel.md).
+These are the preferences Citizen ships, and the keys, values and message keys an override has to name. The widget column uses the types under [Widget types](#widget-types), and the default column is explained under [Defaults](#defaults). While a preference differs on the [preview channel](../contribute/preview-channel.md), a channel column says which channel each row belongs to.
 
 ### `appearance` — Appearance
 
-| Preference | Label | Widget | Default | Visible | Channel |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `skin-theme` | Color | `segmented` | `os` | `always` | Stable |
-| `skin-theme` | Theme | `radio` | `os` | `always` | Preview |
-| `citizen-feature-custom-font-size` | Text | `segmented` | `standard` | `always` | — |
-| `citizen-feature-custom-width` | Width | `segmented` | `standard` | `always` | — |
-| `citizen-feature-pure-black` | Pure black mode | `switch` | `0` | `dark-theme` | Stable only |
-| `citizen-feature-image-dimming` | Image dimming | `switch` | `0` | `dark-theme` | — |
+| Preference | Label | Widget | Default | Visible |
+| :--- | :--- | :--- | :--- | :--- |
+| `skin-theme` | Theme | `radio` | `os` | `always` |
+| `citizen-feature-custom-font-size` | Text | `segmented` | `standard` | `always` |
+| `citizen-feature-custom-width` | Width | `segmented` | `standard` | `always` |
+| `citizen-feature-image-dimming` | Image dimming | `switch` | `0` | `dark-theme` |
 
 ### `behavior` — Behavior
 
-| Preference | Label | Widget | Default | Visible | Channel |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `citizen-feature-autohide-navigation` | Automatically hide navigation | `switch` | `1` | `tablet-viewport` | — |
-| `citizen-feature-performance-mode` | Performance mode | `switch` | `1` | `always` | — |
+| Preference | Label | Widget | Default | Visible |
+| :--- | :--- | :--- | :--- | :--- |
+| `citizen-feature-autohide-navigation` | Automatically hide navigation | `switch` | `1` | `tablet-viewport` |
+| `citizen-feature-performance-mode` | Performance mode | `switch` | `1` | `always` |
 
 ### Option values
 
@@ -1449,19 +1427,19 @@ existing choices has to restate them — these are the values and message
 keys to restate. Preferences whose options carry no label message are left
 out: the built-in on/off switches all take `["0", "1"]`.
 
-| Preference | Value | Label message | Channel |
-| :--- | :--- | :--- | :--- |
-| `skin-theme` | `os` | `citizen-theme-os-label` | — |
-| `skin-theme` | `day` | `citizen-theme-day-label` | — |
-| `skin-theme` | `night` | `citizen-theme-night-label` | — |
-| `skin-theme` | `black` | `citizen-theme-black-label` | Preview only |
-| `citizen-feature-custom-font-size` | `small` | `citizen-feature-custom-font-size-small-label` | — |
-| `citizen-feature-custom-font-size` | `standard` | `citizen-feature-custom-font-size-standard-label` | — |
-| `citizen-feature-custom-font-size` | `large` | `citizen-feature-custom-font-size-large-label` | — |
-| `citizen-feature-custom-font-size` | `xlarge` | `citizen-feature-custom-font-size-xlarge-label` | — |
-| `citizen-feature-custom-width` | `standard` | `citizen-feature-custom-width-standard-label` | — |
-| `citizen-feature-custom-width` | `wide` | `citizen-feature-custom-width-wide-label` | — |
-| `citizen-feature-custom-width` | `full` | `citizen-feature-custom-width-full-label` | — |
+| Preference | Value | Label message |
+| :--- | :--- | :--- |
+| `skin-theme` | `os` | `citizen-theme-os-label` |
+| `skin-theme` | `day` | `citizen-theme-day-label` |
+| `skin-theme` | `night` | `citizen-theme-night-label` |
+| `skin-theme` | `black` | `citizen-theme-black-label` |
+| `citizen-feature-custom-font-size` | `small` | `citizen-feature-custom-font-size-small-label` |
+| `citizen-feature-custom-font-size` | `standard` | `citizen-feature-custom-font-size-standard-label` |
+| `citizen-feature-custom-font-size` | `large` | `citizen-feature-custom-font-size-large-label` |
+| `citizen-feature-custom-font-size` | `xlarge` | `citizen-feature-custom-font-size-xlarge-label` |
+| `citizen-feature-custom-width` | `standard` | `citizen-feature-custom-width-standard-label` |
+| `citizen-feature-custom-width` | `wide` | `citizen-feature-custom-width-wide-label` |
+| `citizen-feature-custom-width` | `full` | `citizen-feature-custom-width-full-label` |
 
 ## Configuration schema
 
@@ -1692,7 +1670,7 @@ An added preference with a default:
 }
 ```
 
-The theme works the same way — `"skin-theme": { "default": "night" }` — and supersedes the deprecated [`$wgCitizenThemeDefault`](../config/index.md#wgcitizenthemedefault) config (the JSON value wins when both are set).
+The theme works the same way: `"skin-theme": { "default": "night" }`.
 
 What each built-in preference defaults to is in the [Built-in preferences](#built-in-preferences) table.
 
@@ -2184,24 +2162,18 @@ If you are getting started, check out the [How to use Dev Tools guide](https://r
 
 ### Primary color
 
-Citizen uses the **OKLCH** color model for its primary color (called "progressive" in MediaWiki). OKLCH keeps colors perceptually consistent across light and dark mode. The default is a standard blue (`#36c`) — most wikis only need to change the hue.
+Citizen builds its palette in the **OKLCH** color model, which keeps colors perceptually consistent across light and dark themes. The primary color (called "progressive" in MediaWiki) is a standard blue by default, and two hues are all most wikis need to change:
 
 | Property | Description | Default value |
 | :--- | :--- | :--- |
-| `--color-progressive-oklch__l` | Lightness. | `53.25%` |
-| `--color-progressive-oklch__c` | Chroma (saturation). | `0.1679` |
-| `--color-progressive-oklch__h` | Hue — the easiest way to rebrand. | `262.29` |
+| `--color-primary-oklch__h` | Hue of the accent — links, buttons and focus rings. The easiest way to rebrand. | `262.29` |
+| `--color-neutral-oklch__h` | Hue of the tint on surfaces and text. Follows the primary hue unless you set it. | `var( --color-primary-oklch__h )` |
 
-::: warning Deprecated
-The HSL fallback variables are soft-deprecated and will be removed in a future version. Use the OKLCH variables above instead.
-
-| Property | Description |
-| :--- | :--- |
-| `--color-progressive-hsl__h` | Hue |
-| `--color-progressive-hsl__s` | Saturation |
-| `--color-progressive-hsl__l` | Lightness |
-
-:::
+```css
+:root {
+    --color-primary-oklch__h: 150;
+}
+```
 
 ### Surface colors
 
@@ -2278,34 +2250,9 @@ The page width options are user preferences — users pick from Standard, Wide, 
 | Wide | `:root.citizen-feature-custom-width-clientpref-wide` | `1600px` |
 | Full | `:root.citizen-feature-custom-width-clientpref-full` | `100vw` |
 
-## Theme modes
+## Themes
 
-Citizen supports Light, Dark, Pure Black, and Automatic modes. Use these selectors in `MediaWiki:Citizen.css` to apply mode-specific styles:
-
-| Mode | Selector |
-| :--- | :--- |
-| Light | `.skin-theme-clientpref-day` |
-| Dark | `.skin-theme-clientpref-night` |
-| Pure black | `.skin-theme-clientpref-night.citizen-feature-pure-black-clientpref-1` |
-| Automatic | `.skin-theme-clientpref-os` |
-
-Theming works differently on the Citizen 4 preview — see [Themes (Citizen 4 preview)](#themes-citizen-4-preview) below.
-
-### Inverting images in dark mode
-
-Some images, especially black text or icons on a transparent background, become invisible in dark mode. Citizen exposes a `--filter-invert` CSS variable that inverts colors only when a dark theme is active. Apply it to the element containing the image:
-
-```css
-filter: var( --filter-invert );
-```
-
-## Themes (Citizen 4 preview)
-
-::: warning Preview (Citizen 4)
-This section describes theming in Citizen 4. Until it ships, these features require the [preview channel](../contribute/preview-channel.md).
-:::
-
-In Citizen 4, themes replace theme modes: a theme is a named set of overrides for the CSS custom properties documented throughout this page. The picker offers Black alongside Light, Dark, and Automatic, and the pure black switch is retired: its look ships as the Black theme, so pick Black in the preferences panel if you had it enabled.
+A theme is a named set of overrides for the CSS custom properties documented throughout this page. Readers pick one in the preferences panel, which offers Light, Dark, Black and Automatic, plus any theme your wiki adds. Use these selectors in `MediaWiki:Citizen.css` to apply theme-specific styles:
 
 | Theme | Selector |
 | :--- | :--- |
@@ -2314,6 +2261,14 @@ In Citizen 4, themes replace theme modes: a theme is a named set of overrides fo
 | Black | `.skin-theme-clientpref-black` |
 | Automatic | `.skin-theme-clientpref-os` |
 | Wiki-defined | `.skin-theme-clientpref-<value>` |
+
+### Inverting images in dark mode
+
+Some images, especially black text or icons on a transparent background, become invisible in dark mode. Citizen exposes a `--filter-invert` CSS variable that inverts colors only when a dark theme is active. Apply it to the element containing the image:
+
+```css
+filter: var( --filter-invert );
+```
 
 ### Creating a theme
 
@@ -2362,7 +2317,7 @@ Add a block to `MediaWiki:Citizen.css` keyed to your theme's value, starting wit
 
 Use the bare `.skin-theme-clientpref-<value>` class (no `:root` prefix) — that is what lets the preferences panel paint a true-color preview of your theme.
 
-Every property you don't override falls through to the default palette's [`light-dark()` pairs](../guide/migrating-to-citizen-4.md#light-and-dark-are-one-declaration-now) — color values that carry a light and a dark side and resolve per `color-scheme`. A dark theme starts from the built-in dark palette, a light theme (`color-scheme: light`) from the light palette, and you sculpt from there. The hue channels are the most useful knobs — `--color-primary-oklch__h` alone rebrands the accent, and `--color-neutral-oklch__h` tints the surfaces to match; see [Rebranding the primary color](../guide/migrating-to-citizen-4.md#rebranding-the-primary-color) for how the two relate.
+Every property you don't override falls through to the default palette's [`light-dark()` pairs](../guide/migrating-to-citizen-4.md#light-and-dark-are-one-declaration-now) — color values that carry a light and a dark side and resolve per `color-scheme`. A dark theme starts from the built-in dark palette, a light theme (`color-scheme: light`) from the light palette, and you sculpt from there. The [hue channels](#primary-color) are the most useful knobs — `--color-primary-oklch__h` alone rebrands the accent, and `--color-neutral-oklch__h` tints the surfaces to match.
 
 One limitation to know about: a few dark-mode extras are keyed to the built-in themes by name — the image dimming preference, and dark-mode fixes for some extensions — so they don't fire for custom themes. If your theme needs one of them, replicate it in your theme's CSS block.
 
@@ -2386,31 +2341,31 @@ description: Common customizations and CSS snippets for Citizen
 
 # Recipes
 
-Quick snippets and examples for common Citizen customizations. CSS recipes go in `MediaWiki:Citizen.css`, and for theme-mode selectors, see the [theming reference](/customization/theming#theme-modes).
+Quick snippets and examples for common Citizen customizations. CSS recipes go in `MediaWiki:Citizen.css`, and for theme selectors, see the [theming reference](/customization/theming#themes).
 
 ## Change the primary color
 
-Citizen uses OKLCH for its accent color, so you only need to adjust the hue. This example sets it to purple in light mode:
+Citizen uses OKLCH for its accent color, so you only need to adjust the hue. This example sets it to purple in every theme:
 
 ```css
-:root.skin-theme-clientpref-day {
-    --color-progressive-oklch__h: 301.11;
+:root {
+    --color-primary-oklch__h: 301.11;
 }
 ```
 
-If your wiki uses automatic mode, you'll also need a media query so the change applies when the device is in dark mode:
+To change it in one theme only, use that theme's [selector](/customization/theming#themes) instead. The automatic theme also needs a media query, so the change applies when the device is in dark mode:
 
 ```css
+:root.skin-theme-clientpref-night {
+    --color-primary-oklch__h: 301.11;
+}
+
 @media screen and (prefers-color-scheme: dark) {
     :root.skin-theme-clientpref-os {
-        --color-progressive-oklch__h: 301.11;
+        --color-primary-oklch__h: 301.11;
     }
 }
 ```
-
-::: tip
-To target standard dark mode without affecting pure black mode, use `.skin-theme-clientpref-night.citizen-feature-pure-black-clientpref-0`.
-:::
 
 ## Turn off image hover zoom
 
@@ -2468,7 +2423,7 @@ To hide a preference from the panel entirely, set it to `null`:
 ```json
 {
   "preferences": {
-    "citizen-feature-pure-black": null,
+    "citizen-feature-image-dimming": null,
     "citizen-feature-autohide-navigation": null
   }
 }
@@ -2623,13 +2578,13 @@ mw.hook( 'citizen.pageAside.register' ).add( function ( data ) {
 
 `mw.hook` replays previously fired data to late subscribers. You don't need to worry about load order — your `.add()` callback will receive the data regardless of whether the firing module has loaded yet.
 
-## Deprecated hooks
+## Removed hooks
 
-| Hook | Replacement |
-| :--- | :--- |
-| `skins.citizen.commandPalette.registerCommand` | [`citizen.commandPalette.register`](/features/command-palette#migration-from-previous-api) |
+| Hook | Removed in | Replacement |
+| :--- | :--- | :--- |
+| `skins.citizen.commandPalette.registerCommand` | 4.0 | [`citizen.commandPalette.register`](/features/command-palette#migration-from-previous-api) |
 
-The old hook still works but logs a deprecation warning. See the [migration guide](/features/command-palette#migration-from-previous-api) for details.
+A handler on a removed hook never runs. See the [migration guide](/features/command-palette#migration-from-previous-api) for details.
 
 ---
 
@@ -2661,46 +2616,28 @@ Changelogs of all Citizen stable releases, which are also available [on GitHub](
 
 ---
 url: /guide/migrating-to-citizen-4.md
-description: Preview the Citizen 4 changes and migrate your wiki before the release
+description: What changes in Citizen 4 and how to update your wiki for it
 ---
 
 # Migrating to Citizen 4
 
-Citizen 4 will be released some time after MediaWiki 1.47 LTS, and requires MediaWiki 1.47 or later. Wikis on MediaWiki 1.43–1.46 can stay on [Citizen 3.25.2](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/releases/tag/v3.25.2), the last release that supports them. Use the [preview channel](../contribute/preview-channel.md) to test the changes.
+Citizen 4 requires MediaWiki 1.47 or later. Wikis on MediaWiki 1.43–1.46 can stay on [Citizen 3.25.2](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/releases/tag/v3.25.2), the last release that supports them.
 
 ## What's changing
 
 * **New color token pipeline** — colors are defined as `light-dark()` pairs built from primitive ramps instead of computed channel math. Most existing overrides keep working; see [Migrate your token overrides](#migrate-your-token-overrides).
+* **Newer browsers required** — readers need Chrome or Edge 123, Firefox 120, Safari 17.5, or later.
+* **Deprecated CSS variables are removed** — see [Deprecated aliases are removed](#deprecated-aliases-are-removed).
 * **Pure black mode becomes the Black theme** — the switch is retired in favor of a real theme; see [Pure black mode becomes the Black theme](#pure-black-mode-becomes-the-black-theme).
+* **`$wgCitizenThemeDefault` is removed** — set the default theme in `MediaWiki:Citizen-preferences.json` instead; see [Set the default theme on the wiki](#set-the-default-theme-on-the-wiki).
+* **The `skins.citizen.commandPalette.registerCommand` hook is removed** — register commands through `citizen.commandPalette.register`; see [Migration from previous API](../features/command-palette.md#migration-from-previous-api).
 
-## Migration steps
+## Before you upgrade
 
-Preview the changes in your own browser, deploy your fixes behind a guard, then turn the whole wiki on when you're ready. Every step is safe to do ahead of the release.
+While your wiki is still on Citizen 3.25, you can try Citizen 4's changes in your own browser and prepare your customizations ahead of the upgrade. The [Citizen 3.25 version of this guide](https://mwcitizen.skin/v3.25/guide/migrating-to-citizen-4) walks through it. Two things carry over to Citizen 4:
 
-### 1. Try it in your browser
-
-Append `?citizenpreview=4` to any page URL on your wiki. The choice persists in a 24-hour cookie for your browser only; readers are unaffected. Append `?citizenpreview=0` to switch back.
-
-### 2. Deploy fixes behind a guard
-
-Wrap your fixes so they apply only in the preview. The `citizen-v4` class is inert for stable readers, so a guarded fix is safe to deploy right away:
-
-| Where | How to target it |
-| :--- | :--- |
-| CSS | `:root.citizen-v4 { … }` |
-| JavaScript | `document.documentElement.classList.contains( 'citizen-v4' )` |
-
-The class stays on `<html>` for the whole Citizen 4 release, so your guarded fixes keep working after you upgrade. Drop the guards once you've finished migrating; the class itself is removed in Citizen 5.
-
-### 3. Turn it on wiki-wide
-
-Once your fixes are in place, you can put the whole wiki on the preview with [`$wgCitizenPreview`](../config/index.md#wgcitizenpreview):
-
-```php [LocalSettings.php]
-$wgCitizenPreview = 4;
-```
-
-Only the value `4` activates the preview during this cycle; `0` or any other value keeps the stable experience.
+* CSS and JavaScript you guarded with the `citizen-v4` class keep working: every page Citizen 4 renders carries the class for the whole Citizen 4 release, so you can drop the guards at your own pace. The class is removed in Citizen 5. Pages cached in full before the upgrade, by a CDN or MediaWiki's file cache, don't have it until they're purged or expire, so your guarded customizations don't apply on those pages until then.
+* `$wgCitizenPreview = 4` does nothing on Citizen 4, so you can remove it from `LocalSettings.php`.
 
 ## Migrate your token overrides
 
@@ -2731,7 +2668,7 @@ The Citizen 3 pattern, which still works:
 The recommended Citizen 4 form — one declaration covers all three modes:
 
 ```css
-:root.citizen-v4 {
+:root {
     --color-surface-0: light-dark( #fffaf0, #16130e );
 }
 ```
@@ -2747,6 +2684,7 @@ The `light-dark()` form is also simpler, and it lets custom themes build on the 
 | An HSL color fallback (`…-hsl__*`) | Nothing — Citizen 4 drops the HSL fallback, but modern browsers already used the OKLCH colors in Citizen 3. |
 | A `--delta-lightness-*` state or surface delta | Set the affected token directly (e.g. `--color-surface-1--hover`). |
 | The primary-color hue (`--color-progressive-oklch__h`) | See [Rebranding the primary color](#rebranding-the-primary-color). |
+| A deprecated alias | See [Deprecated aliases are removed](#deprecated-aliases-are-removed). |
 
 ::: details Full list of removed tokens
 
@@ -2807,17 +2745,60 @@ Move your hue override from `--color-progressive-oklch__h` to `--color-primary-o
     --color-progressive-oklch__h: 150;
 }
 
-/* Citizen 4 preview */
-:root.citizen-v4 {
+/* Citizen 4 */
+:root {
     --color-primary-oklch__h: 150;
 }
 ```
 
+Reading the hue works the same way: CSS that used `var( --color-progressive-oklch__h )` or one of the HSL channels to build its own colors should read `var( --color-primary-oklch__h )`.
+
 Citizen 4 can tint the neutral surfaces separately from the accent. `--color-neutral-oklch__h` sets their hue and defaults to the primary hue — set it to a different value to decouple the two.
+
+### Deprecated aliases are removed
+
+These names were kept only so older CSS kept working. Citizen 4 no longer declares them, so CSS that still reads them gets no value:
+
+| Removed | Use instead |
+| :--- | :--- |
+| `--color-progressive-oklch__h` | `--color-primary-oklch__h` |
+| `--color-progressive-hsl__h`, `--color-progressive-hsl__s`, `--color-progressive-hsl__l` | `--color-primary-oklch__h` |
+| `--color-primary__h`, `--color-primary__s`, `--color-primary__l` | `--color-primary-oklch__h` |
+| `--font-size-base` | `--font-size-medium` |
+| `--line-height` | The value itself, `1.6` |
+| `--line-height-xxx-small`, `--line-height-xx-small` | The values themselves, `1.25` and `1.375` |
+| `--box-shadow-drop-small`, `--box-shadow-drop-medium`, `--box-shadow-drop-xx-large` | `--box-shadow-small`, `--box-shadow-medium`, `--box-shadow-large` |
+| `--color-syntax-grey` | `--color-syntax-gray` |
 
 ## Pure black mode becomes the Black theme
 
-The pure black switch is now a theme in the theme picker. The switch retires without carry-over — if you had it enabled, pick the [Black theme](../customization/theming.md#themes-citizen-4-preview) in the preferences panel to get the same look.
+The pure black switch is now a theme in the theme picker. The switch retires without carry-over — if you had it enabled, pick the [Black theme](../customization/theming.md#themes) in the preferences panel to get the same look.
+
+## Set the default theme on the wiki
+
+`$wgCitizenThemeDefault` is gone, and a wiki that still sets it gets the Automatic theme. Move the value to the `skin-theme` preference's [`default` field](../features/preferences.md#defaults) in `MediaWiki:Citizen-preferences.json`:
+
+```json
+{
+  "preferences": {
+    "skin-theme": {
+      "default": "night"
+    }
+  }
+}
+```
+
+The JSON uses the theme values, not the old config's words:
+
+| `$wgCitizenThemeDefault` | `default` |
+| :--- | :--- |
+| `'auto'` | `"os"` |
+| `'light'` | `"day"` |
+| `'dark'` | `"night"` |
+| `'black'` | `"black"` |
+| A wiki-defined theme | The same value |
+
+Then remove `$wgCitizenThemeDefault` from `LocalSettings.php`.
 
 ---
 
@@ -2934,46 +2915,486 @@ Citizen introduces breaking changes only in major versions, and a new major ship
 
 Turn the preview on for your browser, or for the whole wiki.
 
-**Per browser** — append `?citizenpreview=4` to any page URL. The choice persists in a 24-hour cookie for your browser only; readers are unaffected. Append `?citizenpreview=0` to switch back.
+**Per browser** — append `?citizenpreview=5` to any page URL. The choice persists in a 24-hour cookie for your browser only; readers are unaffected. Append `?citizenpreview=0` to switch back.
 
 **Wiki-wide** — set [`$wgCitizenPreview`](../config/index.md#wgcitizenpreview):
 
 ```php [LocalSettings.php]
-$wgCitizenPreview = 4;
+$wgCitizenPreview = 5;
 ```
 
-Only the value `4` activates the preview during this cycle; `0` or any other value keeps the stable experience. The URL parameter and cookie take precedence over the config, so a browser can opt in or out regardless of the wiki default.
+Only the value `5` activates the preview during this cycle; `0` or any other value keeps the stable experience. The URL parameter and cookie take precedence over the config, so a browser can opt in or out regardless of the wiki default.
 
-Preview requests carry the `citizen-v4` class on `<html>`, and it stays there for the whole Citizen 4 release. For what changes and how to migrate your customizations, see the [Migrating to Citizen 4 guide](../guide/migrating-to-citizen-4.md).
+Preview requests carry the `citizen-v5` class on `<html>`, and it stays there for the whole Citizen 5 release. No feature is in preview yet.
+
+Every page carries `citizen-v4`, the class of the Citizen 4 preview, until Citizen 5, so customizations guarded with it keep working. See [Migrating to Citizen 4](../guide/migrating-to-citizen-4.md).
 
 ## Gating a feature
 
-Gate preview-only code on the `citizen-v4` class. It is present exactly when the preview is active, and it travels with the HTML the page was served with — even from an edge cache — so gate on the class, never on "did the module load."
+Gate preview-only code on the `citizen-v5` class. It is present exactly when the preview is active, and it travels with the HTML the page was served with — even from an edge cache — so gate on the class, never on "did the module load."
 
 | Surface | Convention |
 | :--- | :--- |
-| CSS, large surface | Separate ResourceLoader module; the hook loads exactly one per request (the token-module pattern). Use this for whole-stylesheet surfaces; when in doubt, start with a co-located guard block and promote if it grows. |
-| CSS, small delta | Co-located `:root.citizen-v4 &` block in the component's LESS file. |
+| CSS, large surface | Separate ResourceLoader module; the hook loads either the stable or the preview module on each request, as it did for the Citizen 4 token pipeline. Use this for whole-stylesheet surfaces; when in doubt, start with a co-located guard block and promote if it grows. |
+| CSS, small delta | Co-located `:root.citizen-v5 &` block in the component's LESS file. |
 | Extension `skinStyles/` | Guard-block only — skinStyles attach to the extension's modules and cannot be swapped per-request. |
 | PHP | Consume the resolved value from `PreviewChannel::isPreview()`; never re-read the config, cookie, or URL elsewhere. |
-| Mustache / markup | Prefer additive markup both worlds can style. Genuine forks use an `is-v4` template-data boolean. Markup forks are the rarest gate — each is a cache-window hazard. |
-| JS | `document.documentElement.classList.contains( 'citizen-v4' )`. |
+| Mustache / markup | Prefer additive markup both worlds can style. Genuine forks use an `is-v5` template-data boolean. Markup forks are the rarest gate — each is a cache-window hazard. |
+| JS | `document.documentElement.classList.contains( 'citizen-v5' )`. |
 
-Legacy-side code that the next major will delete gets a `// citizen-v4-remove` comment, so the eventual cleanup is a grep.
+Legacy-side code that the next major will delete gets a `// citizen-v5-remove` comment, so the eventual cleanup is a grep.
 
 When you gate a feature:
 
 * Ship it production-quality — it reaches early-adopter wikis through ordinary minor releases, even though its shape may still evolve.
 * Give user-facing changelog entries a "(preview)" suffix, so wikis can tell what does and doesn't affect them.
 * Make preview-only config and preference options degrade gracefully under stable: documented fallback, hidden UI.
-* Open a preview-only feature's docs page with a `::: warning Preview (Citizen 4)` note stating it becomes the default in 4.0.
+* Open a preview-only feature's docs page with a `::: warning Preview (Citizen 5)` note stating it becomes the default in 5.0.
 * Cover both sides wherever behavior forks — Vitest toggles the class on the fixture root; PHPUnit passes both resolved values.
+
+## At the next major
+
+The release that bumps the major promotes everything in preview:
+
+1. Remove every gate: grep `citizen-v5` and drop the guard, grep `is-v5` and collapse the template fork, and grep `citizen-v5-remove` and delete what it marks. Drop a guard without lowering the rule's specificity, or it can start losing to rules it used to beat.
+2. Collapse tests that cover both sides of a fork to the side that survives.
+3. A large-surface module swapped per request keeps its stable name with the new contents. The preview module's name becomes a [compat stub](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/blob/main/resources/compat/README.md) serving the same files, so cached preview pages keep their styles.
+4. Delete legacy-only config, preferences and their messages in every language.
+5. Stamp `citizen-v5` on every page, retarget `PreviewChannel` to the next major, and remove `citizen-v4`.
+6. Docs: drop the `Preview (Citizen 5)` notes and turn the migration guide from a rehearsal into an upgrade guide.
 
 ---
 
 ---
 url: /changelogs/latest.md
 description: Changelog of the latest version of Citizen.
+---
+
+
+---
+
+---
+url: /changelogs/v1.13.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v1.14.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v1.14.1.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.26.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v1.10.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v1.15.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v1.9.5.md
+---
+
+
+---
+
+---
+url: /changelogs/v1.16.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.0.0-alpha.1.md
+---
+
+
+---
+
+---
+url: /changelogs/v1.16.1.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.0.0-alpha.2.md
+---
+
+
+---
+
+---
+url: /changelogs/v1.17.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.0.0-beta.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v1.17.1.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.0.0-beta.1.md
+---
+
+
+---
+
+---
+url: /changelogs/v1.17.2.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.0.0-beta.2.md
+---
+
+
+---
+
+---
+url: /changelogs/v1.17.4.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.0.0-beta.3.md
+---
+
+
+---
+
+---
+url: /changelogs/v1.17.3.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.0.0-beta.4.md
+---
+
+
+---
+
+---
+url: /changelogs/v1.17.5.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.0.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v1.17.6.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.0.1.md
+---
+
+
+---
+
+---
+url: /changelogs/v1.17.7.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.1.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v1.17.8.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.10.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v1.17.9.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.10.1.md
+---
+
+
+---
+
+---
+url: /changelogs/v1.9.4.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.11.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.11.1.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.13.5.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.12.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.14.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.13.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.13.1.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.13.2.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.13.3.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.13.4.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.14.1.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.15.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.15.1.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.16.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.16.1.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.17.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.17.1.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.27.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.17.2.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.28.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.29.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.18.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.18.1.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.3.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.19.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.3.1.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.2.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.3.2.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.3.3.md
 ---
 
 
@@ -3043,28 +3464,7 @@ url: /changelogs/v2.35.0.md
 ---
 
 ---
-url: /changelogs/v1.10.0.md
----
-
-
----
-
----
-url: /changelogs/v2.39.4.md
----
-
-
----
-
----
 url: /changelogs/v2.36.0.md
----
-
-
----
-
----
-url: /changelogs/v2.4.0.md
 ---
 
 
@@ -3078,35 +3478,7 @@ url: /changelogs/v2.37.0.md
 ---
 
 ---
-url: /changelogs/v2.4.1.md
----
-
-
----
-
----
-url: /changelogs/v1.13.0.md
----
-
-
----
-
----
-url: /changelogs/v1.14.0.md
----
-
-
----
-
----
 url: /changelogs/v2.38.0.md
----
-
-
----
-
----
-url: /changelogs/v1.14.1.md
 ---
 
 
@@ -3120,20 +3492,6 @@ url: /changelogs/v2.38.1.md
 ---
 
 ---
-url: /changelogs/v1.17.0.md
----
-
-
----
-
----
-url: /changelogs/v1.15.0.md
----
-
-
----
-
----
 url: /changelogs/v2.38.2.md
 ---
 
@@ -3141,7 +3499,7 @@ url: /changelogs/v2.38.2.md
 ---
 
 ---
-url: /changelogs/v1.16.0.md
+url: /changelogs/v2.4.1.md
 ---
 
 
@@ -3155,7 +3513,7 @@ url: /changelogs/v2.38.3.md
 ---
 
 ---
-url: /changelogs/v1.16.1.md
+url: /changelogs/v2.4.2.md
 ---
 
 
@@ -3169,7 +3527,7 @@ url: /changelogs/v2.39.0.md
 ---
 
 ---
-url: /changelogs/v2.39.1.md
+url: /changelogs/v2.4.3.md
 ---
 
 
@@ -3183,34 +3541,6 @@ url: /changelogs/v2.39.2.md
 ---
 
 ---
-url: /changelogs/v2.39.3.md
----
-
-
----
-
----
-url: /changelogs/v2.4.2.md
----
-
-
----
-
----
-url: /changelogs/v2.4.3.md
----
-
-
----
-
----
-url: /changelogs/v1.17.1.md
----
-
-
----
-
----
 url: /changelogs/v2.4.4.md
 ---
 
@@ -3218,14 +3548,7 @@ url: /changelogs/v2.4.4.md
 ---
 
 ---
-url: /changelogs/v1.17.5.md
----
-
-
----
-
----
-url: /changelogs/v1.17.2.md
+url: /changelogs/v2.39.1.md
 ---
 
 
@@ -3239,7 +3562,7 @@ url: /changelogs/v2.40.0.md
 ---
 
 ---
-url: /changelogs/v1.17.3.md
+url: /changelogs/v2.39.3.md
 ---
 
 
@@ -3253,14 +3576,21 @@ url: /changelogs/v2.40.1.md
 ---
 
 ---
+url: /changelogs/v2.39.4.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.4.0.md
+---
+
+
+---
+
+---
 url: /changelogs/v2.40.2.md
----
-
-
----
-
----
-url: /changelogs/v1.17.4.md
 ---
 
 
@@ -3274,13 +3604,6 @@ url: /changelogs/v2.5.0.md
 ---
 
 ---
-url: /changelogs/v2.5.1.md
----
-
-
----
-
----
 url: /changelogs/v2.5.2.md
 ---
 
@@ -3288,7 +3611,7 @@ url: /changelogs/v2.5.2.md
 ---
 
 ---
-url: /changelogs/v1.17.6.md
+url: /changelogs/v2.5.1.md
 ---
 
 
@@ -3302,21 +3625,7 @@ url: /changelogs/v2.6.0.md
 ---
 
 ---
-url: /changelogs/v1.17.7.md
----
-
-
----
-
----
 url: /changelogs/v2.6.1.md
----
-
-
----
-
----
-url: /changelogs/v1.17.9.md
 ---
 
 
@@ -3330,56 +3639,7 @@ url: /changelogs/v2.6.2.md
 ---
 
 ---
-url: /changelogs/v2.6.3.md
----
-
-
----
-
----
-url: /changelogs/v1.17.8.md
----
-
-
----
-
----
-url: /changelogs/v2.6.4.md
----
-
-
----
-
----
-url: /changelogs/v2.6.5.md
----
-
-
----
-
----
-url: /changelogs/v2.6.6.md
----
-
-
----
-
----
-url: /changelogs/v1.9.4.md
----
-
-
----
-
----
 url: /changelogs/v2.7.0.md
----
-
-
----
-
----
-url: /changelogs/v1.9.5.md
 ---
 
 
@@ -3393,63 +3653,7 @@ url: /changelogs/v2.7.1.md
 ---
 
 ---
-url: /changelogs/v2.7.10.md
----
-
-
----
-
----
-url: /changelogs/v2.0.0-alpha.1.md
----
-
-
----
-
----
-url: /changelogs/v2.0.0-alpha.2.md
----
-
-
----
-
----
 url: /changelogs/v2.7.11.md
----
-
-
----
-
----
-url: /changelogs/v2.0.0-beta.0.md
----
-
-
----
-
----
-url: /changelogs/v2.0.0-beta.1.md
----
-
-
----
-
----
-url: /changelogs/v2.0.0-beta.2.md
----
-
-
----
-
----
-url: /changelogs/v2.0.0-beta.3.md
----
-
-
----
-
----
-url: /changelogs/v2.0.0-beta.4.md
 ---
 
 
@@ -3463,6 +3667,20 @@ url: /changelogs/v2.7.2.md
 ---
 
 ---
+url: /changelogs/v2.9.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.7.10.md
+---
+
+
+---
+
+---
 url: /changelogs/v2.7.3.md
 ---
 
@@ -3470,7 +3688,7 @@ url: /changelogs/v2.7.3.md
 ---
 
 ---
-url: /changelogs/v2.0.0.md
+url: /changelogs/v2.9.1.md
 ---
 
 
@@ -3484,7 +3702,7 @@ url: /changelogs/v2.7.4.md
 ---
 
 ---
-url: /changelogs/v2.0.1.md
+url: /changelogs/v2.7.6.md
 ---
 
 
@@ -3498,28 +3716,14 @@ url: /changelogs/v2.7.5.md
 ---
 
 ---
-url: /changelogs/v2.1.0.md
----
-
-
----
-
----
-url: /changelogs/v2.7.6.md
----
-
-
----
-
----
-url: /changelogs/v2.10.0.md
----
-
-
----
-
----
 url: /changelogs/v2.7.7.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.8.5.md
 ---
 
 
@@ -3533,28 +3737,7 @@ url: /changelogs/v2.7.8.md
 ---
 
 ---
-url: /changelogs/v2.10.1.md
----
-
-
----
-
----
-url: /changelogs/v2.11.0.md
----
-
-
----
-
----
 url: /changelogs/v2.7.9.md
----
-
-
----
-
----
-url: /changelogs/v2.11.1.md
 ---
 
 
@@ -3575,7 +3758,7 @@ url: /changelogs/v2.8.1.md
 ---
 
 ---
-url: /changelogs/v2.12.0.md
+url: /changelogs/v3.0.0.md
 ---
 
 
@@ -3589,21 +3772,7 @@ url: /changelogs/v2.8.2.md
 ---
 
 ---
-url: /changelogs/v2.13.0.md
----
-
-
----
-
----
 url: /changelogs/v2.8.3.md
----
-
-
----
-
----
-url: /changelogs/v2.13.1.md
 ---
 
 
@@ -3617,41 +3786,6 @@ url: /changelogs/v2.8.4.md
 ---
 
 ---
-url: /changelogs/v2.13.2.md
----
-
-
----
-
----
-url: /changelogs/v2.13.3.md
----
-
-
----
-
----
-url: /changelogs/v2.8.5.md
----
-
-
----
-
----
-url: /changelogs/v3.0.0.md
----
-
-
----
-
----
-url: /changelogs/v2.9.0.md
----
-
-
----
-
----
 url: /changelogs/v3.1.0.md
 ---
 
@@ -3659,28 +3793,7 @@ url: /changelogs/v3.1.0.md
 ---
 
 ---
-url: /changelogs/v2.9.1.md
----
-
-
----
-
----
-url: /changelogs/v2.13.5.md
----
-
-
----
-
----
-url: /changelogs/v2.13.4.md
----
-
-
----
-
----
-url: /changelogs/v2.14.0.md
+url: /changelogs/v3.18.0.md
 ---
 
 
@@ -3694,21 +3807,7 @@ url: /changelogs/v3.10.0.md
 ---
 
 ---
-url: /changelogs/v2.14.1.md
----
-
-
----
-
----
 url: /changelogs/v3.11.0.md
----
-
-
----
-
----
-url: /changelogs/v2.15.0.md
 ---
 
 
@@ -3722,14 +3821,21 @@ url: /changelogs/v3.12.0.md
 ---
 
 ---
-url: /changelogs/v3.13.0.md
----
-
-
----
-
----
 url: /changelogs/v3.14.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v3.19.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v3.13.0.md
 ---
 
 
@@ -3743,21 +3849,7 @@ url: /changelogs/v3.15.0.md
 ---
 
 ---
-url: /changelogs/v2.15.1.md
----
-
-
----
-
----
 url: /changelogs/v3.15.1.md
----
-
-
----
-
----
-url: /changelogs/v2.16.0.md
 ---
 
 
@@ -3771,21 +3863,7 @@ url: /changelogs/v3.16.0.md
 ---
 
 ---
-url: /changelogs/v2.16.1.md
----
-
-
----
-
----
-url: /changelogs/v3.16.1.md
----
-
-
----
-
----
-url: /changelogs/v2.17.0.md
+url: /changelogs/v3.2.0.md
 ---
 
 
@@ -3806,42 +3884,7 @@ url: /changelogs/v3.17.1.md
 ---
 
 ---
-url: /changelogs/v2.17.1.md
----
-
-
----
-
----
-url: /changelogs/v3.18.0.md
----
-
-
----
-
----
-url: /changelogs/v3.25.1.md
----
-
-
----
-
----
-url: /changelogs/v2.17.2.md
----
-
-
----
-
----
-url: /changelogs/v3.19.0.md
----
-
-
----
-
----
-url: /changelogs/v3.2.0.md
+url: /changelogs/v3.16.1.md
 ---
 
 
@@ -3855,14 +3898,7 @@ url: /changelogs/v3.20.0.md
 ---
 
 ---
-url: /changelogs/v2.18.0.md
----
-
-
----
-
----
-url: /changelogs/v3.21.0.md
+url: /changelogs/v3.3.2.md
 ---
 
 
@@ -3876,21 +3912,7 @@ url: /changelogs/v3.22.0.md
 ---
 
 ---
-url: /changelogs/v2.18.1.md
----
-
-
----
-
----
-url: /changelogs/v2.19.0.md
----
-
-
----
-
----
-url: /changelogs/v2.2.0.md
+url: /changelogs/v3.21.0.md
 ---
 
 
@@ -3904,49 +3926,7 @@ url: /changelogs/v3.23.0.md
 ---
 
 ---
-url: /changelogs/v2.20.0.md
----
-
-
----
-
----
 url: /changelogs/v3.24.0.md
----
-
-
----
-
----
-url: /changelogs/v2.21.0.md
----
-
-
----
-
----
-url: /changelogs/v3.25.0.md
----
-
-
----
-
----
-url: /changelogs/v3.25.2.md
----
-
-
----
-
----
-url: /changelogs/v2.22.0.md
----
-
-
----
-
----
-url: /changelogs/v3.3.0.md
 ---
 
 
@@ -3960,28 +3940,28 @@ url: /changelogs/v3.3.1.md
 ---
 
 ---
-url: /changelogs/v2.22.1.md
+url: /changelogs/v3.25.0.md
 ---
 
 
 ---
 
 ---
-url: /changelogs/v3.3.2.md
+url: /changelogs/v3.25.1.md
 ---
 
 
 ---
 
 ---
-url: /changelogs/v3.9.0.md
+url: /changelogs/v3.25.2.md
 ---
 
 
 ---
 
 ---
-url: /changelogs/v3.5.0.md
+url: /changelogs/v3.3.0.md
 ---
 
 
@@ -3995,7 +3975,7 @@ url: /changelogs/v3.4.0.md
 ---
 
 ---
-url: /changelogs/v2.23.0.md
+url: /changelogs/v3.5.0.md
 ---
 
 
@@ -4003,13 +3983,6 @@ url: /changelogs/v2.23.0.md
 
 ---
 url: /changelogs/v3.6.0.md
----
-
-
----
-
----
-url: /changelogs/v2.24.0.md
 ---
 
 
@@ -4030,6 +4003,48 @@ url: /changelogs/v3.8.0.md
 ---
 
 ---
+url: /changelogs/v2.21.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v3.9.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.22.1.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.22.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.24.0.md
+---
+
+
+---
+
+---
+url: /changelogs/v2.23.0.md
+---
+
+
+---
+
+---
 url: /changelogs/v2.25.0.md
 ---
 
@@ -4037,55 +4052,34 @@ url: /changelogs/v2.25.0.md
 ---
 
 ---
-url: /changelogs/v2.26.0.md
+url: /changelogs/v2.20.0.md
 ---
 
 
 ---
 
 ---
-url: /changelogs/v2.28.0.md
+url: /changelogs/v2.6.3.md
 ---
 
 
 ---
 
 ---
-url: /changelogs/v2.27.0.md
+url: /changelogs/v2.6.5.md
 ---
 
 
 ---
 
 ---
-url: /changelogs/v2.29.0.md
+url: /changelogs/v2.6.4.md
 ---
 
 
 ---
 
 ---
-url: /changelogs/v2.3.0.md
----
-
-
----
-
----
-url: /changelogs/v2.3.1.md
----
-
-
----
-
----
-url: /changelogs/v2.3.2.md
----
-
-
----
-
----
-url: /changelogs/v2.3.3.md
+url: /changelogs/v2.6.6.md
 ---
 

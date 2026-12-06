@@ -1,45 +1,27 @@
 ---
 url: /guide/migrating-to-citizen-4.md
-description: Preview the Citizen 4 changes and migrate your wiki before the release
+description: What changes in Citizen 4 and how to update your wiki for it
 ---
 
 # Migrating to Citizen 4
 
-Citizen 4 will be released some time after MediaWiki 1.47 LTS, and requires MediaWiki 1.47 or later. Wikis on MediaWiki 1.43–1.46 can stay on [Citizen 3.25.2](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/releases/tag/v3.25.2), the last release that supports them. Use the [preview channel](../contribute/preview-channel.md) to test the changes.
+Citizen 4 requires MediaWiki 1.47 or later. Wikis on MediaWiki 1.43–1.46 can stay on [Citizen 3.25.2](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/releases/tag/v3.25.2), the last release that supports them.
 
 ## What's changing
 
 * **New color token pipeline** — colors are defined as `light-dark()` pairs built from primitive ramps instead of computed channel math. Most existing overrides keep working; see [Migrate your token overrides](#migrate-your-token-overrides).
+* **Newer browsers required** — readers need Chrome or Edge 123, Firefox 120, Safari 17.5, or later.
+* **Deprecated CSS variables are removed** — see [Deprecated aliases are removed](#deprecated-aliases-are-removed).
 * **Pure black mode becomes the Black theme** — the switch is retired in favor of a real theme; see [Pure black mode becomes the Black theme](#pure-black-mode-becomes-the-black-theme).
+* **`$wgCitizenThemeDefault` is removed** — set the default theme in `MediaWiki:Citizen-preferences.json` instead; see [Set the default theme on the wiki](#set-the-default-theme-on-the-wiki).
+* **The `skins.citizen.commandPalette.registerCommand` hook is removed** — register commands through `citizen.commandPalette.register`; see [Migration from previous API](../features/command-palette.md#migration-from-previous-api).
 
-## Migration steps
+## Before you upgrade
 
-Preview the changes in your own browser, deploy your fixes behind a guard, then turn the whole wiki on when you're ready. Every step is safe to do ahead of the release.
+While your wiki is still on Citizen 3.25, you can try Citizen 4's changes in your own browser and prepare your customizations ahead of the upgrade. The [Citizen 3.25 version of this guide](https://mwcitizen.skin/v3.25/guide/migrating-to-citizen-4) walks through it. Two things carry over to Citizen 4:
 
-### 1. Try it in your browser
-
-Append `?citizenpreview=4` to any page URL on your wiki. The choice persists in a 24-hour cookie for your browser only; readers are unaffected. Append `?citizenpreview=0` to switch back.
-
-### 2. Deploy fixes behind a guard
-
-Wrap your fixes so they apply only in the preview. The `citizen-v4` class is inert for stable readers, so a guarded fix is safe to deploy right away:
-
-| Where | How to target it |
-| :--- | :--- |
-| CSS | `:root.citizen-v4 { … }` |
-| JavaScript | `document.documentElement.classList.contains( 'citizen-v4' )` |
-
-The class stays on `<html>` for the whole Citizen 4 release, so your guarded fixes keep working after you upgrade. Drop the guards once you've finished migrating; the class itself is removed in Citizen 5.
-
-### 3. Turn it on wiki-wide
-
-Once your fixes are in place, you can put the whole wiki on the preview with [`$wgCitizenPreview`](../config/index.md#wgcitizenpreview):
-
-```php [LocalSettings.php]
-$wgCitizenPreview = 4;
-```
-
-Only the value `4` activates the preview during this cycle; `0` or any other value keeps the stable experience.
+* CSS and JavaScript you guarded with the `citizen-v4` class keep working: every page Citizen 4 renders carries the class for the whole Citizen 4 release, so you can drop the guards at your own pace. The class is removed in Citizen 5. Pages cached in full before the upgrade, by a CDN or MediaWiki's file cache, don't have it until they're purged or expire, so your guarded customizations don't apply on those pages until then.
+* `$wgCitizenPreview = 4` does nothing on Citizen 4, so you can remove it from `LocalSettings.php`.
 
 ## Migrate your token overrides
 
@@ -70,7 +52,7 @@ The Citizen 3 pattern, which still works:
 The recommended Citizen 4 form — one declaration covers all three modes:
 
 ```css
-:root.citizen-v4 {
+:root {
     --color-surface-0: light-dark( #fffaf0, #16130e );
 }
 ```
@@ -86,6 +68,7 @@ The `light-dark()` form is also simpler, and it lets custom themes build on the 
 | An HSL color fallback (`…-hsl__*`) | Nothing — Citizen 4 drops the HSL fallback, but modern browsers already used the OKLCH colors in Citizen 3. |
 | A `--delta-lightness-*` state or surface delta | Set the affected token directly (e.g. `--color-surface-1--hover`). |
 | The primary-color hue (`--color-progressive-oklch__h`) | See [Rebranding the primary color](#rebranding-the-primary-color). |
+| A deprecated alias | See [Deprecated aliases are removed](#deprecated-aliases-are-removed). |
 
 ::: details Full list of removed tokens
 
@@ -146,14 +129,57 @@ Move your hue override from `--color-progressive-oklch__h` to `--color-primary-o
     --color-progressive-oklch__h: 150;
 }
 
-/* Citizen 4 preview */
-:root.citizen-v4 {
+/* Citizen 4 */
+:root {
     --color-primary-oklch__h: 150;
 }
 ```
 
+Reading the hue works the same way: CSS that used `var( --color-progressive-oklch__h )` or one of the HSL channels to build its own colors should read `var( --color-primary-oklch__h )`.
+
 Citizen 4 can tint the neutral surfaces separately from the accent. `--color-neutral-oklch__h` sets their hue and defaults to the primary hue — set it to a different value to decouple the two.
+
+### Deprecated aliases are removed
+
+These names were kept only so older CSS kept working. Citizen 4 no longer declares them, so CSS that still reads them gets no value:
+
+| Removed | Use instead |
+| :--- | :--- |
+| `--color-progressive-oklch__h` | `--color-primary-oklch__h` |
+| `--color-progressive-hsl__h`, `--color-progressive-hsl__s`, `--color-progressive-hsl__l` | `--color-primary-oklch__h` |
+| `--color-primary__h`, `--color-primary__s`, `--color-primary__l` | `--color-primary-oklch__h` |
+| `--font-size-base` | `--font-size-medium` |
+| `--line-height` | The value itself, `1.6` |
+| `--line-height-xxx-small`, `--line-height-xx-small` | The values themselves, `1.25` and `1.375` |
+| `--box-shadow-drop-small`, `--box-shadow-drop-medium`, `--box-shadow-drop-xx-large` | `--box-shadow-small`, `--box-shadow-medium`, `--box-shadow-large` |
+| `--color-syntax-grey` | `--color-syntax-gray` |
 
 ## Pure black mode becomes the Black theme
 
-The pure black switch is now a theme in the theme picker. The switch retires without carry-over — if you had it enabled, pick the [Black theme](../customization/theming.md#themes-citizen-4-preview) in the preferences panel to get the same look.
+The pure black switch is now a theme in the theme picker. The switch retires without carry-over — if you had it enabled, pick the [Black theme](../customization/theming.md#themes) in the preferences panel to get the same look.
+
+## Set the default theme on the wiki
+
+`$wgCitizenThemeDefault` is gone, and a wiki that still sets it gets the Automatic theme. Move the value to the `skin-theme` preference's [`default` field](../features/preferences.md#defaults) in `MediaWiki:Citizen-preferences.json`:
+
+```json
+{
+  "preferences": {
+    "skin-theme": {
+      "default": "night"
+    }
+  }
+}
+```
+
+The JSON uses the theme values, not the old config's words:
+
+| `$wgCitizenThemeDefault` | `default` |
+| :--- | :--- |
+| `'auto'` | `"os"` |
+| `'light'` | `"day"` |
+| `'dark'` | `"night"` |
+| `'black'` | `"black"` |
+| A wiki-defined theme | The same value |
+
+Then remove `$wgCitizenThemeDefault` from `LocalSettings.php`.

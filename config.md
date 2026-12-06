@@ -32,27 +32,6 @@ $wgCitizenHeaderPositionMobile = 'bottom';
 
 **Values**: `'top'`, `'bottom'`
 
-### `$wgCitizenThemeDefault`
-
-::: warning Deprecated
-Set the default with the `skin-theme` preference's [`default` field](../features/preferences.md#defaults) in `MediaWiki:Citizen-preferences.json` instead. This config keeps working until Citizen 4 as a fallback — the JSON value wins when both are set.
-:::
-
-Sets the default color theme for new visitors.
-
-```php [LocalSettings.php]
-$wgCitizenThemeDefault = 'auto';
-```
-
-**Values**:
-
-* `'auto'`: Matches the user's system or browser preference
-* `'light'`: Always starts in light mode
-* `'dark'`: Always starts in dark mode
-* `'black'`: Always starts in the Black theme
-
-The option also accepts any theme value registered on the wiki, e.g. `'ocean'` for a [custom theme](../customization/theming.md#creating-a-theme). The config itself is not gated — but the Black theme and custom themes ride the [preview channel](../contribute/preview-channel.md) until Citizen 4. Outside the preview, `'black'` falls back to an equivalent dark rendering, and custom themes won't render correctly.
-
 ### `$wgCitizenEnableCollapsibleSections`
 
 Allows users to collapse and expand sections on pages, making long articles easier to navigate.
@@ -119,17 +98,17 @@ $wgCitizenThemeColor = '#0d0e12';
 Preview features are production-quality, but their shape may change during the cycle. Changes are announced in the release notes.
 :::
 
-Version-scoped switch for the [preview channel](../guide/migrating-to-citizen-4). Set it to the upcoming major release number to run that preview ahead of release. During the current cycle the number is `4`, which enables the new color token pipeline (`skins.citizen.tokens.new`) — exactly one token module ships per request, and `<html>` gets the `citizen-v4` generation class.
+Version-scoped switch for the [preview channel](../contribute/preview-channel.md). Set it to the upcoming major release number to run that preview ahead of release. During the current cycle the number is `5`, which gives `<html>` the `citizen-v5` generation class. No feature is in preview yet.
 
 ```php [LocalSettings.php]
 $wgCitizenPreview = 0;
 ```
 
-**Values**: `0` (stable, default), `4` (preview Citizen 4). Any other value behaves like `0`, so a stale setting never enrolls the wiki in a later cycle.
+**Values**: `0` (stable, default), `5` (preview Citizen 5). Any other value behaves like `0`, so a stale setting never enrolls the wiki in a later cycle — `4`, from the Citizen 4 preview, now does nothing.
 
 The channel can also be toggled per-browser without editing `LocalSettings.php`:
 
-* Append `?citizenpreview=4` to any wiki URL to opt in for the current browser. The choice persists in a 24-hour cookie.
+* Append `?citizenpreview=5` to any wiki URL to opt in for the current browser. The choice persists in a 24-hour cookie.
 * Append `?citizenpreview=0` to opt back out.
 
 When neither the URL parameter nor the cookie is present, `$wgCitizenPreview` decides.

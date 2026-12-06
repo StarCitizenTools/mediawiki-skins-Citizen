@@ -13,25 +13,23 @@ The panel is lazy-loaded, so it doesn't ship in the initial page bundle. Configu
 
 ## Built-in preferences
 
-These are the preferences Citizen ships, and the keys, values and message keys an override has to name. The widget column uses the types under [Widget types](#widget-types), the default column is explained under [Defaults](#defaults), and the channel column refers to the [preview channel](../contribute/preview-channel.md).
+These are the preferences Citizen ships, and the keys, values and message keys an override has to name. The widget column uses the types under [Widget types](#widget-types), and the default column is explained under [Defaults](#defaults). While a preference differs on the [preview channel](../contribute/preview-channel.md), a channel column says which channel each row belongs to.
 
 ### `appearance` — Appearance
 
-| Preference | Label | Widget | Default | Visible | Channel |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `skin-theme` | Color | `segmented` | `os` | `always` | Stable |
-| `skin-theme` | Theme | `radio` | `os` | `always` | Preview |
-| `citizen-feature-custom-font-size` | Text | `segmented` | `standard` | `always` | — |
-| `citizen-feature-custom-width` | Width | `segmented` | `standard` | `always` | — |
-| `citizen-feature-pure-black` | Pure black mode | `switch` | `0` | `dark-theme` | Stable only |
-| `citizen-feature-image-dimming` | Image dimming | `switch` | `0` | `dark-theme` | — |
+| Preference | Label | Widget | Default | Visible |
+| :--- | :--- | :--- | :--- | :--- |
+| `skin-theme` | Theme | `radio` | `os` | `always` |
+| `citizen-feature-custom-font-size` | Text | `segmented` | `standard` | `always` |
+| `citizen-feature-custom-width` | Width | `segmented` | `standard` | `always` |
+| `citizen-feature-image-dimming` | Image dimming | `switch` | `0` | `dark-theme` |
 
 ### `behavior` — Behavior
 
-| Preference | Label | Widget | Default | Visible | Channel |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `citizen-feature-autohide-navigation` | Automatically hide navigation | `switch` | `1` | `tablet-viewport` | — |
-| `citizen-feature-performance-mode` | Performance mode | `switch` | `1` | `always` | — |
+| Preference | Label | Widget | Default | Visible |
+| :--- | :--- | :--- | :--- | :--- |
+| `citizen-feature-autohide-navigation` | Automatically hide navigation | `switch` | `1` | `tablet-viewport` |
+| `citizen-feature-performance-mode` | Performance mode | `switch` | `1` | `always` |
 
 ### Option values
 
@@ -40,19 +38,19 @@ existing choices has to restate them — these are the values and message
 keys to restate. Preferences whose options carry no label message are left
 out: the built-in on/off switches all take `["0", "1"]`.
 
-| Preference | Value | Label message | Channel |
-| :--- | :--- | :--- | :--- |
-| `skin-theme` | `os` | `citizen-theme-os-label` | — |
-| `skin-theme` | `day` | `citizen-theme-day-label` | — |
-| `skin-theme` | `night` | `citizen-theme-night-label` | — |
-| `skin-theme` | `black` | `citizen-theme-black-label` | Preview only |
-| `citizen-feature-custom-font-size` | `small` | `citizen-feature-custom-font-size-small-label` | — |
-| `citizen-feature-custom-font-size` | `standard` | `citizen-feature-custom-font-size-standard-label` | — |
-| `citizen-feature-custom-font-size` | `large` | `citizen-feature-custom-font-size-large-label` | — |
-| `citizen-feature-custom-font-size` | `xlarge` | `citizen-feature-custom-font-size-xlarge-label` | — |
-| `citizen-feature-custom-width` | `standard` | `citizen-feature-custom-width-standard-label` | — |
-| `citizen-feature-custom-width` | `wide` | `citizen-feature-custom-width-wide-label` | — |
-| `citizen-feature-custom-width` | `full` | `citizen-feature-custom-width-full-label` | — |
+| Preference | Value | Label message |
+| :--- | :--- | :--- |
+| `skin-theme` | `os` | `citizen-theme-os-label` |
+| `skin-theme` | `day` | `citizen-theme-day-label` |
+| `skin-theme` | `night` | `citizen-theme-night-label` |
+| `skin-theme` | `black` | `citizen-theme-black-label` |
+| `citizen-feature-custom-font-size` | `small` | `citizen-feature-custom-font-size-small-label` |
+| `citizen-feature-custom-font-size` | `standard` | `citizen-feature-custom-font-size-standard-label` |
+| `citizen-feature-custom-font-size` | `large` | `citizen-feature-custom-font-size-large-label` |
+| `citizen-feature-custom-font-size` | `xlarge` | `citizen-feature-custom-font-size-xlarge-label` |
+| `citizen-feature-custom-width` | `standard` | `citizen-feature-custom-width-standard-label` |
+| `citizen-feature-custom-width` | `wide` | `citizen-feature-custom-width-wide-label` |
+| `citizen-feature-custom-width` | `full` | `citizen-feature-custom-width-full-label` |
 
 ## Configuration schema
 
@@ -283,7 +281,7 @@ An added preference with a default:
 }
 ```
 
-The theme works the same way — `"skin-theme": { "default": "night" }` — and supersedes the deprecated [`$wgCitizenThemeDefault`](../config/index.md#wgcitizenthemedefault) config (the JSON value wins when both are set).
+The theme works the same way: `"skin-theme": { "default": "night" }`.
 
 What each built-in preference defaults to is in the [Built-in preferences](#built-in-preferences) table.
 
