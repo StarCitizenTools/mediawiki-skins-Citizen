@@ -2,15 +2,10 @@ const Vue = require( 'vue' );
 const { reactive } = Vue;
 const App = require( './App.vue' );
 const getDefaultConfig = require( './defaultConfig.js' );
-const serverConfig = require( './config.json' );
 const overrideData = require( './overrides.json' );
 const {
 	mergeConfigs, normalizeConfig
 } = require( './configRegistry.js' );
-
-// citizen-v4-remove — legacy $wgCitizenThemeDefault vocabulary; dies with
-// the config at the 4.0 flip.
-const THEME_CONFIG_MAP = { auto: 'os', light: 'day', dark: 'night' };
 
 /**
  * Initialize the preferences panel Vue app.
@@ -59,27 +54,19 @@ function initApp() {
 		Object.assign( config.preferences, updated.preferences );
 	}
 
-	// The panel's fallback theme when no clientpref class is present:
-	// the on-wiki JSON default wins, then the deprecated
-	// $wgCitizenThemeDefault. Belt-and-braces: skin-theme normally always
-	// resolves from the class or its options, so this seed only decides
-	// theme-dependent visibility in degenerate configs (e.g. skin-theme
-	// with an empty options list). No charset check here, unlike the PHP side:
-	// the value never reaches the DOM raw — App.vue validates it against
-	// the registered options list, so an unregistered value safely falls
-	// back to the first option.
+	// The panel's fallback theme when no clientpref class is present: the
+	// on-wiki JSON default, else 'os'. Belt-and-braces: skin-theme normally
+	// always resolves from the class or its options, so this seed only
+	// decides theme-dependent visibility in degenerate configs (e.g.
+	// skin-theme with an empty options list). No charset check here, unlike
+	// the PHP side: the value never reaches the DOM raw — App.vue validates
+	// it against the registered options list, so an unregistered value
+	// safely falls back to the first option.
 	const overrides = overrideData.overrides;
 	const jsonThemeDefault = overrides && overrides.preferences &&
 		overrides.preferences[ 'skin-theme' ] &&
 		overrides.preferences[ 'skin-theme' ].default;
-	// citizen-v4-remove — the config fallback dies with
-	// $wgCitizenThemeDefault at the 4.0 flip (along with THEME_CONFIG_MAP
-	// above, the config.json require, and the RL callback in
-	// ResourceLoaderHooks).
-	const configThemeDefault = THEME_CONFIG_MAP[ serverConfig.wgCitizenThemeDefault ] ||
-		serverConfig.wgCitizenThemeDefault;
-	const themeDefault = ( typeof jsonThemeDefault === 'string' && jsonThemeDefault ) ||
-		configThemeDefault || 'os';
+	const themeDefault = ( typeof jsonThemeDefault === 'string' && jsonThemeDefault ) || 'os';
 
 	const app = Vue.createMwApp( App );
 	app.provide( 'preferencesConfig', config );

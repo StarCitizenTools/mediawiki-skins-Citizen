@@ -150,27 +150,26 @@ class SkinCitizenTest extends MediaWikiIntegrationTestCase {
 		);
 	}
 
-	public function testSetSkinThemeWithInvalidValueFallsBackToOs(): void {
-		$this->overrideConfigValues( [
-			'CitizenThemeDefault' => 'invalid-value',
-		] );
-
-		// A config value outside the clientpref charset falls back to the
-		// built-in os default instead of leaving the page with no theme class.
+	public function testSkinThemeDefaultsToOs(): void {
 		$skin = $this->createSkinInstance();
+
 		$attrs = $skin->getHtmlElementAttributes();
+
 		$this->assertStringContainsString( 'skin-theme-clientpref-os', $attrs['class'] );
 	}
 
-	public function testSetSkinThemeWithCustomValue(): void {
+	public function testRemovedThemeDefaultConfigHasNoEffect(): void {
+		// $wgCitizenThemeDefault was removed in 4.0; a wiki that still sets it
+		// gets the built-in default until it moves to the JSON default.
 		$this->overrideConfigValues( [
-			'CitizenThemeDefault' => 'black',
+			'CitizenThemeDefault' => 'dark',
 		] );
-
 		$skin = $this->createSkinInstance();
+
 		$attrs = $skin->getHtmlElementAttributes();
 
-		$this->assertStringContainsString( 'skin-theme-clientpref-black', $attrs['class'] );
+		$this->assertStringContainsString( 'skin-theme-clientpref-os', $attrs['class'] );
+		$this->assertStringNotContainsString( 'skin-theme-clientpref-night', $attrs['class'] );
 	}
 
 	public function testHeaderPositionMobileDefault(): void {

@@ -253,7 +253,7 @@ An added preference with a default:
 }
 ```
 
-The theme works the same way — `"skin-theme": { "default": "night" }` — and supersedes the deprecated [`$wgCitizenThemeDefault`](../config/index.md#wgcitizenthemedefault) config (the JSON value wins when both are set).
+The theme works the same way: `"skin-theme": { "default": "night" }`.
 
 What each built-in preference defaults to is in the [Built-in preferences](#built-in-preferences) table.
 
