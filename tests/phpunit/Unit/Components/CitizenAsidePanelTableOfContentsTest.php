@@ -5,6 +5,8 @@ declare( strict_types=1 );
 namespace MediaWiki\Skins\Citizen\Tests\Unit\Components;
 
 use MediaWiki\Config\HashConfig;
+use MediaWiki\Language\MessageLocalizer;
+use MediaWiki\Message\Message;
 use MediaWiki\Skins\Citizen\Components\CitizenAsidePanel;
 use MediaWiki\Skins\Citizen\Components\CitizenAsidePanelTableOfContents;
 use MediaWikiUnitTestCase;
@@ -17,12 +19,12 @@ use MediaWikiUnitTestCase;
 class CitizenAsidePanelTableOfContentsTest extends MediaWikiUnitTestCase {
 
 	private function createLocalizer(): \MessageLocalizer {
-		$message = $this->createMock( \Message::class );
+		$message = $this->createMock( Message::class );
 		$message->method( 'rawParams' )->willReturnSelf();
 		$message->method( 'escaped' )->willReturn( 'Toggle Test subsection' );
 		$message->method( 'text' )->willReturn( 'Contents' );
 
-		$localizer = $this->createMock( \MessageLocalizer::class );
+		$localizer = $this->createMock( MessageLocalizer::class );
 		$localizer->method( 'msg' )->willReturn( $message );
 
 		return $localizer;

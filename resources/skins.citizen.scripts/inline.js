@@ -5,8 +5,9 @@
  */
 
 /**
- * Backported from MW 1.42
- * Modified to use localStorage only
+ * Apply the stored client preferences to <html> before the first paint, like
+ * core's inline client preferences script, but from localStorage, where
+ * Citizen saves them for every user (skins.citizen.preferences).
  */
 window.clientPrefs = () => {
 	let className = document.documentElement.className;

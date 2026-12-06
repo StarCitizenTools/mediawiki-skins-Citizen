@@ -4,10 +4,10 @@ declare( strict_types=1 );
 
 namespace MediaWiki\Skins\Citizen\Tests\Unit\Components;
 
+use MediaWiki\Language\MessageLocalizer;
 use MediaWiki\Message\Message;
 use MediaWiki\Skins\Citizen\Components\CitizenComponentPageFooter;
 use MediaWikiUnitTestCase;
-use MessageLocalizer;
 
 /**
  * @group Citizen

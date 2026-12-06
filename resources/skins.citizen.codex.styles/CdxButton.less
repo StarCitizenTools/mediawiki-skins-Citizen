@@ -47,9 +47,10 @@
 	}
 }
 
-// Polyfill for Codex 2.x button styles on MediaWiki versions that bundled
-// Codex 1.x. TODO: MediaWiki 1.47, the minimum, bundles Codex 2.7; check
-// these against its own button styles and remove what Codex now covers.
+// Codex's own button colors, restated one class higher. Buttons that sit in
+// Citizen menus (the page tools, for one) also match the menu link rules,
+// such as `.citizen-menu .mw-list-item a`, which outrank Codex's button rules
+// and would turn their text from --color-neutral to --color-base.
 :root .cdx-button {
 	&:enabled,
 	&.cdx-button--fake-button--enabled {

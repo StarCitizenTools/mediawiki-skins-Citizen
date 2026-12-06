@@ -4,13 +4,13 @@ declare( strict_types=1 );
 
 namespace MediaWiki\Skins\Citizen\Components;
 
-use MessageLocalizer;
+use MediaWiki\Language\MessageLocalizer;
 
 /**
  * CitizenComponentPageFooter component
  *
- * Consumes $parentData['data-portlets']['data-footer-info'] (polyfilled
- * by SkinCitizen::polyfillFooterPortlets() for MW 1.43–1.46 compatibility).
+ * Consumes $parentData['data-portlets']['data-footer-info'], normalized
+ * by SkinCitizen::normalizeFooterPortlets().
  */
 class CitizenComponentPageFooter implements CitizenComponent {
 

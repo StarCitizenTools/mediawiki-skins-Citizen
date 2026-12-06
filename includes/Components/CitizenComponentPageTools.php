@@ -6,10 +6,10 @@ namespace MediaWiki\Skins\Citizen\Components;
 
 use Exception;
 use MediaWiki\Config\Config;
+use MediaWiki\Language\MessageLocalizer;
 use MediaWiki\Permissions\PermissionManager;
 use MediaWiki\Title\Title;
 use MediaWiki\User\User;
-use MessageLocalizer;
 
 /**
  * CitizenComponentPageTools component

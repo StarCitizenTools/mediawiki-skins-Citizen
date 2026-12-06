@@ -315,9 +315,8 @@ async function executeAskQuery( askQuery, signal ) {
  * Fetches results from the SMW Ask API.
  *
  * @param {string} subQuery The full serialized query (token raws + freeText).
- * @param {AbortSignal} [signal] Forwarded to mw.Api. Honoured on
- *   MediaWiki 1.44+; on 1.43 the option is ignored, so the request
- *   simply runs to completion.
+ * @param {AbortSignal} [signal] Forwarded to mw.Api, which aborts the
+ *   request when it fires.
  * @param {Array} [tokens] Optional tokens array.
  * @return {Promise<Array>} Array of CommandPaletteItems.
  */

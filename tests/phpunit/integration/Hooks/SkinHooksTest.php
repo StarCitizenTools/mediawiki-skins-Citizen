@@ -9,10 +9,10 @@ use MediaWiki\MainConfigNames;
 use MediaWiki\Output\OutputPage;
 use MediaWiki\Request\FauxRequest;
 use MediaWiki\ResourceLoader\Context;
+use MediaWiki\Skin\Skin;
 use MediaWiki\Skins\Citizen\Hooks\SkinHooks;
 use MediaWikiIntegrationTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
-use Skin;
 
 /**
  * @group Citizen
@@ -99,7 +99,6 @@ class SkinHooksTest extends MediaWikiIntegrationTestCase {
 			'TOOLBOX' => [
 				'whatlinkshere' => [ 'id' => 't-whatlinkshere' ],
 				'upload' => [ 'id' => 't-upload' ],
-				'specialpages' => [ 'id' => 't-specialpages' ],
 				'print' => [ 'id' => 't-print' ],
 			],
 		];
@@ -107,7 +106,6 @@ class SkinHooksTest extends MediaWikiIntegrationTestCase {
 		$this->newSkinHooks()->onSidebarBeforeOutput( $this->createCitizenSkinMock(), $sidebar );
 
 		$this->assertArrayNotHasKey( 'upload', $sidebar['TOOLBOX'] );
-		$this->assertArrayNotHasKey( 'specialpages', $sidebar['TOOLBOX'] );
 		$this->assertArrayHasKey( 'whatlinkshere', $sidebar['TOOLBOX'] );
 		$this->assertArrayHasKey( 'print', $sidebar['TOOLBOX'] );
 	}

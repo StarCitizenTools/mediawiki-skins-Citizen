@@ -54,20 +54,6 @@ class ResourceLoaderHooksTest extends MediaWikiIntegrationTestCase {
 		$this->assertSame( [ NS_MAIN, NS_PROJECT ], $namespaces );
 	}
 
-	/**
-	 * RelatedArticles REL1_43 does not declare the setting.
-	 *
-	 * @covers \MediaWiki\Skins\Citizen\Hooks\ResourceLoaderHooks
-	 */
-	public function testRelatedArticlesAllowedNamespacesDefaultsToMainWithoutTheSetting(): void {
-		$config = new HashConfig( [] );
-
-		$namespaces = TestingAccessWrapper::newFromClass( ResourceLoaderHooks::class )
-			->getRelatedArticlesAllowedNamespaces( $config );
-
-		$this->assertSame( [ NS_MAIN ], $namespaces );
-	}
-
 	private function getCommandPaletteSpecialPages(): array {
 		$context = new Context(
 			$this->getServiceContainer()->getResourceLoader(),

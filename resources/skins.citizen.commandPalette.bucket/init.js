@@ -440,7 +440,7 @@ function createBucketMode( ApiConstructor, namespaceId ) {
 	 * @param {string} text
 	 */
 	function copyToClipboard( text ) {
-		// eslint-disable-next-line compat/compat -- guarded below; MW 1.43+ targets modern browsers
+		// eslint-disable-next-line compat/compat -- guarded below
 		const clipboard = typeof navigator !== 'undefined' && navigator.clipboard;
 		if ( !clipboard ) {
 			mw.log.error( '[commandPalette] Clipboard API unavailable' );
