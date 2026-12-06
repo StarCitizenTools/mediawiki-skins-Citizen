@@ -5,12 +5,12 @@ declare( strict_types=1 );
 namespace MediaWiki\Skins\Citizen\Tests\Unit\Menu;
 
 use MediaWiki\Message\Message;
+use MediaWiki\Skin\SkinTemplate;
 use MediaWiki\Skins\Citizen\Menu\NavigationMenuTransformer;
 use MediaWiki\SpecialPage\SpecialPageFactory;
 use MediaWiki\Title\Title;
 use MediaWiki\User\User;
 use MediaWikiUnitTestCase;
-use SkinTemplate;
 
 /**
  * @group Citizen

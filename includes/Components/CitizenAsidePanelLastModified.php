@@ -4,8 +4,8 @@ declare( strict_types=1 );
 
 namespace MediaWiki\Skins\Citizen\Components;
 
+use MediaWiki\Language\MessageLocalizer;
 use MediaWiki\Title\Title;
-use MessageLocalizer;
 
 /**
  * The page aside's Last modified panel.

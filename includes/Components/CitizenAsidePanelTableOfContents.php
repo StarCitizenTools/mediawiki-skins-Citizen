@@ -5,7 +5,7 @@ declare( strict_types=1 );
 namespace MediaWiki\Skins\Citizen\Components;
 
 use MediaWiki\Config\Config;
-use MessageLocalizer;
+use MediaWiki\Language\MessageLocalizer;
 
 /**
  * CitizenAsidePanelTableOfContents component

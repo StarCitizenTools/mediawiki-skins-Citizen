@@ -13,7 +13,7 @@ use MediaWikiIntegrationTestCase;
  * Deliberately not in the Database group: nothing here reaches storage. The module
  * declares no messages, so getDefinitionSummary() returns from getMessageBlob()
  * before consulting the MessageBlobStore, and the dependency store it does consult
- * on MW 1.44+ is backed by $wgMainStash, which core's TestSetup pins to 'hash'.
+ * is backed by $wgMainStash, which core's TestSetup pins to 'hash'.
  * Should that group ever look necessary again, the test has started reaching the
  * MessageBlobStore or a SQL-backed dependency store — worth investigating rather
  * than annotating away.
@@ -57,13 +57,12 @@ class CompatSkinModuleTest extends MediaWikiIntegrationTestCase {
 	/**
 	 * A real Context is required, not a mock.
 	 *
-	 * Since MW 1.44, Module::getFileDependencies() resolves dependencies through
+	 * Module::getFileDependencies() resolves dependencies through
 	 * $context->getResourceLoader()->getDependencyStore(), and getDefinitionSummary()
 	 * reaches it via FileModule::getFileHashes(). A createMock() Context answers that
 	 * chain with auto-generated stubs whose retrieveMulti() returns null, and
-	 * DependencyStore::retrieve() — final in every supported version, so unstubbable —
-	 * then evaluates null[$entity]. MW 1.43 took a different route there
-	 * (Module::$depLoadCallback), which is why a mock survived that version alone.
+	 * DependencyStore::retrieve() — final, so unstubbable — then evaluates
+	 * null[$entity].
 	 *
 	 * The real ResourceLoader always carries a dependency store: every supported
 	 * version defaults it to a HashBagOStuff-backed one in the constructor, and the

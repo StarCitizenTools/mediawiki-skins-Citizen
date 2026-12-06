@@ -4,8 +4,8 @@ declare( strict_types=1 );
 
 namespace MediaWiki\Skins\Citizen\Menu;
 
+use MediaWiki\Skin\SkinTemplate;
 use MediaWiki\SpecialPage\SpecialPageFactory;
-use SkinTemplate;
 
 /**
  * Applies Citizen's decoration to the navigation menus MediaWiki builds

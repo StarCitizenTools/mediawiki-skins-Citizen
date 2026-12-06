@@ -4,11 +4,11 @@ declare( strict_types=1 );
 
 namespace MediaWiki\Skins\Citizen\Tests\Unit\Components;
 
+use MediaWiki\Language\MessageLocalizer;
 use MediaWiki\Message\Message;
 use MediaWiki\Skins\Citizen\Components\CitizenAsidePanel;
 use MediaWiki\Skins\Citizen\Components\CitizenAsidePanelDeclared;
 use MediaWikiUnitTestCase;
-use MessageLocalizer;
 use PHPUnit\Framework\MockObject\MockObject;
 
 /**

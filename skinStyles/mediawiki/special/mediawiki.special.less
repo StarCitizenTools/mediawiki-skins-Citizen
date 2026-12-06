@@ -70,18 +70,9 @@
 		}
 	}
 
-	// MW 1.43+ - Remove when we drop 1.39
-	&:has( thead ) {
-		thead tr {
-			// Hide table header
-			display: none;
-		}
-	}
-
-	&:not( :has( thead ) ) {
-		tbody tr:first-child {
-			display: none;
-		}
+	thead tr {
+		// Hide table header
+		display: none;
 	}
 }
 

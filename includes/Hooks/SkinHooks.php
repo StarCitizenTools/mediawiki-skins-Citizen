@@ -10,11 +10,10 @@ use MediaWiki\Output\Hook\BeforePageDisplayHook;
 use MediaWiki\Output\Hook\OutputPageAfterGetHeadLinksArrayHook;
 use MediaWiki\Output\OutputPage;
 use MediaWiki\ResourceLoader as RL;
-use MediaWiki\Skin\SkinComponentUtils;
+use MediaWiki\Skin\Skin;
 use MediaWiki\Skins\Citizen\Menu\MenuItemDecorator;
 use MediaWiki\Skins\Citizen\PreviewChannel;
 use MediaWiki\Skins\Hook\SkinPageReadyConfigHook;
-use Skin;
 
 /**
  * Hooks to run relating the skin
@@ -205,13 +204,9 @@ class SkinHooks implements
 			return;
 		}
 
-		$this->addSiteTools( $skin, $bar );
-
 		$iconMap = [
-			// TODO: Remove when we drop MW 1.43 support AND T405413 is resolved
+			// TODO: Remove when T405413 is resolved
 			'n-specialpages' => 'specialPages',
-			// TODO: Remove when we drop MW 1.43 support
-			't-specialpages' => 'specialPages',
 			// Only reachable once upload moves into the sidebar upstream (T417298);
 			// until then the toolbox copy is decorated in moveUploadToSiteTools()
 			't-upload' => 'upload',
@@ -230,19 +225,6 @@ class SkinHooks implements
 			}
 		}
 		unset( $menu, $item );
-	}
-
-	private function addSiteTools( Skin $skin, array &$bar ): void {
-		// Do not override specialpages if it already exists (#1116)
-		// TODO: Revisit in next LTS release (T333211)
-		if ( version_compare( MW_VERSION, '1.44', '<' ) ) {
-			$bar[self::getSiteToolsMenuId( $skin, $bar )][] = [
-				'text'  => $skin->msg( 'specialpages' ),
-				'href'  => SkinComponentUtils::makeSpecialUrl( 'Specialpages' ),
-				'title' => $skin->msg( 'tooltip-t-specialpages' ),
-				'id'    => 't-specialpages',
-			];
-		}
 	}
 
 	/**
@@ -291,10 +273,6 @@ class SkinHooks implements
 			// Extension:Wikibase
 			'wikibase' => 'logoWikidata'
 		];
-
-		// Remove specialpages from toolbox as we moved it to drawer
-		// TODO: Check again in the next LTS release, in case it's handled there
-		unset( $links['TOOLBOX']['specialpages'] );
 
 		MenuItemDecorator::mapIconsToMenuItems( $links, 'TOOLBOX', $iconMap );
 		MenuItemDecorator::addIconsToMenuItems( $links, 'TOOLBOX' );

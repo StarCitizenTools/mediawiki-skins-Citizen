@@ -1,7 +1,8 @@
 /**
- * Polyfill for mw.user.clientPrefs for < MW 1.42
- * Modified to use localStorage for all users
- * TODO: Revisit when we move to MW 1.43 and the interface is more stable
+ * Citizen's client preferences: the mw.user.clientPrefs interface, but saved
+ * to localStorage for every user instead of a cookie. The inline script
+ * (skins.citizen.scripts/inline.js) reads that storage to apply the
+ * preferences before the first paint.
  */
 
 const CLIENTPREF_STORAGE_NAME = 'mwclientpreferences';

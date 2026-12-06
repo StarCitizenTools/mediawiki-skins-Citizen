@@ -5,8 +5,8 @@ declare( strict_types=1 );
 namespace MediaWiki\Skins\Citizen\Components;
 
 use MediaWiki\Html\Html;
+use MediaWiki\Language\MessageLocalizer;
 use MediaWiki\Linker\Linker;
-use MessageLocalizer;
 
 /**
  * CitizenComponentLink component

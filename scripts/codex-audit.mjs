@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Audits Citizen's new-pipeline color tokens against Codex sources
+ * Audits Citizen's color tokens against Codex sources
  * across every MW version Citizen supports. Outputs a markdown report:
  * primitives table, semantics tables (light + dark), Codex primitive
  * history, documented deviations, and a drift summary.
@@ -23,7 +23,7 @@ const CACHE = join( __dirname, '.cache' );
 
 const NO_CACHE = process.argv.includes( '--no-cache' );
 
-const MW_BRANCHES = [ 'REL1_43', 'REL1_44', 'REL1_45', 'master' ];
+const MW_BRANCHES = [ 'REL1_47', 'master' ];
 const MW_REPO = 'wikimedia/mediawiki';
 const CODEX_REPO = 'wikimedia/design-codex';
 

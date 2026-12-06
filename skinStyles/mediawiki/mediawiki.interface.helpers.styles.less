@@ -21,13 +21,12 @@
 	font-weight: var( --font-weight-semi-bold );
 }
 
-// Backported from T381315 for MW 1.43
+// Core styles these with .cdx-mixin-link-base() (T381315); give them Citizen's link colors
 .mw-logevent-actionlink,
 .mw-logevent-tool,
 .mw-diff-tool,
 .mw-pager-tools {
 	a {
-		.cdx-mixin-link-base();
 		.citizen-cdx-mixin-link-base-overrides();
 	}
 }
