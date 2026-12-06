@@ -546,7 +546,7 @@ function buildDriftSection( versions, codexData, citizenPrims, citizenSems, devi
 
 	lines.push( '\n## Drift summary\n' );
 	if ( issues.length === 0 ) {
-		lines.push( '_No drift detected. Citizen new pipeline mappings are aligned with the latest Codex._' );
+		lines.push( '_No drift detected. The Citizen token mappings are aligned with the latest Codex._' );
 	} else {
 		lines.push( ...issues );
 	}
