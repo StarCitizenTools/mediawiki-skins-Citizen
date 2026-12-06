@@ -290,13 +290,15 @@ module.exports = exports = defineComponent( {
 		 * Whether this preference shows its current value in the label row
 		 * instead of spelling every option out beneath it. Every control in
 		 * Appearance that draws its options as glyphs reports the current one
-		 * this way.
+		 * this way: the segmented tracks, and the theme picker, which draws
+		 * skin-theme unless an override makes it a select.
 		 *
 		 * @param {Object} pref
 		 * @return {boolean}
 		 */
 		function hasReadout( pref ) {
-			return pref.type === 'segmented' || pref.featureName === 'skin-theme';
+			return pref.type === 'segmented' ||
+				( pref.featureName === 'skin-theme' && pref.type !== 'select' );
 		}
 
 		/**

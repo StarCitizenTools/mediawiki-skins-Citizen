@@ -344,6 +344,17 @@ describe( 'App', () => {
 			expect( group.find( '.cdx-label__description' ).text() ).toBe( '' );
 		} );
 
+		it( 'should not repeat the theme in the label row when an override makes it a select', () => {
+			const config = getTestConfig();
+			config.preferences[ 'skin-theme' ].type = 'select';
+
+			const wrapper = mountApp( ALL_PREF_CLASSES, config );
+
+			const group = wrapper.find( '#skin-client-prefs-skin-theme' );
+			expect( group.findComponent( { name: 'CdxSelect' } ).exists() ).toBe( true );
+			expect( group.find( '.citizen-preferences-group__readout' ).exists() ).toBe( false );
+		} );
+
 		it( 'should render no CdxSelect now that nothing built in is a select', () => {
 			const wrapper = mountApp( ALL_PREF_CLASSES );
 
