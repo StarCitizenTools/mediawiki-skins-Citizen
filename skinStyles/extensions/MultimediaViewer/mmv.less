@@ -189,16 +189,18 @@
 			background-size: var( --mmv-error-icon-size );
 
 			.mw-mmv-error {
+				// The overlay is black in every theme, so these take the dark side
+				// of --color-subtle.
 				&-text {
 					font-size: var( --font-size-xxx-large );
 					font-weight: var( --font-weight-semi-bold );
-					color: ~'hsl( var( --color-progressive-hsl__h ), 35%, 65% )';
+					color: var( --color-neutral-400 );
 				}
 
 				&-description {
 					margin-top: var( --space-md );
 					font-size: var( --font-size-small );
-					color: ~'hsl( var( --color-progressive-hsl__h ), 35%, 65% )';
+					color: var( --color-neutral-400 );
 				}
 			}
 		}

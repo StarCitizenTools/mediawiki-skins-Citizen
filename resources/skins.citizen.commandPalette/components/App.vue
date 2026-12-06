@@ -607,7 +607,7 @@ module.exports = exports = defineComponent( {
 	overflow: hidden;
 	border: var( --border-base );
 	border-radius: var( --border-radius-medium );
-	box-shadow: var( --box-shadow-drop-xx-large );
+	box-shadow: var( --box-shadow-large );
 	// Steady-state width transition — when a mode flips the palette
 	// into gallery layout (or back), the modal eases between widths
 	// so the grid doesn't snap. The mount/unmount entrance and exit

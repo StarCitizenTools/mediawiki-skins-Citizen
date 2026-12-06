@@ -2,16 +2,8 @@
  * Codex categories that don't have a dedicated doc-token page or are
  * small enough that they don't warrant their own file — outline,
  * mix-blend-mode, accent-color, filter (Codex defines invert tokens
- * but no /design-tokens/filter.html page) — plus Citizen back-compat
- * aliases.
+ * but no /design-tokens/filter.html page).
  */
-
-// Default HSL fallback-pipeline knobs — single source of truth, shared
-// with the theme-preview knob bridge in
-// skins.citizen.preferences/themePreview.less.
-@color-progressive-hsl__h-default: 220;
-@color-progressive-hsl__s-default: 60%;
-@color-progressive-hsl__l-default: 50%;
 
 .new-misc-decls() {
 	// Codex — outline (https://doc.wikimedia.org/codex/main/design-tokens/outline.html)
@@ -38,15 +30,6 @@
 	--filter-invert-primary: invert( 1 ) hue-rotate( 180deg );
 	--backdrop-filter-blur: blur( 2px );
 	--backdrop-filter-frosted-glass: ~'blur( 8px ) saturate( 140% )';
-
-	// Citizen extensions — legacy back-compat aliases, dropped alongside
-	// the legacy pipeline. The HSL trio feeds tokens-citizen.less's
-	// deprecated --color-primary__h/__s/__l; __l is theme-variant (dark
-	// override in dark-overrides.less).
-	--color-progressive-oklch__h: var( --color-primary-oklch__h );
-	--color-progressive-hsl__h: @color-progressive-hsl__h-default;
-	--color-progressive-hsl__s: @color-progressive-hsl__s-default;
-	--color-progressive-hsl__l: @color-progressive-hsl__l-default;
 }
 
 .new-misc() {
