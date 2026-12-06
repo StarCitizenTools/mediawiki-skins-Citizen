@@ -31,18 +31,18 @@
 @import ( reference ) 'themes/black.less';
 
 @layer citizen-tokens {
-	.new-primitives-codex();
-	.new-primitives-citizen();
+	.tokens-primitives-codex();
+	.tokens-primitives-citizen();
 
-	.new-background-color();
-	.new-border-color();
-	.new-color();
-	.new-box-shadow();
-	.new-surface();
-	.new-syntax-color();
-	.new-opacity();
-	.new-font();
-	.new-misc();
+	.tokens-background-color();
+	.tokens-border-color();
+	.tokens-color();
+	.tokens-box-shadow();
+	.tokens-surface();
+	.tokens-syntax-color();
+	.tokens-opacity();
+	.tokens-font();
+	.tokens-misc();
 
 	:where( :root ) {
 		color-scheme: light;
@@ -56,18 +56,18 @@
 
 	.skin-theme-clientpref-night {
 		color-scheme: dark;
-		.new-dark-overrides();
+		.tokens-dark-overrides();
 	}
 
 	.skin-theme-clientpref-os {
 		color-scheme: light dark;
 
 		@media ( prefers-color-scheme: dark ) {
-			.new-dark-overrides();
+			.tokens-dark-overrides();
 		}
 	}
 
 	// Shipped themes. Each theme file is self-contained — selector,
 	// color-scheme, and overrides — mirroring the wiki-facing contract.
-	.new-theme-black();
+	.tokens-theme-black();
 }

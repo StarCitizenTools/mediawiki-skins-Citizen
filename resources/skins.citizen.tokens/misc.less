@@ -5,7 +5,7 @@
  * but no /design-tokens/filter.html page).
  */
 
-.new-misc-decls() {
+.tokens-misc-decls() {
 	// Codex — outline (https://doc.wikimedia.org/codex/main/design-tokens/outline.html)
 	// Inlined as a light-dark() pair (rather than aliased to
 	// --border-color-progressive--focus) so the audit reads the
@@ -32,8 +32,8 @@
 	--backdrop-filter-frosted-glass: ~'blur( 8px ) saturate( 140% )';
 }
 
-.new-misc() {
+.tokens-misc() {
 	:where( :root ) {
-		.new-misc-decls();
+		.tokens-misc-decls();
 	}
 }
