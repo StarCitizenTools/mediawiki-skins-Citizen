@@ -10,7 +10,7 @@ Ready to give your wiki a fresh look? Follow these steps to install Citizen.
 ## Requirements
 
 * [MediaWiki](https://www.mediawiki.org) 1.47.0 or later
-* For readers, a browser from 2024 or later: Chrome or Edge 123, Firefox 120, or Safari 17.5 (including Safari on iPhone and iPad). Older browsers load the wiki without Citizen's colors.
+* Readers need Chrome or Edge 123, Firefox 120, Safari 17.5, or later
 
 ::: details Using older versions of MediaWiki?
 
