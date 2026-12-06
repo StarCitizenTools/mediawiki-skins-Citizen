@@ -69,16 +69,6 @@ function initApp( overlayEl, options ) {
 	};
 	mw.hook( 'citizen.commandPalette.register' ).fire( hookData );
 
-	mw.hook( 'skins.citizen.commandPalette.registerCommand' ).fire( {
-		registerCommand: function ( command ) {
-			mw.log.warn(
-				'[Citizen] The "skins.citizen.commandPalette.registerCommand" hook is deprecated. ' +
-				'Use "citizen.commandPalette.register" instead.'
-			);
-			paletteRegistry.register( command );
-		}
-	} );
-
 	if ( config.isBucketEnabled ) {
 		mw.loader.using( 'skins.citizen.commandPalette.bucket' ).then( ( req ) => {
 			const createBucketMode = req( 'skins.citizen.commandPalette.bucket' );
