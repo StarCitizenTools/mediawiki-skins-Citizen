@@ -10,10 +10,17 @@ Citizen 4 requires MediaWiki 1.47 or later. Wikis on MediaWiki 1.43–1.46 can s
 ## What's changing
 
 - **New color token pipeline** — colors are defined as `light-dark()` pairs built from primitive ramps instead of computed channel math. Most existing overrides keep working; see [Migrate your token overrides](#migrate-your-token-overrides).
+- **Newer browsers required** — readers need a browser that supports `light-dark()`; see [Browser support](#browser-support).
 - **Deprecated CSS variables are removed** — see [Deprecated aliases are removed](#deprecated-aliases-are-removed).
 - **Pure black mode becomes the Black theme** — the switch is retired in favor of a real theme; see [Pure black mode becomes the Black theme](#pure-black-mode-becomes-the-black-theme).
 - **`$wgCitizenThemeDefault` is removed** — set the default theme in `MediaWiki:Citizen-preferences.json` instead; see [Set the default theme on the wiki](#set-the-default-theme-on-the-wiki).
 - **The `skins.citizen.commandPalette.registerCommand` hook is removed** — register commands through `citizen.commandPalette.register`; see [Migration from previous API](../features/command-palette.md#migration-from-previous-api).
+
+## Browser support
+
+Citizen 4's colors rely on CSS `light-dark()`, so readers need Chrome or Edge 123, Firefox 120, or Safari 17.5 (including Safari on iPhone and iPad) or later — browsers released in 2024 or later. Citizen 3 also worked in older browsers.
+
+In an older browser the page still loads, but Citizen's colors are missing: backgrounds, borders, buttons and links fall back to the browser's defaults. This includes iPhones and iPads that can't update past iOS 16.
 
 ## Before you upgrade
 
