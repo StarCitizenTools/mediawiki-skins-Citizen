@@ -78,7 +78,7 @@
 	"citizen-tagline-user-regdate": "Присоединил{{GENDER:|ся|ась}} $1",
 	"citizen-preferences-section-appearance": "Внешний вид",
 	"citizen-preferences-section-behavior": "Поведение",
-	"citizen-theme-name-v4": "Тема",
+	"citizen-theme-name": "Тема",
 	"citizen-theme-day-label": "Светлая",
 	"citizen-theme-night-label": "Тёмная",
 	"citizen-theme-black-label": "Чёрная",

@@ -25,7 +25,7 @@ function getDefaultConfig() {
 				// keeps it out of the select and segmented widgets, which
 				// the panel checks first.
 				type: 'radio',
-				labelMsg: 'citizen-theme-name-v4',
+				labelMsg: 'citizen-theme-name',
 				visibilityCondition: 'always'
 			},
 			'citizen-feature-custom-font-size': {

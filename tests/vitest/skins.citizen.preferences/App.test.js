@@ -554,7 +554,7 @@ describe( 'App', () => {
 			// mw.message is called with the labelMsg from the config
 			const calls = mw.message.mock.calls;
 			const themeNameCall = calls.find(
-				( args ) => args[ 0 ] === 'citizen-theme-name-v4'
+				( args ) => args[ 0 ] === 'citizen-theme-name'
 			);
 
 			expect( themeNameCall ).toBeTruthy();

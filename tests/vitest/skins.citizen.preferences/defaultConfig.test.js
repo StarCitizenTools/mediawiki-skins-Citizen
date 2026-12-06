@@ -79,7 +79,7 @@ describe( 'defaultConfig', () => {
 		const config = getDefaultConfig();
 
 		const themePref = config.preferences[ 'skin-theme' ];
-		expect( themePref.labelMsg ).toBe( 'citizen-theme-name-v4' );
+		expect( themePref.labelMsg ).toBe( 'citizen-theme-name' );
 		expect( themePref.descriptionMsg ).toBeUndefined();
 	} );
 
