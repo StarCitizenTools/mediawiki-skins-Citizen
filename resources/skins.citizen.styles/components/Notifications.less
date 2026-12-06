@@ -100,17 +100,8 @@
 
 	&__placeholder-line {
 		height: var( --font-size-small );
-		background-color: var( --background-color-neutral );
-		background-image: linear-gradient( 90deg, transparent 0%, var( --background-color-interactive--hover ) 50%, transparent 100% );
-		background-repeat: no-repeat;
-		background-position: 200% 0;
-		background-size: 200% 100%;
+		.mixin-citizen-shimmer();
 		border-radius: var( --border-radius-base );
-
-		// Honour reduced-motion: only shimmer when motion is welcome.
-		@media ( prefers-reduced-motion: no-preference ) {
-			animation: citizen-notifications-placeholder-shimmer @animation-duration-medium linear infinite;
-		}
 
 		&--title {
 			width: 70%;
@@ -185,12 +176,6 @@
 		padding: var( --space-xl ) var( --space-md );
 		color: var( --color-subtle );
 		text-align: center;
-	}
-}
-
-@keyframes citizen-notifications-placeholder-shimmer {
-	to {
-		background-position: -200% 0;
 	}
 }
 

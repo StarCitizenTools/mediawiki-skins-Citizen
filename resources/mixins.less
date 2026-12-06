@@ -126,6 +126,23 @@
 	}
 }
 
+// Placeholder block for skeleton and loading states. Callers own its size,
+// shape and layout.
+// The `citizen-shimmer` keyframes are defined once in Shimmer.less, not in
+// this file: mixins.less is imported by many modules, and each would emit its
+// own copy.
+.mixin-citizen-shimmer() {
+	background-color: var( --background-color-neutral );
+	background-image: linear-gradient( 90deg, transparent 0%, var( --background-color-interactive--hover ) 50%, transparent 100% );
+	background-repeat: no-repeat;
+	background-position: 200% 0;
+	background-size: 200% 100%;
+
+	@media ( prefers-reduced-motion: no-preference ) {
+		animation: citizen-shimmer @animation-duration-medium linear infinite;
+	}
+}
+
 // To hide objects, but keep them accessible for screen-readers
 .mixin-citizen-screen-reader-only() {
 	position: absolute;
