@@ -2,7 +2,7 @@
  * color tokens (text & icon)
  * https://doc.wikimedia.org/codex/main/design-tokens/color.html#color
  */
-.new-color-decls() {
+.tokens-color-decls() {
 	// Body text. Citizen deviation: dark-mode body text dimmer than
 	// Codex spec (gray-100/-50, ~94%/98% L) for a softer reading feel.
 	// Light mode aligns with Codex.
@@ -78,8 +78,8 @@
 	--color-icon-notice: var( --color-neutral-500 );
 }
 
-.new-color() {
+.tokens-color() {
 	:where( :root ) {
-		.new-color-decls();
+		.tokens-color-decls();
 	}
 }

@@ -5,7 +5,7 @@
  * Codex's bg-* tier hierarchy. surface-0 mirrors background-color-base;
  * surfaces 1+ step into tinted neutrals for elevation.
  */
-.new-surface-decls() {
+.tokens-surface-decls() {
 	--color-surface-0: light-dark( var( --color-white ), var( --color-neutral-1000 ) );
 	--color-surface-1: light-dark( var( --color-neutral-50 ), var( --color-neutral-900 ) );
 	--color-surface-1--hover: light-dark( var( --color-neutral-100 ), var( --color-neutral-800 ) );
@@ -17,8 +17,8 @@
 	--color-surface-4: light-dark( var( --color-neutral-300 ), var( --color-neutral-600 ) );
 }
 
-.new-surface() {
+.tokens-surface() {
 	:where( :root ) {
-		.new-surface-decls();
+		.tokens-surface-decls();
 	}
 }

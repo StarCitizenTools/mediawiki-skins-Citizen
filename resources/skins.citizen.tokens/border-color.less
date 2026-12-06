@@ -2,7 +2,7 @@
  * border-color tokens
  * https://doc.wikimedia.org/codex/main/design-tokens/color.html#border-color
  */
-.new-border-color-decls() {
+.tokens-border-color-decls() {
 	// Chrome borders. Routed through gray-N (achromatic) rather than
 	// neutral-N (tinted) so borders read as pure structure regardless
 	// of theme. Citizen uses softer stops than Codex spec — see
@@ -67,8 +67,8 @@
 	--border-color-input-binary--checked: var( --border-color-progressive );
 }
 
-.new-border-color() {
+.tokens-border-color() {
 	:where( :root ) {
-		.new-border-color-decls();
+		.tokens-border-color-decls();
 	}
 }

@@ -2,7 +2,7 @@
  * background-color tokens
  * https://doc.wikimedia.org/codex/main/design-tokens/color.html#background-color
  */
-.new-background-color-decls() {
+.tokens-background-color-decls() {
 	// Solid backgrounds
 	--background-color-base: light-dark( var( --color-white ), var( --color-neutral-1000 ) );
 	--background-color-base-fixed: var( --color-white );
@@ -85,8 +85,8 @@
 	--background-color-tab-list-item-framed--active: rgba( 255, 255, 255, 0.65 );
 }
 
-.new-background-color() {
+.tokens-background-color() {
 	:where( :root ) {
-		.new-background-color-decls();
+		.tokens-background-color-decls();
 	}
 }

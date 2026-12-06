@@ -5,7 +5,7 @@
  * inside light-dark() resolve to literal hex at compile time, then
  * the browser picks one at use time.
  */
-.new-syntax-color-decls() {
+.tokens-syntax-color-decls() {
 	--color-syntax-red: light-dark( @color-syntax-red, @color-syntax-red-dark );
 	--color-syntax-orange: light-dark( @color-syntax-orange, @color-syntax-orange-dark );
 	--color-syntax-yellow: light-dark( @color-syntax-yellow, @color-syntax-yellow-dark );
@@ -20,8 +20,8 @@
 	--color-syntax-gray: light-dark( @color-syntax-gray, @color-syntax-gray-dark );
 }
 
-.new-syntax-color() {
+.tokens-syntax-color() {
 	:where( :root ) {
-		.new-syntax-color-decls();
+		.tokens-syntax-color-decls();
 	}
 }

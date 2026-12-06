@@ -9,12 +9,12 @@
  */
 @import ( reference ) '../dark-overrides.less';
 
-.new-theme-black() {
+.tokens-theme-black() {
 	// Bare clientpref class so the palette applies on <html> and on a
 	// nested ThemePicker chip.
 	.skin-theme-clientpref-black {
 		color-scheme: dark;
-		.new-dark-overrides();
+		.tokens-dark-overrides();
 
 		// Neutral ramp at zero chroma — pure gray, no accent tint. Same
 		// lightness stops as primitives-citizen.less, except the deepest
