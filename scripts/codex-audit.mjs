@@ -27,8 +27,8 @@ const MW_BRANCHES = [ 'REL1_43', 'REL1_44', 'REL1_45', 'master' ];
 const MW_REPO = 'wikimedia/mediawiki';
 const CODEX_REPO = 'wikimedia/design-codex';
 
-const CITIZEN_PRIMITIVES = join( ROOT, 'resources/skins.citizen.tokens.new/primitives-codex.less' );
-const CITIZEN_TOKENS_DIR = join( ROOT, 'resources/skins.citizen.tokens.new' );
+const CITIZEN_PRIMITIVES = join( ROOT, 'resources/skins.citizen.tokens/primitives-codex.less' );
+const CITIZEN_TOKENS_DIR = join( ROOT, 'resources/skins.citizen.tokens' );
 const DEVIATIONS_FILE = join( __dirname, 'codex-deviations.json' );
 
 // Names that count as a "primitive" — chain resolution stops here.
@@ -132,11 +132,12 @@ function parseCitizenPrimitives() {
 }
 
 function parseCitizenSemantics() {
-	// Parse every .less file in the new-token module directory except
-	// the entry (tokens.less) and the primitive files (already handled
-	// by parseCitizenPrimitives). Each category file emits at
-	// :root.citizen-v4 and is parsed for token declarations.
-	const SKIP = new Set( [ 'tokens.less', 'primitives-codex.less', 'primitives-citizen.less' ] );
+	// Parse every .less file in the token module directory except the
+	// entry (tokens.less), the primitive files (already handled by
+	// parseCitizenPrimitives) and the font-mode mixins, which hold font
+	// sizes rather than color tokens. Each category file is parsed for
+	// token declarations.
+	const SKIP = new Set( [ 'tokens.less', 'primitives-codex.less', 'primitives-citizen.less', 'font-modes.less' ] );
 	const files = readdirSync( CITIZEN_TOKENS_DIR )
 		.filter( name => name.endsWith( '.less' ) && !SKIP.has( name ) )
 		.map( name => join( CITIZEN_TOKENS_DIR, name ) );

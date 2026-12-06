@@ -11,8 +11,7 @@
 
 .new-theme-black() {
 	// Bare clientpref class so the palette applies on <html> and on a
-	// nested ThemePicker chip. The token module is load-gated, so this rule
-	// never leaks outside the new pipeline.
+	// nested ThemePicker chip.
 	.skin-theme-clientpref-black {
 		color-scheme: dark;
 		.new-dark-overrides();
@@ -21,8 +20,7 @@
 		// lightness stops as primitives-citizen.less, except the deepest
 		// stop drops to 0% so surface-0 renders pitch black. Hue is
 		// inert at chroma 0. The primary ramp is untouched: the
-		// progressive accent stays tinted on black, matching the legacy
-		// pure-black mode.
+		// progressive accent stays tinted on black.
 		--color-neutral-50: oklch( 98% 0 0 );
 		--color-neutral-100: oklch( 94% 0 0 );
 		--color-neutral-200: oklch( 90% 0 0 );

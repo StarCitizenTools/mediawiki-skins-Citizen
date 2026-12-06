@@ -4,25 +4,9 @@ const { PreferencesConfig } = require( './types.js' );
  * Built-in default preferences configuration.
  * Uses the same schema as admin overrides from MediaWiki:Citizen-preferences.json.
  *
- * @param {boolean} [isV4] Whether the v4 preview generation is active. Defaults
- *   to the root class; the docs reference generator passes it explicitly so it
- *   can render both channels from Node, where there is no DOM.
  * @return {PreferencesConfig} Default config with sections and preferences
  */
-function getDefaultConfig( isV4 = document.documentElement.classList.contains( 'citizen-v4' ) ) {
-	// Black ships as a theme on the preview channel; the legacy world
-	// keeps the pure-black switch instead.
-	// citizen-v4-remove — at the 4.0 flip, drop the isV4 parameter, inline the
-	// v4 branches, and delete the pure-black entry.
-	const themeOptions = [
-		{ value: 'os', labelMsg: 'citizen-theme-os-label' },
-		{ value: 'day', labelMsg: 'citizen-theme-day-label' },
-		{ value: 'night', labelMsg: 'citizen-theme-night-label' }
-	];
-	if ( isV4 ) {
-		themeOptions.push( { value: 'black', labelMsg: 'citizen-theme-black-label' } );
-	}
-
+function getDefaultConfig() {
 	return {
 		sections: {
 			appearance: { labelMsg: 'citizen-preferences-section-appearance' },
@@ -31,17 +15,17 @@ function getDefaultConfig( isV4 = document.documentElement.classList.contains( '
 		preferences: {
 			'skin-theme': {
 				section: 'appearance',
-				options: themeOptions,
-				// The legacy world draws the themes as a segmented track of
-				// icons. On v4 the ThemePicker claims skin-theme before a
-				// widget type is read, so this type is inert there.
-				type: isV4 ? 'radio' : 'segmented',
-				// citizen-v4-remove
-				...( isV4 ? {} : { variant: 'theme' } ),
-				// v4 relabels this to just "Theme".
-				// The legacy arm is deleted at the 4.0 flip when this
-				// conditional collapses to the v4 value.
-				labelMsg: isV4 ? 'citizen-theme-name-v4' : 'citizen-theme-name',
+				options: [
+					{ value: 'os', labelMsg: 'citizen-theme-os-label' },
+					{ value: 'day', labelMsg: 'citizen-theme-day-label' },
+					{ value: 'night', labelMsg: 'citizen-theme-night-label' },
+					{ value: 'black', labelMsg: 'citizen-theme-black-label' }
+				],
+				// The panel draws skin-theme with ThemePicker; a radio type
+				// keeps it out of the select and segmented widgets, which
+				// the panel checks first.
+				type: 'radio',
+				labelMsg: 'citizen-theme-name-v4',
 				visibilityCondition: 'always'
 			},
 			'citizen-feature-custom-font-size': {
@@ -71,16 +55,6 @@ function getDefaultConfig( isV4 = document.documentElement.classList.contains( '
 			},
 			// Switch preferences use short-form options (strings).
 			// normalizeConfig() converts these to { value: '0' } / { value: '1' }.
-			...( isV4 ? {} : {
-				'citizen-feature-pure-black': {
-					section: 'appearance',
-					options: [ '0', '1' ],
-					type: 'switch',
-					labelMsg: 'citizen-feature-pure-black-name',
-					descriptionMsg: 'citizen-feature-pure-black-description',
-					visibilityCondition: 'dark-theme'
-				}
-			} ),
 			'citizen-feature-image-dimming': {
 				section: 'appearance',
 				options: [ '0', '1' ],

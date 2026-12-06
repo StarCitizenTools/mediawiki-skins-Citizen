@@ -221,8 +221,8 @@ For every cache-breaking change, in the **same commit**:
      orphaned inner block without `&` is valid CSS that applies everywhere; with
      `&` it resolves against an empty parent and silently loses its gate.
    - **Re-open `@layer citizen-tokens` — for token-module rules only.** The
-     layer belongs to rules whose home is `skins.citizen.tokens` /
-     `skins.citizen.tokens.new`, and only those. Unlayered rules beat layered
+     layer belongs to rules whose home is `skins.citizen.tokens`, and only
+     those. Unlayered rules beat layered
      ones, so an unwrapped copy of one starts overriding operator CSS in
      `MediaWiki:Citizen.css` — and it renders *identically* to the layered
      original on every wiki that has no such override, so eyeballing cannot find
@@ -241,7 +241,7 @@ For every cache-breaking change, in the **same commit**:
      to prevent. When in doubt, keep the slice at the layering its source had.
 
      `CompatSliceCompileTest` derives the owned set at run time — everything the
-     two token modules declare inside `@layer citizen-tokens`, minus everything
+     token module declares inside `@layer citizen-tokens`, minus everything
      `skins.citizen.styles` declares root-scoped outside it — and fails only a
      slice that declares an *owned* property on a `:root`/`html` selector
      outside the layer.
@@ -299,7 +299,7 @@ For every cache-breaking change, in the **same commit**:
 
    For a **first** reuse the two selectors are mutually exclusive, so nothing
    depends on source order. Delete the discriminator class in the same commit
-   that deletes the slice. (Same shape as the `citizen-v4` preview gate, but
+   that deletes the slice. (Same shape as the `citizen-v5` preview gate, but
    element-scoped, so any number of flips coexist.)
 
    **Fallback: the root marker**, when no single element can carry a
@@ -460,8 +460,9 @@ Breaking changes never ship unguarded — they ride the preview channel until th
 
 - Gating is for unavoidable breaking changes only — anything that works in both worlds ships normally, ungated.
 - One resolution per request: `PreviewChannel::isPreview()` via `SkinHooks::applyPreviewChannel()`. Never re-read `$wgCitizenPreview`/cookie/URL elsewhere.
-- New-world code gates on the `citizen-v4` generation class (`:root.citizen-v4` in LESS, `is-v4` template data, `classList.contains( 'citizen-v4' )` in JS).
-- Legacy-side code that dies at the 4.0 flip carries a `citizen-v4-remove` comment.
+- New-world code gates on the `citizen-v5` generation class (`:root.citizen-v5` in LESS, `is-v5` template data, `classList.contains( 'citizen-v5' )` in JS).
+- Legacy-side code that dies at the 5.0 flip carries a `citizen-v5-remove` comment.
+- Every page carries `citizen-v4`, the previous cycle's class, until 5.0. Skin code must not gate on it: HTML cached before 4.0 lacks it.
 - Gate CSS on the class, not on module presence — the class travels with cached HTML.
 - Gated user-facing commits get a "(preview)" suffix in the subject.
 

@@ -260,35 +260,69 @@ class SkinHooksTest extends MediaWikiIntegrationTestCase {
 		return $skin;
 	}
 
-	public function testOnBeforePageDisplayPreviewLoadsNewTokensAndStampsClasses(): void {
-		$request = new FauxRequest( [ 'citizenpreview' => '4' ] );
-		$out = $this->createPreviewOutputPage( $request );
+	/**
+	 * Run the hook and return every class it stamped on <html>.
+	 *
+	 * @param FauxRequest $request
+	 * @param array $config Preview-related config overrides
+	 * @return string[]
+	 */
+	private function stampedHtmlClasses( FauxRequest $request, array $config = [] ): array {
+		$out = $this->createPreviewOutputPage( $request, $config );
+		$classes = [];
+		$out->method( 'addHtmlClasses' )->willReturnCallback(
+			static function ( $added ) use ( &$classes ): void {
+				$classes = array_merge( $classes, (array)$added );
+			}
+		);
+
+		$this->newSkinHooks()->onBeforePageDisplay( $out, $this->createCitizenSkinMock() );
+
+		return $classes;
+	}
+
+	public function testOnBeforePageDisplayLoadsTheTokenModule(): void {
+		$out = $this->createPreviewOutputPage( new FauxRequest() );
 		$out->expects( $this->once() )->method( 'addModuleStyles' )
-			->with( [ 'skins.citizen.tokens.new' ] );
-		$out->expects( $this->once() )->method( 'addHtmlClasses' )
-			->with( [ 'citizen-v4' ] );
+			->with( [ 'skins.citizen.tokens' ] );
 
 		$this->newSkinHooks()->onBeforePageDisplay( $out, $this->createCitizenSkinMock() );
 	}
 
-	public function testOnBeforePageDisplayStableLoadsLegacyTokensAndNoClasses(): void {
-		$request = new FauxRequest();
-		$out = $this->createPreviewOutputPage( $request );
-		$out->expects( $this->once() )->method( 'addModuleStyles' )
-			->with( [ 'skins.citizen.tokens' ] );
-		$out->expects( $this->never() )->method( 'addHtmlClasses' );
+	public function testOnBeforePageDisplayStampsOnlyTheCurrentGenerationByDefault(): void {
+		$classes = $this->stampedHtmlClasses( new FauxRequest() );
 
-		$this->newSkinHooks()->onBeforePageDisplay( $out, $this->createCitizenSkinMock() );
+		$this->assertSame( [ 'citizen-v4' ], $classes );
+	}
+
+	public function testOnBeforePageDisplayPreviewAddsTheNextGeneration(): void {
+		$classes = $this->stampedHtmlClasses( new FauxRequest( [ 'citizenpreview' => '5' ] ) );
+
+		$this->assertSame( [ 'citizen-v4', 'citizen-v5' ], $classes );
 	}
 
 	public function testOnBeforePageDisplayCookieActivatesPreview(): void {
 		$request = new FauxRequest();
-		$request->setCookie( 'citizenpreview', '4' );
-		$out = $this->createPreviewOutputPage( $request );
-		$out->expects( $this->once() )->method( 'addModuleStyles' )
-			->with( [ 'skins.citizen.tokens.new' ] );
+		$request->setCookie( 'citizenpreview', '5' );
 
-		$this->newSkinHooks()->onBeforePageDisplay( $out, $this->createCitizenSkinMock() );
+		$classes = $this->stampedHtmlClasses( $request );
+
+		$this->assertSame( [ 'citizen-v4', 'citizen-v5' ], $classes );
+	}
+
+	public function testOnBeforePageDisplayConfigActivatesPreview(): void {
+		$classes = $this->stampedHtmlClasses( new FauxRequest(), [ 'CitizenPreview' => 5 ] );
+
+		$this->assertSame( [ 'citizen-v4', 'citizen-v5' ], $classes );
+	}
+
+	public function testOnBeforePageDisplayShippedMajorNoLongerPreviews(): void {
+		$classes = $this->stampedHtmlClasses(
+			new FauxRequest( [ 'citizenpreview' => '4' ] ),
+			[ 'CitizenPreview' => 4 ]
+		);
+
+		$this->assertSame( [ 'citizen-v4' ], $classes );
 	}
 
 	public function testOnBeforePageDisplayExplicitUrlValueWritesCookie(): void {

@@ -43,7 +43,7 @@ first.
   - write the full ancestor selector chain flat instead of lifting a nested
     block;
   - re-open `@layer citizen-tokens` **only** for rules moved out of
-    `skins.citizen.tokens` / `skins.citizen.tokens.new` — an unlayered copy of
+    `skins.citizen.tokens` — an unlayered copy of
     one silently beats operator CSS while looking unchanged. Everything else
     stays unlayered, root-scoped custom properties included:
     `common/features.less` (`--width-layout`, `--backdrop-filter-frosted-glass`,
