@@ -2,7 +2,7 @@
  * Citizen
  *
  * SkinStyles for Extension:CodeMirror
- * Module: ext.CodeMirror.v6.visualEditor
+ * Module: ext.CodeMirror.visualEditor
  * Version: REL1_43
  *
  * Date: 2025-01-03
@@ -12,14 +12,12 @@
 	.cm-scroller,
 	.cm-scroller *,
 	.ext-codemirror-wrapper .ve-ce-paragraphNode {
-		// @since MW 1.44
 		// T382006: Chromium browsers have rounding issues between 1.5 and 1.5em
 		// Site styles or user styles may also affect the result unintentionally, so override it anyway
 		line-height: 1.5;
 	}
 
 	.cm-content {
-		// @since MW 1.44
 		// T381714: Disable the automatic minimum size, so it can shrink
 		// See https://www.w3.org/TR/css-flexbox-1/#min-size-auto
 		min-width: 0;
@@ -29,17 +27,9 @@
 .skin-citizen {
 	.ve-init-mw-desktopArticleTarget {
 		.cm-editor {
-			// @since MW 1.44
 			// T357482
 			// Ensure that CodeMirror overlay is on top of VE so the highlight works properly
 			z-index: 0;
-			padding: 0;
-		}
-
-		// MW 1.43 - Remove when we drop 1.43
-		// CodeMirror 5 falls back to VE's default 1.5em padding for skins it does not list,
-		// but the VE document has none in Citizen, so the overlay would sit off the text
-		.CodeMirror {
 			padding: 0;
 		}
 	}
