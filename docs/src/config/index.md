@@ -32,27 +32,6 @@ $wgCitizenHeaderPositionMobile = 'bottom';
 
 **Values**: `'top'`, `'bottom'`
 
-### `$wgCitizenThemeDefault`
-
-::: warning Deprecated
-Set the default with the `skin-theme` preference's [`default` field](../features/preferences.md#defaults) in `MediaWiki:Citizen-preferences.json` instead. This config keeps working until Citizen 4 as a fallback — the JSON value wins when both are set.
-:::
-
-Sets the default color theme for new visitors.
-
-```php [LocalSettings.php]
-$wgCitizenThemeDefault = 'auto';
-```
-
-**Values**:
-
-- `'auto'`: Matches the user's system or browser preference
-- `'light'`: Always starts in light mode
-- `'dark'`: Always starts in dark mode
-- `'black'`: Always starts in the Black theme
-
-The option also accepts any theme value registered on the wiki, e.g. `'ocean'` for a [custom theme](../customization/theming.md#creating-a-theme). The config itself is not gated — but the Black theme and custom themes ride the [preview channel](../contribute/preview-channel.md) until Citizen 4. Outside the preview, `'black'` falls back to an equivalent dark rendering, and custom themes won't render correctly.
-
 ### `$wgCitizenEnableCollapsibleSections`
 
 Allows users to collapse and expand sections on pages, making long articles easier to navigate.

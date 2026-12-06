@@ -44,12 +44,6 @@ use SkinTemplate;
  */
 class SkinCitizen extends SkinMustache {
 
-	private const CLIENTPREFS_THEME_MAP = [
-		'auto' => 'os',
-		'light' => 'day',
-		'dark' => 'night'
-	];
-
 	private const DEFAULT_CLIENT_PREFS = [
 		'skin-theme' => 'os',
 		'citizen-feature-autohide-navigation' => '1',
@@ -130,30 +124,8 @@ class SkinCitizen extends SkinMustache {
 		$classes = [];
 
 		// Default client preferences: on-wiki JSON defaults override the
-		// built-in values; the deprecated $wgCitizenThemeDefault sits
-		// between them for skin-theme only.
+		// built-in values.
 		$defaults = self::DEFAULT_CLIENT_PREFS;
-
-		// citizen-v4-remove — $wgCitizenThemeDefault is deprecated in
-		// favor of the skin-theme `default` in
-		// MediaWiki:Citizen-preferences.json. At the 4.0 flip delete this
-		// block, CLIENTPREFS_THEME_MAP, the ThemeDefault entry in
-		// skin.json and its section in docs/src/config/index.md. Nothing
-		// else needs adding: the `skin-theme` entry in
-		// DEFAULT_CLIENT_PREFS keeps serving the terminal fallback once
-		// this block is gone, matching init.js's `|| 'os'`.
-		$theme = $config->get( 'CitizenThemeDefault' );
-		if ( isset( self::CLIENTPREFS_THEME_MAP[$theme] ) ) {
-			$defaults['skin-theme'] = self::CLIENTPREFS_THEME_MAP[$theme];
-		} elseif ( is_string( $theme ) && preg_match( '/^[a-zA-Z0-9]+$/', $theme ) === 1 ) {
-			// Theme values outside the legacy vocabulary — 'black' or a
-			// wiki-defined theme — map straight to their clientpref class.
-			// The charset mirrors the clientprefs value validation in
-			// MediaWiki core (isValidFeatureValue in mediawiki.user.js);
-			// keep the two in sync.
-			$defaults['skin-theme'] = $theme;
-		}
-
 		foreach ( $this->getOnWikiDefaults() as $feature => $value ) {
 			$defaults[$feature] = $value;
 		}

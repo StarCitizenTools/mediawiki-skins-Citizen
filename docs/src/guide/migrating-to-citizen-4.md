@@ -11,6 +11,7 @@ Citizen 4 requires MediaWiki 1.47 or later. Wikis on MediaWiki 1.43–1.46 can s
 
 - **New color token pipeline** — colors are defined as `light-dark()` pairs built from primitive ramps instead of computed channel math. Most existing overrides keep working; see [Migrate your token overrides](#migrate-your-token-overrides).
 - **Pure black mode becomes the Black theme** — the switch is retired in favor of a real theme; see [Pure black mode becomes the Black theme](#pure-black-mode-becomes-the-black-theme).
+- **`$wgCitizenThemeDefault` is removed** — set the default theme in `MediaWiki:Citizen-preferences.json` instead; see [Set the default theme on the wiki](#set-the-default-theme-on-the-wiki).
 
 ## Before you upgrade
 
@@ -135,3 +136,29 @@ Citizen 4 can tint the neutral surfaces separately from the accent. `--color-neu
 ## Pure black mode becomes the Black theme
 
 The pure black switch is now a theme in the theme picker. The switch retires without carry-over — if you had it enabled, pick the [Black theme](../customization/theming.md#themes) in the preferences panel to get the same look.
+
+## Set the default theme on the wiki
+
+`$wgCitizenThemeDefault` is gone, and a wiki that still sets it gets the Automatic theme. Move the value to the `skin-theme` preference's [`default` field](../features/preferences.md#defaults) in `MediaWiki:Citizen-preferences.json`:
+
+```json
+{
+  "preferences": {
+    "skin-theme": {
+      "default": "night"
+    }
+  }
+}
+```
+
+The JSON uses the theme values, not the old config's words:
+
+| `$wgCitizenThemeDefault` | `default` |
+| :--- | :--- |
+| `'auto'` | `"os"` |
+| `'light'` | `"day"` |
+| `'dark'` | `"night"` |
+| `'black'` | `"black"` |
+| A wiki-defined theme | The same value |
+
+Then remove `$wgCitizenThemeDefault` from `LocalSettings.php`.

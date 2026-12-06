@@ -12,9 +12,6 @@ Vue.createMwApp = vi.fn( () => ( { provide: mockProvide, mount: mockMount } ) );
 // Mutable mock — modify .overrides/.messages between tests
 const overridesMock = require( '../mocks/preferencesOverrides.js' );
 
-// Mutable mock — modify .wgCitizenThemeDefault between tests
-const configMock = require( '../mocks/preferencesConfig.js' );
-
 let initApp;
 
 beforeAll( async () => {
@@ -35,8 +32,6 @@ afterEach( () => {
 	// Reset overrides mock to defaults
 	overridesMock.overrides = null;
 	overridesMock.messages = {};
-	// Reset config mock to defaults
-	configMock.wgCitizenThemeDefault = 'auto';
 	// Reset register hook between tests
 	mw.hook( 'citizen.preferences.register' )._reset();
 } );
@@ -113,39 +108,19 @@ describe( 'initApp', () => {
 		expect( mw.messages.set ).not.toHaveBeenCalled();
 	} );
 
-	it( 'should provide themeDefault mapped from server config', () => {
+	it( 'should provide the os theme when JSON declares no default', () => {
 		document.body.innerHTML = '<div id="citizen-preferences-content"></div>';
 
 		initApp();
 
-		// preferencesConfig.js mock has wgCitizenThemeDefault: 'auto' → maps to 'os'
 		expect( mockProvide ).toHaveBeenCalledWith( 'themeDefault', 'os' );
 	} );
 
-	it( 'should pass non-legacy theme defaults through to the app', () => {
-		configMock.wgCitizenThemeDefault = 'black';
-		document.body.innerHTML = '<div id="citizen-preferences-content"></div>';
-
-		initApp();
-
-		expect( mockProvide ).toHaveBeenCalledWith( 'themeDefault', 'black' );
-	} );
-
-	it( 'should map legacy theme default vocabulary', () => {
-		configMock.wgCitizenThemeDefault = 'dark';
-		document.body.innerHTML = '<div id="citizen-preferences-content"></div>';
-
-		initApp();
-
-		expect( mockProvide ).toHaveBeenCalledWith( 'themeDefault', 'night' );
-	} );
-
-	it( 'should prefer the JSON skin-theme default over server config', () => {
+	it( 'should provide the JSON skin-theme default', () => {
 		document.body.innerHTML = '<div id="citizen-preferences-content"></div>';
 		overridesMock.overrides = {
 			preferences: { 'skin-theme': { default: 'night' } }
 		};
-		configMock.wgCitizenThemeDefault = 'light';
 
 		initApp();
 
@@ -163,16 +138,15 @@ describe( 'initApp', () => {
 		expect( mockProvide ).toHaveBeenCalledWith( 'themeDefault', 'ocean' );
 	} );
 
-	it( 'should fall back to server config when JSON declares no default', () => {
+	it( 'should fall back to os when the JSON skin-theme entry has no default', () => {
 		document.body.innerHTML = '<div id="citizen-preferences-content"></div>';
 		overridesMock.overrides = {
 			preferences: { 'skin-theme': { columns: 2 } }
 		};
-		configMock.wgCitizenThemeDefault = 'dark';
 
 		initApp();
 
-		expect( mockProvide ).toHaveBeenCalledWith( 'themeDefault', 'night' );
+		expect( mockProvide ).toHaveBeenCalledWith( 'themeDefault', 'os' );
 	} );
 
 	it( 'should fire citizen.preferences.register hook', () => {

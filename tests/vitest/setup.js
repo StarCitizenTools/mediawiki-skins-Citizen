@@ -47,9 +47,6 @@ Module._resolveFilename = function ( request, parent, ...rest ) {
 	}
 	if ( parent && parent.filename &&
 		parent.filename.includes( 'skins.citizen.preferences' ) ) {
-		if ( request === './config.json' ) {
-			return path.resolve( __dirname, 'mocks/preferencesConfig.js' );
-		}
 		if ( request === './overrides.json' ) {
 			return path.resolve( __dirname, 'mocks/preferencesOverrides.js' );
 		}

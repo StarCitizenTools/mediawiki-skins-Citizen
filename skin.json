@@ -300,10 +300,6 @@
 					]
 				},
 				{
-					"name": "resources/skins.citizen.preferences/config.json",
-					"callback": "MediaWiki\\Skins\\Citizen\\Hooks\\ResourceLoaderHooks::getCitizenPreferencesResourceLoaderConfig"
-				},
-				{
 					"name": "resources/skins.citizen.preferences/overrides.json",
 					"callback": "MediaWiki\\Skins\\Citizen\\Hooks\\ResourceLoaderHooks::getCitizenPreferencesOverrides"
 				}
@@ -1077,12 +1073,6 @@
 	},
 	"config_prefix": "wgCitizen",
 	"config": {
-		"ThemeDefault": {
-			"value": "auto",
-			"description": "Deprecated: set the skin-theme `default` in MediaWiki:Citizen-preferences.json instead; the JSON value wins when both are set. Default theme of the skin. Accepts 'auto', 'light', 'dark', or any theme value such as 'black' or a wiki-defined theme.",
-			"descriptionmsg": "citizen-config-themedefault",
-			"public": true
-		},
 		"ThemeColor": {
 			"value": "#0d0e12",
 			"description": "The theme color defined in the meta tag",
