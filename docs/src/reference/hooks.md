@@ -53,10 +53,10 @@ mw.hook( 'citizen.pageAside.register' ).add( function ( data ) {
 
 `mw.hook` replays previously fired data to late subscribers. You don't need to worry about load order — your `.add()` callback will receive the data regardless of whether the firing module has loaded yet.
 
-## Deprecated hooks
+## Removed hooks
 
-| Hook | Replacement |
-| :--- | :--- |
-| `skins.citizen.commandPalette.registerCommand` | [`citizen.commandPalette.register`](/features/command-palette#migration-from-previous-api) |
+| Hook | Removed in | Replacement |
+| :--- | :--- | :--- |
+| `skins.citizen.commandPalette.registerCommand` | 4.0 | [`citizen.commandPalette.register`](/features/command-palette#migration-from-previous-api) |
 
-The old hook still works but logs a deprecation warning. See the [migration guide](/features/command-palette#migration-from-previous-api) for details.
+A handler on a removed hook never runs. See the [migration guide](/features/command-palette#migration-from-previous-api) for details.
