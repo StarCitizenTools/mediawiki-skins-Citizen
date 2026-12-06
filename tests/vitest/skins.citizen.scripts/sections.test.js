@@ -289,19 +289,6 @@ describe( 'createSections', () => {
 	} );
 
 	describe( 'toggle control', () => {
-		// Legacy heading markup: no wrapper, so the heading tag itself is
-		// both the heading and the row that holds the edit links.
-		const LEGACY = `
-			<div class="mw-parser-output">
-				<section id="citizen-section-1" class="citizen-section">
-					<h2 class="citizen-section-heading"><span class="mw-headline" id="Foo">Foo</span>
-						<span class="mw-editsection"><a href="#">edit</a></span>
-					</h2>
-					<p>Bar</p>
-				</section>
-			</div>
-		`;
-
 		// Newer markup wraps the heading tag, so the row is the wrapper.
 		const WRAPPED = `
 			<div class="mw-parser-output">
@@ -422,18 +409,6 @@ describe( 'createSections', () => {
 			const toggle = bodyContent.querySelector( '.citizen-section-toggle' );
 
 			expect( toggle.closest( '.mw-editsection' ) ).toBeNull();
-		} );
-
-		it( 'should pin the heading name when the button lands inside the heading tag', () => {
-			const bodyContent = createBodyContent( LEGACY );
-			const heading = bodyContent.querySelector( '.citizen-section-heading' );
-
-			const toggle = heading.querySelector( '.citizen-section-toggle' );
-
-			expect( toggle.closest( 'h2' ) ).toBe( heading );
-			expect( heading.getAttribute( 'aria-labelledby' ) ).toBe( 'Foo' );
-			// Last, after the edit links it renders outboard of
-			expect( heading.lastElementChild ).toBe( toggle );
 		} );
 
 		it( 'should give every heading on the page its own button', () => {

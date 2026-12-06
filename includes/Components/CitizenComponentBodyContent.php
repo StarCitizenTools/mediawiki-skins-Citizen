@@ -196,9 +196,8 @@ class CitizenComponentBodyContent implements CitizenComponent {
 			return null;
 		}
 
-		// We accept both kinds of nodes: a `<h1>` to `<h6>` node, or a
-		// `<div class="mw-heading">` node wrapping it. In the future, the wrapper
-		// will be required (T13555).
+		// Accept both the `<div class="mw-heading">` wrapper every parser
+		// heading has (T13555) and a bare `<h1>` to `<h6>`.
 		$headingNode = $node;
 		if ( DOMCompat::getClassList( $node )->contains( 'mw-heading' ) ) {
 			$headingNode = DOMCompat::querySelector( $node, implode( ',', $this->topHeadingTags ) );

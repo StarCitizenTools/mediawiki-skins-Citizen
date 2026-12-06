@@ -14,25 +14,6 @@
 	font-size: 0.875rem;
 }
 
-// Only the legacy heading DOM puts the edit-section link inside the <h2>,
-// where its float tracks the last text line instead of staying level with the
-// subscribe control. The `.mw-heading` DOM makes it a sibling, which the
-// wrapper's own flex already aligns — and flexing that <h2> would be actively
-// harmful, since it holds raw inline content and each run would become its own
-// anonymous flex item with the spaces between them dropped.
-.ext-discussiontools-init-section > h2:has( > .mw-editsection ) {
-	display: flex;
-	// Without this the heading claims max-content and pushes the subscribe
-	// control onto a flex line of its own once `flex-wrap` is in play.
-	flex-basis: 0;
-	align-items: center;
-
-	> .mw-editsection {
-		float: none;
-		margin-inline-start: auto;
-	}
-}
-
 // DiscussionTools renders an OOUI button where visual enhancements are enabled
 // and a bracketed `[subscribe]` link everywhere else. Both are styled as one
 // icon-only control so the heading reads the same either way.
