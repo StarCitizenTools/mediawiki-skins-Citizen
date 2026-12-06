@@ -61,13 +61,13 @@ class SkinHooks implements
 	}
 
 	/**
-	 * Resolve the preview channel for this request and apply it: pick
-	 * the color-token module and stamp the generation class.
+	 * Load the color tokens, stamp the current generation class, and
+	 * resolve the preview channel for this request, stamping its
+	 * generation class when it is on.
 	 *
 	 * Priority: ?citizenpreview= URL param > citizenpreview cookie >
 	 * $wgCitizenPreview config. An explicit URL choice also writes a
-	 * 24-hour cookie, so a flip takes effect on subsequent requests —
-	 * exactly one token module ships per request.
+	 * 24-hour cookie, so the choice holds on subsequent requests.
 	 */
 	private static function applyPreviewChannel( OutputPage $out ): void {
 		$request = $out->getRequest();
@@ -83,12 +83,11 @@ class SkinHooks implements
 			);
 		}
 
+		$out->addModuleStyles( [ 'skins.citizen.tokens' ] );
+		$out->addHtmlClasses( [ PreviewChannel::CURRENT_HTML_CLASS ] );
+
 		if ( PreviewChannel::isPreview( $urlVal, $cookieVal, $config ) ) {
-			$out->addModuleStyles( [ 'skins.citizen.tokens.new' ] );
 			$out->addHtmlClasses( [ PreviewChannel::HTML_CLASS ] );
-		} else {
-			// citizen-v4-remove — legacy pipeline, deleted at the 4.0 flip
-			$out->addModuleStyles( [ 'skins.citizen.tokens' ] );
 		}
 	}
 

@@ -1,5 +1,5 @@
 /**
- * Citizen extension primitives — new pipeline
+ * Citizen extension primitives
  *
  * Two OKLCH ramps over a shared progressive hue, providing what Codex
  * doesn't:
@@ -64,7 +64,7 @@
 }
 
 .new-primitives-citizen() {
-	:where( :root.citizen-v4 ) {
+	:where( :root ) {
 		.new-primitives-citizen-decls();
 	}
 }

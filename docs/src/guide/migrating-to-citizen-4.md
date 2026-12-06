@@ -1,45 +1,23 @@
 ---
 title: Migrating to Citizen 4
-description: Preview the Citizen 4 changes and migrate your wiki before the release
+description: What changes in Citizen 4 and how to update your wiki for it
 ---
 
 # Migrating to Citizen 4
 
-Citizen 4 will be released some time after MediaWiki 1.47 LTS, and requires MediaWiki 1.47 or later. Wikis on MediaWiki 1.43–1.46 can stay on [Citizen 3.25.2](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/releases/tag/v3.25.2), the last release that supports them. Use the [preview channel](../contribute/preview-channel.md) to test the changes.
+Citizen 4 requires MediaWiki 1.47 or later. Wikis on MediaWiki 1.43–1.46 can stay on [Citizen 3.25.2](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/releases/tag/v3.25.2), the last release that supports them.
 
 ## What's changing
 
 - **New color token pipeline** — colors are defined as `light-dark()` pairs built from primitive ramps instead of computed channel math. Most existing overrides keep working; see [Migrate your token overrides](#migrate-your-token-overrides).
 - **Pure black mode becomes the Black theme** — the switch is retired in favor of a real theme; see [Pure black mode becomes the Black theme](#pure-black-mode-becomes-the-black-theme).
 
-## Migration steps
+## Before you upgrade
 
-Preview the changes in your own browser, deploy your fixes behind a guard, then turn the whole wiki on when you're ready. Every step is safe to do ahead of the release.
+While your wiki is still on Citizen 3.25, you can try Citizen 4's changes in your own browser and prepare your customizations ahead of the upgrade. The [Citizen 3.25 version of this guide](https://mwcitizen.skin/v3.25/guide/migrating-to-citizen-4) walks through it. Two things carry over to Citizen 4:
 
-### 1. Try it in your browser
-
-Append `?citizenpreview=4` to any page URL on your wiki. The choice persists in a 24-hour cookie for your browser only; readers are unaffected. Append `?citizenpreview=0` to switch back.
-
-### 2. Deploy fixes behind a guard
-
-Wrap your fixes so they apply only in the preview. The `citizen-v4` class is inert for stable readers, so a guarded fix is safe to deploy right away:
-
-| Where | How to target it |
-| :--- | :--- |
-| CSS | `:root.citizen-v4 { … }` |
-| JavaScript | `document.documentElement.classList.contains( 'citizen-v4' )` |
-
-The class stays on `<html>` for the whole Citizen 4 release, so your guarded fixes keep working after you upgrade. Drop the guards once you've finished migrating; the class itself is removed in Citizen 5.
-
-### 3. Turn it on wiki-wide
-
-Once your fixes are in place, you can put the whole wiki on the preview with [`$wgCitizenPreview`](../config/index.md#wgcitizenpreview):
-
-```php [LocalSettings.php]
-$wgCitizenPreview = 4;
-```
-
-Only the value `4` activates the preview during this cycle; `0` or any other value keeps the stable experience.
+- CSS and JavaScript you guarded with the `citizen-v4` class keep working: every page carries the class for the whole Citizen 4 release, so you can drop the guards at your own pace. The class is removed in Citizen 5.
+- `$wgCitizenPreview = 4` does nothing on Citizen 4, so you can remove it from `LocalSettings.php`.
 
 ## Migrate your token overrides
 
@@ -70,7 +48,7 @@ The Citizen 3 pattern, which still works:
 The recommended Citizen 4 form — one declaration covers all three modes:
 
 ```css
-:root.citizen-v4 {
+:root {
     --color-surface-0: light-dark( #fffaf0, #16130e );
 }
 ```
@@ -146,8 +124,8 @@ Move your hue override from `--color-progressive-oklch__h` to `--color-primary-o
     --color-progressive-oklch__h: 150;
 }
 
-/* Citizen 4 preview */
-:root.citizen-v4 {
+/* Citizen 4 */
+:root {
     --color-primary-oklch__h: 150;
 }
 ```
@@ -156,4 +134,4 @@ Citizen 4 can tint the neutral surfaces separately from the accent. `--color-neu
 
 ## Pure black mode becomes the Black theme
 
-The pure black switch is now a theme in the theme picker. The switch retires without carry-over — if you had it enabled, pick the [Black theme](../customization/theming.md#themes-citizen-4-preview) in the preferences panel to get the same look.
+The pure black switch is now a theme in the theme picker. The switch retires without carry-over — if you had it enabled, pick the [Black theme](../customization/theming.md#themes) in the preferences panel to get the same look.

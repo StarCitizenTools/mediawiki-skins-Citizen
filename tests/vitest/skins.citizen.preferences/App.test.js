@@ -154,7 +154,7 @@ function shallowMountApp( prefClasses, configOverride ) {
 }
 
 /**
- * Find the segmented track rendering one preference. Three of them are on
+ * Find the segmented track rendering one preference. Two of them are on
  * the panel, so the component name alone does not identify one.
  *
  * @param {import('@vue/test-utils').VueWrapper} wrapper
@@ -174,7 +174,6 @@ const ALL_PREF_CLASSES = [
 	'skin-theme-clientpref-os',
 	'citizen-feature-custom-font-size-clientpref-standard',
 	'citizen-feature-custom-width-clientpref-standard',
-	'citizen-feature-pure-black-clientpref-0',
 	'citizen-feature-image-dimming-clientpref-0',
 	'citizen-feature-autohide-navigation-clientpref-0',
 	'citizen-feature-performance-mode-clientpref-0'
@@ -230,9 +229,9 @@ describe( 'App', () => {
 
 			const sections = wrapper.findAll( '.citizen-preferences-section' );
 
-			// Appearance section: skin-theme, custom-font-size, custom-width, pure-black, image-dimming
+			// Appearance section: skin-theme, custom-font-size, custom-width, image-dimming
 			const appearanceGroups = sections[ 0 ].findAll( '.citizen-preferences-group' );
-			expect( appearanceGroups ).toHaveLength( 5 );
+			expect( appearanceGroups ).toHaveLength( 4 );
 
 			// Behavior section: autohide-navigation, performance-mode
 			const behaviorGroups = sections[ 1 ].findAll( '.citizen-preferences-group' );
@@ -246,19 +245,19 @@ describe( 'App', () => {
 
 			const groups = wrapper.findAll( '.citizen-preferences-group' );
 
-			expect( groups ).toHaveLength( 7 );
+			expect( groups ).toHaveLength( 6 );
 		} );
 
 		it( 'should hide conditionally invisible groups via v-show', () => {
-			// matchMedia defaults to matches:false, so dark-theme (pure-black)
+			// matchMedia defaults to matches:false, so dark-theme (image-dimming)
 			// and tablet-viewport (autohide-navigation) are hidden.
 			const wrapper = shallowMountApp( ALL_PREF_CLASSES );
 
-			const pureBlack = wrapper.find(
-				'#skin-client-prefs-citizen-feature-pure-black'
+			const imageDimming = wrapper.find(
+				'#skin-client-prefs-citizen-feature-image-dimming'
 			);
 
-			expect( pureBlack.attributes( 'style' ) ).toContain( 'display: none' );
+			expect( imageDimming.attributes( 'style' ) ).toContain( 'display: none' );
 		} );
 
 		it( 'should render all config preferences regardless of classList', () => {
@@ -267,7 +266,7 @@ describe( 'App', () => {
 
 			const groups = wrapper.findAll( '.citizen-preferences-group' );
 
-			expect( groups ).toHaveLength( 7 );
+			expect( groups ).toHaveLength( 6 );
 		} );
 
 		it( 'should point each switch label at its input', () => {
@@ -299,7 +298,7 @@ describe( 'App', () => {
 				removeEventListener: vi.fn()
 			} ) );
 
-			// Use night theme so dark-theme condition passes for pure-black
+			// Use night theme so dark-theme condition passes for image-dimming
 			const nightClasses = ALL_PREF_CLASSES.map( ( cls ) =>
 				cls.replace( 'skin-theme-clientpref-os', 'skin-theme-clientpref-night' )
 			);
@@ -311,9 +310,9 @@ describe( 'App', () => {
 
 			const switches = wrapper.findAllComponents( { name: 'CdxToggleSwitch' } );
 
-			// pure-black (dark-theme), image-dimming (dark-theme),
-			// autohide-navigation (tablet-viewport), performance-mode (always) are switch types
-			expect( switches ).toHaveLength( 4 );
+			// image-dimming (dark-theme), autohide-navigation (tablet-viewport)
+			// and performance-mode (always) are switch types
+			expect( switches ).toHaveLength( 3 );
 
 			globalThis.matchMedia = savedMatchMedia;
 		} );
@@ -331,8 +330,8 @@ describe( 'App', () => {
 
 			const pickers = wrapper.findAllComponents( { name: 'SegmentedPicker' } );
 
-			// skin-theme, custom-font-size and custom-width are segmented
-			expect( pickers ).toHaveLength( 3 );
+			// custom-font-size and custom-width are segmented
+			expect( pickers ).toHaveLength( 2 );
 		} );
 
 		it( 'should name the current theme in the label row instead of a description', () => {
@@ -345,14 +344,6 @@ describe( 'App', () => {
 			expect( group.find( '.cdx-label__description' ).text() ).toBe( '' );
 		} );
 
-		it( 'should pass the theme variant to the theme track', () => {
-			const wrapper = mountApp( ALL_PREF_CLASSES );
-
-			const themeTrack = findTrack( wrapper, 'skin-theme' );
-
-			expect( themeTrack.props( 'variant' ) ).toBe( 'theme' );
-		} );
-
 		it( 'should render no CdxSelect now that nothing built in is a select', () => {
 			const wrapper = mountApp( ALL_PREF_CLASSES );
 
@@ -362,25 +353,9 @@ describe( 'App', () => {
 		} );
 	} );
 
-	describe( 'preview channel (citizen-v4)', () => {
-		beforeEach( () => {
-			document.documentElement.classList.add( 'citizen-v4' );
-		} );
-
-		afterEach( () => {
-			document.documentElement.classList.remove( 'citizen-v4' );
-		} );
-
-		it( 'should render ThemePicker for skin-theme under citizen-v4', () => {
-			// Build fresh instead of reusing BASE_CONFIG — the cached base
-			// was built without the citizen-v4 class, so it has the legacy
-			// three-theme shape.
-			const v4Config = normalizeConfig( getDefaultConfig() );
-
-			// citizen-v4 must be IN the class list: setClassList overwrites
-			// className, wiping the class the describe's beforeEach added, and
-			// App.vue reads isV4 from the root class at mount.
-			const wrapper = mountApp( [ 'citizen-v4', ...ALL_PREF_CLASSES ], v4Config );
+	describe( 'theme picker', () => {
+		it( 'should render ThemePicker for skin-theme', () => {
+			const wrapper = mountApp( ALL_PREF_CLASSES );
 
 			expect( wrapper.findAllComponents( { name: 'ThemePicker' } ) ).toHaveLength( 1 );
 			expect( wrapper.findAllComponents( { name: 'RadioGroup' } ) ).toHaveLength( 0 );
@@ -390,8 +365,8 @@ describe( 'App', () => {
 			// `radio` is a general preference type: a wiki can register a
 			// custom radio pref that is not the theme picker. Only skin-theme
 			// should route through ThemePicker; everything else uses RadioGroup.
-			const v4Config = normalizeConfig( getDefaultConfig() );
-			v4Config.preferences[ 'test-radio' ] = {
+			const config = getTestConfig();
+			config.preferences[ 'test-radio' ] = {
 				section: 'appearance',
 				type: 'radio',
 				options: [
@@ -403,7 +378,7 @@ describe( 'App', () => {
 				visibilityCondition: 'always'
 			};
 
-			const wrapper = mountApp( [ 'citizen-v4', ...ALL_PREF_CLASSES ], v4Config );
+			const wrapper = mountApp( ALL_PREF_CLASSES, config );
 
 			// Only skin-theme routes through ThemePicker.
 			expect( wrapper.findAllComponents( { name: 'ThemePicker' } ) ).toHaveLength( 1 );
@@ -414,23 +389,19 @@ describe( 'App', () => {
 		} );
 
 		it( 'should preview the black theme as a chip wearing its theme class', () => {
-			// Under v4 the ThemePicker paints the real theme: each chip wears
-			// the bare .skin-theme-clientpref-<value> class instead of the
-			// legacy inline color-scheme swatch.
-			const v4Config = normalizeConfig( getDefaultConfig() );
-
-			const wrapper = mountApp( [ 'citizen-v4', ...ALL_PREF_CLASSES ], v4Config );
+			// The ThemePicker paints the real theme: each chip wears the bare
+			// .skin-theme-clientpref-<value> class.
+			const wrapper = mountApp( ALL_PREF_CLASSES );
 
 			expect( wrapper.find( '.skin-theme-clientpref-black' ).exists() ).toBe( true );
 		} );
 
-		describe( 'unregistered active theme (citizen-v4)', () => {
+		describe( 'unregistered active theme', () => {
 			it( 'shows a synthetic, selected card for an unregistered theme', () => {
-				const v4Config = normalizeConfig( getDefaultConfig() );
-				const classes = [ 'citizen-v4', ...ALL_PREF_CLASSES.map( ( cls ) =>
-					cls.replace( 'skin-theme-clientpref-os', 'skin-theme-clientpref-ocean' ) ) ];
+				const classes = ALL_PREF_CLASSES.map( ( cls ) =>
+					cls.replace( 'skin-theme-clientpref-os', 'skin-theme-clientpref-ocean' ) );
 
-				const wrapper = mountApp( classes, v4Config );
+				const wrapper = mountApp( classes );
 
 				const picker = wrapper.findComponent( { name: 'ThemePicker' } );
 				const oceanOption = picker.props( 'options' ).find( ( o ) => o.value === 'ocean' );
@@ -439,9 +410,7 @@ describe( 'App', () => {
 			} );
 
 			it( 'adds no synthetic card when the active theme is registered', () => {
-				const v4Config = normalizeConfig( getDefaultConfig() );
-
-				const wrapper = mountApp( [ 'citizen-v4', ...ALL_PREF_CLASSES ], v4Config );
+				const wrapper = mountApp( ALL_PREF_CLASSES );
 
 				const picker = wrapper.findComponent( { name: 'ThemePicker' } );
 				expect( picker.props( 'options' ).map( ( o ) => o.value ) )
@@ -449,9 +418,9 @@ describe( 'App', () => {
 			} );
 
 			it( 'does not duplicate the card when the theme is registered at runtime', async () => {
-				const config = reactive( normalizeConfig( getDefaultConfig() ) );
-				const classes = [ 'citizen-v4', ...ALL_PREF_CLASSES.map( ( cls ) =>
-					cls.replace( 'skin-theme-clientpref-os', 'skin-theme-clientpref-ocean' ) ) ];
+				const config = reactive( getTestConfig() );
+				const classes = ALL_PREF_CLASSES.map( ( cls ) =>
+					cls.replace( 'skin-theme-clientpref-os', 'skin-theme-clientpref-ocean' ) );
 				const wrapper = mountApp( classes, config );
 
 				// A synthetic 'ocean' card is showing; register a real 'ocean'
@@ -477,10 +446,10 @@ describe( 'App', () => {
 			);
 			const wrapper = mountApp( classes );
 
-			const themeTrack = findTrack( wrapper, 'skin-theme' );
+			const themePicker = wrapper.findComponent( { name: 'ThemePicker' } );
 			const fontPicker = findTrack( wrapper, 'citizen-feature-custom-font-size' );
 
-			expect( themeTrack.props( 'modelValue' ) ).toBe( 'night' );
+			expect( themePicker.props( 'modelValue' ) ).toBe( 'night' );
 			expect( fontPicker.props( 'modelValue' ) ).toBe( 'large' );
 		} );
 	} );
@@ -546,24 +515,24 @@ describe( 'App', () => {
 		} );
 
 		it( 'should show dark-theme preference when theme changes to night', async () => {
-			// pure-black has dark-theme visibility condition;
+			// image-dimming has dark-theme visibility condition;
 			// with a light resolved color-scheme it is hidden via v-show.
 			const wrapper = mountApp( ALL_PREF_CLASSES );
 
-			const pureBlack = wrapper.find(
-				'#skin-client-prefs-citizen-feature-pure-black'
+			const imageDimming = wrapper.find(
+				'#skin-client-prefs-citizen-feature-image-dimming'
 			);
 
-			expect( pureBlack.attributes( 'style' ) ).toContain( 'display: none' );
+			expect( imageDimming.attributes( 'style' ) ).toContain( 'display: none' );
 
 			// Changing the theme swaps the root class, so the computed
 			// color-scheme resolves to dark and dark-theme conditions show.
 			mockColorScheme = 'dark';
-			const themeTrack = findTrack( wrapper, 'skin-theme' );
-			themeTrack.vm.$emit( 'update:modelValue', 'night' );
+			const themePicker = wrapper.findComponent( { name: 'ThemePicker' } );
+			themePicker.vm.$emit( 'update:modelValue', 'night' );
 			await wrapper.vm.$nextTick();
 
-			expect( pureBlack.attributes( 'style' ) ).not.toContain( 'display: none' );
+			expect( imageDimming.attributes( 'style' ) ).not.toContain( 'display: none' );
 		} );
 	} );
 
@@ -574,7 +543,7 @@ describe( 'App', () => {
 			// mw.message is called with the labelMsg from the config
 			const calls = mw.message.mock.calls;
 			const themeNameCall = calls.find(
-				( args ) => args[ 0 ] === 'citizen-theme-name'
+				( args ) => args[ 0 ] === 'citizen-theme-name-v4'
 			);
 
 			expect( themeNameCall ).toBeTruthy();
@@ -639,7 +608,7 @@ describe( 'App', () => {
 
 			const groups = wrapper.findAll( '.citizen-preferences-group' );
 
-			expect( groups ).toHaveLength( 8 );
+			expect( groups ).toHaveLength( 7 );
 		} );
 	} );
 
@@ -723,7 +692,7 @@ describe( 'App', () => {
 				wrapper.find( '#skin-client-prefs-skin-theme' ).exists()
 			).toBe( false );
 			// The other appearance prefs still render.
-			expect( wrapper.findAll( '.citizen-preferences-group' ) ).toHaveLength( 6 );
+			expect( wrapper.findAll( '.citizen-preferences-group' ) ).toHaveLength( 5 );
 		} );
 
 		it( 'should hide a section whose preferences are all hidden', () => {

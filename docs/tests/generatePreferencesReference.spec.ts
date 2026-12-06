@@ -142,6 +142,36 @@ describe("buildReference", () => {
 		expect(markdown).not.toContain("| `a-switch` | `0` |");
 		expect(markdown).toContain("| `skin-theme` | `day` | `option-day` |");
 	});
+
+	it("drops the channel column when both channels agree", () => {
+		const markdown = buildReference(channels({ "skin-theme": PREFS.theme }), MESSAGES, {
+			"skin-theme": "os",
+		});
+
+		expect(markdown).toContain("| Preference | Label | Widget | Default | Visible |\n");
+		expect(markdown).toContain("| `skin-theme` | Color | `radio` | `os` | `always` |\n");
+		expect(markdown).toMatch(/^\| `skin-theme` \| `day` \| `option-day` \|$/m);
+		expect(markdown).not.toContain("Channel");
+	});
+
+	it("keeps the channel column on every row while the channels differ", () => {
+		const markdown = buildReference(
+			channels(
+				{ "skin-theme": PREFS.theme, "a-switch": PREFS.unlabelledSwitch },
+				{
+					"skin-theme": { ...PREFS.theme, labelMsg: "theme-preview" },
+					"a-switch": PREFS.unlabelledSwitch,
+				},
+			),
+			MESSAGES,
+			{ "skin-theme": "os", "a-switch": "0" },
+		);
+
+		expect(markdown).toContain("| Preference | Label | Widget | Default | Visible | Channel |");
+		expect(markdown).toContain(
+			"| `a-switch` | Pure black mode | `switch` | `0` | `always` | — |",
+		);
+	});
 });
 
 describe("buildReference escaping", () => {

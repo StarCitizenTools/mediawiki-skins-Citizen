@@ -47,10 +47,10 @@
 	}
 }
 
-// Polyfill for Codex 2.x button styles. Remove once the minimum
-// supported MW bundles Codex >= 2.0 (currently MW 1.43 ships
-// Codex 1.14, so this stays as long as we target REL1_43).
-.citizen-v4 .cdx-button {
+// Polyfill for Codex 2.x button styles on MediaWiki versions that bundled
+// Codex 1.x. TODO: MediaWiki 1.47, the minimum, bundles Codex 2.7; check
+// these against its own button styles and remove what Codex now covers.
+:root .cdx-button {
 	&:enabled,
 	&.cdx-button--fake-button--enabled {
 		color: var( --color-neutral );

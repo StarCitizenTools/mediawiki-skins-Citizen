@@ -1,51 +1,73 @@
 /**
- * Citizen legacy token pipeline — ResourceLoader module entry.
+ * Citizen color and font tokens — ResourceLoader module entry.
  *
- * Loaded by SkinHooks::applyPreviewChannel when legacy mode is active.
- * The successor lives in skins.citizen.tokens.new; only one module
- * ships per request.
+ * @layer citizen-tokens means user CSS at :root still wins. The base
+ * declarations sit in :where( :root ) so they carry no specificity, and
+ * every theme rule below overrides them within the layer.
  *
- * citizen-v4-remove — this entire legacy pipeline is replaced by the
- * skins.citizen.tokens.new contents at the 4.0 flip; see
- * docs/src/contribute/preview-channel.md for the runbook.
+ * Files mirror Codex doc-token categories
+ * (https://doc.wikimedia.org/codex/main/design-tokens/overview.html);
+ * Citizen-specific extensions (surface ramp, syntax-color palette)
+ * live in their own files but logically extend the color category.
+ *
+ * font-modes.less is shared with skins.citizen.styles, which applies the
+ * other text sizes for the reader's font-size preference.
  */
+
 @import ( reference ) '../variables.less';
-@import ( reference ) 'tokens-codex.less';
-@import ( reference ) 'tokens-theme-base.less';
-@import ( reference ) 'tokens-theme-dark.less';
-// Imported only for .feature-pure-black(), reused by the Black-theme
-// alias below; a reference import emits nothing unless invoked.
-@import ( reference ) '../skins.citizen.styles/common/features.less';
+@import ( reference ) 'font-modes.less';
+@import ( reference ) 'primitives-codex.less';
+@import ( reference ) 'primitives-citizen.less';
+@import ( reference ) 'background-color.less';
+@import ( reference ) 'border-color.less';
+@import ( reference ) 'color.less';
+@import ( reference ) 'box-shadow.less';
+@import ( reference ) 'surface.less';
+@import ( reference ) 'syntax-color.less';
+@import ( reference ) 'opacity.less';
+@import ( reference ) 'font.less';
+@import ( reference ) 'misc.less';
+@import ( reference ) 'dark-overrides.less';
+@import ( reference ) 'themes/black.less';
 
 @layer citizen-tokens {
-	.tokens-codex-legacy();
+	.new-primitives-codex();
+	.new-primitives-citizen();
 
-	:root {
-		.theme-base-legacy();
+	.new-background-color();
+	.new-border-color();
+	.new-color();
+	.new-box-shadow();
+	.new-surface();
+	.new-syntax-color();
+	.new-opacity();
+	.new-font();
+	.new-misc();
+
+	:where( :root ) {
+		color-scheme: light;
+	}
+
+	// Built-in theme rules use the bare clientpref class so they apply on
+	// both <html> and a nested preview element (the ThemePicker chip).
+	.skin-theme-clientpref-day {
+		color-scheme: light;
 	}
 
 	.skin-theme-clientpref-night {
-		:root& {
-			.theme-dark-legacy();
-		}
+		color-scheme: dark;
+		.new-dark-overrides();
 	}
 
 	.skin-theme-clientpref-os {
+		color-scheme: light dark;
+
 		@media ( prefers-color-scheme: dark ) {
-			:root& {
-				.theme-dark-legacy();
-			}
+			.new-dark-overrides();
 		}
 	}
 
-	// citizen-v4-remove — Black-theme alias. Users migrated to
-	// skin-theme=black on the preview channel keep a dark, pure-black
-	// rendering if the wiki turns the preview back off. Dies with the
-	// legacy pipeline at the 4.0 flip.
-	.skin-theme-clientpref-black {
-		:root& {
-			.theme-dark-legacy();
-			.feature-pure-black();
-		}
-	}
+	// Shipped themes. Each theme file is self-contained — selector,
+	// color-scheme, and overrides — mirroring the wiki-facing contract.
+	.new-theme-black();
 }

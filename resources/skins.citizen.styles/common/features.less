@@ -1,71 +1,12 @@
 @import '../tokens-codex.less';
 
-// citizen-v4-remove — the pure-black switch is replaced by the Black
-// theme on the preview channel (skins.citizen.tokens.new/themes/black.less).
-// This mixin and the .citizen-feature-pure-black-clientpref-1 block below
-// serve the legacy world only until the 4.0 flip; the consumer block is
-// scoped out of v4, where the picker no longer offers the switch.
-.feature-pure-black() {
-	// ----- Legacy mode: zero out chroma on legacy derivation primitives -----
-	--color-surface-0-oklch__l: 0%;
-	--color-surface-0-oklch__c: 0;
-	--color-surface-1-oklch__c: 0;
-	--color-surface-2-oklch__c: 0;
-	--color-surface-3-oklch__c: 0;
-	--color-surface-4-oklch__c: 0;
-
-	--color-surface-0-hsl__l: 0%;
-	--color-surface-0-hsl__s: 0%;
-	--color-surface-1-hsl__s: 0%;
-	--color-surface-2-hsl__s: 0%;
-	--color-surface-3-hsl__s: 0%;
-	--color-surface-4-hsl__s: 0%;
-
-	--color-emphasized-oklch__c: 0;
-	--color-base-oklch__c: 0;
-	--color-subtle-oklch__c: 0;
-	--color-placeholder-oklch__c: 0;
-
-	--color-emphasized-hsl__s: 0%;
-	--color-base-hsl__s: 0%;
-	--color-subtle-hsl__s: 0%;
-	--color-placeholder-hsl__s: 0%;
-
-	--border-color-base: rgba( 255, 255, 255, 0.1 );
-	--border-color-subtle: rgba( 255, 255, 255, 0.05 );
-	--border-color-interactive: rgba( 255, 255, 255, 0.15 );
-	// Keep the +0.10 / +0.20 step of the night ramp off the raised base.
-	--border-color-interactive--hover: rgba( 255, 255, 255, 0.25 );
-	--border-color-interactive--active: rgba( 255, 255, 255, 0.35 );
-
-	// ----- new mode: redeclare neutral primitives at zero chroma -----
-	// In the new pipeline, surfaces and text neutrals come from --color-neutral-N
-	// (Citizen extension primitive), not legacy derivation vars. Redeclare
-	// each neutral stop with the same L but chroma 0 — pitch black for the
-	// deepest stop (which maps to surface-0 in dark mode), pure gray for
-	// the rest. Primary palette is intentionally untouched so the
-	// progressive accent stays tinted in pure-black mode (matches legacy
-	// behavior).
-	--color-neutral-50: oklch( 98% 0 var( --color-primary-oklch__h ) );
-	--color-neutral-100: oklch( 94% 0 var( --color-primary-oklch__h ) );
-	--color-neutral-200: oklch( 90% 0 var( --color-primary-oklch__h ) );
-	--color-neutral-300: oklch( 84% 0 var( --color-primary-oklch__h ) );
-	--color-neutral-400: oklch( 73% 0 var( --color-primary-oklch__h ) );
-	--color-neutral-500: oklch( 51% 0 var( --color-primary-oklch__h ) );
-	--color-neutral-600: oklch( 39% 0 var( --color-primary-oklch__h ) );
-	--color-neutral-700: oklch( 30% 0 var( --color-primary-oklch__h ) );
-	--color-neutral-800: oklch( 22% 0 var( --color-primary-oklch__h ) );
-	--color-neutral-900: oklch( 17% 0 var( --color-primary-oklch__h ) );
-	--color-neutral-1000: oklch( 0% 0 var( --color-primary-oklch__h ) );
-}
-
 // T365102 invert class specifically for image related element
 .skin-invert-image img,
 .skin-invert {
 	filter: var( --filter-invert );
 }
 
-// Dark-theme switches live inside each color-token module.
+// Dark-theme switches live in the color-token module (skins.citizen.tokens).
 
 .citizen-feature-custom-font-size-clientpref-small {
 	.citizen-body {
@@ -100,22 +41,6 @@
 .citizen-feature-custom-width-clientpref-full {
 	:root& {
 		--width-layout: 100vw;
-	}
-}
-
-.citizen-feature-pure-black-clientpref-1 {
-	// The :not() guard keeps a stored switch from rendering night as
-	// pure black in the v4 world, which offers no way to turn it off —
-	// stored switches retire without carry-over; users pick the Black
-	// theme instead.
-	:root:not( .citizen-v4 ).skin-theme-clientpref-night& {
-		.feature-pure-black();
-	}
-
-	@media ( prefers-color-scheme: dark ) {
-		:root:not( .citizen-v4 ).skin-theme-clientpref-os& {
-			.feature-pure-black();
-		}
 	}
 }
 

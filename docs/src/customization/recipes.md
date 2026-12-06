@@ -5,31 +5,31 @@ description: Common customizations and CSS snippets for Citizen
 
 # Recipes
 
-Quick snippets and examples for common Citizen customizations. CSS recipes go in `MediaWiki:Citizen.css`, and for theme-mode selectors, see the [theming reference](/customization/theming#theme-modes).
+Quick snippets and examples for common Citizen customizations. CSS recipes go in `MediaWiki:Citizen.css`, and for theme selectors, see the [theming reference](/customization/theming#themes).
 
 ## Change the primary color
 
-Citizen uses OKLCH for its accent color, so you only need to adjust the hue. This example sets it to purple in light mode:
+Citizen uses OKLCH for its accent color, so you only need to adjust the hue. This example sets it to purple in every theme:
 
 ```css
-:root.skin-theme-clientpref-day {
-    --color-progressive-oklch__h: 301.11;
+:root {
+    --color-primary-oklch__h: 301.11;
 }
 ```
 
-If your wiki uses automatic mode, you'll also need a media query so the change applies when the device is in dark mode:
+To change it in one theme only, use that theme's [selector](/customization/theming#themes) instead. The automatic theme also needs a media query, so the change applies when the device is in dark mode:
 
 ```css
+:root.skin-theme-clientpref-night {
+    --color-primary-oklch__h: 301.11;
+}
+
 @media screen and (prefers-color-scheme: dark) {
     :root.skin-theme-clientpref-os {
-        --color-progressive-oklch__h: 301.11;
+        --color-primary-oklch__h: 301.11;
     }
 }
 ```
-
-::: tip
-To target standard dark mode without affecting pure black mode, use `.skin-theme-clientpref-night.citizen-feature-pure-black-clientpref-0`.
-:::
 
 ## Turn off image hover zoom
 
@@ -87,7 +87,7 @@ To hide a preference from the panel entirely, set it to `null`:
 ```json
 {
   "preferences": {
-    "citizen-feature-pure-black": null,
+    "citizen-feature-image-dimming": null,
     "citizen-feature-autohide-navigation": null
   }
 }

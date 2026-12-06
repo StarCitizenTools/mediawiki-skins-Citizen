@@ -4,13 +4,12 @@
  */
 .new-font-decls() {
 	// Codex — emits font-size, font-weight, line-height, etc.
-	// Mixin lives in the legacy module's tokens-codex.less (shared
-	// between modes — eligible for a future shared-font module).
+	// Mixin lives in font-modes.less, shared with skins.citizen.styles.
 	.cdx-mode-medium();
 }
 
 .new-font() {
-	:where( :root.citizen-v4 ) {
+	:where( :root ) {
 		.new-font-decls();
 	}
 }

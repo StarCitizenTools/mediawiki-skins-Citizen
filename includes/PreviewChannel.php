@@ -23,17 +23,24 @@ use MediaWiki\Config\Config;
 final class PreviewChannel {
 
 	/** Major release currently previewable through the channel */
-	public const TARGET_MAJOR = 4;
+	public const TARGET_MAJOR = 5;
 
 	/** URL query parameter and cookie name */
 	public const REQUEST_KEY = 'citizenpreview';
 
 	/**
 	 * Generation class stamped on <html> in preview. Becomes
-	 * unconditional at the 4.0 flip, removed at 5.0, so site CSS
-	 * guarded with :root.citizen-v4 survives the flip.
+	 * unconditional at the 5.0 flip, removed at 6.0, so site CSS
+	 * guarded with :root.citizen-v5 survives the flip.
 	 */
-	public const HTML_CLASS = 'citizen-v4';
+	public const HTML_CLASS = 'citizen-v5';
+
+	/**
+	 * Generation class of the current major, stamped on every page. Site
+	 * CSS written against the 4.0 preview is guarded with
+	 * :root.citizen-v4, so the class stays through 4.x and goes at 5.0.
+	 */
+	public const CURRENT_HTML_CLASS = 'citizen-v4';
 
 	/**
 	 * Resolve the channel for one request.

@@ -6,10 +6,8 @@
 @import 'variables.less';
 
 .mixin-citizen-opaque-background( @surface: 1 ) {
-	// Use color-mix on the public --color-surface-@{surface} token instead of
-	// reaching into legacy-only OKLCH derivation primitives. Works in both
-	// legacy and new color modes (both define --color-surface-N), and picks up
-	// the active surface value rather than legacy's idea of it.
+	// Mix the public --color-surface-@{surface} token, so the active theme's
+	// surface value is picked up.
 	background-color: ~'color-mix( in oklch, var( --color-surface-@{surface} ) calc( var( --opacity-glass ) * 100% ), transparent )';
 }
 

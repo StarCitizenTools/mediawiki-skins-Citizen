@@ -54,7 +54,6 @@ class SkinCitizen extends SkinMustache {
 		'skin-theme' => 'os',
 		'citizen-feature-autohide-navigation' => '1',
 		'citizen-feature-image-dimming' => '0',
-		'citizen-feature-pure-black' => '0',
 		'citizen-feature-custom-font-size' => 'standard',
 		'citizen-feature-custom-width' => 'standard',
 		'citizen-feature-performance-mode' => '1',

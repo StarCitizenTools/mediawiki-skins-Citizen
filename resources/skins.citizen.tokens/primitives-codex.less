@@ -1,5 +1,5 @@
 /**
- * Codex primitive color palette — new pipeline
+ * Codex primitive color palette
  *
  * Theme-invariant. Covers every ramp/stop in any Codex version Citizen
  * targets (1.14.0 → 2.5.1); ships the latest (v2.5.1) value when stops
@@ -162,7 +162,7 @@
 }
 
 .new-primitives-codex() {
-	:where( :root.citizen-v4 ) {
+	:where( :root ) {
 		.new-primitives-codex-decls();
 	}
 }

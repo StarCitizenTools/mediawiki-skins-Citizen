@@ -153,7 +153,7 @@
 		},
 		"skins.citizen.tokens.new": {
 			"styles": [
-				"resources/skins.citizen.tokens.new/tokens.less"
+				"resources/skins.citizen.tokens/tokens.less"
 			]
 		},
 		"skins.citizen.styles": {
@@ -330,16 +330,11 @@
 				"citizen-feature-image-dimming-1-label",
 				"citizen-feature-image-dimming-description",
 				"citizen-feature-image-dimming-name",
-				"citizen-feature-pure-black-0-label",
-				"citizen-feature-pure-black-1-label",
-				"citizen-feature-pure-black-description",
-				"citizen-feature-pure-black-name",
 				"citizen-preferences-font-size-sample",
 				"citizen-preferences-section-appearance",
 				"citizen-preferences-section-behavior",
 				"citizen-theme-black-label",
 				"citizen-theme-day-label",
-				"citizen-theme-name",
 				"citizen-theme-name-v4",
 				"citizen-theme-night-label",
 				"citizen-theme-os-label",
@@ -1206,7 +1201,7 @@
 		},
 		"Preview": {
 			"value": 0,
-			"description": "Version-scoped switch for the Citizen preview channel. Set to the upcoming major release number (currently 4) to preview it ahead of release — during this cycle that enables the new color token pipeline. 0 or any other value keeps the stable experience, so a stale setting never enrolls the wiki in a later cycle.",
+			"description": "Version-scoped switch for the Citizen preview channel. Set to the upcoming major release number (currently 5) to preview it ahead of release. 0 or any other value keeps the stable experience, so a stale setting never enrolls the wiki in a later cycle.",
 			"descriptionmsg": "citizen-config-preview",
 			"public": true
 		},
