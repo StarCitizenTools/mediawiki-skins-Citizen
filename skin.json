@@ -49,7 +49,6 @@
 				{
 					"name": "citizen",
 					"responsive": true,
-					"supportsMwHeading": true,
 					"templateSectionLinks": "SectionLinks",
 					"toc": false,
 					"wrapSiteNotice": true,

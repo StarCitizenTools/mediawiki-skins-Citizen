@@ -56,19 +56,6 @@ function createSections( { document, bodyContent } ) {
 	}
 
 	/**
-	 * The element whose text names the section. Legacy heading markup keeps
-	 * it in `.mw-headline`; newer markup drops that wrapper and puts the text
-	 * — and the anchor id — straight on the heading tag.
-	 *
-	 * @param {HTMLElement} heading
-	 * @param {HTMLElement|null} headingTag
-	 * @return {HTMLElement}
-	 */
-	function getHeadingLabel( heading, headingTag ) {
-		return heading.querySelector( '.mw-headline' ) || headingTag || heading;
-	}
-
-	/**
 	 * An id no other element on the page already claims. Section titles
 	 * normally carry their own anchor, so this is only reached for markup
 	 * that has none — but the counter restarts with every instance, and
@@ -105,7 +92,8 @@ function createSections( { document, bodyContent } ) {
 		const headingTag = heading.matches( HEADING_TAGS ) ?
 			heading :
 			heading.querySelector( HEADING_TAGS );
-		const label = getHeadingLabel( heading, headingTag );
+		// The heading tag carries the section's text and anchor id
+		const label = headingTag || heading;
 		if ( !label.id ) {
 			label.id = getUniqueLabelId();
 		}
@@ -132,13 +120,6 @@ function createSections( { document, bodyContent } ) {
 			headingTag.after( toggle );
 		} else {
 			heading.append( toggle );
-		}
-
-		if ( headingTag === heading && label !== heading ) {
-			// Legacy markup has no wrapper, so the button lands inside the
-			// heading tag and would be folded into its accessible name. Goes
-			// when the legacy heading DOM does.
-			heading.setAttribute( 'aria-labelledby', label.id );
 		}
 	}
 

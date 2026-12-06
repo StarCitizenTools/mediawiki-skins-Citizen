@@ -4,15 +4,9 @@ section[ data-mw-section-id ] > .mw-heading,
 	--size-icon: 1.125rem;
 }
 
-.citizen-section {
-	&-heading {
-		display: flex;
-		align-items: center;
-
-		.mw-headline {
-			flex-grow: 1;
-		}
-	}
+.citizen-section-heading {
+	display: flex;
+	align-items: center;
 }
 
 // The chevron. Drawn on the heading's ::before so first paint carries the
@@ -55,7 +49,7 @@ section[ data-mw-section-id ] > .mw-heading,
 			.mixin-citizen-section-chevron();
 		}
 
-		:is( .mw-headline, h1, h2, h3, h4, h5, h6 ) {
+		:is( h1, h2, h3, h4, h5, h6 ) {
 			transition: var( --transition-hover );
 			transition-property: opacity;
 
@@ -116,7 +110,7 @@ section[ data-mw-section-id ] > .mw-heading,
 			transform: scaleY( -1 );
 		}
 
-		:is( .mw-headline, h1, h2, h3, h4, h5, h6 ) {
+		:is( h1, h2, h3, h4, h5, h6 ) {
 			color: var( --color-subtle );
 		}
 	}
