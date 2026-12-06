@@ -19,7 +19,7 @@ Citizen 4 requires MediaWiki 1.47 or later. Wikis on MediaWiki 1.43–1.46 can s
 
 While your wiki is still on Citizen 3.25, you can try Citizen 4's changes in your own browser and prepare your customizations ahead of the upgrade. The [Citizen 3.25 version of this guide](https://mwcitizen.skin/v3.25/guide/migrating-to-citizen-4) walks through it. Two things carry over to Citizen 4:
 
-- CSS and JavaScript you guarded with the `citizen-v4` class keep working: every page carries the class for the whole Citizen 4 release, so you can drop the guards at your own pace. The class is removed in Citizen 5.
+- CSS and JavaScript you guarded with the `citizen-v4` class keep working: every page Citizen 4 renders carries the class for the whole Citizen 4 release, so you can drop the guards at your own pace. The class is removed in Citizen 5. Pages cached in full before the upgrade, by a CDN or MediaWiki's file cache, don't have it until they're purged or expire, so your guarded customizations don't apply on those pages until then.
 - `$wgCitizenPreview = 4` does nothing on Citizen 4, so you can remove it from `LocalSettings.php`.
 
 ## Migrate your token overrides

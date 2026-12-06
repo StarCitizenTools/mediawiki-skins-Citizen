@@ -40,7 +40,7 @@ Gate preview-only code on the `citizen-v5` class. It is present exactly when the
 
 | Surface | Convention |
 | :--- | :--- |
-| CSS, large surface | Separate ResourceLoader module; the hook loads exactly one per request (the token-module pattern). Use this for whole-stylesheet surfaces; when in doubt, start with a co-located guard block and promote if it grows. |
+| CSS, large surface | Separate ResourceLoader module; the hook loads either the stable or the preview module on each request, as it did for the Citizen 4 token pipeline. Use this for whole-stylesheet surfaces; when in doubt, start with a co-located guard block and promote if it grows. |
 | CSS, small delta | Co-located `:root.citizen-v5 &` block in the component's LESS file. |
 | Extension `skinStyles/` | Guard-block only — skinStyles attach to the extension's modules and cannot be swapped per-request. |
 | PHP | Consume the resolved value from `PreviewChannel::isPreview()`; never re-read the config, cookie, or URL elsewhere. |

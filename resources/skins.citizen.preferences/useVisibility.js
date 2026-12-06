@@ -33,7 +33,7 @@ function useVisibility( condition, themeValue ) {
 
 	/**
 	 * The dark-theme condition resolves from the document's computed
-	 * `color-scheme` — set by both token pipelines and by any custom
+	 * `color-scheme` — set by the token module and by any custom
 	 * theme following the theme contract — so it holds for themes this
 	 * module has never heard of.
 	 */

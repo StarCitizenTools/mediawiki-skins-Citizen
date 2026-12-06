@@ -81,7 +81,7 @@ first.
   fails on a missing import, an unresolvable `url()` (including one an imported
   mixin emitted) or a *token-module-owned* custom property on a `:root`/`html`
   selector outside `@layer citizen-tokens`. Ownership is derived at run time:
-  what the token modules declare inside the layer, minus what
+  what the token module declares inside the layer, minus what
   `skins.citizen.styles` declares root-scoped outside it. Nothing static catches
   the reverse mistake — a rule needlessly wrapped in the layer, which renders as
   no change at all on the frozen page — and `npm run lint:styles` does **not**
