@@ -9,11 +9,7 @@
  */
 const IDENTITY_KNOBS = [
 	'--color-primary-oklch__h',
-	'--color-neutral-oklch__h',
-	'--color-progressive-oklch__h',
-	'--color-progressive-hsl__h',
-	'--color-progressive-hsl__s',
-	'--color-progressive-hsl__l'
+	'--color-neutral-oklch__h'
 ];
 
 let cached = null;

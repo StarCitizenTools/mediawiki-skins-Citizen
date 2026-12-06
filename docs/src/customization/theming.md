@@ -29,17 +29,6 @@ Citizen builds its palette in the **OKLCH** color model, which keeps colors perc
 }
 ```
 
-::: warning Deprecated
-The HSL fallback variables are soft-deprecated and will be removed in a future version. Use the OKLCH variables above instead.
-
-| Property | Description |
-| :--- | :--- |
-| `--color-progressive-hsl__h` | Hue |
-| `--color-progressive-hsl__s` | Saturation |
-| `--color-progressive-hsl__l` | Lightness |
-
-:::
-
 ### Surface colors
 
 Surface colors form the depth hierarchy of the UI — lower numbers sit further back.

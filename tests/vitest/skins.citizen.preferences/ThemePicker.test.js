@@ -19,7 +19,7 @@ setCodexStubs( {
 // spy below must serve these for whichever mount happens to fill the cache.
 const BASELINE_KNOBS = {
 	'--color-primary-oklch__h': '30',
-	'--color-progressive-hsl__h': '210'
+	'--color-neutral-oklch__h': '210'
 };
 
 let ThemePicker;
@@ -99,7 +99,7 @@ describe( 'ThemePicker', () => {
 			style.getPropertyValue( '--citizen-preview-color-primary-oklch__h' )
 		).toBe( '30' );
 		expect(
-			style.getPropertyValue( '--citizen-preview-color-progressive-hsl__h' )
+			style.getPropertyValue( '--citizen-preview-color-neutral-oklch__h' )
 		).toBe( '210' );
 	} );
 

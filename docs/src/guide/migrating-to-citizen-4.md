@@ -10,6 +10,7 @@ Citizen 4 requires MediaWiki 1.47 or later. Wikis on MediaWiki 1.43–1.46 can s
 ## What's changing
 
 - **New color token pipeline** — colors are defined as `light-dark()` pairs built from primitive ramps instead of computed channel math. Most existing overrides keep working; see [Migrate your token overrides](#migrate-your-token-overrides).
+- **Deprecated CSS variables are removed** — see [Deprecated aliases are removed](#deprecated-aliases-are-removed).
 - **Pure black mode becomes the Black theme** — the switch is retired in favor of a real theme; see [Pure black mode becomes the Black theme](#pure-black-mode-becomes-the-black-theme).
 - **`$wgCitizenThemeDefault` is removed** — set the default theme in `MediaWiki:Citizen-preferences.json` instead; see [Set the default theme on the wiki](#set-the-default-theme-on-the-wiki).
 - **The `skins.citizen.commandPalette.registerCommand` hook is removed** — register commands through `citizen.commandPalette.register`; see [Migration from previous API](../features/command-palette.md#migration-from-previous-api).
@@ -66,6 +67,7 @@ The `light-dark()` form is also simpler, and it lets custom themes build on the 
 | An HSL color fallback (`…-hsl__*`) | Nothing — Citizen 4 drops the HSL fallback, but modern browsers already used the OKLCH colors in Citizen 3. |
 | A `--delta-lightness-*` state or surface delta | Set the affected token directly (e.g. `--color-surface-1--hover`). |
 | The primary-color hue (`--color-progressive-oklch__h`) | See [Rebranding the primary color](#rebranding-the-primary-color). |
+| A deprecated alias | See [Deprecated aliases are removed](#deprecated-aliases-are-removed). |
 
 ::: details Full list of removed tokens
 
@@ -132,7 +134,24 @@ Move your hue override from `--color-progressive-oklch__h` to `--color-primary-o
 }
 ```
 
+Reading the hue works the same way: CSS that used `var( --color-progressive-oklch__h )` or one of the HSL channels to build its own colors should read `var( --color-primary-oklch__h )`.
+
 Citizen 4 can tint the neutral surfaces separately from the accent. `--color-neutral-oklch__h` sets their hue and defaults to the primary hue — set it to a different value to decouple the two.
+
+### Deprecated aliases are removed
+
+These names were kept only so older CSS kept working. Citizen 4 no longer declares them, so CSS that still reads them gets no value:
+
+| Removed | Use instead |
+| :--- | :--- |
+| `--color-progressive-oklch__h` | `--color-primary-oklch__h` |
+| `--color-progressive-hsl__h`, `--color-progressive-hsl__s`, `--color-progressive-hsl__l` | `--color-primary-oklch__h` |
+| `--color-primary__h`, `--color-primary__s`, `--color-primary__l` | `--color-primary-oklch__h` |
+| `--font-size-base` | `--font-size-medium` |
+| `--line-height` | The value itself, `1.6` |
+| `--line-height-xxx-small`, `--line-height-xx-small` | The values themselves, `1.25` and `1.375` |
+| `--box-shadow-drop-small`, `--box-shadow-drop-medium`, `--box-shadow-drop-xx-large` | `--box-shadow-small`, `--box-shadow-medium`, `--box-shadow-large` |
+| `--color-syntax-grey` | `--color-syntax-gray` |
 
 ## Pure black mode becomes the Black theme
 
