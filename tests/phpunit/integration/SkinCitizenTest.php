@@ -6,6 +6,7 @@ namespace MediaWiki\Skins\Citizen\Tests\Integration;
 
 use MediaWiki\Context\RequestContext;
 use MediaWiki\MainConfigNames;
+use MediaWiki\Parser\ParserOutputFlags;
 use MediaWiki\Request\FauxRequest;
 use MediaWiki\ResourceLoader\Module;
 use MediaWiki\Skins\Citizen\CompatSlices;
@@ -299,6 +300,44 @@ class SkinCitizenTest extends MediaWikiIntegrationTestCase {
 			'citizen-sections-enabled',
 			$skin->getOptions()['bodyClasses']
 		);
+	}
+
+	/**
+	 * A Parsoid page with one section, as core renders it before any
+	 * collapsible-sections wrapping.
+	 */
+	private const PARSOID_SECTION_HTML = '<div class="mw-parser-output">'
+		. '<section data-mw-section-id="0"><p>Lead</p></section>'
+		. '<section data-mw-section-id="1"><div class="mw-heading mw-heading2"><h2 id="Foo">Foo</h2></div>'
+		. '<p>Bar</p></section></div>';
+
+	/**
+	 * @covers \MediaWiki\Skins\Citizen\SkinCitizen::getTemplateData
+	 */
+	public function testBodyContentIsLeftAloneWhenCoreWrappedTheSections(): void {
+		$this->overrideConfigValue( 'CitizenEnableCollapsibleSections', true );
+		$skin = $this->createSkinForRequest( Title::newFromText( 'SectionsWrapTest' ) );
+		$out = $skin->getOutput();
+		$out->addHTML( self::PARSOID_SECTION_HTML );
+		$out->getMetadata()->setOutputFlag( ParserOutputFlags::COLLAPSIBLE_SECTIONS );
+
+		$html = $skin->getTemplateData()['data-body-content']['html-body-content'];
+
+		$this->assertStringContainsString( self::PARSOID_SECTION_HTML, $html );
+		$this->assertStringNotContainsString( 'citizen-section-body', $html );
+	}
+
+	/**
+	 * @covers \MediaWiki\Skins\Citizen\SkinCitizen::getTemplateData
+	 */
+	public function testBodyContentIsWrappedWhenCoreDidNotWrapTheSections(): void {
+		$this->overrideConfigValue( 'CitizenEnableCollapsibleSections', true );
+		$skin = $this->createSkinForRequest( Title::newFromText( 'SectionsWrapTest' ) );
+		$skin->getOutput()->addHTML( self::PARSOID_SECTION_HTML );
+
+		$html = $skin->getTemplateData()['data-body-content']['html-body-content'];
+
+		$this->assertStringContainsString( '<div class="citizen-section-body"><p>Bar</p></div>', $html );
 	}
 
 	/**

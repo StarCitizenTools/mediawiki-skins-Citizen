@@ -134,11 +134,21 @@
 		}
 	},
 	"HookHandlers": {
+		"ArticleHooks": {
+			"class": "MediaWiki\\Skins\\Citizen\\Hooks\\ArticleHooks",
+			"services": [
+				"MainConfig"
+			],
+			"optional_services": [
+				"MobileFrontend.Context"
+			]
+		},
 		"SkinHooks": {
 			"class": "MediaWiki\\Skins\\Citizen\\Hooks\\SkinHooks"
 		}
 	},
 	"Hooks": {
+		"ArticleParserOptions": "ArticleHooks",
 		"BeforePageDisplay": "SkinHooks",
 		"OutputPageAfterGetHeadLinksArray": "SkinHooks",
 		"SidebarBeforeOutput": "SkinHooks",
