@@ -81,7 +81,7 @@
 	"citizen-tagline-user-regdate": "Label for registration date in taglines on userpages",
 	"citizen-preferences-section-appearance": "Label for the appearance section in the preferences panel",
 	"citizen-preferences-section-behavior": "Label for the behavior section in the preferences panel",
-	"citizen-theme-name-v4": "Label for the theme preference in the preferences panel.\n{{Identical|Theme}}",
+	"citizen-theme-name": "Label for the theme preference in the preferences panel.\n{{Identical|Theme}}",
 	"citizen-theme-day-label": "Label for light/day theme.",
 	"citizen-theme-night-label": "Label for dark/night theme.",
 	"citizen-theme-black-label": "Label for the black theme — a dark theme with pure black backgrounds. Shown in the theme picker of the preferences panel.\n{{Identical|Black}}",
