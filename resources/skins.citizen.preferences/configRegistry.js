@@ -43,7 +43,8 @@ function mergeConfigs( defaults, overrides ) {
 
 /**
  * Normalize a merged config: convert short-form options to long-form,
- * auto-detect widget types when omitted.
+ * auto-detect widget types when omitted, and drop preferences that have
+ * no options to draw.
  *
  * @param {PreferencesConfig} config
  * @return {NormalizedPreferencesConfig}
@@ -63,15 +64,21 @@ function normalizeConfig( config ) {
 	};
 
 	for ( const [ key, pref ] of Object.entries( config.preferences ) ) {
+		// An override that only moves or relabels a preference with no
+		// built-in to merge into — one a release removed, or a misspelt
+		// key — arrives without options, and the panel cannot draw it.
+		if ( !pref || !Array.isArray( pref.options ) ) {
+			mw.log.warn( `[Citizen] Preference "${ key }" has no options; skipping it.` );
+			continue;
+		}
+
 		const p = Object.assign( {}, pref );
 
 		// Normalize options: short-form strings -> { value: string }
-		if ( Array.isArray( p.options ) ) {
-			p.options = p.options.map( ( opt ) => ( typeof opt === 'string' ? { value: opt } : opt ) );
-		}
+		p.options = p.options.map( ( opt ) => ( typeof opt === 'string' ? { value: opt } : opt ) );
 
 		// Auto-detect type if not specified
-		if ( !p.type && Array.isArray( p.options ) ) {
+		if ( !p.type ) {
 			p.type = p.options.length === 2 ? 'switch' : 'select';
 		}
 
