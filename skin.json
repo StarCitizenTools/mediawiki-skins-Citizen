@@ -39,7 +39,8 @@
 				"UserGroupManager",
 				"UrlUtils",
 				"TempUserConfig",
-				"SpecialPageFactory"
+				"SpecialPageFactory",
+				"UserRegistrationLookup"
 			],
 			"optional_services": [
 				"MobileFrontend.Context"

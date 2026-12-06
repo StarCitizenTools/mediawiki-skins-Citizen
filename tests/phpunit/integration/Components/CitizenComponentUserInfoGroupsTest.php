@@ -32,6 +32,7 @@ class CitizenComponentUserInfoGroupsTest extends MediaWikiIntegrationTestCase {
 			$this->getServiceContainer()->getLanguageFactory()->getLanguage( $langCode ),
 			RequestContext::getMain(),
 			$user,
+			$this->getServiceContainer()->getUserRegistrationLookup(),
 			$this->getServiceContainer()->getTempUserConfig(),
 			[ 'html-items' => '' ]
 		);

@@ -12,6 +12,7 @@ use MediaWiki\Languages\LanguageConverterFactory;
 use MediaWiki\Output\OutputPage;
 use MediaWiki\Skin\SkinComponentUtils;
 use MediaWiki\Title\Title;
+use MediaWiki\User\Registration\UserRegistrationLookup;
 use MediaWiki\User\User;
 use MediaWiki\User\UserFactory;
 use MediaWiki\User\UserIdentityLookup;
@@ -28,6 +29,7 @@ class CitizenComponentPageHeading implements CitizenComponent {
 		private readonly UserFactory $userFactory,
 		private readonly GenderCache $genderCache,
 		private readonly UserIdentityLookup $userIdentityLookup,
+		private readonly UserRegistrationLookup $userRegistrationLookup,
 		private readonly LanguageConverterFactory $languageConverterFactory,
 		private readonly Language $lang,
 		private readonly MessageLocalizer $localizer,
@@ -145,7 +147,7 @@ class CitizenComponentPageHeading implements CitizenComponent {
 	 * @return string
 	 */
 	private function buildRegistrationDateTagline( User $user ): string {
-		$regDate = $user->getRegistration();
+		$regDate = $this->userRegistrationLookup->getRegistration( $user );
 		if ( !is_string( $regDate ) ) {
 			return '';
 		}
