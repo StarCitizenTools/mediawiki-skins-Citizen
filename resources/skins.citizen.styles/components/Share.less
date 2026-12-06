@@ -111,16 +111,8 @@
 
 	&__bar {
 		height: 0.625rem;
-		background-color: var( --background-color-neutral );
-		background-image: linear-gradient( 90deg, transparent 0%, var( --background-color-interactive--hover ) 50%, transparent 100% );
-		background-repeat: no-repeat;
-		background-position: 200% 0;
-		background-size: 200% 100%;
+		.mixin-citizen-shimmer();
 		border-radius: var( --border-radius-base );
-
-		@media ( prefers-reduced-motion: no-preference ) {
-			animation: citizen-share-skeleton-shimmer @animation-duration-medium linear infinite;
-		}
 
 		&--short {
 			width: 30%;
@@ -133,11 +125,5 @@
 		&--wide {
 			width: 90%;
 		}
-	}
-}
-
-@keyframes citizen-share-skeleton-shimmer {
-	to {
-		background-position: -200% 0;
 	}
 }
