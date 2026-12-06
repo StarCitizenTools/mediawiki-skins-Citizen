@@ -284,8 +284,8 @@ export function writeReference() {
 			readFileSync(resolve(repoRoot, "includes/SkinCitizen.php"), "utf8"),
 		),
 		/* No preference is gated on the preview channel, so both channels read the same defaults. */
-		config = normalizeConfig(getDefaultConfig()),
-		channels = { stable: config, preview: config };
+		builtIn = normalizeConfig(getDefaultConfig()),
+		channels = { stable: builtIn, preview: builtIn };
 
 	for (const [name, config] of Object.entries(channels)) {
 		if (Object.keys(config.preferences ?? {}).length === 0) {
