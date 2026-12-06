@@ -12,6 +12,7 @@ use MediaWiki\Languages\LanguageNameUtils;
 use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Output\OutputPage;
+use MediaWiki\Parser\ParserOutputFlags;
 use MediaWiki\Permissions\PermissionManager;
 use MediaWiki\Skin\SkinMustache;
 use MediaWiki\Skin\SkinTemplate;
@@ -397,16 +398,16 @@ class SkinCitizen extends SkinMustache {
 	}
 
 	/**
-	 * Check if collapsible sections should be made
+	 * Whether the skin should wrap the sections itself at render time
 	 */
 	private function shouldMakeSections( Config $config, Title $title ): bool {
-		if (
-			$config->get( 'CitizenEnableCollapsibleSections' ) === false ||
-			!$title->canExist() ||
-			$title->isMainPage() ||
-			!$title->isContentPage() ||
-			$title->getContentModel() !== CONTENT_MODEL_WIKITEXT
-		) {
+		if ( !CollapsibleSections::appliesTo( $config, $title ) ) {
+			return false;
+		}
+
+		// Core already wrapped the section contents in post-processing, at
+		// ArticleHooks' request; that HTML comes from the post-processing cache.
+		if ( $this->getOutput()->getOutputFlag( ParserOutputFlags::COLLAPSIBLE_SECTIONS ) ) {
 			return false;
 		}
 
