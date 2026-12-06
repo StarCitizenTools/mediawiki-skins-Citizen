@@ -194,6 +194,23 @@ describe( 'mergeConfigs', () => {
 } );
 
 describe( 'normalizeConfig', () => {
+	it( 'should skip a preference that has no options, and warn', () => {
+		const config = {
+			sections: { a: { labelMsg: 'a-label' } },
+			preferences: {
+				'citizen-feature-pure-black': { section: 'a' },
+				p1: { section: 'a', options: [ '0', '1' ] }
+			}
+		};
+
+		const result = normalizeConfig( config );
+
+		expect( Object.keys( result.preferences ) ).toEqual( [ 'p1' ] );
+		expect( mw.log.warn ).toHaveBeenCalledWith(
+			expect.stringContaining( 'citizen-feature-pure-black' )
+		);
+	} );
+
 	it( 'should auto-detect type as switch when 2 options and type omitted', () => {
 		const config = {
 			sections: {},
