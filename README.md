@@ -51,7 +51,7 @@ Check out the [configuration documentation](https://mwcitizen.skin/config/) for 
 ## Requirements
 
 - [MediaWiki](https://www.mediawiki.org) 1.47.0 or later
-- For readers, a browser from 2024 or later: Chrome or Edge 123, Firefox 120, or Safari 17.5 (including Safari on iPhone and iPad)
+- Readers need Chrome or Edge 123, Firefox 120, Safari 17.5, or later
 - For the legacy versions, check the other release branches:
 
 Version | MediaWiki version
