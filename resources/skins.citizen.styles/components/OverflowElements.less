@@ -286,22 +286,18 @@
 
 // CSS drive: compositor-synced scroll-driven animation. The wrapper is the
 // view-timeline subject — its nearest scroll container is the root, unlike
-// the table, which sits inside the horizontal scroller.
-@supports ( animation-timeline: view() ) and ( animation-range: exit-crossing 0% ) {
-	.citizen-overflow-wrapper--sticky-css {
-		.mixin-citizen-header-offset-block-start();
-		// Not yet baseline, but the enclosing feature check gates it and
-		// browsers that fail the probe take the JS drive instead.
-		// stylelint-disable-next-line plugin/use-baseline
-		view-timeline: --citizen-overflow block;
-		// stylelint-disable-next-line plugin/use-baseline
-		view-timeline-inset: var( --header-offset-block-start ) 0;
+// the table, which sits inside the horizontal scroller. The script sets this
+// class only after probing for view() and exit-crossing, so browsers without
+// them never match it and take the JS drive instead.
+.citizen-overflow-wrapper--sticky-css {
+	.mixin-citizen-header-offset-block-start();
+	view-timeline: --citizen-overflow block;
+	view-timeline-inset: var( --header-offset-block-start ) 0;
 
-		.citizen-overflow-sticky-row {
-			animation: citizen-overflow-sticky-band linear both;
-			animation-timeline: --citizen-overflow;
-			animation-range: ~'exit-crossing 0% exit-crossing calc( 100% - var( --citizen-overflow-sticky-band, 0px ) )';
-		}
+	.citizen-overflow-sticky-row {
+		animation: citizen-overflow-sticky-band linear both;
+		animation-timeline: --citizen-overflow;
+		animation-range: ~'exit-crossing 0% exit-crossing calc( 100% - var( --citizen-overflow-sticky-band, 0px ) )';
 	}
 }
 
