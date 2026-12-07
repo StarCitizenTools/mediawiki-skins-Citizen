@@ -44,6 +44,7 @@
 	"citizen-tagline-ns-help": "صفحهٔ راهنما",
 	"citizen-tagline-ns-category": "صفحهٔ رده",
 	"citizen-tagline-user-regdate": "به $1 پیوست",
+	"citizen-theme-name": "رنگ",
 	"citizen-theme-day-label": "روشن",
 	"citizen-theme-night-label": "تیره",
 	"citizen-theme-os-label": "خودکار",
@@ -70,6 +71,7 @@
 	"citizen-command-palette-keyhint-exit": "خروج",
 	"citizen-command-palette-keyhint-actions": "کنش‌ها",
 	"citizen-command-palette-keyhint-return": "بازگشت",
+	"citizen-command-palette-detail-copy-feedback": "کپی شد",
 	"citizen-command-palette-command-user-description": "جست‌و‌جوی کاربر",
 	"citizen-command-palette-queryaction-page-edit-description": "ایجاد یا ویرایش صفحه"
 }
