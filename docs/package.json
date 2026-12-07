@@ -33,7 +33,7 @@
 		"oxfmt": "^0.81.0",
 		"oxlint": "^1.96.0",
 		"oxlint-tsgolint": "^7.0.2009",
-		"playwright": "^1.65.1",
+		"playwright": "^1.65.2",
 		"vitepress": "2.0.0-alpha.21",
 		"vitepress-plugin-group-icons": "^1.8.2",
 		"vitepress-plugin-llms": "^1.15.0",
