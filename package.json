@@ -43,7 +43,7 @@
 		"stylelint-config-recess-order": "7.10.1",
 		"stylelint-config-wikimedia": "0.20.1",
 		"stylelint-order": "^8.1.3",
-		"stylelint-plugin-use-baseline": "^1.4.8",
+		"stylelint-plugin-use-baseline": "^1.5.0",
 		"types-mediawiki": "2.1.0",
 		"typescript": "5.9.3",
 		"vitest": "^5.1.1",
