@@ -1,0 +1,19 @@
+/*
+ * Citizen
+ *
+ * SkinStyles for Special:Interwiki
+ * Module: mediawiki.special.interwiki
+ * Version: REL1_47
+ *
+ * Date: 2026-12-08
+*/
+
+// Core gives the legend a top margin with a selector that outranks the
+// overflow wrapper's margin reset. Once wrapped, the wrapper draws the border
+// and carries the block margin on screen, so that margin would show inside the
+// border. In print the wrapper draws nothing and the margin is external spacing.
+@media screen {
+	.citizen-overflow-content > table.wikitable.mw-interwiki-legend {
+		margin-top: 0;
+	}
+}
