@@ -50,7 +50,6 @@ function initBodyContent(
 	const
 		{ createSections } = require( './sections.js' ),
 		overflowElements = require( './overflowElements/index.js' ),
-		{ createContentEnhancements } = require( './contentEnhancements.js' ),
 		config = require( './config.json' );
 
 	// Collapsable sections
@@ -60,8 +59,6 @@ function initBodyContent(
 		document, window, mw, IntersectionObserver, ResizeObserver,
 		bodyContent, config
 	} );
-	// Content enhancements
-	createContentEnhancements( { document, bodyContent } ).init();
 }
 
 /**
@@ -81,7 +78,8 @@ function main( window ) {
 		deferUntilFrame = require( './deferUntilFrame.js' ),
 		{ createPageTools } = require( './pageTools.js' ),
 		{ createPreferences } = require( './preferences.js' ),
-		{ createCommandPalette } = require( './commandPalette.js' );
+		{ createCommandPalette } = require( './commandPalette.js' ),
+		{ createContentEnhancements } = require( './contentEnhancements.js' );
 
 	// Taken before the palette can save a go note, so the landing check below
 	// can tell a note this page saved from one the page before it saved.
@@ -109,6 +107,7 @@ function main( window ) {
 	createPageTools( { document, window } ).init();
 	createLastModified( { document, Intl } ).init();
 	createPageAside( { document, mw } ).init();
+	createContentEnhancements( { document } ).init();
 	createShare( {
 		document,
 		window,

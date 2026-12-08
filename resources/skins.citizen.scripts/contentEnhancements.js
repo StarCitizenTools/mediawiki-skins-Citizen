@@ -1,10 +1,11 @@
+const ANNIVERSARY_CLASS = 'citizen-user-regdate-anniversary';
+
 /**
  * @param {Object} deps
  * @param {Document} deps.document
- * @param {HTMLElement} deps.bodyContent
  * @return {Object}
  */
-function createContentEnhancements( { document, bodyContent } ) {
+function createContentEnhancements( { document } ) {
 	/**
 	 * @return {void}
 	 */
@@ -18,7 +19,10 @@ function createContentEnhancements( { document, bodyContent } ) {
 	 * @return {void}
 	 */
 	function addUserAnniversary() {
-		bodyContent.querySelectorAll( '.citizen-user-regdate' ).forEach( ( date ) => {
+		document.querySelectorAll( '.citizen-user-regdate' ).forEach( ( date ) => {
+			if ( date.querySelector( `.${ ANNIVERSARY_CLASS }` ) ) {
+				return;
+			}
 			const timestamp = date.getAttribute( 'datetime' );
 			const anniversary = new Date( timestamp );
 			const today = new Date();
@@ -32,7 +36,7 @@ function createContentEnhancements( { document, bodyContent } ) {
 
 			const cake = document.createElement( 'span' );
 			cake.textContent = ' 🎂';
-			cake.classList.add( 'citizen-user-regdate-anniversary' );
+			cake.classList.add( ANNIVERSARY_CLASS );
 			cake.setAttribute( 'aria-label', 'anniversary' );
 			date.insertAdjacentElement( 'beforeend', cake );
 		} );
