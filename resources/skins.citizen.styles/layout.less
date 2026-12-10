@@ -48,6 +48,13 @@
 	}
 }
 
+// The page is as wide as the body content unless an aside widens it.
+// Resolved on body because the namespace rules below override --width-layout
+// there, which a value resolved on :root would not see.
+body {
+	--width-page: var( --width-layout );
+}
+
 @media ( min-width: @min-width-breakpoint-desktop ) {
 	.citizen-page-container {
 		// Reserve space for header
@@ -102,7 +109,6 @@
 		&-6,
 		&-14 {
 			--width-layout: var( --width-layout--extended );
-			--width-page: calc( var( --width-layout--extended ) + var( --width-page-aside ) + var( --space-lg ) );
 		}
 	}
 }
