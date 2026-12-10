@@ -2,6 +2,45 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [4.0.0](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/compare/v3.25.2...v4.0.0) (2026-12-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* **tokens:** The deprecated CSS variables above are removed, so CSS that reads them gets no value. The Citizen 4 migration guide lists each replacement.
+* **commandPalette:** The skins.citizen.commandPalette.registerCommand hook is removed, so commands registered through it no longer appear. Use citizen.commandPalette.register, whose callback receives `{ register }`.
+* $wgCitizenThemeDefault is removed. A wiki that still sets it gets the Automatic theme by default; set the skin-theme `default` in MediaWiki:Citizen-preferences.json instead ('auto' is "os", 'light' is "day", 'dark' is "night").
+* The Citizen 3 color pipeline is gone. Overrides of removed tokens, such as the OKLCH and HSL channels or the --delta-lightness-* deltas, no longer apply; see the Citizen 4 migration guide. The pure black switch is retired without carry-over: readers who had it on get the Dark theme and can pick Black instead.
+* Citizen now requires MediaWiki 1.47 or later. Wikis on MediaWiki 1.43–1.46 should stay on Citizen 3.25.2, kept on the REL1_43 branch.
+
+### Features
+
+* ✨ make the Citizen 4 colors and themes the default ([d521170](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/d521170ea9fb4610d6ed9e26fe48d63e542d6c96))
+* ✨ remove the deprecated $wgCitizenThemeDefault ([08fc997](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/08fc9972c44d616df38507dad51e24703d6ba13f))
+* **commandPalette:** ✨ remove the deprecated registerCommand hook ([62c09f9](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/62c09f9c1f17af752cfb398ec80c084975bc2c00))
+* **tokens:** ✨ follow the dark themes in Codex's color options ([c1a8fb4](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/c1a8fb48bcb5c61165e90620fffd0b2857e7d20e))
+* **tokens:** ✨ remove deprecated CSS variables ([5a97678](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/5a97678e6c0ad45917932e07e9f9c6bbe2b64d85))
+
+
+### Bug Fixes
+
+* **contentEnhancements:** 🐛 show the anniversary cake again ([153e636](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/153e63693a72a4c6831584b4925406182837ab48))
+* **filepage:** 🐛 keep long metadata values inside the content column ([bc795b7](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/bc795b7b335be97246a51df6a673c54e14f78b88))
+* **filepage:** 🐛 show pointer cursor on metadata expand toggle ([5980b23](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/5980b2393733a6509ba9adf87cbae8f5e71efb8c))
+* **preferences:** 🐛 keep the panel working when an override names a removed preference ([9110a50](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/9110a50b655a89e961f3636c095caad1856b2c79))
+* **preferences:** 🐛 stop showing the theme twice when it is a select ([cb0f4f4](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/cb0f4f432c64147e19d0776e4983ba1711ba0c0e))
+* **skinStyles:** 🐛 remove the empty space at the top of the Special:Interwiki legend ([a362844](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/a36284411ca9e71de65ded35009a1961ebfe0595))
+
+
+### Performance Improvements
+
+* **sections:** ⚡️ let core wrap Parsoid section contents so it can cache them ([5e94126](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/5e94126d6b09fdb977395af4b0e9ff886a265c9c))
+
+
+### Miscellaneous Chores
+
+* 🔧 raise minimum MW requirement to 1.47 ([e228b3b](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/e228b3b5e73e6a9b8fd6cf5ce90769118750c4a3))
+
 ## [3.25.2](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/compare/v3.25.1...v3.25.2) (2026-12-05)
 
 
