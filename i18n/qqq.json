@@ -9,6 +9,7 @@
 			"Dreamy Jazz",
 			"McDutchie",
 			"Shirayuki",
+			"Srf123",
 			"[https://www.mediawiki.org/wiki/User:Alistair3149 Alistair3149]",
 			"[https://www.mediawiki.org/wiki/User:Octfx Octfx]"
 		]
@@ -140,7 +141,7 @@
 	"citizen-command-palette-command-bucket-description": "Description for the Bucket mode in the command palette command list. Shown only when Extension:Bucket is installed. See {{msg-mw|Citizen-command-palette-command-bucket-label}}.",
 	"citizen-command-palette-command-bucket-label": "Label for the Bucket mode in the command palette command list. \"Bucket\" is the name of the extension and of the structured-data tables it stores; keep the product name if it is not translated on this wiki.",
 	"citizen-command-palette-command-category-description": "Description for the category command in the command palette command list. See {{msg-mw|Citizen-command-palette-command-category-label}}.",
-	"citizen-command-palette-command-category-label": "Label for the category command in the command palette command list.",
+	"citizen-command-palette-command-category-label": "Label for the category command in the command palette command list.\n\n{{Identical|Category}}",
 	"citizen-command-palette-command-file-description": "Description for the file/media mode in the command palette command list.",
 	"citizen-command-palette-command-file-label": "Label for the file/media mode in the command palette command list.",
 	"citizen-command-palette-detail-copy-action": "Tooltip and aria-label for the copy-to-clipboard button rendered in the detail panel header (e.g. next to a file's name).",
@@ -181,7 +182,7 @@
 	"citizen-command-palette-mode-bucket-value-count-partial": "{{optional}}\n{{identical|$1+}}\n\nBadge shown next to a value when the count comes from a partial sample and is therefore a lower bound.\n\nParameters:\n* $1 - the number of times the value was seen",
 	"citizen-command-palette-mode-bucket-value-sample-description": "Detail panel text saying the counts beside a field's values came from a capped sample of rows.\n\nParameters:\n* $1 - the number of rows sampled",
 	"citizen-command-palette-mode-bucket-value-sample-label": "Detail panel label for the sampling note. See {{msg-mw|Citizen-command-palette-mode-bucket-value-sample-description}}.",
-	"citizen-command-palette-mode-category-breadcrumb-root": "Root segment label rendered in the category mode breadcrumb (e.g. \"Categories / Animals\"). Shown at the start of the breadcrumb when no category has been drilled into.",
+	"citizen-command-palette-mode-category-breadcrumb-root": "Root segment label rendered in the category mode breadcrumb (e.g. \"Categories / Animals\"). Shown at the start of the breadcrumb when no category has been drilled into.\n\n{{Identical|Category}}",
 	"citizen-command-palette-mode-category-description-help": "Long-form description of the category mode, shown in the detail pane of the command palette's help mode, and over the mode itself when help is opened inside it. It covers both root behaviour and drill-down.",
 	"citizen-command-palette-mode-category-empty-description": "Description shown in the category mode at the root level when the current page has no categories to surface. Directs the user to type to search instead. See {{msg-mw|Citizen-command-palette-mode-category-empty-title}}.",
 	"citizen-command-palette-mode-category-empty-title": "Title shown in the category mode at the root level when the current page has no categories to surface.",

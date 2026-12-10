@@ -244,6 +244,21 @@
 	"citizen-command-palette-queryaction-go-description": "前往标题精确匹配的页面，不存在则搜索",
 	"citizen-command-palette-queryaction-page-edit-description": "创建或编辑页面",
 	"citizen-config-compat": "为旧版Citizen生成的HTML提供缓存兼容样式",
-	"citizen-config-headerpositionmobile": "网站导航栏在手机和平板电脑布局（小于桌面端断点）上的位置。接受“top”或“bottom”，任何其他值均会回退至“bottom”。",
-	"citizen-config-preview": "Citizen预览通道的版本控制开关。设置为即将发布的主版本号（当前为4）可在正式发布前抢先预览，设置为0或任何其他值则继续使用稳定版本。"
+	"citizen-config-enablearfonts": "为提供阿拉伯文服务的wiki加载捆绑的Noto Naskh Arabic字体",
+	"citizen-config-enablecjkfonts": "为提供中文、日文或韩文服务的wiki加载捆绑的Noto Sans CJK字体",
+	"citizen-config-enablecollapsiblesections": "启用或禁用内容页面上的可折叠章节",
+	"citizen-config-enabledrawersitestats": "在抽屉菜单中显示站点统计信息",
+	"citizen-config-enablemanifest": "启用或禁用web应用清单",
+	"citizen-config-enablepreferences": "启用或禁用外观设置面板",
+	"citizen-config-enableshare": "启用或禁用分享按钮",
+	"citizen-config-globaltoolsportlet": "要将站点工具移入的侧边栏菜单名称",
+	"citizen-config-headerposition": "站点页眉在桌面布局上的位置。接受'left'、'right'、'top'或'bottom'。",
+	"citizen-config-headerpositionmobile": "站点页眉在移动设备和平板电脑布局上的位置（小于桌面版断点）。接受'top'或'bottom'，任何其他值均会回退至'bottom'。",
+	"citizen-config-manifestoptions": "web应用清单选项",
+	"citizen-config-overflowinheritedclasses": "当表格或图像被包裹在可滚动容器中时，该容器要保留的CSS类",
+	"citizen-config-overflownowrapclasses": "阻止元素被包裹在可滚动容器中的CSS类",
+	"citizen-config-preview": "Citizen预览通道的版本控制开关。设置为即将发布的主版本号（当前为5）可在正式发布前抢先预览，设置为0或任何其他值则继续使用稳定版本。",
+	"citizen-config-sharemode": "要显示何种分享界面。'auto'会先尝试使用浏览器的分享表单，若失败则回退到Citizen的分享面板；'panel'会始终使用Citizen的面板；'native'会始终使用浏览器的分享表单，若失败则回退到复制链接。",
+	"citizen-config-showpagetools": "谁可以看到页面工具：所有人、仅已登录用户或仅具有特定权限的用户",
+	"citizen-config-themecolor": "移动设备上浏览器地址栏的颜色，通过theme-color元标签设置"
 }
