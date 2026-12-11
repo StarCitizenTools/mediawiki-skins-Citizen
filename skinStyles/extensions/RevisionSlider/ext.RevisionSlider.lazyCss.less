@@ -9,11 +9,23 @@
 */
 
 .mw-revslider-container {
+	// OOUI sizes its icons and buttons in em with px minimums, so they only line up
+	// with the px-sized slider and header at OOUI's base size of 14px.
+	font-size: 0.875rem;
 	border-color: var( --border-color-base );
 }
 
 .mw-revslider-slider-wrapper {
+	// OOUI sizes and offsets its icons in em, while the slider is laid out in px, so
+	// the two only line up at OOUI's base size of 14px.
+	font-size: 0.875rem;
 	border-top-color: var( --border-color-base );
+}
+
+.mw-revslider-placeholder {
+	// The container is pinned to a fixed font size, but this holds the load error
+	// text, which should follow the font size preference.
+	font-size: var( --font-size-medium );
 }
 
 .mw-revslider-spinner {
