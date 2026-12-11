@@ -43,6 +43,21 @@
 	border-radius: var( --border-radius-base );
 }
 
+// OOUI colors these states with `--color-progressive--hover` / `--active`,
+// which are text colors and turn light in dark mode. A filled button needs
+// the theme-invariant background tokens to keep its label readable.
+.oo-ui-buttonElement-framed.oo-ui-widget-enabled.oo-ui-flaggedElement-primary.oo-ui-flaggedElement-progressive > .oo-ui-buttonElement-button {
+	&:hover {
+		background-color: var( --background-color-progressive--hover );
+		border-color: var( --background-color-progressive--hover );
+	}
+
+	&:active {
+		background-color: var( --background-color-progressive--active );
+		border-color: var( --background-color-progressive--active );
+	}
+}
+
 .oo-ui-actionFieldLayout .oo-ui-actionFieldLayout-input > .oo-ui-widget.oo-ui-textInputWidget > .oo-ui-inputWidget-input,
 .oo-ui-actionFieldLayout .oo-ui-actionFieldLayout-input > .oo-ui-widget .oo-ui-dropdownWidget-handle,
 .oo-ui-actionFieldLayout .oo-ui-actionFieldLayout-input > .oo-ui-widget .oo-ui-tagMultiselectWidget-handle {
