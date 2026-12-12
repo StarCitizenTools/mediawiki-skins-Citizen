@@ -23,7 +23,7 @@
 		"prepare": "lefthook install"
 	},
 	"devDependencies": {
-		"@commitlint/cli": "^21.2.4",
+		"@commitlint/cli": "^21.3.0",
 		"@commitlint/config-conventional": "^21.3.0",
 		"@vitejs/plugin-vue": "^6.1.1",
 		"@vitest/coverage-v8": "^5.1.2",
