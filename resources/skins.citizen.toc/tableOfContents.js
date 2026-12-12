@@ -24,6 +24,7 @@ const TOGGLE_CLASS = 'citizen-toc-toggle';
 const TOC_CONTENTS_ID = 'mw-panel-toc-list';
 const INDICATOR_CLASS = 'citizen-toc-indicator';
 const COLLAPSE_ENABLED_CLASS = 'citizen-toc--collapse-enabled';
+const EMPTY_CLASS = 'citizen-toc--empty';
 
 /**
  * Fired when the user clicks a toc link. Note that this callback takes
@@ -748,6 +749,10 @@ class TableOfContents {
 	 * @return {Promise<any>}
 	 */
 	reloadTableOfContents( sections ) {
+		// The server omits the whole panel when a page has no headings, so a
+		// client-side refresh to zero sections must hide the panel shell
+		// (heading, control, "jump to top") too, not just empty the list.
+		this.props.container.classList.toggle( EMPTY_CLASS, sections.length < 1 );
 		if ( sections.length < 1 ) {
 			this.reloadPartialHTML( TOC_CONTENTS_ID, '' );
 			return Promise.resolve( [] );

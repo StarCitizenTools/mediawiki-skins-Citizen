@@ -20,7 +20,7 @@
 		// Not `strict`: pairing `layout` with `size` makes this a reflow root
 		// in Firefox, which strands the sticky ToC at its static position
 		// mid-scroll (#1175). Do not add `layout` back.
-		&:has( .citizen-toc ) {
+		&:has( .citizen-toc:not( .citizen-toc--empty ) ) {
 			contain: size paint style;
 		}
 	}
@@ -28,7 +28,7 @@
 	// A declared panel whose script fails is removed, which can leave the
 	// column with no panel. Hiding it drops the empty named landmark; the grid
 	// track stays, so the article does not move.
-	&:not( :has( .citizen-page-aside__panel ) ) {
+	&:not( :has( .citizen-page-aside__panel:not( .citizen-toc--empty ) ) ) {
 		display: none;
 	}
 
@@ -118,7 +118,13 @@
 
 	// With every other panel hidden, a rail without an outline holds nothing
 	// perceivable — a named `complementary` landmark with no content in it.
-	.citizen-page-aside:not( :has( .citizen-toc ) ) {
+	.citizen-page-aside:not( :has( .citizen-toc:not( .citizen-toc--empty ) ) ) {
 		display: none;
 	}
+}
+
+// Set client-side when a refresh leaves the outline with no headings. The
+// server omits the panel entirely for such a page, so this matches that.
+.citizen-toc.citizen-toc--empty {
+	display: none;
 }
