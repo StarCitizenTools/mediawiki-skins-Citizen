@@ -99,7 +99,9 @@ td {
 	> p,
 	> ul,
 	> ol {
-		&:first-child {
+		// `:first-child` counts `display: none` siblings, such as the notes
+		// MediaWiki hides above the lists on action=info.
+		&:nth-child( 1 of :not( .mw-hiddenCategoriesExplanation ):not( .mw-templatesUsedExplanation ) ) {
 			margin-top: 0;
 		}
 
