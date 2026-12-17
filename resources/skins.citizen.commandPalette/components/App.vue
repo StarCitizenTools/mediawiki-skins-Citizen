@@ -766,16 +766,20 @@ module.exports = exports = defineComponent( {
 }
 
 // Detail panel slide-in
-.citizen-command-palette-detail-enter-active,
-.citizen-command-palette-detail-leave-active {
+.citizen-command-palette-detail-enter-active {
 	transition-timing-function: var( --transition-timing-function-ease-out );
 	transition-duration: var( --transition-duration-medium );
 	transition-property: flex, opacity;
 }
 
-.citizen-command-palette-detail-enter-from,
-.citizen-command-palette-detail-leave-to {
+.citizen-command-palette-detail-enter-from {
 	flex: 0;
 	opacity: 0;
+}
+
+// The two-pane layout is gone as soon as the detail is, so a panel that
+// lingers to fade out would drop below the list at full width.
+.citizen-command-palette-detail-leave-active {
+	display: none;
 }
 </style>
