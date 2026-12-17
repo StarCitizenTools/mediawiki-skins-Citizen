@@ -1,0 +1,19 @@
+/*
+ * Citizen
+ *
+ * SkinStyles for action=info
+ * Module: mediawiki.action.styles
+ * Version: REL1_47
+ *
+ * Date: 2026-12-17
+*/
+
+// Core hides the note above these lists, so each list is the first visible
+// child of its cell without being `:first-child`, and the skin's table cell
+// margin reset misses it.
+@media screen {
+	.action-info td > .mw-hiddenCategoriesExplanation + ul,
+	.action-info td > .mw-templatesUsedExplanation + ul {
+		margin-top: 0;
+	}
+}
