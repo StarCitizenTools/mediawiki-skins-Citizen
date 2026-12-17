@@ -13,11 +13,9 @@
 
 .citizen-body-container {
 	display: grid;
-	// stylelint-disable
 	grid-template-areas:
 		'content'
 		'footer';
-	// stylelint-enable
 	// Using auto as min value will cause overflow
 	grid-template-columns: minmax( 0, var( --width-layout ) );
 	gap: 0 var( --space-lg );
@@ -59,11 +57,9 @@
 		--width-page: calc( var( --width-layout ) + var( --width-page-aside ) + var( --space-lg ) );
 
 		.citizen-body-container {
-			// stylelint-disable
 			grid-template-areas:
 				'content aside'
 				'footer footer';
-			// stylelint-enable
 			grid-template-columns: minmax( 0, var( --width-layout ) ) var( --width-page-aside );
 		}
 	}
@@ -97,12 +93,10 @@
 // Wider page width for certain namespaces
 @media ( min-width: @min-width-breakpoint-desktop-wide ) {
 	// 1 - Special, 6 - File, 14 - Category
-	.ns {
-		&--1,
-		&-6,
-		&-14 {
-			--width-layout: var( --width-layout--extended );
-			--width-page: calc( var( --width-layout--extended ) + var( --width-page-aside ) + var( --space-lg ) );
-		}
+	.ns--1,
+	.ns-6,
+	.ns-14 {
+		--width-layout: var( --width-layout--extended );
+		--width-page: calc( var( --width-layout--extended ) + var( --width-page-aside ) + var( --space-lg ) );
 	}
 }
