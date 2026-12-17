@@ -19,17 +19,15 @@ const CATEGORY_NS_ID = 14;
 const CATEGORY_NS_NAME = 'Category';
 
 /**
- * Strip the "Category:" prefix from a title.
+ * Strip the namespace prefix from the title of a page in the Category
+ * namespace. The prefix is the wiki's own name for the namespace, such as
+ * `分类:` on a Simplified Chinese wiki, not necessarily `Category:`.
  *
  * @param {string} title
  * @return {string}
  */
 function stripPrefix( title ) {
-	if ( !title ) {
-		return '';
-	}
-	const prefix = CATEGORY_NS_NAME + ':';
-	return title.startsWith( prefix ) ? title.slice( prefix.length ) : title;
+	return title ? title.slice( title.indexOf( ':' ) + 1 ) : '';
 }
 
 /**
