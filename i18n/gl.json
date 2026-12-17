@@ -221,6 +221,21 @@
 	"citizen-command-palette-queryaction-go-description": "Ir á páxina con este título exacto ou buscar se non hai ningunha",
 	"citizen-command-palette-queryaction-page-edit-description": "Crear ou editar unha páxina",
 	"citizen-config-compat": "Servir estilos de compatibilidade coa caché para o HTML xerado mediante versións anteriores de Citizen",
+	"citizen-config-enablearfonts": "Cargar a fonte Noto Naskh Arabic incluída naqueles wikis que serven árabe",
+	"citizen-config-enablecjkfonts": "Cargar as fontes Noto Sans CJK incluídas naqueles wikis que serven chinés, xaponés ou coreano",
+	"citizen-config-enablecollapsiblesections": "Activar ou desactivar as seccións encartables nas páxinas de contido",
+	"citizen-config-enabledrawersitestats": "Mostrar as estatísticas do sitio no menú do caixón",
+	"citizen-config-enablemanifest": "Activar ou desactivar o manifesto da aplicación web",
+	"citizen-config-enablepreferences": "Activar ou desactivar o panel de preferencias",
+	"citizen-config-enableshare": "Activar ou desactivar o botón de compartir",
+	"citizen-config-globaltoolsportlet": "Nome do menú da barra lateral ao que mover as ferramentas do sitio",
+	"citizen-config-headerposition": "Posición da cabeceira do sitio no deseño de escritorio. Acepta «left», «right», «top» ou «bottom».",
 	"citizen-config-headerpositionmobile": "Posición da cabeceira do sitio no deseño para móbiles e tabletas (tamaños máis pequenos cá versión de escritorio). Acepta «top» ou «bottom»; calquera outro valor interprétase como «bottom».",
-	"citizen-config-preview": "O interruptor de versión para a canle de vista previa de Citizen. Defíneo no número de versión maior seguinte (actualmente a versión 4) para previsualizala antes do lanzamento; 0 ou calquera outro valor mantén a experiencia estable."
+	"citizen-config-manifestoptions": "Opcións para o manifesto da aplicación web",
+	"citizen-config-overflowinheritedclasses": "Clases CSS mantidas no contedor desprazable cando unha táboa ou imaxe está envolta nun deses contedores",
+	"citizen-config-overflownowrapclasses": "Clases CSS que impiden que un elemento estea envolto nun contedor desprazable",
+	"citizen-config-preview": "O interruptor de versión para a canle de vista previa de Citizen. Defíneo no número de versión maior seguinte (actualmente a versión 5) para previsualizala antes do lanzamento; 0 ou calquera outro valor mantén a experiencia estable.",
+	"citizen-config-sharemode": "Que interface mostrar ao compartir. O valor «auto» proba primeiro a folla para compartir do navegador e volve ao panel para compartir de Citizen, «panel» sempre usa o panel de Citizen e «native» sempre usa a folla para compartir do navegador; por defecto, cópiase a ligazón.",
+	"citizen-config-showpagetools": "Quen pode ver as ferramentas da páxina: calquera persoa, só os usuarios que iniciaron sesión ou só os usuarios con permisos específicos",
+	"citizen-config-themecolor": "Cor da barra de enderezos do navegador en dispositivos móbiles, definida na metaetiqueta «theme-color»"
 }
