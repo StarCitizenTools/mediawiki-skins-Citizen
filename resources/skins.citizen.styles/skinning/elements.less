@@ -143,6 +143,7 @@ dd {
 	margin-inline-start: var( --space-xl );
 }
 
+// stylelint-disable selector-no-deprecated -- the parser still accepts <tt> in wikitext
 pre,
 code,
 tt,
@@ -152,6 +153,7 @@ samp,
 	font-family: var( --font-family-monospace );
 	.mixin-citizen-font-styles( 'small' );
 }
+// stylelint-enable selector-no-deprecated
 
 pre,
 code,

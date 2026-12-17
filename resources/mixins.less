@@ -5,12 +5,14 @@
 
 @import 'variables.less';
 
+// stylelint-disable-next-line selector-no-invalid -- Less mixin definition, not a CSS selector
 .mixin-citizen-opaque-background( @surface: 1 ) {
 	// Mix the public --color-surface-@{surface} token, so the active theme's
 	// surface value is picked up.
 	background-color: ~'color-mix( in oklch, var( --color-surface-@{surface} ) calc( var( --opacity-glass ) * 100% ), transparent )';
 }
 
+// stylelint-disable-next-line selector-no-invalid -- Less mixin definition, not a CSS selector
 .mixin-citizen-frosted-glass( @surface: 1 ) {
 	.mixin-citizen-opaque-background( @surface );
 	-webkit-backdrop-filter: var( --backdrop-filter-frosted-glass );
