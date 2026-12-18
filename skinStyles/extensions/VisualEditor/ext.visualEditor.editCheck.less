@@ -1,0 +1,24 @@
+/*
+ * Citizen
+ *
+ * SkinStyles for Extension:VisualEditor
+ * Module: ext.visualEditor.editCheck
+ * Version: REL1_47
+*/
+
+/* selections.less */
+// Edit Check draws its highlight boxes with the subtle state backgrounds.
+// Those are a surface tier, which in dark mode sits too close to the canvas
+// to show behind a single word. Inside the highlight layers, point them at
+// the text-highlight tier that --background-color-target-text and the option
+// backgrounds use: 50 in light, 900 in dark. Inactive ranges take one stop
+// more contrast in dark mode too.
+// A light stop above 50 drops link text below 4.5:1 on these boxes.
+.ve-ce-surface-selections-editCheck-active,
+.ve-ce-surface-selections-editCheck-inactive {
+	--background-color-warning-subtle: light-dark( var( --color-yellow-50 ), var( --color-yellow-900 ) );
+	--background-color-error-subtle: light-dark( var( --color-red-50 ), var( --color-red-900 ) );
+	--background-color-progressive-subtle: light-dark( var( --color-primary-50 ), var( --color-primary-900 ) );
+	--background-color-success-subtle: light-dark( var( --color-green-50 ), var( --color-green-900 ) );
+	--background-color-interactive: light-dark( var( --color-neutral-100 ), var( --color-neutral-700 ) );
+}
