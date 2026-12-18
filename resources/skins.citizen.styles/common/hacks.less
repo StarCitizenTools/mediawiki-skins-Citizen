@@ -22,19 +22,34 @@ a.feedlink {
 	margin: 0;
 }
 
-div.tleft,
-div.tright {
-	margin: var( --space-content-half ) 0 var( --space-content-unit ) 0;
-}
-
-@media ( min-width: @min-width-breakpoint-tablet ) {
-	div.tright,
+// Core's mediawiki.skins.legacy module gives `div` and `table` floats its
+// own margins at (0,1,1) and `div.tleft`/`div.tright` theirs at the same
+// specificity. It is a separate module, so `.skin-citizen` outranks it
+// rather than counting on the order in which the two load.
+.skin-citizen {
+	// Every side but the top: core's top margin is 0 too, and leaving it to
+	// the rule above lets typography.less's tightening after a paragraph,
+	// at (0,1,2), still win.
+	.floatleft,
 	.floatright {
-		.mixin-citizen-float-declarations( right );
+		margin-inline: 0;
+		margin-bottom: 0;
 	}
 
 	div.tleft,
-	.floatleft {
-		.mixin-citizen-float-declarations( left );
+	div.tright {
+		margin: var( --space-content-half ) 0 var( --space-content-unit ) 0;
+	}
+
+	@media ( min-width: @min-width-breakpoint-tablet ) {
+		div.tright,
+		.floatright {
+			.mixin-citizen-float-declarations( right );
+		}
+
+		div.tleft,
+		.floatleft {
+			.mixin-citizen-float-declarations( left );
+		}
 	}
 }
