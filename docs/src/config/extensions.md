@@ -107,7 +107,6 @@ Citizen provides custom styles for many popular extensions via [skinStyles](http
 - [FloatingUI](https://www.mediawiki.org/wiki/Extension:FloatingUI)
 - [Flow (StructuredDiscussions)](https://www.mediawiki.org/wiki/Extension:StructuredDiscussions)
 - [Graph](https://www.mediawiki.org/wiki/Extension:Graph)
-- [Interwiki](https://www.mediawiki.org/wiki/Extension:Interwiki)
 - [Lingo](https://www.mediawiki.org/wiki/Extension:Lingo)
 - [MediaSearch](https://www.mediawiki.org/wiki/Extension:MediaSearch)
 - [MsUpload](https://www.mediawiki.org/wiki/Extension:MsUpload)
