@@ -156,12 +156,14 @@ function adaptRevisionItem( rev, parentRev, title, tagDisplayNames ) {
 	const summary = text.trim() !== '' ?
 		text :
 		mw.message( 'citizen-command-palette-mode-history-no-summary-text' ).text();
+	// The API omits `user` when the editor's name is hidden from the revision.
+	const author = rev.user || mw.message( 'rev-deleted-user' ).text();
 
 	return {
 		id: 'citizen-command-palette-item-revision-' + rev.revid,
 		thumbnailIcon: cdxIconHistory,
 		type: 'revision',
-		label: formatTimestamp( rev.timestamp ) + ' · ' + rev.user,
+		label: formatTimestamp( rev.timestamp ) + ' · ' + author,
 		description: summary,
 		metadata: buildMetadata( rev, parentRev, section, tagDisplayNames ),
 		url: mw.util.getUrl( title, { oldid: rev.revid } ),
