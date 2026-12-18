@@ -144,3 +144,34 @@
 		max-width: none;
 	}
 }
+
+// A float's margins come from hacks.less and from core's legacy float
+// rules, and both outrank the card margins above. A floated table keeps the
+// card margins anyway, with typography.less's tightening after a paragraph
+// and the float's gap on the text side: that is what the wrapper
+// overflowElements.js moves it into has (OverflowElements.less), so the
+// table does not move when the wrapper replaces it.
+.skin-citizen {
+	.wikitable.floatleft,
+	.wikitable.floatright {
+		margin-block: var( --space-content-unit );
+		margin-inline: var( --border-width-base );
+	}
+
+	// Keep in step with typography.less
+	p:not( .mw-empty-elt ) + .wikitable:is( .floatleft, .floatright ) {
+		margin-top: calc( var( --space-content-half ) * -1 );
+	}
+
+	@media ( min-width: @min-width-breakpoint-tablet ) {
+		.wikitable.floatright {
+			/* @noflip */
+			margin-left: var( --space-lg );
+		}
+
+		.wikitable.floatleft {
+			/* @noflip */
+			margin-right: var( --space-lg );
+		}
+	}
+}
