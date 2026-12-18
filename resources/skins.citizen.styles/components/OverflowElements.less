@@ -83,23 +83,27 @@
 		// Keep this block last: two separate same-specificity ties resolve
 		// by source order and both need this media block to come after the
 		// rules above.
-		//   1. The mixin's margin-left/right ( on `&--float*` ) must beat the
-		//      `margin: 0` base above ( both 0,1,0 ) — the non-table float case.
+		//   1. The mixin's margin-left/right must beat the `margin: 0` base
+		//      above ( both 0,1,0 on `&--float*`, both 0,2,0 on the bare
+		//      class ) — the non-table float case.
 		//   2. The nested `:has()` override below must beat the card rule's
-		//      margin-inline ( both 0,3,0 ) — the floated-wikitable case.
+		//      margin-inline ( both 0,3,0 on `&--float*` ) — the
+		//      floated-wikitable case.
 		@media ( min-width: @min-width-breakpoint-tablet ) {
-			&--floatright {
+			&--floatright,
+			&.floatright {
 				.mixin-citizen-float-declarations( right );
 
 				// The card rule's margin-inline (border-clipping fix) has
-				// equal specificity — restore the text-facing gap
+				// equal or lower specificity — restore the text-facing gap
 				&:has( .citizen-overflow-content > .wikitable ) {
 					/* @noflip */
 					margin-left: var( --space-lg );
 				}
 			}
 
-			&--floatleft {
+			&--floatleft,
+			&.floatleft {
 				.mixin-citizen-float-declarations( left );
 
 				&:has( .citizen-overflow-content > .wikitable ) {
