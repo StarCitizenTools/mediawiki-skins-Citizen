@@ -277,17 +277,13 @@ function createHistoryMode( ApiConstructor ) {
 			fetchRevisions( title, signal ),
 			fetchTagDisplayNames( signal )
 		] );
-		const filtered = filterRevisions( revisions, subQuery );
-		return filtered.map( ( rev, idx ) => {
-			// `parentRev` is the chronologically previous revision. Since the
-			// API returns newest-first, that's the next element in the array.
-			// Note: lookup happens against the FILTERED array — if a revision's
-			// true parent was filtered out, its delta will be computed against
-			// the wrong neighbour. For filter use, the delta is approximate;
-			// the unfiltered case is exact.
-			const parentRev = filtered[ idx + 1 ];
-			return adaptRevisionItem( rev, parentRev, title, tagMap );
-		} );
+		// The API returns newest-first, so a revision's chronologically
+		// previous one is the next element. Looked up in the unfiltered list:
+		// a filter drops revisions, but must not change a revision's delta.
+		const parents = new Map( revisions.map( ( rev, idx ) => [ rev.revid, revisions[ idx + 1 ] ] ) );
+		return filterRevisions( revisions, subQuery ).map(
+			( rev ) => adaptRevisionItem( rev, parents.get( rev.revid ), title, tagMap )
+		);
 	}
 
 	function onResultSelect( item ) {
