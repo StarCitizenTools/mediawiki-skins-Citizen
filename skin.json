@@ -1009,6 +1009,7 @@
 			"+ext.visualEditor.desktopArticleTarget.init": "skinStyles/extensions/VisualEditor/ext.visualEditor.desktopArticleTarget.init.less",
 			"+ext.visualEditor.mwsave": "skinStyles/extensions/VisualEditor/ext.visualEditor.mwsave.less",
 			"+ext.visualEditor.core": "skinStyles/extensions/VisualEditor/ext.visualEditor.core.less",
+			"+ext.visualEditor.editCheck": "skinStyles/extensions/VisualEditor/ext.visualEditor.editCheck.less",
 			"+ext.visualEditor.rebase": "skinStyles/extensions/VisualEditor/ext.visualEditor.rebase.less",
 			"+ext.visualEditor.switching": "skinStyles/extensions/VisualEditor/ext.visualEditor.switching.less",
 			"+ext.visualEditor.mwcore": "skinStyles/extensions/VisualEditor/ext.visualEditor.mwcore.less",
