@@ -208,7 +208,7 @@ class SkinCitizen extends SkinMustache {
 			$parentData['data-portlets-sidebar']
 		);
 
-		// Scope matches the .page-Main_Page.action-view main-page styles.
+		// Scope matches the .citizen-is-mainpage main-page styles.
 		// skin.mustache renders the page header after the content on the main
 		// page so its bottom placement holds from the first streamed paint.
 		$isMainPageView = $title->isMainPage() && $this->getActionName() === 'view';
@@ -339,6 +339,12 @@ class SkinCitizen extends SkinMustache {
 		// The column is worth its width only when something in it stays in
 		// view: a column of flow panels alone is blank below the first screen.
 		// The main page is a single-column layout of its own.
+		// Core's static page-Main_Page class also lands on any page titled
+		// Main_Page, which is an ordinary page once the main page is localised.
+		if ( $isMainPageView ) {
+			$out->addBodyClasses( 'citizen-is-mainpage' );
+		}
+
 		$parentData['aside-enabled'] = !$isMainPageView
 			&& $parentData['data-page-aside']['has-sticky-panels'];
 
