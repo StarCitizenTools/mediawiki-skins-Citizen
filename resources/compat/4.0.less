@@ -1,0 +1,40 @@
+// Main page layout for HTML cached before the main page got the
+// `citizen-is-mainpage` body class (it was keyed on `.page-Main_Page`).
+// Covers the change that made the new class the only main page selector.
+// Gated on the generation marker so that fresh HTML never matches: on a wiki
+// with a localised main page, a page titled "Main_Page" would otherwise get
+// the main page layout again.
+
+@import ( reference ) '../variables.less';
+@import ( reference ) '../mixins.less';
+
+@media screen {
+	:root:not( [ data-mw-citizen-html~='4.0' ] ) .page-Main_Page.action-view #citizen-page-header-sticky-sentinel {
+		display: none;
+	}
+
+	:root:not( [ data-mw-citizen-html~='4.0' ] ) .page-Main_Page.action-view .citizen-page-header {
+		margin-top: calc( var( --space-xl ) * 2 );
+	}
+
+	:root:not( [ data-mw-citizen-html~='4.0' ] ) .page-Main_Page.action-view .citizen-page-header-inner {
+		justify-content: center;
+
+		@media ( min-width: @min-width-breakpoint-desktop ) {
+			border-top: var( --border-width-base ) solid var( --border-color-base );
+		}
+	}
+
+	:root:not( [ data-mw-citizen-html~='4.0' ] ) .page-Main_Page.action-view #contentSub,
+	:root:not( [ data-mw-citizen-html~='4.0' ] ) .page-Main_Page.action-view .citizen-page-heading {
+		display: none;
+	}
+
+	:root:not( [ data-mw-citizen-html~='4.0' ] ) .page-Main_Page.action-view .citizen-body-container {
+		margin-top: var( --space-xl );
+	}
+
+	:root:not( [ data-mw-citizen-html~='4.0' ] ) .page-Main_Page.action-view .citizen-page-actions {
+		margin-inline-start: 0;
+	}
+}
