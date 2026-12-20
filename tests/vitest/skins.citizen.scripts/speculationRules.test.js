@@ -55,4 +55,11 @@ describe( 'buildSpecRules', () => {
 		const where = rules.prerender[ 0 ].where.and;
 		expect( where[ 1 ] ).toEqual( { not: { href_matches: { pathname: '/wiki/Spezial\\:*' } } } );
 	} );
+
+	it( 'should use underscores for a special namespace name containing spaces', () => {
+		const rules = buildSpecRules( '/wiki/', 'Đặc biệt' );
+
+		const where = rules.prerender[ 0 ].where.and;
+		expect( where[ 1 ] ).toEqual( { not: { href_matches: { pathname: '/wiki/Đặc_biệt\\:*' } } } );
+	} );
 } );
