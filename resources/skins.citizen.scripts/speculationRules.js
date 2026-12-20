@@ -8,12 +8,16 @@
  * @return {Object} The speculation rules configuration.
  */
 function buildSpecRules( articlePath, specialNamespace ) {
+	// wgFormattedNamespaces uses spaces, but titles in URLs use underscores
+	// (e.g. "Đặc biệt" is /wiki/Đặc_biệt:...).
+	const specialPrefix = specialNamespace.replace( / /g, '_' );
+
 	return {
 		prerender: [ {
 			where: {
 				and: [
 					{ href_matches: `${ articlePath }*` },
-					{ not: { href_matches: { pathname: `${ articlePath }${ specialNamespace }\\:*` } } },
+					{ not: { href_matches: { pathname: `${ articlePath }${ specialPrefix }\\:*` } } },
 					{ not: { href_matches: '/.*.php' } },
 					{ not: { href_matches: '/*\\?*(^|&)*=*' } },
 					{ not: { selector_matches: '[rel~=nofollow]' } }
