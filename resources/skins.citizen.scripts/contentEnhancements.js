@@ -27,11 +27,14 @@ function createContentEnhancements( { document, mw } ) {
 			const timestamp = date.getAttribute( 'datetime' );
 			const anniversary = new Date( timestamp );
 			const today = new Date();
+			// In a common year, February 29 rolls over to March 1
+			const celebrated = new Date( anniversary );
+			celebrated.setFullYear( today.getFullYear() );
 
 			if (
 				anniversary.getFullYear() >= today.getFullYear() ||
-				anniversary.getMonth() !== today.getMonth() ||
-				anniversary.getDate() !== today.getDate()
+				celebrated.getMonth() !== today.getMonth() ||
+				celebrated.getDate() !== today.getDate()
 			) {
 				return;
 			}
