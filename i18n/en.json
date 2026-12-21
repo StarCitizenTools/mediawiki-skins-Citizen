@@ -115,6 +115,7 @@
 	"citizen-user-info-text-temp": "This temporary account was created after an edit was made without an account on this browser and device.",
 	"citizen-user-info-edits-label": "Edits",
 	"citizen-user-info-joined-label": "Member since",
+	"citizen-user-regdate-anniversary": "Account anniversary",
 
 	"citizen-command-palette-action-view": "View",
 	"citizen-command-palette-back": "Back",

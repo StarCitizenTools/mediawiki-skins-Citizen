@@ -241,7 +241,8 @@
 			"messages": [
 				"citizen-command-palette-load-error",
 				"citizen-share",
-				"citizen-share-copied"
+				"citizen-share-copied",
+				"citizen-user-regdate-anniversary"
 			],
 			"dependencies": [
 				"mediawiki.storage",

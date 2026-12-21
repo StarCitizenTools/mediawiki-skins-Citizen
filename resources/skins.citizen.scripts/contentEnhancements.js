@@ -3,9 +3,10 @@ const ANNIVERSARY_CLASS = 'citizen-user-regdate-anniversary';
 /**
  * @param {Object} deps
  * @param {Document} deps.document
+ * @param {Object} deps.mw
  * @return {Object}
  */
-function createContentEnhancements( { document } ) {
+function createContentEnhancements( { document, mw } ) {
 	/**
 	 * @return {void}
 	 */
@@ -28,6 +29,7 @@ function createContentEnhancements( { document } ) {
 			const today = new Date();
 
 			if (
+				anniversary.getFullYear() >= today.getFullYear() ||
 				anniversary.getMonth() !== today.getMonth() ||
 				anniversary.getDate() !== today.getDate()
 			) {
@@ -37,7 +39,9 @@ function createContentEnhancements( { document } ) {
 			const cake = document.createElement( 'span' );
 			cake.textContent = ' 🎂';
 			cake.classList.add( ANNIVERSARY_CLASS );
-			cake.setAttribute( 'aria-label', 'anniversary' );
+			// aria-label is ignored on a span that has no role
+			cake.setAttribute( 'role', 'img' );
+			cake.setAttribute( 'aria-label', mw.message( 'citizen-user-regdate-anniversary' ).text() );
 			date.insertAdjacentElement( 'beforeend', cake );
 		} );
 	}
