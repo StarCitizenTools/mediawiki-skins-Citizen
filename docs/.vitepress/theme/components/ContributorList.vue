@@ -1,8 +1,8 @@
 <template>
-	<div v-if="contributors.length > 0" class="contributors">
+	<div v-if="existing.length > 0" class="contributors">
 		<h3>Contributors</h3>
 		<ul>
-			<li v-for="contributor of contributors" :key="contributor">
+			<li v-for="contributor of existing" :key="contributor">
 				<a
 					:href="`https://github.com/${contributor}`"
 					target="_blank"
@@ -27,25 +27,22 @@
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { extractContributors } from "../utils/contributors.ts";
 
-const { body } = defineProps<{ body: string }>(),
+const { contributors } = defineProps<{ contributors: string[] }>(),
 	nonExistent = ref<Set<string>>(new Set()),
-	contributors = computed(() =>
-		extractContributors(body).filter((user) => !nonExistent.value.has(user)),
-	),
+	existing = computed(() => contributors.filter((user) => !nonExistent.value.has(user))),
 	listFormatter = new Intl.ListFormat("en", {
 		style: "long",
 		type: "conjunction",
 	}),
 	contributorsText = computed(() => {
-		if (contributors.value.length <= 3) {
-			return listFormatter.format(contributors.value);
+		if (existing.value.length <= 3) {
+			return listFormatter.format(existing.value);
 		}
 
 		return listFormatter.format([
-			...contributors.value.slice(0, 2),
-			`${contributors.value.length - 2} other contributors`,
+			...existing.value.slice(0, 2),
+			`${existing.value.length - 2} other contributors`,
 		]);
 	});
 

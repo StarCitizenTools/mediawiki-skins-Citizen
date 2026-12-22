@@ -12,8 +12,8 @@
 		<time :datetime="release.published_at!">
 			{{ new Date(release.published_at!).toLocaleDateString("en", { dateStyle: "medium" }) }}
 		</time>
-		<div v-html="renderMarkdown(release.body)" />
-		<ContributorList :body="release.body!" />
+		<div v-html="release.html" />
+		<ContributorList :contributors="release.contributors" />
 	</div>
 	<div v-else>
 		<p>Release not found.</p>
@@ -21,18 +21,11 @@
 </template>
 
 <script setup lang="ts">
-import MarkdownIt from "markdown-it";
 import { computed } from "vue";
 import { data as changelogs } from "../data/changelogs.data.ts";
-import { formatChangelog } from "../utils/formatChangelog.ts";
 import ContributorList from "./ContributorList.vue";
 
-const { tag } = defineProps<{ tag: string }>(),
-	md = new MarkdownIt({ html: true });
-
-function renderMarkdown(string: string | null | undefined) {
-	return formatChangelog(md, string);
-}
+const { tag } = defineProps<{ tag: string }>();
 
 const release = computed(() => changelogs.find((r) => r.tag_name === tag)),
 	latestStableTag = computed(() => {
