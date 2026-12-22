@@ -25,9 +25,8 @@ import { computed } from "vue";
 import { data as changelogs } from "../data/changelogs.data.ts";
 import ContributorList from "./ContributorList.vue";
 
-const { tag } = defineProps<{ tag: string }>();
-
-const release = computed(() => changelogs.find((r) => r.tag_name === tag)),
+const { tag } = defineProps<{ tag: string }>(),
+	release = computed(() => changelogs.find((r) => r.tag_name === tag)),
 	latestStableTag = computed(() => {
 		const stable = changelogs
 			.filter((r) => !r.draft && !r.prerelease)
