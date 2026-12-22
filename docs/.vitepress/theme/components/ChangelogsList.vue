@@ -14,28 +14,15 @@
 		<time :datetime="release.published_at!">
 			{{ dateFormatter.format(new Date(release.published_at!)) }}
 		</time>
-		<div v-html="renderMarkdown(release.body)" />
-		<ContributorList :body="release.body!" />
+		<div v-html="release.listHtml ?? release.html" />
+		<ContributorList :contributors="release.contributors" />
 	</div>
 </template>
 
 <script setup lang="ts">
 import { withBase } from "vitepress";
-import MarkdownIt from "markdown-it";
 import { data as changelogs } from "../data/changelogs.data.ts";
-import { formatChangelog } from "../utils/formatChangelog.ts";
 import ContributorList from "./ContributorList.vue";
-import { GITHUB_OWNER, GITHUB_REPO } from "../../constants.ts";
-
-const md = new MarkdownIt({ html: true });
-
-function renderMarkdown(string: string | null | undefined) {
-	const pre = (string ?? "").replace(
-		`Check out the [past release notes](https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases) if you’re upgrading from an earlier version. `,
-		"",
-	);
-	return formatChangelog(md, pre);
-}
 
 const dateFormatter = new Intl.DateTimeFormat("en", {
 	dateStyle: "medium",
