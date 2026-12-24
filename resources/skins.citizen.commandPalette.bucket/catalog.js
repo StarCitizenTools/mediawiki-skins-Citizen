@@ -98,10 +98,11 @@ function adaptBucket( page ) {
  *
  * @param {typeof mw.Api} ApiConstructor
  * @param {number} namespaceId Id of NS_BUCKET on this wiki.
- * @return {{ getBuckets: function(): Promise<BucketDefinition[]> }}
+ * @return {{ getBuckets: () => Promise<BucketDefinition[]> }}
  */
 function createCatalog( ApiConstructor, namespaceId ) {
 	const request = createApiClient( ApiConstructor );
+	/** @type {Promise<BucketDefinition[]>|null} */
 	let cached = null;
 
 	const baseParams = {

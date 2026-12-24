@@ -211,6 +211,7 @@ function createHistoryMode( ApiConstructor ) {
 	// rarely changes, so one fetch per session is plenty. Failures or
 	// aborts leave it null so the next call retries; an empty Map (wiki
 	// with no tags) is a successful cache.
+	/** @type {Map<string, string>|null} */
 	let tagDisplayNames = null;
 
 	async function fetchRevisions( title, signal ) {

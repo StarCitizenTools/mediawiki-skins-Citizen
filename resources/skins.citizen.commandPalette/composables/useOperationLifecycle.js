@@ -24,8 +24,11 @@
 const isAbortError = require( '../utils/isAbortError.js' );
 
 function useOperationLifecycle( { isPending, showPending, pendingDelayMs = 300 } ) {
-	let debounceTimeout = null;
-	let pendingDelayTimeout = null;
+	/** @type {number|undefined} */
+	let debounceTimeout;
+	/** @type {number|undefined} */
+	let pendingDelayTimeout;
+	/** @type {AbortController|null} */
 	let abortController = null;
 
 	/**
@@ -37,9 +40,9 @@ function useOperationLifecycle( { isPending, showPending, pendingDelayMs = 300 }
 	 */
 	function reset() {
 		clearTimeout( debounceTimeout );
-		debounceTimeout = null;
+		debounceTimeout = undefined;
 		clearTimeout( pendingDelayTimeout );
-		pendingDelayTimeout = null;
+		pendingDelayTimeout = undefined;
 		isPending.value = false;
 		showPending.value = false;
 
@@ -110,7 +113,7 @@ function useOperationLifecycle( { isPending, showPending, pendingDelayMs = 300 }
 					isPending.value = false;
 					showPending.value = false;
 					clearTimeout( pendingDelayTimeout );
-					pendingDelayTimeout = null;
+					pendingDelayTimeout = undefined;
 				}
 			}
 		}, debounceMs );

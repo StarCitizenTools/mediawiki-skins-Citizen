@@ -28,8 +28,11 @@ function isRelatedArticlesPage() {
  * @return {Object} A validated provider.
  */
 function createRelatedArticlesProvider( loader ) {
+	/** @type {Object[]|null} */
 	let cachedResults = null;
+	/** @type {Promise<{ items: Object[] }>|null} */
 	let fetchPromise = null;
+	/** @type {number|null} */
 	let cachedArticleId = null;
 
 	return createProvider( 'related', {
