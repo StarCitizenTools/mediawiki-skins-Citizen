@@ -145,6 +145,18 @@ function stripFilePrefix( prefixedTitle ) {
 }
 
 /**
+ * Strip the source wiki that the API puts before the name of a user from
+ * a shared repository, as in "wikimediacommons>Name". A username can't
+ * contain ">", so a local name comes back unchanged.
+ *
+ * @param {string} user
+ * @return {string}
+ */
+function stripUserSource( user ) {
+	return user.slice( user.indexOf( '>' ) + 1 );
+}
+
+/**
  * Build the detail.pairs array for a single file. Pairs with empty
  * values are dropped so the panel doesn't render orphaned labels.
  * The friendly type label is rendered as the header subtitle, not a
@@ -169,7 +181,7 @@ function buildDetailPairs( info ) {
 		pairs.push( {
 			key: 'uploaded',
 			label: mw.message( 'citizen-command-palette-mode-file-detail-uploaded' ).text(),
-			value: formatTimestamp( info.timestamp ) + ' · ' + info.user
+			value: formatTimestamp( info.timestamp ) + ' · ' + stripUserSource( info.user )
 		} );
 	}
 
@@ -254,11 +266,14 @@ function adaptListItem( page ) {
 	};
 
 	return {
-		id: 'citizen-command-palette-item-file-' + page.pageid,
+		// Built from the title because a file from a shared repository has no
+		// pageid. An element id can't contain spaces.
+		id: 'citizen-command-palette-item-file-' + page.title.replace( / /g, '_' ),
 		type: 'file',
 		// Carried so `getItemDetail` can request the focused file's
-		// detail by pageid without re-deriving it from the item id.
-		pageid: page.pageid,
+		// detail by title.
+		// Not `title`: the gallery tile would take that as its tooltip.
+		prefixedTitle: page.title,
 		// Carried so `getItemDetail` can build the friendly type label
 		// without re-requesting `mediatype` in the detail query — the
 		// list response already has it.
@@ -317,7 +332,7 @@ function createFileMode( ApiConstructor ) {
 		smaxage: config.wgSearchSuggestCacheExpiry
 	};
 
-	// Per-pageid cache for detail data. Lives for the page lifetime
+	// Per-title cache for detail data. Lives for the page lifetime
 	// (the mode factory is called once per palette init). Re-focusing a
 	// previously focused item returns the cached value synchronously
 	// rather than re-firing the API. Not persisted to mw.storage so
@@ -409,7 +424,7 @@ function createFileMode( ApiConstructor ) {
 	 * orchestration mutates the item's `detail` reactively when this
 	 * resolves.
 	 *
-	 * Caches per pageid for the page lifetime. Aborted fetches do not
+	 * Caches per title for the page lifetime. Aborted fetches do not
 	 * write to the cache (the rejection bypasses `cache.set`). An empty
 	 * or malformed response caches the empty default to prevent a
 	 * retry loop on a permanently broken file.
@@ -419,28 +434,28 @@ function createFileMode( ApiConstructor ) {
 	 * @return {Promise<{description: string, pairs: Array<Object>}>}
 	 */
 	async function getItemDetail( item, signal ) {
-		const pageid = item && item.pageid;
-		if ( !pageid ) {
+		const title = item && item.prefixedTitle;
+		if ( !title ) {
 			return { description: '', pairs: [] };
 		}
-		if ( detailCache.has( pageid ) ) {
-			return detailCache.get( pageid );
+		if ( detailCache.has( title ) ) {
+			return detailCache.get( title );
 		}
 
 		const api = new ApiConstructor();
 		const data = await api.get(
-			Object.assign( {}, detailImageinfoParams, { pageids: pageid } ),
+			Object.assign( {}, detailImageinfoParams, { titles: title } ),
 			{ signal }
 		);
 
 		const pages = ( data && data.query && data.query.pages ) || {};
-		// Read by exact pageid only. A missing file lands under a synthetic
-		// negative key with no imageinfo — `pages[ pageid ]` returns
-		// undefined and the empty default below covers that case. A
-		// `pages` map with multiple entries is not expected for a
-		// `pageids=N` query, and falling back to `Object.values()[ 0 ]`
-		// would risk caching another file's metadata under this pageid.
-		const page = pages[ pageid ];
+		// Read by exact title only. `pages` is keyed by pageid, and a file
+		// from a shared repository lands under a synthetic negative key, so
+		// the key can't be used. A `pages` map with multiple entries is not
+		// expected for a single-title query, and falling back to
+		// `Object.values()[ 0 ]` would risk caching another file's metadata
+		// under this title.
+		const page = Object.values( pages ).find( ( p ) => p.title === title );
 		const info = page && page.imageinfo && page.imageinfo[ 0 ];
 		// `mediatype` is carried over from the list-stage item so the
 		// detail query stays narrow — re-requesting it would cost nothing
@@ -451,7 +466,7 @@ function createFileMode( ApiConstructor ) {
 			pairs: buildDetailPairs( info )
 		} : { description: '', pairs: [] };
 
-		detailCache.set( pageid, detail );
+		detailCache.set( title, detail );
 		return detail;
 	}
 

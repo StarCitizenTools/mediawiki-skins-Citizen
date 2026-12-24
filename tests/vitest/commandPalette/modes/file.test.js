@@ -62,6 +62,49 @@ const SAMPLE_PAGES = {
 	}
 };
 
+// Files from a shared repository have no local page, so the API leaves out
+// `pageid` and keys them by negative placeholders.
+const SHARED_PAGES = {
+	'-1': {
+		ns: 6,
+		title: 'File:Shared logo.png',
+		missing: '',
+		known: '',
+		imagerepository: 'shared',
+		imageinfo: [ {
+			url: 'https://upload.example.org/Shared_logo.png',
+			size: 2048,
+			width: 200,
+			height: 100,
+			mime: 'image/png',
+			mediatype: 'BITMAP',
+			user: 'wikimediacommons>Dana',
+			timestamp: '2026-04-20T10:00:00Z',
+			extmetadata: {
+				LicenseShortName: { value: 'CC0' }
+			}
+		} ]
+	},
+	'-2': {
+		ns: 6,
+		title: 'File:Shared map.svg',
+		missing: '',
+		known: '',
+		imagerepository: 'shared',
+		imageinfo: [ {
+			url: 'https://upload.example.org/Shared_map.svg',
+			size: 4096,
+			width: 400,
+			height: 300,
+			mime: 'image/svg+xml',
+			mediatype: 'DRAWING',
+			user: 'wikimediacommons>Erin',
+			timestamp: '2026-04-21T10:00:00Z',
+			extmetadata: {}
+		} ]
+	}
+};
+
 describe( 'file mode', () => {
 	let mockGet;
 	let mode;
@@ -253,12 +296,25 @@ describe( 'file mode', () => {
 			expect( result.every( ( r ) => r.type === 'file' ) ).toBe( true );
 		} );
 
-		it( 'carries pageid on each item so getItemDetail can request it', async () => {
+		it( 'gives each file from a shared repository its own element id, without spaces', async () => {
+			mockGet.mockResolvedValue( { query: { pages: SHARED_PAGES } } );
+
+			const result = await mode.getResults( 'shared', undefined );
+
+			expect( result.map( ( r ) => r.id ) ).toEqual( [
+				'citizen-command-palette-item-file-File:Shared_logo.png',
+				'citizen-command-palette-item-file-File:Shared_map.svg'
+			] );
+		} );
+
+		it( 'carries prefixedTitle on each item so getItemDetail can request it', async () => {
 			mockGet.mockResolvedValue( { query: { pages: SAMPLE_PAGES } } );
 
 			const result = await mode.getResults( 'thing', undefined );
 
-			expect( result.map( ( r ) => r.pageid ) ).toEqual( [ 100, 101, 102 ] );
+			expect( result.map( ( r ) => r.prefixedTitle ) ).toEqual(
+				[ 'File:Diagram.png', 'File:Lecture.mp3', 'File:Manual.pdf' ]
+			);
 		} );
 
 		it( 'carries mediatype on each item so getItemDetail can derive friendly type', async () => {
@@ -472,14 +528,14 @@ describe( 'file mode', () => {
 	} );
 
 	describe( 'getItemDetail', () => {
-		// Mirrors what `adaptListItem` produces from the list query: pageid
+		// Mirrors what `adaptListItem` produces from the list query: title
 		// plus mediatype carried over so the detail query doesn't need to
 		// re-request `mediatype`.
-		const ITEM_100 = { pageid: 100, mediatype: 'BITMAP' };
-		const ITEM_101 = { pageid: 101, mediatype: 'AUDIO' };
-		const ITEM_102 = { pageid: 102, mediatype: 'OFFICE' };
+		const ITEM_100 = { prefixedTitle: 'File:Diagram.png', mediatype: 'BITMAP' };
+		const ITEM_101 = { prefixedTitle: 'File:Lecture.mp3', mediatype: 'AUDIO' };
+		const ITEM_102 = { prefixedTitle: 'File:Manual.pdf', mediatype: 'OFFICE' };
 
-		it( 'requests imageinfo by pageid with the heavy fields and a license filter', async () => {
+		it( 'requests imageinfo by title with the heavy fields and a license filter', async () => {
 			mockGet.mockResolvedValue( { query: { pages: { 100: SAMPLE_PAGES[ 100 ] } } } );
 
 			await mode.getItemDetail( ITEM_100, undefined );
@@ -488,7 +544,7 @@ describe( 'file mode', () => {
 			const params = mockGet.mock.calls[ 0 ][ 0 ];
 			expect( params.action ).toBe( 'query' );
 			expect( params.prop ).toBe( 'imageinfo' );
-			expect( params.pageids ).toBe( 100 );
+			expect( params.titles ).toBe( 'File:Diagram.png' );
 			expect( params.iiprop ).toBe( 'size|mime|extmetadata|user|timestamp' );
 			expect( params.iiextmetadatafilter ).toBe( 'LicenseShortName' );
 		} );
@@ -521,6 +577,28 @@ describe( 'file mode', () => {
 			const sizePair = detail.pairs.find( ( p ) => p.key === 'size' );
 			expect( sizePair.value ).not.toContain( '×' );
 			expect( sizePair.value ).toMatch( /MB$/ );
+		} );
+
+		it( 'loads the detail of a listed file from a shared repository', async () => {
+			mockGet.mockResolvedValueOnce( { query: { pages: SHARED_PAGES } } );
+			mockGet.mockResolvedValueOnce( { query: { pages: { '-1': SHARED_PAGES[ '-1' ] } } } );
+			const [ item ] = await mode.getResults( 'shared', undefined );
+
+			const detail = await mode.getItemDetail( item, undefined );
+
+			expect( mockGet.mock.calls[ 1 ][ 0 ].titles ).toBe( 'File:Shared logo.png' );
+			expect( detail.description ).toBe( 'PNG image' );
+			expect( detail.pairs.map( ( p ) => p.key ) ).toEqual( [ 'size', 'uploaded', 'license' ] );
+		} );
+
+		it( 'shows only the name of an uploader from a shared repository', async () => {
+			mockGet.mockResolvedValue( { query: { pages: { '-1': SHARED_PAGES[ '-1' ] } } } );
+			const item = { prefixedTitle: 'File:Shared logo.png', mediatype: 'BITMAP' };
+
+			const detail = await mode.getItemDetail( item, undefined );
+
+			const uploadedPair = detail.pairs.find( ( p ) => p.key === 'uploaded' );
+			expect( uploadedPair.value ).toMatch( / · Dana$/ );
 		} );
 
 		it( 'omits the license pair when extmetadata.LicenseShortName is missing', async () => {
@@ -561,14 +639,14 @@ describe( 'file mode', () => {
 			mockGet.mockResolvedValueOnce( { query: { pages: { 1: webmPage } } } );
 			mockGet.mockResolvedValueOnce( { query: { pages: { 2: webpPage } } } );
 
-			const webm = await mode.getItemDetail( { pageid: 1, mediatype: 'VIDEO' }, undefined );
-			const webp = await mode.getItemDetail( { pageid: 2, mediatype: 'BITMAP' }, undefined );
+			const webm = await mode.getItemDetail( { prefixedTitle: 'File:Demo.webm', mediatype: 'VIDEO' }, undefined );
+			const webp = await mode.getItemDetail( { prefixedTitle: 'File:Photo.webp', mediatype: 'BITMAP' }, undefined );
 
 			expect( webm.description ).toBe( 'WebM video' );
 			expect( webp.description ).toBe( 'WebP image' );
 		} );
 
-		it( 'caches by pageid: a second call for the same item does not hit the API', async () => {
+		it( 'caches by title: a second call for the same item does not hit the API', async () => {
 			mockGet.mockResolvedValue( { query: { pages: { 100: SAMPLE_PAGES[ 100 ] } } } );
 
 			const first = await mode.getItemDetail( ITEM_100, undefined );
@@ -590,7 +668,7 @@ describe( 'file mode', () => {
 			expect( cached ).toEqual( { description: '', pairs: [] } );
 		} );
 
-		it( 'returns the empty default and skips the API when item has no pageid', async () => {
+		it( 'returns the empty default and skips the API when item has no title', async () => {
 			const detail = await mode.getItemDetail( {}, undefined );
 
 			expect( detail ).toEqual( { description: '', pairs: [] } );
