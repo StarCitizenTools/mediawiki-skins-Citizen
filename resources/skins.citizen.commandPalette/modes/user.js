@@ -21,7 +21,11 @@ function createUserCommand( ApiConstructor ) {
 
 	function getUserGroupString( groups, implicitgroups ) {
 		return getUsefulUserGroups( groups, implicitgroups )
-			.map( ( group ) => mw.message( 'group-' + group + '-member' ).text() )
+			.map( ( group ) => {
+				// eslint-disable-next-line mediawiki/msg-doc -- group-*-member, groups are wiki-defined
+				const message = mw.message( 'group-' + group + '-member' );
+				return message.exists() ? message.text() : group;
+			} )
 			.join( ', ' );
 	}
 
