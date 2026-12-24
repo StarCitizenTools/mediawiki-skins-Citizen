@@ -525,6 +525,23 @@ describe( 'file mode', () => {
 			expect( sizePair.value ).toMatch( /MB$/ );
 		} );
 
+		it( 'shows only the name of an uploader from a shared repository', async () => {
+			const page = {
+				ns: 6,
+				title: 'File:Diagram.png',
+				imageinfo: [ {
+					...SAMPLE_PAGES[ 100 ].imageinfo[ 0 ],
+					user: 'wikimediacommons>Bob'
+				} ]
+			};
+			mockGet.mockResolvedValue( { query: { pages: { '-1': page } } } );
+
+			const detail = await mode.getItemDetail( ITEM_100, undefined );
+
+			const uploadedPair = detail.pairs.find( ( p ) => p.key === 'uploaded' );
+			expect( uploadedPair.value ).toMatch( / · Bob$/ );
+		} );
+
 		it( 'omits the license pair when extmetadata.LicenseShortName is missing', async () => {
 			mockGet.mockResolvedValue( { query: { pages: { 101: SAMPLE_PAGES[ 101 ] } } } );
 

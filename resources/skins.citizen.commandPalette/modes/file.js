@@ -145,6 +145,18 @@ function stripFilePrefix( prefixedTitle ) {
 }
 
 /**
+ * Strip the source wiki that the API puts before the name of a user from
+ * a shared repository, as in "wikimediacommons>Name". A username can't
+ * contain ">", so a local name comes back unchanged.
+ *
+ * @param {string} user
+ * @return {string}
+ */
+function stripUserSource( user ) {
+	return user.slice( user.indexOf( '>' ) + 1 );
+}
+
+/**
  * Build the detail.pairs array for a single file. Pairs with empty
  * values are dropped so the panel doesn't render orphaned labels.
  * The friendly type label is rendered as the header subtitle, not a
@@ -169,7 +181,7 @@ function buildDetailPairs( info ) {
 		pairs.push( {
 			key: 'uploaded',
 			label: mw.message( 'citizen-command-palette-mode-file-detail-uploaded' ).text(),
-			value: formatTimestamp( info.timestamp ) + ' · ' + info.user
+			value: formatTimestamp( info.timestamp ) + ' · ' + stripUserSource( info.user )
 		} );
 	}
 
