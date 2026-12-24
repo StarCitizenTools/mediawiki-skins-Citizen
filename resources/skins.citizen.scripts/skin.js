@@ -107,7 +107,7 @@ function main( window ) {
 	createPageTools( { document, window } ).init();
 	createLastModified( { document, Intl } ).init();
 	createPageAside( { document, mw } ).init();
-	createContentEnhancements( { document } ).init();
+	createContentEnhancements( { document, mw } ).init();
 	createShare( {
 		document,
 		window,
