@@ -33,9 +33,8 @@ describe("extractCacheStatus", () => {
 
 describe("renderReleasePage", () => {
 	it("renders the notes, date and contributors", () => {
-		const current = release("v3.25.0", { body: "## Fixes\r\n\r\n* a fix (by @daisy40)" });
-
-		const page = renderReleasePage(current, [current]);
+		const current = release("v3.25.0", { body: "## Fixes\r\n\r\n* a fix (by @daisy40)" }),
+			page = renderReleasePage(current, [current]);
 
 		expect(page).toContain("# Citizen 3.25.0&nbsp;<Badge");
 		expect(page).toContain("Oct 27, 2026");
@@ -54,7 +53,9 @@ describe("renderReleasePage", () => {
 
 describe("formatChangelog", () => {
 	it("escapes tags and braces outside code", () => {
-		expect(formatChangelog("* fix <section> in {foo}")).toBe("* fix \\<section> in \\{foo}");
+		expect(formatChangelog("* fix <section> in {foo}")).toBe(
+			String.raw`* fix \<section> in \{foo}`,
+		);
 		expect(formatChangelog("* add `{{` and `<b>`")).toBe("* add `{{` and `<b>`");
 		expect(formatChangelog("```\n<b>{x}\n```")).toBe("```\n<b>{x}\n```");
 		expect(formatChangelog("<https://example.org>")).toBe("<https://example.org>");
@@ -75,9 +76,8 @@ describe("renderIndex", () => {
 	});
 
 	it("keeps the latest stable release in full behind many prereleases", () => {
-		const betas = newest.map((beta) => ({ ...beta, prerelease: true }));
-
-		const index = renderIndex([...betas, ...older]);
+		const betas = newest.map((beta) => ({ ...beta, prerelease: true })),
+			index = renderIndex([...betas, ...older]);
 
 		expect(index).toContain("{#latest}");
 		expect(index).not.toContain("## Older 3.x releases");
