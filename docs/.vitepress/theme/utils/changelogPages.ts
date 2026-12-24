@@ -9,7 +9,10 @@ export interface Release {
 	body: string;
 }
 
-/** Releases shown in full on the index. Older ones only get a link, so the page stays small. */
+/**
+ * Newest releases shown in full on the index, besides the latest stable one.
+ * Older ones only get a link, so the page stays small.
+ */
 export const FULL_RELEASE_COUNT = 10;
 
 // The no-break space is typed out so the .md output does not end headings in "&#x20;".
@@ -75,14 +78,17 @@ function renderRow(release: Release): string {
 /** Markdown for the index: the newest releases in full, then links grouped by major version. */
 export function renderIndex(releases: Release[]): string {
 	const latestTag = findLatestTag(releases),
+		// The latest stable release stays in full even behind a long run of prereleases.
+		isFull = (release: Release, index: number) =>
+			index < FULL_RELEASE_COUNT || release.tag === latestTag,
 		older = Map.groupBy(
-			releases.slice(FULL_RELEASE_COUNT),
+			releases.filter((release, index) => !isFull(release, index)),
 			(release) => versionOf(release.tag).split(".")[0],
 		);
 
 	return [
 		...releases
-			.slice(0, FULL_RELEASE_COUNT)
+			.filter(isFull)
 			.map((release) => renderFullEntry(release, release.tag === latestTag)),
 		...[...older].map(
 			([major, group]) =>

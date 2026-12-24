@@ -16,6 +16,7 @@ function release(tag: string, overrides: Partial<Release> = {}): Release {
 		...overrides,
 	};
 }
+import { formatChangelog } from "../.vitepress/theme/utils/formatChangelog.ts";
 
 describe("extractCacheStatus", () => {
 	it("reads the status from the callout", () => {
@@ -51,6 +52,15 @@ describe("renderReleasePage", () => {
 	});
 });
 
+describe("formatChangelog", () => {
+	it("escapes tags and braces outside code", () => {
+		expect(formatChangelog("* fix <section> in {foo}")).toBe("* fix \\<section> in \\{foo}");
+		expect(formatChangelog("* add `{{` and `<b>`")).toBe("* add `{{` and `<b>`");
+		expect(formatChangelog("```\n<b>{x}\n```")).toBe("```\n<b>{x}\n```");
+		expect(formatChangelog("<https://example.org>")).toBe("<https://example.org>");
+	});
+});
+
 describe("renderIndex", () => {
 	const newest = Array.from({ length: FULL_RELEASE_COUNT }, (_, i) =>
 			release(`v4.${FULL_RELEASE_COUNT - i}.0`),
@@ -62,6 +72,15 @@ describe("renderIndex", () => {
 
 		expect(index).toContain("Notes for v4.1.0");
 		expect(index).not.toContain("Notes for v2.1.0");
+	});
+
+	it("keeps the latest stable release in full behind many prereleases", () => {
+		const betas = newest.map((beta) => ({ ...beta, prerelease: true }));
+
+		const index = renderIndex([...betas, ...older]);
+
+		expect(index).toContain("{#latest}");
+		expect(index).not.toContain("## Older 3.x releases");
 	});
 
 	it("links older releases by major version and keeps their anchors", () => {

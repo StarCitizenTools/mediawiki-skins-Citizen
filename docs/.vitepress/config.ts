@@ -3,6 +3,7 @@ import { routex } from "@itznotabug/routex";
 import { groupIconMdPlugin, groupIconVitePlugin } from "vitepress-plugin-group-icons";
 import llmstxt, { copyOrDownloadAsMarkdownButtons } from "vitepress-plugin-llms";
 import { tabsMarkdownPlugin } from "vitepress-plugin-tabs";
+import { changelogIndexPlugin } from "./changelogIndexPlugin.ts";
 import { preferencesReferencePlugin } from "../scripts/generate-preferences-reference.js";
 
 const BASE_URL = process.env.BASE_URL ?? "/",
@@ -30,6 +31,8 @@ export default defineConfig({
 	srcDir: "src",
 	cleanUrls: true,
 	lastUpdated: true,
+	// Release notes come from GitHub, so a bad link in one must not block a docs deploy.
+	ignoreDeadLinks: [(_link, source) => /changelogs\/(index|v|\[tag\])/.test(source)],
 	sitemap: {
 		hostname: new URL(BASE_URL, SITE_ORIGIN).href,
 	},
@@ -245,6 +248,7 @@ export default defineConfig({
 	vite: {
 		plugins: [
 			preferencesReferencePlugin(),
+			changelogIndexPlugin(),
 			groupIconVitePlugin(),
 			llmstxt({
 				// Every release would dwarf the documentation itself; llms.txt still links to them.

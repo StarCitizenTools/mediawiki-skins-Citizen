@@ -18,4 +18,4 @@ Changelogs of all Citizen stable releases, which are also available [on GitHub](
 
 Upgrading across several releases? Check the [cache status](/guide/upgrading#start-with-the-release-cache-status) of each one on the way.
 
-<!-- @content -->
+<!-- @changelogs -->

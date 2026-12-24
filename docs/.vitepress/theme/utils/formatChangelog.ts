@@ -32,10 +32,22 @@ function formatFullChangelogLink(input: string): string {
 	return input.replaceAll(/\*\*Full Changelog\*\*: (https:\/\/\S+)/g, "[See all commits]($1)");
 }
 
+/**
+ * Escapes what the docs would treat as markup: a stray tag fails the Vue
+ * compiler, and a trailing {…} is read as attributes. Code is left alone.
+ */
+function escapeMarkup(input: string): string {
+	return input.replaceAll(
+		/(```[\s\S]*?```|`[^`\n]*`)|<(?!https?:)|\{/g,
+		(match, code?: string) => code ?? `\\${match}`,
+	);
+}
+
 /** Turns a GitHub release body into the Markdown the changelog pages use. */
 export function formatChangelog(body: string): string {
 	let text = body.replaceAll("\r\n", "\n") || "No changelog provided.";
 
+	text = escapeMarkup(text);
 	text = removeVersionHeader(text);
 	text = downgradeHeadings(text);
 	text = linkContributors(text);
