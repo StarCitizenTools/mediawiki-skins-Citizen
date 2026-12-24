@@ -1,5 +1,5 @@
 ---
-# This is a dynamic route template. Title/description can be generic; content uses params.
+# Dynamic route template: [tag].paths.ts supplies the content, title and description.
 outline: false
 lastUpdated: false
 editLink: false
@@ -10,12 +10,7 @@ next: false
 ---
 
 <script setup lang="ts">
-import { useData } from 'vitepress'
-import ChangelogByTag from "@theme/components/ChangelogByTag.vue";
-
-const { page } = useData()
-const tag = page.value.params.tag as string
+import ContributorList from "@theme/components/ContributorList.vue";
 </script>
 
-<!-- markdownlint-disable-file -->
-<ChangelogByTag :tag="tag" />
+<!-- @content -->

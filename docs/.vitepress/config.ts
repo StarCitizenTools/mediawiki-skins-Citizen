@@ -246,7 +246,10 @@ export default defineConfig({
 		plugins: [
 			preferencesReferencePlugin(),
 			groupIconVitePlugin(),
-			llmstxt(),
+			llmstxt({
+				// Every release would dwarf the documentation itself; llms.txt still links to them.
+				ignoreFilesPerOutput: { llmsFullTxt: ["changelogs/v*.md"] },
+			}),
 			routex({
 				rules: redirects,
 				options: { addCanonical: true, ignoreDeadLinks: true },
