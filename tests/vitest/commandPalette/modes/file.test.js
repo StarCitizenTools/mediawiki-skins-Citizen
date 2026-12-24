@@ -62,6 +62,49 @@ const SAMPLE_PAGES = {
 	}
 };
 
+// Files from a shared repository have no local page, so the API leaves out
+// `pageid` and keys them by negative placeholders.
+const SHARED_PAGES = {
+	'-1': {
+		ns: 6,
+		title: 'File:Shared logo.png',
+		missing: '',
+		known: '',
+		imagerepository: 'shared',
+		imageinfo: [ {
+			url: 'https://upload.example.org/Shared_logo.png',
+			size: 2048,
+			width: 200,
+			height: 100,
+			mime: 'image/png',
+			mediatype: 'BITMAP',
+			user: 'wikimediacommons>Dana',
+			timestamp: '2026-04-20T10:00:00Z',
+			extmetadata: {
+				LicenseShortName: { value: 'CC0' }
+			}
+		} ]
+	},
+	'-2': {
+		ns: 6,
+		title: 'File:Shared map.svg',
+		missing: '',
+		known: '',
+		imagerepository: 'shared',
+		imageinfo: [ {
+			url: 'https://upload.example.org/Shared_map.svg',
+			size: 4096,
+			width: 400,
+			height: 300,
+			mime: 'image/svg+xml',
+			mediatype: 'DRAWING',
+			user: 'wikimediacommons>Erin',
+			timestamp: '2026-04-21T10:00:00Z',
+			extmetadata: {}
+		} ]
+	}
+};
+
 describe( 'file mode', () => {
 	let mockGet;
 	let mode;
@@ -525,21 +568,26 @@ describe( 'file mode', () => {
 			expect( sizePair.value ).toMatch( /MB$/ );
 		} );
 
-		it( 'shows only the name of an uploader from a shared repository', async () => {
-			const page = {
-				ns: 6,
-				title: 'File:Diagram.png',
-				imageinfo: [ {
-					...SAMPLE_PAGES[ 100 ].imageinfo[ 0 ],
-					user: 'wikimediacommons>Bob'
-				} ]
-			};
-			mockGet.mockResolvedValue( { query: { pages: { '-1': page } } } );
+		it( 'loads the detail of a listed file from a shared repository', async () => {
+			mockGet.mockResolvedValueOnce( { query: { pages: SHARED_PAGES } } );
+			mockGet.mockResolvedValueOnce( { query: { pages: { '-1': SHARED_PAGES[ '-1' ] } } } );
+			const [ item ] = await mode.getResults( 'shared', undefined );
 
-			const detail = await mode.getItemDetail( ITEM_100, undefined );
+			const detail = await mode.getItemDetail( item, undefined );
+
+			expect( mockGet.mock.calls[ 1 ][ 0 ].titles ).toBe( 'File:Shared logo.png' );
+			expect( detail.description ).toBe( 'PNG image' );
+			expect( detail.pairs.map( ( p ) => p.key ) ).toEqual( [ 'size', 'uploaded', 'license' ] );
+		} );
+
+		it( 'shows only the name of an uploader from a shared repository', async () => {
+			mockGet.mockResolvedValue( { query: { pages: { '-1': SHARED_PAGES[ '-1' ] } } } );
+			const item = { prefixedTitle: 'File:Shared logo.png', mediatype: 'BITMAP' };
+
+			const detail = await mode.getItemDetail( item, undefined );
 
 			const uploadedPair = detail.pairs.find( ( p ) => p.key === 'uploaded' );
-			expect( uploadedPair.value ).toMatch( / · Bob$/ );
+			expect( uploadedPair.value ).toMatch( / · Dana$/ );
 		} );
 
 		it( 'omits the license pair when extmetadata.LicenseShortName is missing', async () => {
