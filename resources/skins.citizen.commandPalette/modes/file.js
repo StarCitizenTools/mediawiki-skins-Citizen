@@ -266,11 +266,12 @@ function adaptListItem( page ) {
 	};
 
 	return {
-		id: 'citizen-command-palette-item-file-' + page.pageid,
+		// Built from the title because a file from a shared repository has no
+		// pageid. An element id can't contain spaces.
+		id: 'citizen-command-palette-item-file-' + page.title.replace( / /g, '_' ),
 		type: 'file',
 		// Carried so `getItemDetail` can request the focused file's
-		// detail. A file from a shared repository (e.g. Wikimedia Commons)
-		// has no local page and so no pageid; the title names both kinds.
+		// detail by title.
 		// Not `title`: the gallery tile would take that as its tooltip.
 		prefixedTitle: page.title,
 		// Carried so `getItemDetail` can build the friendly type label

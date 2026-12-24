@@ -296,6 +296,17 @@ describe( 'file mode', () => {
 			expect( result.every( ( r ) => r.type === 'file' ) ).toBe( true );
 		} );
 
+		it( 'gives each file from a shared repository its own element id, without spaces', async () => {
+			mockGet.mockResolvedValue( { query: { pages: SHARED_PAGES } } );
+
+			const result = await mode.getResults( 'shared', undefined );
+
+			expect( result.map( ( r ) => r.id ) ).toEqual( [
+				'citizen-command-palette-item-file-File:Shared_logo.png',
+				'citizen-command-palette-item-file-File:Shared_map.svg'
+			] );
+		} );
+
 		it( 'carries prefixedTitle on each item so getItemDetail can request it', async () => {
 			mockGet.mockResolvedValue( { query: { pages: SAMPLE_PAGES } } );
 
