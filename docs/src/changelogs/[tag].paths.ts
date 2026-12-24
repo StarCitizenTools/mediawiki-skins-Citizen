@@ -1,14 +1,28 @@
-import { GITHUB_OWNER, GITHUB_REPO } from "../../.vitepress/constants";
-import { octokit } from "../../.vitepress/github.ts";
+import type { PageData } from "vitepress";
+import { fetchReleases } from "../../.vitepress/releases.ts";
+import {
+	formatDate,
+	renderReleasePage,
+	versionOf,
+} from "../../.vitepress/theme/utils/changelogPages.ts";
 
 export default {
-	async paths(): Promise<{ params: { tag: string } }[]> {
-		const releases = await octokit.paginate(octokit.repos.listReleases, {
-			owner: GITHUB_OWNER,
-			repo: GITHUB_REPO,
-			per_page: 100,
-		});
+	async paths() {
+		const releases = await fetchReleases();
 
-		return releases.filter((r) => !!r.tag_name).map((r) => ({ params: { tag: r.tag_name } }));
+		return releases.map((release) => ({
+			params: { tag: release.tag, date: formatDate(release.publishedAt) },
+			content: renderReleasePage(release, releases),
+		}));
+	},
+
+	transformPageData({ params }: PageData): Partial<PageData> {
+		const version = versionOf(params!.tag);
+
+		return {
+			title: `Citizen ${version} changelog`,
+			titleTemplate: ":title",
+			description: `Release notes for version ${version} of the Citizen skin for MediaWiki, released ${params!.date}.`,
+		};
 	},
 };

@@ -1,4 +1,3 @@
-import type MarkdownIt from "markdown-it";
 import { GITHUB_OWNER, GITHUB_REPO } from "../../constants.ts";
 import { linkContributors } from "./contributors.ts";
 
@@ -33,8 +32,9 @@ function formatFullChangelogLink(input: string): string {
 	return input.replaceAll(/\*\*Full Changelog\*\*: (https:\/\/\S+)/g, "[See all commits]($1)");
 }
 
-export function formatChangelog(md: MarkdownIt, body: string | null | undefined): string {
-	let text = body ?? "No changelog provided.";
+/** Turns a GitHub release body into the Markdown the changelog pages use. */
+export function formatChangelog(body: string): string {
+	let text = body.replaceAll("\r\n", "\n") || "No changelog provided.";
 
 	text = removeVersionHeader(text);
 	text = downgradeHeadings(text);
@@ -44,5 +44,5 @@ export function formatChangelog(md: MarkdownIt, body: string | null | undefined)
 	text = formatPRLinks(text);
 	text = formatFullChangelogLink(text);
 
-	return md.render(text.trim());
+	return text.trim();
 }
