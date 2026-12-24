@@ -18,6 +18,7 @@ const { ref, watch, onBeforeUnmount } = require( 'vue' );
  */
 function useGalleryColumnCount( { galleryRef, minTileWidth = 140 } ) {
 	const columnCount = ref( 1 );
+	/** @type {ResizeObserver|null} */
 	let observer = null;
 
 	function update( element ) {

@@ -45,8 +45,8 @@ function errorMessage( code, details ) {
  * Creates a request function bound to an API constructor.
  *
  * @param {typeof mw.Api} ApiConstructor
- * @return {function(Object, Object=, string=): Promise<?Object>} Resolves to
- *   the response, or to null when the request failed or was aborted.
+ * @return {(params: Object, ajaxOptions?: Object, context?: string) => Promise<Object|null>}
+ *   Resolves to the response, or to null when the request failed or was aborted.
  */
 function createApiClient( ApiConstructor ) {
 	return function request( params, ajaxOptions, context ) {

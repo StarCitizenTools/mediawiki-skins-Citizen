@@ -245,7 +245,7 @@ function forKind( map, kind ) {
  * What each kind of entry adds to its row, beyond the kind's icon and
  * description.
  *
- * @type {Object<string, function( RecentEntry ): Partial<import('../types.js').CommandPaletteItem>>}
+ * @type {Object<string, (entry: RecentEntry) => Partial<import('../types.js').CommandPaletteItem>>}
  */
 const ROW_DETAILS = {
 	page( entry ) {

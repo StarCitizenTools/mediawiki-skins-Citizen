@@ -12,7 +12,8 @@
 		"noImplicitThis": true,
 		"alwaysStrict": true,
 		"useUnknownInCatchVariables": true,
-		"strictNullChecks": true
+		"strictNullChecks": true,
+		"noImplicitAny": false
 	},
 	"include": [
 		"resources/skins.citizen.commandPalette/**/*.js",

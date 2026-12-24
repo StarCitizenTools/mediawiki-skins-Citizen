@@ -12,7 +12,9 @@ const { defineMode } = require( '../services/defineMode.js' );
  * @return {Object} The command handler.
  */
 function createActionCommand( documentRef, specialPages ) {
+	/** @type {Object[]|null} */
 	let specialPageCache = null;
+	/** @type {Object[]|null} */
 	let menuItemCache = null;
 
 	function getSpecialPages() {

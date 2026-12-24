@@ -10,12 +10,16 @@ const MAIN_NAMESPACE_ID = '0';
 /**
  * Cached namespace entries (excludes main namespace).
  * Lazily populated on first use from wgFormattedNamespaces.
+ *
+ * @type {Array<{id: string, name: string}>|null}
  */
 let cachedNamespaceEntries = null;
 
 /**
  * Cached lookup of every name a namespace answers to, keyed by that name.
  * Lazily populated on first use from wgFormattedNamespaces and wgNamespaceIds.
+ *
+ * @type {Map<string, string>|null}
  */
 let cachedNamespaceIndex = null;
 
@@ -62,14 +66,15 @@ function normalizeNamespaceName( name ) {
  */
 function getNamespaceIndex() {
 	if ( !cachedNamespaceIndex ) {
-		cachedNamespaceIndex = new Map();
+		const index = new Map();
 		getNamespaceEntries().forEach( ( entry ) => {
-			cachedNamespaceIndex.set( normalizeNamespaceName( entry.name ), entry.id );
+			index.set( normalizeNamespaceName( entry.name ), entry.id );
 		} );
 		const namespaceIds = mw.config.get( 'wgNamespaceIds' ) || {};
 		Object.entries( namespaceIds ).forEach( ( [ name, id ] ) => {
-			cachedNamespaceIndex.set( normalizeNamespaceName( name ), String( id ) );
+			index.set( normalizeNamespaceName( name ), String( id ) );
 		} );
+		cachedNamespaceIndex = index;
 	}
 	return cachedNamespaceIndex;
 }

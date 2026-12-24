@@ -166,6 +166,7 @@ function createRecentItems() {
 	function saveRecentItem( item, url, mode ) {
 		const link = url || item.url;
 		const savedAt = Date.now();
+		/** @type {import('../utils/recentEntry.js').RecentEntry|null} */
 		let entry = null;
 		if ( mode && typeof mode.remember === 'function' ) {
 			let remembered;

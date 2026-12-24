@@ -19,6 +19,7 @@ const { onBeforeUnmount } = require( 'vue' );
  * @return {{ setupResizeObserver: () => void, teardownResizeObserver: () => void }}
  */
 function useBodyHeightAnimation( { bodyContainer, bodyViewport } ) {
+	/** @type {ResizeObserver|null} */
 	let observer = null;
 
 	function updateBodyHeight() {

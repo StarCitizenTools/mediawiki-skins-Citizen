@@ -28,9 +28,12 @@ function usePendingActivation( options ) {
 	// Owned solely here. The fetch lifecycle's flags know nothing about a held
 	// keystroke and would lower them on an unrelated schedule.
 	const isActivationQueued = ref( false );
+	/** @type {string|null} */
 	let armedSurface = null;
+	/** @type {Object|null} */
 	let armedIntent = null;
-	let timeoutId = null;
+	/** @type {number|undefined} */
+	let timeoutId;
 
 	function cancel() {
 		if ( !isActivationQueued.value ) {
@@ -40,7 +43,7 @@ function usePendingActivation( options ) {
 		armedSurface = null;
 		armedIntent = null;
 		clearTimeout( timeoutId );
-		timeoutId = null;
+		timeoutId = undefined;
 	}
 
 	/**
