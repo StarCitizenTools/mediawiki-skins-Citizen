@@ -253,12 +253,14 @@ describe( 'file mode', () => {
 			expect( result.every( ( r ) => r.type === 'file' ) ).toBe( true );
 		} );
 
-		it( 'carries pageid on each item so getItemDetail can request it', async () => {
+		it( 'carries prefixedTitle on each item so getItemDetail can request it', async () => {
 			mockGet.mockResolvedValue( { query: { pages: SAMPLE_PAGES } } );
 
 			const result = await mode.getResults( 'thing', undefined );
 
-			expect( result.map( ( r ) => r.pageid ) ).toEqual( [ 100, 101, 102 ] );
+			expect( result.map( ( r ) => r.prefixedTitle ) ).toEqual(
+				[ 'File:Diagram.png', 'File:Lecture.mp3', 'File:Manual.pdf' ]
+			);
 		} );
 
 		it( 'carries mediatype on each item so getItemDetail can derive friendly type', async () => {
@@ -472,14 +474,14 @@ describe( 'file mode', () => {
 	} );
 
 	describe( 'getItemDetail', () => {
-		// Mirrors what `adaptListItem` produces from the list query: pageid
+		// Mirrors what `adaptListItem` produces from the list query: title
 		// plus mediatype carried over so the detail query doesn't need to
 		// re-request `mediatype`.
-		const ITEM_100 = { pageid: 100, mediatype: 'BITMAP' };
-		const ITEM_101 = { pageid: 101, mediatype: 'AUDIO' };
-		const ITEM_102 = { pageid: 102, mediatype: 'OFFICE' };
+		const ITEM_100 = { prefixedTitle: 'File:Diagram.png', mediatype: 'BITMAP' };
+		const ITEM_101 = { prefixedTitle: 'File:Lecture.mp3', mediatype: 'AUDIO' };
+		const ITEM_102 = { prefixedTitle: 'File:Manual.pdf', mediatype: 'OFFICE' };
 
-		it( 'requests imageinfo by pageid with the heavy fields and a license filter', async () => {
+		it( 'requests imageinfo by title with the heavy fields and a license filter', async () => {
 			mockGet.mockResolvedValue( { query: { pages: { 100: SAMPLE_PAGES[ 100 ] } } } );
 
 			await mode.getItemDetail( ITEM_100, undefined );
@@ -488,7 +490,7 @@ describe( 'file mode', () => {
 			const params = mockGet.mock.calls[ 0 ][ 0 ];
 			expect( params.action ).toBe( 'query' );
 			expect( params.prop ).toBe( 'imageinfo' );
-			expect( params.pageids ).toBe( 100 );
+			expect( params.titles ).toBe( 'File:Diagram.png' );
 			expect( params.iiprop ).toBe( 'size|mime|extmetadata|user|timestamp' );
 			expect( params.iiextmetadatafilter ).toBe( 'LicenseShortName' );
 		} );
@@ -561,14 +563,14 @@ describe( 'file mode', () => {
 			mockGet.mockResolvedValueOnce( { query: { pages: { 1: webmPage } } } );
 			mockGet.mockResolvedValueOnce( { query: { pages: { 2: webpPage } } } );
 
-			const webm = await mode.getItemDetail( { pageid: 1, mediatype: 'VIDEO' }, undefined );
-			const webp = await mode.getItemDetail( { pageid: 2, mediatype: 'BITMAP' }, undefined );
+			const webm = await mode.getItemDetail( { prefixedTitle: 'File:Demo.webm', mediatype: 'VIDEO' }, undefined );
+			const webp = await mode.getItemDetail( { prefixedTitle: 'File:Photo.webp', mediatype: 'BITMAP' }, undefined );
 
 			expect( webm.description ).toBe( 'WebM video' );
 			expect( webp.description ).toBe( 'WebP image' );
 		} );
 
-		it( 'caches by pageid: a second call for the same item does not hit the API', async () => {
+		it( 'caches by title: a second call for the same item does not hit the API', async () => {
 			mockGet.mockResolvedValue( { query: { pages: { 100: SAMPLE_PAGES[ 100 ] } } } );
 
 			const first = await mode.getItemDetail( ITEM_100, undefined );
@@ -590,7 +592,7 @@ describe( 'file mode', () => {
 			expect( cached ).toEqual( { description: '', pairs: [] } );
 		} );
 
-		it( 'returns the empty default and skips the API when item has no pageid', async () => {
+		it( 'returns the empty default and skips the API when item has no title', async () => {
 			const detail = await mode.getItemDetail( {}, undefined );
 
 			expect( detail ).toEqual( { description: '', pairs: [] } );
