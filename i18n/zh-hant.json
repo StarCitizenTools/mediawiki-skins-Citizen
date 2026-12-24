@@ -218,5 +218,5 @@
 	"citizen-command-palette-queryaction-page-edit-description": "建立或編輯頁面",
 	"citizen-config-compat": "針對由先前版本的Citizen所生成的HTML，提供相容於快取的樣式",
 	"citizen-config-headerpositionmobile": "網站頁首在行動裝置和平板電腦版面配置中的位置（低於桌面版斷點）。可設定為「top」或「bottom」；若設定其他值，則預設為「bottom」。",
-	"citizen-config-preview": "適用於 Citizen 預覽頻道的版本範圍開關。將其設定為即將推出的主要版本號（目前為 4），即可在正式發佈前預覽該版本；設定為0或任何其他值則維持穩定版本的使用體驗。"
+	"citizen-config-preview": "適用於Citizen預覽頻道的版本範圍開關。將其設定為即將推出的主要版本號（目前為5），即可在正式發佈前預覽該版本；設定為0或任何其他值則維持穩定版本的使用體驗。"
 }
