@@ -38,8 +38,7 @@
 <script>
 const { defineComponent, ref } = require( 'vue' );
 const CommandPaletteListItem = require( './CommandPaletteListItem.vue' );
-// Vue renders keys that are not props as HTML attributes on the row.
-const itemPropNames = Object.keys( CommandPaletteListItem.props );
+const pickProps = require( '../utils/pickProps.js' );
 
 // @vue/component
 module.exports = exports = defineComponent( {
@@ -100,15 +99,8 @@ module.exports = exports = defineComponent( {
 			// otherwise fall back to the main search query.
 			const highlightQuery = listItem.highlightTerm ?? props.searchQuery;
 
-			const itemProps = {};
-			itemPropNames.forEach( ( name ) => {
-				if ( name in listItem ) {
-					itemProps[ name ] = listItem[ name ];
-				}
-			} );
-
 			return {
-				...itemProps,
+				...pickProps( listItem, CommandPaletteListItem ),
 				active: listItem.id === activeItemId.value,
 				highlighted: index === props.highlightedItemIndex,
 				searchQuery: highlightQuery.trim(),

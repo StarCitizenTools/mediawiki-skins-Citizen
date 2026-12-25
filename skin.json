@@ -457,6 +457,7 @@
 				"resources/skins.citizen.commandPalette/utils/formatTimestamp.js",
 				"resources/skins.citizen.commandPalette/utils/userActions.js",
 				"resources/skins.citizen.commandPalette/utils/fileMedia.js",
+				"resources/skins.citizen.commandPalette/utils/pickProps.js",
 				"resources/skins.citizen.commandPalette/utils/resolveSpecialPage.js",
 				"resources/skins.citizen.commandPalette/services/instantDiffs.js",
 				"resources/skins.citizen.commandPalette/services/recentItems.js",
