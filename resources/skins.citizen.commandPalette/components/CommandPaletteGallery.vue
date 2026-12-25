@@ -41,6 +41,8 @@
 <script>
 const { defineComponent, ref } = require( 'vue' );
 const CommandPaletteGalleryItem = require( './CommandPaletteGalleryItem.vue' );
+// Vue renders keys that are not props as HTML attributes on the row.
+const itemPropNames = Object.keys( CommandPaletteGalleryItem.props );
 
 // @vue/component
 module.exports = exports = defineComponent( {
@@ -81,8 +83,15 @@ module.exports = exports = defineComponent( {
 		}
 
 		function getItemBindings( galleryItem, index ) {
+			const itemProps = {};
+			itemPropNames.forEach( ( name ) => {
+				if ( name in galleryItem ) {
+					itemProps[ name ] = galleryItem[ name ];
+				}
+			} );
+
 			return {
-				...galleryItem,
+				...itemProps,
 				active: galleryItem.id === activeItemId.value,
 				highlighted: index === props.highlightedItemIndex,
 				id: String( galleryItem.id )
