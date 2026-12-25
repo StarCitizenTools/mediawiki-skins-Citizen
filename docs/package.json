@@ -30,7 +30,7 @@
 		"less": "^4.9.1",
 		"markdown-it": "15.1.1",
 		"markdownlint-cli": "^0.50.1",
-		"oxfmt": "^0.83.0",
+		"oxfmt": "^0.84.0",
 		"oxlint": "^1.98.0",
 		"oxlint-tsgolint": "^7.1.2000",
 		"playwright": "^1.66.1",
