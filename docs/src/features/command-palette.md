@@ -94,7 +94,7 @@ The category mode helps you find a category and see what's inside it. Open it wi
 
 - **An empty input** shows the current page's categories — a quick way to see what this article belongs to without scrolling to the bottom of the page.
 - **Type a query** to search every category on the wiki by name.
-- **Pick a category** to step inside. The header turns into a breadcrumb (e.g. `Categories / Animals / Mammals`), and the list shows the category's subcategories first, then its pages. Keep typing to filter what's at the current level.
+- **Pick a category** to step inside. The header turns into a breadcrumb (e.g. `Categories / Animals / Mammals`), and the list shows the category's subcategories first, then its pages. An empty input shows the first page of members. Keep typing to filter every member at the current level, including pages past that first page.
 - **<kbd>Backspace</kbd> on an empty input** backs out one level. At the top, <kbd>Backspace</kbd> closes the mode and returns `#` to the input as plain text.
 - **Each result has action buttons** on the right — focus them with <kbd>→</kbd>. Categories offer **View** (the actual `Category:` page) and **Edit**; pages offer **Edit**.
 

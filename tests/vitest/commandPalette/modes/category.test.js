@@ -173,6 +173,114 @@ describe( 'category mode', () => {
 			const labels = results.map( ( r ) => r.label );
 			expect( labels ).toEqual( [ 'Cats', 'Cheetah' ] );
 		} );
+
+		it( 'does not page past the first members when the drilled input is empty', async () => {
+			mockGet.mockResolvedValue( {
+				query: { categorymembers: [ { ns: 0, title: 'Apple' } ] },
+				continue: { cmcontinue: 'page|next', continue: '-||' }
+			} );
+
+			const results = await mode.getResults( '', undefined, [], [ { title: 'Animals' } ] );
+
+			expect( mockGet ).toHaveBeenCalledTimes( 1 );
+			expect( mockGet.mock.calls[ 0 ][ 0 ].cmlimit ).toBe( 50 );
+			expect( results.map( ( r ) => r.label ) ).toEqual( [ 'Apple' ] );
+		} );
+
+		it( 'finds a drilled member that is past the first categorymembers page', async () => {
+			mockGet.mockImplementation( ( params ) => {
+				if ( params.cmcontinue === 'page|next' ) {
+					return Promise.resolve( {
+						query: { categorymembers: [ { ns: 0, title: 'Zebra' } ] }
+					} );
+				}
+				return Promise.resolve( {
+					query: { categorymembers: [
+						{ ns: 0, title: 'Apple' },
+						{ ns: 0, title: 'Apricot' }
+					] },
+					continue: { cmcontinue: 'page|next', continue: '-||' }
+				} );
+			} );
+
+			const results = await mode.getResults( 'z', undefined, [], [ { title: 'Animals' } ] );
+
+			expect( results.map( ( r ) => r.label ) ).toEqual( [ 'Zebra' ] );
+			expect( mockGet.mock.calls[ 1 ][ 0 ].cmcontinue ).toBe( 'page|next' );
+		} );
+
+		it( 'keeps subcategories ahead of pages when members span continuation pages', async () => {
+			mockGet.mockImplementation( ( params ) => {
+				if ( params.cmcontinue === 'page|next' ) {
+					return Promise.resolve( {
+						query: { categorymembers: [ { ns: 14, title: 'Category:Cats' } ] }
+					} );
+				}
+				return Promise.resolve( {
+					query: { categorymembers: [ { ns: 0, title: 'Catamaran' } ] },
+					continue: { cmcontinue: 'page|next', continue: '-||' }
+				} );
+			} );
+
+			const results = await mode.getResults( 'cat', undefined, [], [ { title: 'Animals' } ] );
+
+			expect( results.map( ( r ) => r.label ) ).toEqual( [ 'Cats', 'Catamaran' ] );
+		} );
+
+		it( 'reuses the full member list for later filters of the same category', async () => {
+			mockGet.mockImplementation( ( params ) => {
+				if ( params.cmcontinue === 'page|next' ) {
+					return Promise.resolve( {
+						query: { categorymembers: [ { ns: 0, title: 'Zebra' } ] }
+					} );
+				}
+				return Promise.resolve( {
+					query: { categorymembers: [ { ns: 0, title: 'Apple' } ] },
+					continue: { cmcontinue: 'page|next', continue: '-||' }
+				} );
+			} );
+
+			const context = [ { title: 'Animals' } ];
+			await mode.getResults( 'a', undefined, [], context );
+			const results = await mode.getResults( 'z', undefined, [], context );
+
+			expect( results.map( ( r ) => r.label ) ).toEqual( [ 'Zebra' ] );
+			expect( mockGet ).toHaveBeenCalledTimes( 2 );
+		} );
+
+		it( 'does not cache a partial member list when a continuation request fails', async () => {
+			mockGet.mockImplementation( ( params ) => {
+				if ( params.cmcontinue === 'page|next' ) {
+					return Promise.reject( new Error( 'boom' ) );
+				}
+				return Promise.resolve( {
+					query: { categorymembers: [ { ns: 0, title: 'Apple' } ] },
+					continue: { cmcontinue: 'page|next', continue: '-||' }
+				} );
+			} );
+
+			const context = [ { title: 'Animals' } ];
+			const failed = await mode.getResults( 'z', undefined, [], context );
+
+			expect( failed ).toEqual( [] );
+			expect( mw.log.error ).toHaveBeenCalled();
+
+			mockGet.mockImplementation( ( params ) => {
+				if ( params.cmcontinue === 'page|next' ) {
+					return Promise.resolve( {
+						query: { categorymembers: [ { ns: 0, title: 'Zebra' } ] }
+					} );
+				}
+				return Promise.resolve( {
+					query: { categorymembers: [ { ns: 0, title: 'Apple' } ] },
+					continue: { cmcontinue: 'page|next', continue: '-||' }
+				} );
+			} );
+
+			const retried = await mode.getResults( 'z', undefined, [], context );
+
+			expect( retried.map( ( r ) => r.label ) ).toEqual( [ 'Zebra' ] );
+		} );
 	} );
 
 	describe( 'onResultSelect', () => {

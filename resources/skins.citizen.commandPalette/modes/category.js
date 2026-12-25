@@ -5,10 +5,11 @@
  *  - root, empty input: lists the current page's categories from
  *    mw.config.get('wgCategories'), no API call.
  *  - root, typed query: prefixsearch on the Category namespace.
- *  - drilled, empty input: categorymembers of the deepest stack entry,
- *    subcategories first then pages.
- *  - drilled, typed query: same fetch, filtered client-side by
- *    case-insensitive title startsWith.
+ *  - drilled, empty input: first page of categorymembers of the deepest
+ *    stack entry, subcategories first then pages.
+ *  - drilled, typed query: every member of that category, followed across
+ *    continuation pages and cached for the category, then filtered
+ *    client-side by case-insensitive title startsWith.
  */
 const { cdxIconTag, cdxIconArticle, cdxIconEdit } = require( '../icons.json' );
 const isAbortError = require( '../utils/isAbortError.js' );
@@ -17,6 +18,10 @@ const { defineMode } = require( '../services/defineMode.js' );
 
 const CATEGORY_NS_ID = 14;
 const CATEGORY_NS_NAME = 'Category';
+// Browsing a drilled category stays on the first page. Filtering has to
+// see every member, so that path asks for the API maximum and continues.
+const MEMBER_BROWSE_LIMIT = 50;
+const MEMBER_FETCH_LIMIT = 'max';
 
 /**
  * Strip the namespace prefix from the title of a page in the Category
@@ -118,12 +123,43 @@ function getCurrentPageCategoryItems() {
 }
 
 /**
+ * Split raw categorymembers into subcategory items followed by page items.
+ *
+ * Continuation pages arrive in sort-key order, so the split has to happen
+ * after every page is collected. Splitting each response on its own would
+ * put a later subcategory behind an earlier page.
+ *
+ * @param {Array<{ns: number, title: string}>} members
+ * @return {Array<Object>}
+ */
+function adaptMembers( members ) {
+	const subcats = [];
+	const pages = [];
+	members.forEach( ( m ) => {
+		if ( m.ns === CATEGORY_NS_ID ) {
+			subcats.push( adaptCategoryItem( stripPrefix( m.title ) ) );
+		} else {
+			pages.push( adaptPageItem( m ) );
+		}
+	} );
+	return subcats.concat( pages );
+}
+
+/**
  * Factory for the category mode.
  *
  * @param {typeof mw.Api} ApiConstructor mw.Api constructor.
  * @return {Object}
  */
 function createCategoryMode( ApiConstructor ) {
+	// Full member lists keyed by bare category title. Filtering reads this
+	// so each keystroke does not re-walk the category. A failed or partial
+	// walk is not stored, so the next filter retries.
+	/** @type {Map<string, Array<Object>>} */
+	const fullMemberCache = new Map();
+	/** @type {Map<string, Promise<Array<Object>>>} */
+	const fullMemberInflight = new Map();
+
 	async function searchCategories( subQuery, signal ) {
 		const api = new ApiConstructor();
 		try {
@@ -149,31 +185,35 @@ function createCategoryMode( ApiConstructor ) {
 		}
 	}
 
-	async function fetchMembers( bareTitle, signal ) {
+	/**
+	 * @param {string} bareTitle
+	 * @param {AbortSignal|undefined} signal
+	 * @param {number|string} limit
+	 * @param {string} [cmcontinue]
+	 * @return {Promise<Object>}
+	 */
+	async function requestMembers( bareTitle, signal, limit, cmcontinue ) {
 		const api = new ApiConstructor();
-		try {
-			const data = await api.get( {
-				action: 'query',
-				format: 'json',
-				list: 'categorymembers',
-				cmtitle: CATEGORY_NS_NAME + ':' + bareTitle,
-				cmtype: 'subcat|page',
-				cmlimit: 50,
-				maxage: config.wgSearchSuggestCacheExpiry,
-				smaxage: config.wgSearchSuggestCacheExpiry
-			}, { signal } );
+		const params = {
+			action: 'query',
+			format: 'json',
+			list: 'categorymembers',
+			cmtitle: CATEGORY_NS_NAME + ':' + bareTitle,
+			cmtype: 'subcat|page',
+			cmlimit: limit,
+			maxage: config.wgSearchSuggestCacheExpiry,
+			smaxage: config.wgSearchSuggestCacheExpiry
+		};
+		if ( cmcontinue ) {
+			params.cmcontinue = cmcontinue;
+		}
+		return api.get( params, signal ? { signal } : {} );
+	}
 
-			const members = data?.query?.categorymembers || [];
-			const subcats = [];
-			const pages = [];
-			members.forEach( ( m ) => {
-				if ( m.ns === CATEGORY_NS_ID ) {
-					subcats.push( adaptCategoryItem( stripPrefix( m.title ) ) );
-				} else {
-					pages.push( adaptPageItem( m ) );
-				}
-			} );
-			return subcats.concat( pages );
+	async function fetchMembers( bareTitle, signal ) {
+		try {
+			const data = await requestMembers( bareTitle, signal, MEMBER_BROWSE_LIMIT );
+			return adaptMembers( data?.query?.categorymembers || [] );
 		} catch ( error ) {
 			if ( isAbortError( error ) ) {
 				return [];
@@ -181,6 +221,65 @@ function createCategoryMode( ApiConstructor ) {
 			mw.log.error( '[commandPalette] Category members fetch failed:', error );
 			return [];
 		}
+	}
+
+	/**
+	 * Walk every categorymembers continuation page for one category.
+	 *
+	 * The walk is shared across keystrokes and is not tied to a single
+	 * query's abort signal: the palette aborts the previous getResults on
+	 * each keystroke, and restarting a multi-page walk would keep a large
+	 * category from ever finishing while the user is still typing.
+	 *
+	 * @param {string} bareTitle
+	 * @return {Promise<Array<Object>>}
+	 */
+	async function fetchAllMembers( bareTitle ) {
+		const raw = [];
+		const seenContinues = new Set();
+		let cmcontinue;
+
+		do {
+			const data = await requestMembers(
+				bareTitle, undefined, MEMBER_FETCH_LIMIT, cmcontinue
+			);
+			const batch = data?.query?.categorymembers || [];
+			batch.forEach( ( member ) => {
+				raw.push( member );
+			} );
+			const next = data?.continue?.cmcontinue;
+			// A repeated token would otherwise loop forever.
+			if ( !next || seenContinues.has( next ) ) {
+				break;
+			}
+			seenContinues.add( next );
+			cmcontinue = next;
+		} while ( cmcontinue );
+
+		return adaptMembers( raw );
+	}
+
+	/**
+	 * @param {string} bareTitle
+	 * @return {Promise<Array<Object>>}
+	 */
+	function loadAllMembers( bareTitle ) {
+		const cached = fullMemberCache.get( bareTitle );
+		if ( cached ) {
+			return Promise.resolve( cached );
+		}
+
+		let pending = fullMemberInflight.get( bareTitle );
+		if ( !pending ) {
+			pending = fetchAllMembers( bareTitle ).then( ( items ) => {
+				fullMemberCache.set( bareTitle, items );
+				return items;
+			} ).finally( () => {
+				fullMemberInflight.delete( bareTitle );
+			} );
+			fullMemberInflight.set( bareTitle, pending );
+		}
+		return pending;
 	}
 
 	async function getResults( subQuery, signal, _tokens, modeContext ) {
@@ -194,8 +293,26 @@ function createCategoryMode( ApiConstructor ) {
 			return await searchCategories( subQuery, signal );
 		}
 
-		const members = await fetchMembers( drilled.title, signal );
-		return filterByPrefix( members, subQuery );
+		if ( !subQuery ) {
+			return await fetchMembers( drilled.title, signal );
+		}
+
+		try {
+			if ( signal && signal.aborted ) {
+				return [];
+			}
+			const members = await loadAllMembers( drilled.title );
+			if ( signal && signal.aborted ) {
+				return [];
+			}
+			return filterByPrefix( members, subQuery );
+		} catch ( error ) {
+			if ( isAbortError( error ) ) {
+				return [];
+			}
+			mw.log.error( '[commandPalette] Category members fetch failed:', error );
+			return [];
+		}
 	}
 
 	function onResultSelect( item ) {
