@@ -5,6 +5,9 @@
 html {
 	box-sizing: border-box;
 	font-size: 100%;
+	-webkit-text-size-adjust: 100%;
+	/* stylelint-disable-next-line plugin/use-baseline */
+	text-size-adjust: 100%;
 	// Always reserves sticky header space: any anchor jump below the page
 	// title reveals the bar, and a root property that tracked visibility
 	// would recalc styles at subtree scale on every toggle.
