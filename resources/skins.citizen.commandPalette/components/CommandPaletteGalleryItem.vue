@@ -199,45 +199,25 @@ module.exports = exports = defineComponent( {
 	// Tile chrome layered on top of CommandPaletteImage's square frame.
 	// The image component owns aspect-ratio, background, and the
 	// `<img>` / placeholder swap. The gallery item adds the border and
-	// the focus-ring overlay so only tiles get them — when the image
-	// component is reused in the detail pane, the chrome doesn't follow.
+	// the focus ring so only tiles get them — when the image component
+	// is reused in the detail pane, the chrome doesn't follow.
 	&__thumbnail {
 		border: 1px solid var( --border-color-subtle );
 		border-radius: var( --border-radius-medium );
-
-		// Focus/active ring overlay. `box-shadow: inset` on the tile
-		// itself paints between the parent's border and its content area
-		// — behind the child <img>, which is opaque and covers the
-		// shadow. A transparent pseudo-element layered on top is the
-		// reliable way to render the ring above image content.
-		&::after {
-			position: absolute;
-			inset: 0;
-			pointer-events: none;
-			content: '';
-			border-radius: inherit;
-			box-shadow: inset 0 0 0 2px transparent;
-		}
 	}
 
-	// Focus ring matches Codex's interactive-focus pattern (inset 2px
-	// progressive border) — visible against any thumbnail content
-	// without enlarging the tile or pushing siblings around. The ring
-	// is drawn on the ::after overlay so it sits above the <img>.
+	// The ring is a single outline drawn over the border and the image.
+	// Stacking a separate inset layer inside the border leaves seams at
+	// the rounded corners.
 	&--highlighted &__thumbnail {
+		outline: 3px solid var( --border-color-progressive );
+		outline-offset: -3px;
 		border-color: var( --border-color-progressive );
-
-		&::after {
-			box-shadow: inset 0 0 0 2px var( --border-color-progressive );
-		}
 	}
 
 	&--active &__thumbnail {
+		outline-color: var( --border-color-progressive--active );
 		border-color: var( --border-color-progressive--active );
-
-		&::after {
-			box-shadow: inset 0 0 0 2px var( --border-color-progressive--active );
-		}
 	}
 }
 </style>
