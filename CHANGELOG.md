@@ -2,6 +2,73 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [4.0.0](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/compare/v3.25.2...v4.0.0) (2026-12-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* **tokens:** The deprecated CSS variables above are removed, so CSS that reads them gets no value. The Citizen 4 migration guide lists each replacement.
+* **commandPalette:** The skins.citizen.commandPalette.registerCommand hook is removed, so commands registered through it no longer appear. Use citizen.commandPalette.register, whose callback receives `{ register }`.
+* $wgCitizenThemeDefault is removed. A wiki that still sets it gets the Automatic theme by default; set the skin-theme `default` in MediaWiki:Citizen-preferences.json instead ('auto' is "os", 'light' is "day", 'dark' is "night").
+* The Citizen 3 color pipeline is gone. Overrides of removed tokens, such as the OKLCH and HSL channels or the --delta-lightness-* deltas, no longer apply; see the Citizen 4 migration guide. The pure black switch is retired without carry-over: readers who had it on get the Dark theme and can pick Black instead.
+* Citizen now requires MediaWiki 1.47 or later. Wikis on MediaWiki 1.43–1.46 should stay on Citizen 3.25.2, kept on the REL1_43 branch.
+
+### Features
+
+* ✨ make the Citizen 4 colors and themes the default ([d521170](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/d521170ea9fb4610d6ed9e26fe48d63e542d6c96))
+* ✨ remove the deprecated $wgCitizenThemeDefault ([08fc997](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/08fc9972c44d616df38507dad51e24703d6ba13f))
+* **commandPalette:** ✨ remove the deprecated registerCommand hook ([62c09f9](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/62c09f9c1f17af752cfb398ec80c084975bc2c00))
+* **tokens:** ✨ follow the dark themes in Codex's color options ([c1a8fb4](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/c1a8fb48bcb5c61165e90620fffd0b2857e7d20e))
+* **tokens:** ✨ remove deprecated CSS variables ([5a97678](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/5a97678e6c0ad45917932e07e9f9c6bbe2b64d85))
+
+
+### Bug Fixes
+
+* **commandPalette:** 🐛 close gaps in the corners of the gallery focus ring ([4e2b04e](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/4e2b04ef847bd8cf655a74a0b534b977857480f7))
+* **commandPalette:** 🐛 hide the palette when printing ([f2f3418](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/f2f3418f74c9801f6d205bffdbde1ea0e3d1b8b0))
+* **commandPalette:** 🐛 keep edit size changes correct when filtering history ([6f4579d](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/6f4579d3cf89d0569155cdd6345441c5862af21e))
+* **commandPalette:** 🐛 make category mode work on wikis where Category is translated ([#2249](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/issues/2249)) ([7fd13e6](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/7fd13e6ceaa9f2af2904c38ad0e8bddc76308d6e))
+* **commandPalette:** 🐛 search every category member when filtering ([#2285](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/issues/2285)) ([bcfd8e0](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/bcfd8e008531e04762d256b65faf3da946e43e6f))
+* **commandPalette:** 🐛 show metadata for Wikimedia Commons files in file mode ([#2274](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/issues/2274)) ([ec8d6f9](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/ec8d6f9dd78638b14f932e10e443dba8761f7b37))
+* **commandPalette:** 🐛 show the group name when a user group has no message ([ce75d75](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/ce75d75753011ad8370f8bfaf8d49bb4e6491372))
+* **commandPalette:** 🐛 stop leaking item data into HTML attributes ([0fc9d1d](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/0fc9d1d4760c95a9ab2a27f26dbfa70ee085391d))
+* **commandPalette:** 🐛 stop showing "undefined" for hidden editors in history ([c0b1f05](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/c0b1f05a5874a0c01a82b2dba38e9e7aaef39975))
+* **commandPalette:** 🐛 stop the last image flashing when leaving file mode ([#2248](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/issues/2248)) ([8457ff6](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/8457ff695a48f9d76440158552dec6adb60cad59))
+* **content:** 🐛 use Citizen's spacing for floatleft and floatright boxes ([cb867d6](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/cb867d6aa5adae3bbfb77256c411919dff529090))
+* **contentEnhancements:** 🐛 show the anniversary cake again ([153e636](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/153e63693a72a4c6831584b4925406182837ab48))
+* **contentEnhancements:** 🐛 show the anniversary cake on the right days ([#2264](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/issues/2264)) ([ce8ae60](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/ce8ae60cf34e3e1e34ed26fa1288e9ae0f96fe3b))
+* **filepage:** 🐛 keep long metadata values inside the content column ([bc795b7](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/bc795b7b335be97246a51df6a673c54e14f78b88))
+* **filepage:** 🐛 show pointer cursor on metadata expand toggle ([5980b23](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/5980b2393733a6509ba9adf87cbae8f5e71efb8c))
+* **layout:** 🐛 make page width follow the width preference without an aside ([11ba567](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/11ba5678baf8ae44d9e05f41ec4562045f46dd67))
+* **main-page:** 🐛 stop styling a non-main "Main_Page" as the main page ([6506027](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/650602709cc1a0d4158d65a3d6ad313e1ceffe75))
+* **media:** 🐛 improve contrast of broken file links on hover and active in dark mode ([8df50ec](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/8df50ec3aab0edb9eedeb3ad693948d0d4f8475a))
+* **media:** 🐛 keep the broken file border around multi-line names ([dcf8855](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/dcf885551c15b83948d03b70c97b8768afd749ce))
+* **MediaWiki:** 🐛use .mw-change-tools instead of .mw-pager-tools ([#2263](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/issues/2263)) ([15559ad](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/15559ad71c21e53cbc3d9fb4056fc857729f26aa))
+* **OOUI:** 🐛 improve contrast of the Save changes button on hover in dark mode ([48c7f91](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/48c7f914f50132bea39a5ef7af218c526613915f))
+* **overflow:** 🐛 keep the gap between floated tables and the text beside them ([8236d75](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/8236d75b0f3440f86b3b56ca94f8d048ccc062d9))
+* **preferences:** 🐛 keep the panel working when an override names a removed preference ([9110a50](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/9110a50b655a89e961f3636c095caad1856b2c79))
+* **preferences:** 🐛 stop showing the theme twice when it is a select ([cb0f4f4](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/cb0f4f432c64147e19d0776e4983ba1711ba0c0e))
+* **RevisionSlider:** 🐛 keep icons stable when font size changes ([f118b53](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/f118b535d81d1101980676131094ddf74fec707c))
+* **RevisionSlider:** 🐛 keep pin button aligned with header when font size changes ([d7e9617](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/d7e9617b169286f872133ddc3c85e41dc1a046da))
+* **skinStyles:** 🐛 remove the empty space at the top of the Special:Interwiki legend ([a362844](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/a36284411ca9e71de65ded35009a1961ebfe0595))
+* **spacing:** 🐛 remove extra space above lists in page info ([#2237](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/issues/2237)) ([5e6a354](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/5e6a35448ce781f19944c1f9380f9a555e88bd2e))
+* **speculationRules:** 🐛 skip Special pages whose name has a space ([9d0f646](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/9d0f6466a2394f69e9ad9025b776edae9a95c080))
+* **tables:** 🐛 stop floated tables jumping when the page finishes loading ([c895f89](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/c895f8972e4329fce0e301c28796e21e10567d2a))
+* **typography:** 🐛 stop mobile browsers from enlarging text in wide tables ([4814753](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/48147538b758ddf0ae09c6d1fcb83c9c7af9af91))
+* **VisualEditor:** 🐛 make Edit Check highlights visible in the dark theme ([20c5486](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/20c54863c8890ef0d15939df3eb673c9eaae604d))
+
+
+### Performance Improvements
+
+* **changelogs:** ⚡️ render release notes at build time ([0f1b987](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/0f1b9874c290d9f8de0693e5efb64da356e32a17))
+* **changelogs:** ⚡️ trim the release data sent to the browser ([d101dee](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/d101dee8c020c902deff1dd8f02aff04720867bd))
+* **sections:** ⚡️ let core wrap Parsoid section contents so it can cache them ([5e94126](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/5e94126d6b09fdb977395af4b0e9ff886a265c9c))
+
+
+### Miscellaneous Chores
+
+* 🔧 raise minimum MW requirement to 1.47 ([e228b3b](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/e228b3b5e73e6a9b8fd6cf5ce90769118750c4a3))
+
 ## [3.25.2](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/compare/v3.25.1...v3.25.2) (2026-12-05)
 
 
