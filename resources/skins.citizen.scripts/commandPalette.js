@@ -94,7 +94,7 @@ function createCommandPalette( { document, mw } ) {
 		const teleportTarget = require( 'mediawiki.page.ready' ).teleportTarget;
 		overlay = document.createElement( 'div' );
 		overlay.id = 'citizen-command-palette-overlay';
-		overlay.className = 'citizen-command-palette-overlay';
+		overlay.className = 'citizen-command-palette-overlay noprint';
 		teleportTarget.appendChild( overlay );
 		return overlay;
 	}
