@@ -311,6 +311,72 @@ describe( 'category mode', () => {
 		} );
 	} );
 
+	describe( 'getResults — drilled member walk', () => {
+		const context = [ { title: 'Animals' } ];
+
+		it( 'filters the members it has when a continuation request fails', async () => {
+			mockGet.mockImplementation( ( params ) => params.cmcontinue ?
+				Promise.reject( new Error( 'boom' ) ) :
+				Promise.resolve( {
+					query: { categorymembers: [ { ns: 0, title: 'Apple' } ] },
+					continue: { cmcontinue: 'page|next', continue: '-||' }
+				} )
+			);
+
+			const results = await mode.getResults( 'a', undefined, [], context );
+
+			expect( results.map( ( r ) => r.label ) ).toEqual( [ 'Apple' ] );
+			expect( mw.log.error ).toHaveBeenCalledTimes( 1 );
+		} );
+
+		it( 'shares one walk between overlapping filters', async () => {
+			mockGet.mockResolvedValue( {
+				query: { categorymembers: [ { ns: 0, title: 'Apple' } ] }
+			} );
+
+			const [ , results ] = await Promise.all( [
+				mode.getResults( 'a', undefined, [], context ),
+				mode.getResults( 'ap', undefined, [], context )
+			] );
+
+			expect( mockGet ).toHaveBeenCalledTimes( 1 );
+			expect( results.map( ( r ) => r.label ) ).toEqual( [ 'Apple' ] );
+		} );
+
+		it( 'requests the members again after the input is cleared', async () => {
+			mockGet.mockResolvedValue( {
+				query: { categorymembers: [ { ns: 0, title: 'Apple' } ] }
+			} );
+			await mode.getResults( 'a', undefined, [], context );
+			await mode.getResults( '', undefined, [], context );
+			mockGet.mockResolvedValue( {
+				query: { categorymembers: [ { ns: 0, title: 'Avocado' } ] }
+			} );
+
+			const results = await mode.getResults( 'a', undefined, [], context );
+
+			expect( results.map( ( r ) => r.label ) ).toEqual( [ 'Avocado' ] );
+		} );
+
+		it( 'stops the walk without logging when the user leaves the category', async () => {
+			mockGet.mockImplementation( ( _params, { signal } ) => new Promise( ( _resolve, reject ) => {
+				signal.addEventListener( 'abort', () => {
+					const abort = new Error( 'aborted' );
+					abort.name = 'AbortError';
+					reject( abort );
+				} );
+			} ) );
+			const filtering = mode.getResults( 'a', undefined, [], context );
+
+			await mode.getResults( '', undefined, [], [] );
+			const results = await filtering;
+
+			expect( results ).toEqual( [] );
+			expect( mockGet ).toHaveBeenCalledTimes( 1 );
+			expect( mw.log.error ).not.toHaveBeenCalled();
+		} );
+	} );
+
 	describe( 'onResultSelect', () => {
 		it( 'returns pushModeContext for category items', () => {
 			const result = mode.onResultSelect( { type: 'category', value: 'Animals' } );

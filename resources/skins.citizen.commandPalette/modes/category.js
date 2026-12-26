@@ -156,13 +156,10 @@ function adaptMembers( members ) {
  * @return {Object}
  */
 function createCategoryMode( ApiConstructor ) {
-	// Full member lists keyed by bare category title. Filtering reads this
-	// so each keystroke does not re-walk the category. A failed or partial
-	// walk is not stored, so the next filter retries.
-	/** @type {Map<string, Array<Object>>} */
-	const fullMemberCache = new Map();
-	/** @type {Map<string, Promise<Array<Object>>>} */
-	const fullMemberInflight = new Map();
+	// The walk that filtering reads from, shared across keystrokes. Only the
+	// category being filtered is kept.
+	/** @type {{title: string, controller: AbortController, members: Promise<Array<Object>>}|null} */
+	let memberWalk = null;
 
 	async function searchCategories( subQuery, signal ) {
 		const api = new ApiConstructor();
@@ -231,21 +228,17 @@ function createCategoryMode( ApiConstructor ) {
 	 * Walk the categorymembers continuation pages of one category, up to
 	 * MEMBER_WALK_MAX_REQUESTS.
 	 *
-	 * The walk is shared across keystrokes and is not tied to a single
-	 * query's abort signal: the palette aborts the previous getResults on
-	 * each keystroke, and restarting a multi-page walk would keep a large
-	 * category from ever finishing while the user is still typing.
-	 *
 	 * @param {string} bareTitle
-	 * @return {Promise<Array<Object>>}
+	 * @param {AbortSignal} signal
+	 * @param {Array<{ns: number, title: string}>} raw Receives the members as
+	 *   they arrive, so a failed walk still leaves the ones it collected.
 	 */
-	async function fetchAllMembers( bareTitle ) {
-		const raw = [];
+	async function collectMembers( bareTitle, signal, raw ) {
 		let cmcontinue;
 
 		for ( let i = 0; i < MEMBER_WALK_MAX_REQUESTS; i++ ) {
 			const data = await requestMembers(
-				bareTitle, undefined, MEMBER_WALK_LIMIT, cmcontinue
+				bareTitle, signal, MEMBER_WALK_LIMIT, cmcontinue
 			);
 			const batch = data?.query?.categorymembers || [];
 			batch.forEach( ( member ) => {
@@ -256,36 +249,62 @@ function createCategoryMode( ApiConstructor ) {
 				break;
 			}
 		}
+	}
 
-		return adaptMembers( raw );
+	function dropMemberWalk() {
+		if ( memberWalk ) {
+			memberWalk.controller.abort();
+			memberWalk = null;
+		}
 	}
 
 	/**
+	 * Members of a category for filtering, from the current walk if it is for
+	 * the same category.
+	 *
+	 * The walk has its own abort signal, not the query's: the palette aborts
+	 * the previous getResults on each keystroke, and restarting a multi-page
+	 * walk would keep a large category from finishing while the user types.
+	 *
+	 * A failed walk resolves with the members it collected and is not kept, so
+	 * the next filter retries.
+	 *
 	 * @param {string} bareTitle
 	 * @return {Promise<Array<Object>>}
 	 */
-	function loadAllMembers( bareTitle ) {
-		const cached = fullMemberCache.get( bareTitle );
-		if ( cached ) {
-			return Promise.resolve( cached );
+	function loadMembers( bareTitle ) {
+		if ( memberWalk && memberWalk.title === bareTitle ) {
+			return memberWalk.members;
 		}
+		dropMemberWalk();
 
-		let pending = fullMemberInflight.get( bareTitle );
-		if ( !pending ) {
-			pending = fetchAllMembers( bareTitle ).then( ( items ) => {
-				fullMemberCache.set( bareTitle, items );
-				return items;
-			} ).finally( () => {
-				fullMemberInflight.delete( bareTitle );
-			} );
-			fullMemberInflight.set( bareTitle, pending );
-		}
-		return pending;
+		const controller = new AbortController();
+		const raw = [];
+		const members = collectMembers( bareTitle, controller.signal, raw )
+			.catch( ( error ) => {
+				if ( memberWalk && memberWalk.controller === controller ) {
+					memberWalk = null;
+				}
+				if ( !isAbortError( error ) ) {
+					mw.log.error( '[commandPalette] Category members fetch failed:', error );
+				}
+			} )
+			.then( () => adaptMembers( raw ) );
+		memberWalk = { title: bareTitle, controller, members };
+		return members;
 	}
 
 	async function getResults( subQuery, signal, _tokens, modeContext ) {
 		const context = Array.isArray( modeContext ) ? modeContext : [];
 		const drilled = context.length > 0 ? context[ context.length - 1 ] : null;
+
+		// Entering or leaving a category and clearing the input all arrive here
+		// as an empty query. Dropping the walk then stops requests nobody is
+		// waiting for, and keeps the list from outliving the HTTP cache lifetime
+		// set on the requests.
+		if ( !drilled || !subQuery ) {
+			dropMemberWalk();
+		}
 
 		if ( !drilled ) {
 			if ( !subQuery ) {
@@ -298,22 +317,11 @@ function createCategoryMode( ApiConstructor ) {
 			return await fetchMembers( drilled.title, signal );
 		}
 
-		try {
-			if ( signal && signal.aborted ) {
-				return [];
-			}
-			const members = await loadAllMembers( drilled.title );
-			if ( signal && signal.aborted ) {
-				return [];
-			}
-			return filterByPrefix( members, subQuery ).slice( 0, MEMBER_RESULT_LIMIT );
-		} catch ( error ) {
-			if ( isAbortError( error ) ) {
-				return [];
-			}
-			mw.log.error( '[commandPalette] Category members fetch failed:', error );
+		const members = await loadMembers( drilled.title );
+		if ( signal && signal.aborted ) {
 			return [];
 		}
+		return filterByPrefix( members, subQuery ).slice( 0, MEMBER_RESULT_LIMIT );
 	}
 
 	function onResultSelect( item ) {
