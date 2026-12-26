@@ -27,6 +27,7 @@ function createActionCommand( documentRef, specialPages ) {
 			return {
 				id: 'special-' + realName.toLowerCase(),
 				type: 'special-page',
+				searchName: realName,
 				label: localName.replace( /_/g, ' ' ),
 				// The wiki redirects every other name of the page to this one.
 				url: mw.util.getUrl( 'Special:' + localName ),
@@ -81,6 +82,8 @@ function createActionCommand( documentRef, specialPages ) {
 				allItems.push( {
 					id: id || 'menuitem-' + label.toLowerCase().replace( /\s+/g, '-' ),
 					type: 'menu-item',
+					// The portlet prefix is shared by many rows, so it is not searchable.
+					searchName: ( listItem?.id || '' ).replace( /^(ca|pt|t)-/, '' ),
 					label: label,
 					description: description,
 					url: url,
@@ -100,7 +103,7 @@ function createActionCommand( documentRef, specialPages ) {
 
 	function itemMatchesQuery( item, lowerCaseQuery ) {
 		return item.label.toLowerCase().includes( lowerCaseQuery ) ||
-			item.id.toLowerCase().includes( lowerCaseQuery );
+			item.searchName.toLowerCase().includes( lowerCaseQuery );
 	}
 
 	async function getActionResults( subQuery ) {
