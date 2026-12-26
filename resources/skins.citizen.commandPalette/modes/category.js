@@ -7,9 +7,9 @@
  *  - root, typed query: prefixsearch on the Category namespace.
  *  - drilled, empty input: first page of categorymembers of the deepest
  *    stack entry, subcategories first then pages.
- *  - drilled, typed query: every member of that category, followed across
- *    continuation pages and cached for the category, then filtered
- *    client-side by case-insensitive title startsWith.
+ *  - drilled, typed query: members of that category, followed across a
+ *    limited number of continuation pages and cached for the category,
+ *    then filtered client-side by case-insensitive title startsWith.
  */
 const { cdxIconTag, cdxIconArticle, cdxIconEdit } = require( '../icons.json' );
 const isAbortError = require( '../utils/isAbortError.js' );
@@ -18,10 +18,14 @@ const { defineMode } = require( '../services/defineMode.js' );
 
 const CATEGORY_NS_ID = 14;
 const CATEGORY_NS_NAME = 'Category';
-// Browsing a drilled category stays on the first page. Filtering has to
-// see every member, so that path asks for the API maximum and continues.
-const MEMBER_BROWSE_LIMIT = 50;
-const MEMBER_FETCH_LIMIT = 'max';
+// Every result is rendered as a row, so this caps both the browsed page and
+// the filtered matches.
+const MEMBER_RESULT_LIMIT = 50;
+// Filtering looks past the first page, but a category can hold any number of
+// members, so the walk stops after a fixed number of requests. 500 is the most
+// the API returns to a user without the apihighlimits right.
+const MEMBER_WALK_LIMIT = 500;
+const MEMBER_WALK_MAX_REQUESTS = 10;
 
 /**
  * Strip the namespace prefix from the title of a page in the Category
@@ -188,7 +192,7 @@ function createCategoryMode( ApiConstructor ) {
 	/**
 	 * @param {string} bareTitle
 	 * @param {AbortSignal|undefined} signal
-	 * @param {number|string} limit
+	 * @param {number} limit
 	 * @param {string} [cmcontinue]
 	 * @return {Promise<Object>}
 	 */
@@ -212,7 +216,7 @@ function createCategoryMode( ApiConstructor ) {
 
 	async function fetchMembers( bareTitle, signal ) {
 		try {
-			const data = await requestMembers( bareTitle, signal, MEMBER_BROWSE_LIMIT );
+			const data = await requestMembers( bareTitle, signal, MEMBER_RESULT_LIMIT );
 			return adaptMembers( data?.query?.categorymembers || [] );
 		} catch ( error ) {
 			if ( isAbortError( error ) ) {
@@ -224,7 +228,8 @@ function createCategoryMode( ApiConstructor ) {
 	}
 
 	/**
-	 * Walk every categorymembers continuation page for one category.
+	 * Walk the categorymembers continuation pages of one category, up to
+	 * MEMBER_WALK_MAX_REQUESTS.
 	 *
 	 * The walk is shared across keystrokes and is not tied to a single
 	 * query's abort signal: the palette aborts the previous getResults on
@@ -236,25 +241,21 @@ function createCategoryMode( ApiConstructor ) {
 	 */
 	async function fetchAllMembers( bareTitle ) {
 		const raw = [];
-		const seenContinues = new Set();
 		let cmcontinue;
 
-		do {
+		for ( let i = 0; i < MEMBER_WALK_MAX_REQUESTS; i++ ) {
 			const data = await requestMembers(
-				bareTitle, undefined, MEMBER_FETCH_LIMIT, cmcontinue
+				bareTitle, undefined, MEMBER_WALK_LIMIT, cmcontinue
 			);
 			const batch = data?.query?.categorymembers || [];
 			batch.forEach( ( member ) => {
 				raw.push( member );
 			} );
-			const next = data?.continue?.cmcontinue;
-			// A repeated token would otherwise loop forever.
-			if ( !next || seenContinues.has( next ) ) {
+			cmcontinue = data?.continue?.cmcontinue;
+			if ( !cmcontinue ) {
 				break;
 			}
-			seenContinues.add( next );
-			cmcontinue = next;
-		} while ( cmcontinue );
+		}
 
 		return adaptMembers( raw );
 	}
@@ -305,7 +306,7 @@ function createCategoryMode( ApiConstructor ) {
 			if ( signal && signal.aborted ) {
 				return [];
 			}
-			return filterByPrefix( members, subQuery );
+			return filterByPrefix( members, subQuery ).slice( 0, MEMBER_RESULT_LIMIT );
 		} catch ( error ) {
 			if ( isAbortError( error ) ) {
 				return [];

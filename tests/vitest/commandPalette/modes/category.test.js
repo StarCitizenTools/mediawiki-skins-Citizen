@@ -209,6 +209,34 @@ describe( 'category mode', () => {
 			expect( mockGet.mock.calls[ 1 ][ 0 ].cmcontinue ).toBe( 'page|next' );
 		} );
 
+		it( 'caps the number of filtered matches', async () => {
+			mockGet.mockResolvedValue( {
+				query: { categorymembers: Array.from(
+					{ length: 80 }, ( _, i ) => ( { ns: 0, title: 'Apple ' + i } )
+				) }
+			} );
+
+			const results = await mode.getResults( 'a', undefined, [], [ { title: 'Fruit' } ] );
+
+			expect( results ).toHaveLength( 50 );
+		} );
+
+		it( 'stops walking a category that never runs out of members', async () => {
+			let page = 0;
+			mockGet.mockImplementation( () => {
+				page++;
+				return Promise.resolve( {
+					query: { categorymembers: [ { ns: 0, title: 'Page ' + page } ] },
+					continue: { cmcontinue: 'page|' + page, continue: '-||' }
+				} );
+			} );
+
+			const results = await mode.getResults( 'page', undefined, [], [ { title: 'Everything' } ] );
+
+			expect( mockGet ).toHaveBeenCalledTimes( 10 );
+			expect( results ).toHaveLength( 10 );
+		} );
+
 		it( 'keeps subcategories ahead of pages when members span continuation pages', async () => {
 			mockGet.mockImplementation( ( params ) => {
 				if ( params.cmcontinue === 'page|next' ) {
