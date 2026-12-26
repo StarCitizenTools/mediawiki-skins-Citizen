@@ -173,6 +173,208 @@ describe( 'category mode', () => {
 			const labels = results.map( ( r ) => r.label );
 			expect( labels ).toEqual( [ 'Cats', 'Cheetah' ] );
 		} );
+
+		it( 'does not page past the first members when the drilled input is empty', async () => {
+			mockGet.mockResolvedValue( {
+				query: { categorymembers: [ { ns: 0, title: 'Apple' } ] },
+				continue: { cmcontinue: 'page|next', continue: '-||' }
+			} );
+
+			const results = await mode.getResults( '', undefined, [], [ { title: 'Animals' } ] );
+
+			expect( mockGet ).toHaveBeenCalledTimes( 1 );
+			expect( mockGet.mock.calls[ 0 ][ 0 ].cmlimit ).toBe( 50 );
+			expect( results.map( ( r ) => r.label ) ).toEqual( [ 'Apple' ] );
+		} );
+
+		it( 'finds a drilled member that is past the first categorymembers page', async () => {
+			mockGet.mockImplementation( ( params ) => {
+				if ( params.cmcontinue === 'page|next' ) {
+					return Promise.resolve( {
+						query: { categorymembers: [ { ns: 0, title: 'Zebra' } ] }
+					} );
+				}
+				return Promise.resolve( {
+					query: { categorymembers: [
+						{ ns: 0, title: 'Apple' },
+						{ ns: 0, title: 'Apricot' }
+					] },
+					continue: { cmcontinue: 'page|next', continue: '-||' }
+				} );
+			} );
+
+			const results = await mode.getResults( 'z', undefined, [], [ { title: 'Animals' } ] );
+
+			expect( results.map( ( r ) => r.label ) ).toEqual( [ 'Zebra' ] );
+			expect( mockGet.mock.calls[ 1 ][ 0 ].cmcontinue ).toBe( 'page|next' );
+		} );
+
+		it( 'caps the number of filtered matches', async () => {
+			mockGet.mockResolvedValue( {
+				query: { categorymembers: Array.from(
+					{ length: 80 }, ( _, i ) => ( { ns: 0, title: 'Apple ' + i } )
+				) }
+			} );
+
+			const results = await mode.getResults( 'a', undefined, [], [ { title: 'Fruit' } ] );
+
+			expect( results ).toHaveLength( 50 );
+		} );
+
+		it( 'stops walking a category that never runs out of members', async () => {
+			let page = 0;
+			mockGet.mockImplementation( () => {
+				page++;
+				return Promise.resolve( {
+					query: { categorymembers: [ { ns: 0, title: 'Page ' + page } ] },
+					continue: { cmcontinue: 'page|' + page, continue: '-||' }
+				} );
+			} );
+
+			const results = await mode.getResults( 'page', undefined, [], [ { title: 'Everything' } ] );
+
+			expect( mockGet ).toHaveBeenCalledTimes( 10 );
+			expect( results ).toHaveLength( 10 );
+		} );
+
+		it( 'keeps subcategories ahead of pages when members span continuation pages', async () => {
+			mockGet.mockImplementation( ( params ) => {
+				if ( params.cmcontinue === 'page|next' ) {
+					return Promise.resolve( {
+						query: { categorymembers: [ { ns: 14, title: 'Category:Cats' } ] }
+					} );
+				}
+				return Promise.resolve( {
+					query: { categorymembers: [ { ns: 0, title: 'Catamaran' } ] },
+					continue: { cmcontinue: 'page|next', continue: '-||' }
+				} );
+			} );
+
+			const results = await mode.getResults( 'cat', undefined, [], [ { title: 'Animals' } ] );
+
+			expect( results.map( ( r ) => r.label ) ).toEqual( [ 'Cats', 'Catamaran' ] );
+		} );
+
+		it( 'reuses the full member list for later filters of the same category', async () => {
+			mockGet.mockImplementation( ( params ) => {
+				if ( params.cmcontinue === 'page|next' ) {
+					return Promise.resolve( {
+						query: { categorymembers: [ { ns: 0, title: 'Zebra' } ] }
+					} );
+				}
+				return Promise.resolve( {
+					query: { categorymembers: [ { ns: 0, title: 'Apple' } ] },
+					continue: { cmcontinue: 'page|next', continue: '-||' }
+				} );
+			} );
+
+			const context = [ { title: 'Animals' } ];
+			await mode.getResults( 'a', undefined, [], context );
+			const results = await mode.getResults( 'z', undefined, [], context );
+
+			expect( results.map( ( r ) => r.label ) ).toEqual( [ 'Zebra' ] );
+			expect( mockGet ).toHaveBeenCalledTimes( 2 );
+		} );
+
+		it( 'does not cache a partial member list when a continuation request fails', async () => {
+			mockGet.mockImplementation( ( params ) => {
+				if ( params.cmcontinue === 'page|next' ) {
+					return Promise.reject( new Error( 'boom' ) );
+				}
+				return Promise.resolve( {
+					query: { categorymembers: [ { ns: 0, title: 'Apple' } ] },
+					continue: { cmcontinue: 'page|next', continue: '-||' }
+				} );
+			} );
+
+			const context = [ { title: 'Animals' } ];
+			const failed = await mode.getResults( 'z', undefined, [], context );
+
+			expect( failed ).toEqual( [] );
+			expect( mw.log.error ).toHaveBeenCalled();
+
+			mockGet.mockImplementation( ( params ) => {
+				if ( params.cmcontinue === 'page|next' ) {
+					return Promise.resolve( {
+						query: { categorymembers: [ { ns: 0, title: 'Zebra' } ] }
+					} );
+				}
+				return Promise.resolve( {
+					query: { categorymembers: [ { ns: 0, title: 'Apple' } ] },
+					continue: { cmcontinue: 'page|next', continue: '-||' }
+				} );
+			} );
+
+			const retried = await mode.getResults( 'z', undefined, [], context );
+
+			expect( retried.map( ( r ) => r.label ) ).toEqual( [ 'Zebra' ] );
+		} );
+	} );
+
+	describe( 'getResults — drilled member walk', () => {
+		const context = [ { title: 'Animals' } ];
+
+		it( 'filters the members it has when a continuation request fails', async () => {
+			mockGet.mockImplementation( ( params ) => params.cmcontinue ?
+				Promise.reject( new Error( 'boom' ) ) :
+				Promise.resolve( {
+					query: { categorymembers: [ { ns: 0, title: 'Apple' } ] },
+					continue: { cmcontinue: 'page|next', continue: '-||' }
+				} )
+			);
+
+			const results = await mode.getResults( 'a', undefined, [], context );
+
+			expect( results.map( ( r ) => r.label ) ).toEqual( [ 'Apple' ] );
+			expect( mw.log.error ).toHaveBeenCalledTimes( 1 );
+		} );
+
+		it( 'shares one walk between overlapping filters', async () => {
+			mockGet.mockResolvedValue( {
+				query: { categorymembers: [ { ns: 0, title: 'Apple' } ] }
+			} );
+
+			const [ , results ] = await Promise.all( [
+				mode.getResults( 'a', undefined, [], context ),
+				mode.getResults( 'ap', undefined, [], context )
+			] );
+
+			expect( mockGet ).toHaveBeenCalledTimes( 1 );
+			expect( results.map( ( r ) => r.label ) ).toEqual( [ 'Apple' ] );
+		} );
+
+		it( 'requests the members again after the input is cleared', async () => {
+			mockGet.mockResolvedValue( {
+				query: { categorymembers: [ { ns: 0, title: 'Apple' } ] }
+			} );
+			await mode.getResults( 'a', undefined, [], context );
+			await mode.getResults( '', undefined, [], context );
+			mockGet.mockResolvedValue( {
+				query: { categorymembers: [ { ns: 0, title: 'Avocado' } ] }
+			} );
+
+			const results = await mode.getResults( 'a', undefined, [], context );
+
+			expect( results.map( ( r ) => r.label ) ).toEqual( [ 'Avocado' ] );
+		} );
+
+		it( 'stops the walk without logging when the user leaves the category', async () => {
+			mockGet.mockImplementation( ( _params, { signal } ) => new Promise( ( _resolve, reject ) => {
+				signal.addEventListener( 'abort', () => {
+					const abort = new Error( 'aborted' );
+					abort.name = 'AbortError';
+					reject( abort );
+				} );
+			} ) );
+			const filtering = mode.getResults( 'a', undefined, [], context );
+
+			await mode.getResults( '', undefined, [], [] );
+			const results = await filtering;
+
+			expect( results ).toEqual( [] );
+			expect( mockGet ).toHaveBeenCalledTimes( 1 );
+			expect( mw.log.error ).not.toHaveBeenCalled();
+		} );
 	} );
 
 	describe( 'onResultSelect', () => {
