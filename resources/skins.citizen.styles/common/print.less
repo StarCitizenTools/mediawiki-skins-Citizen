@@ -8,6 +8,11 @@
 	// themes' invert filter needs its own reset.
 	color-scheme: light !important;
 	--filter-invert: none !important;
+	// Fixed colors in a theme don't follow color-scheme either. Text has to stay
+	// readable on paper whatever the theme sets.
+	--color-base: #000 !important;
+	--color-emphasized: #000 !important;
+	--color-subtle: #555 !important;
 	--border-color-base: #aaa !important;
 	--border-width-base: 1pt;
 	--border-width-thick: 2pt;
