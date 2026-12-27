@@ -212,7 +212,8 @@ function useResultRouter( {
 				break;
 			case 'navigate':
 				if ( action.url ) {
-					window.location.href = action.url;
+					// <a> tags are handled by the browser on click,
+					// so we don't need to navigate.
 					close();
 				} else {
 					mw.log.warn( '[CommandPalette] Navigate action missing url:', action );

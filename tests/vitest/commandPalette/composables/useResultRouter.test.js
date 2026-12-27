@@ -583,7 +583,7 @@ describe( 'useResultRouter — handleAction', () => {
 		expect( deps.orchestrator.dismissRecentItem ).not.toHaveBeenCalled();
 	} );
 
-	it( 'navigate with url sets location and closes', () => {
+	it( 'navigate with url closes and leaves navigation to the link', () => {
 		const deps = makeDeps();
 		const setLocation = vi.fn();
 		Object.defineProperty( window, 'location', {
@@ -594,7 +594,7 @@ describe( 'useResultRouter — handleAction', () => {
 
 		handleAction( { type: 'navigate', url: '/wiki/Foo' } );
 
-		expect( setLocation ).toHaveBeenCalledWith( '/wiki/Foo' );
+		expect( setLocation ).not.toHaveBeenCalled();
 		expect( deps.control.close ).toHaveBeenCalled();
 	} );
 
