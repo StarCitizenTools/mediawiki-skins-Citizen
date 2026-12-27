@@ -55,14 +55,9 @@
 	}
 }
 
-// On page unload
+// On page unload, in the installed app only
 html.citizen-loading::after {
+	--delay-progress-bar: 0ms;
 	position: fixed;
 	top: 0;
-
-	// Standalone PWA has no loading affordance
-	// So we provide one
-	@media ( display-mode: standalone ) {
-		--delay-progress-bar: 0ms;
-	}
 }

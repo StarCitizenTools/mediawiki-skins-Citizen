@@ -11,6 +11,7 @@ function deferredTasks( { document, window, mw, navigator, HTMLScriptElement } )
 	const { createSpeculationRules } = require( './speculationRules.js' );
 	const { createServiceWorker } = require( './serviceWorker.js' );
 	const { createPerformanceMode } = require( './performance.js' );
+	const { createLoadingIndicator } = require( './loadingIndicator.js' );
 
 	createSpeculationRules( { document, mw, HTMLScriptElement } ).init();
 	createServiceWorker( { mw, navigator } ).register();
@@ -19,22 +20,7 @@ function deferredTasks( { document, window, mw, navigator, HTMLScriptElement } )
 	// off for capable devices can safely wait for idle.
 	createPerformanceMode( { document, mw } ).init();
 
-	let loadingTimeout;
-	const hideLoadingIndicator = () => {
-		document.documentElement.classList.remove( 'citizen-loading' );
-	};
-
-	window.addEventListener( 'beforeunload', () => {
-		// Set up loading indicator
-		document.documentElement.classList.add( 'citizen-loading' );
-		window.clearTimeout( loadingTimeout );
-		// A stopped load can leave the page open without firing navigateerror.
-		loadingTimeout = window.setTimeout( hideLoadingIndicator, 60000 );
-	}, false );
-
-	window.navigation?.addEventListener( 'navigateerror', hideLoadingIndicator );
-	// Remove loading indicator once the page is unloaded/hidden
-	window.addEventListener( 'pagehide', hideLoadingIndicator );
+	createLoadingIndicator( { document, window } ).init();
 
 	document.documentElement.classList.add( 'citizen-animations-ready' );
 }

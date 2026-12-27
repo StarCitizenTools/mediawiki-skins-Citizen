@@ -218,6 +218,7 @@
 				"resources/skins.citizen.scripts/intentPrefetch.js",
 				"resources/skins.citizen.scripts/keyboardLayout.js",
 				"resources/skins.citizen.scripts/lastModified.js",
+				"resources/skins.citizen.scripts/loadingIndicator.js",
 				"resources/skins.citizen.scripts/overflowElements/index.js",
 				"resources/skins.citizen.scripts/overflowElements/wrapper.js",
 				"resources/skins.citizen.scripts/overflowElements/float.js",
