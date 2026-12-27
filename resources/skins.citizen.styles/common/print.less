@@ -36,6 +36,11 @@ svg {
 	break-inside: avoid;
 }
 
+// Paper can't be expanded, so sections the reader collapsed print in full.
+.citizen-section--collapsed > [ hidden='until-found' ] {
+	content-visibility: visible;
+}
+
 pre,
 .mw-code {
 	overflow-wrap: anywhere;
