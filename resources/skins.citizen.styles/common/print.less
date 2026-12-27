@@ -3,6 +3,11 @@
 }
 
 :root {
+	// Themes are for screens: print is always light, including for themes
+	// defined in site CSS. Filters don't follow color-scheme, so the dark
+	// themes' invert filter needs its own reset.
+	color-scheme: light !important;
+	--filter-invert: none !important;
 	--border-color-base: #aaa !important;
 	--border-width-base: 1pt;
 	--border-width-thick: 2pt;

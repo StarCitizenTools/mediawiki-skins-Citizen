@@ -54,24 +54,20 @@
 		color-scheme: light;
 	}
 
-	@media screen {
-		.skin-theme-clientpref-night {
-			color-scheme: dark;
+	.skin-theme-clientpref-night {
+		color-scheme: dark;
+		.tokens-dark-overrides();
+	}
+
+	.skin-theme-clientpref-os {
+		color-scheme: light dark;
+
+		@media ( prefers-color-scheme: dark ) {
 			.tokens-dark-overrides();
-		}
-
-		.skin-theme-clientpref-os {
-			color-scheme: light dark;
-
-			@media ( prefers-color-scheme: dark ) {
-				.tokens-dark-overrides();
-			}
 		}
 	}
 
 	// Shipped themes. Each theme file is self-contained — selector,
 	// color-scheme, and overrides — mirroring the wiki-facing contract.
-	@media screen {
-		.tokens-theme-black();
-	}
+	.tokens-theme-black();
 }
