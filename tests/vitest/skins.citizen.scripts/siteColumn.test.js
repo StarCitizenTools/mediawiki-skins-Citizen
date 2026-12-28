@@ -150,6 +150,35 @@ describe( 'createSiteColumn', () => {
 		expect( details().classList.contains( PERSISTENT_CLASS ) ).toBe( true );
 	} );
 
+	function pageshow( persisted ) {
+		const listener = win.addEventListener.mock.calls
+			.find( ( call ) => call[ 0 ] === 'pageshow' )[ 1 ];
+		listener( { persisted } );
+	}
+
+	it( 'takes the saved choice again on a page restored from the back-forward cache', () => {
+		setup( { matches: true, value: '1' } );
+		// Another page undocked the column since this one was left.
+		win.clientPrefs = vi.fn( () => {
+			saved = '0';
+		} );
+
+		pageshow( true );
+
+		expect( win.clientPrefs ).toHaveBeenCalledWith( [ FEATURE ] );
+		expect( details().open ).toBe( false );
+		expect( details().classList.contains( PERSISTENT_CLASS ) ).toBe( false );
+	} );
+
+	it( 'leaves a freshly loaded page to the inline script', () => {
+		setup( { matches: true, value: '1' } );
+		win.clientPrefs = vi.fn();
+
+		pageshow( false );
+
+		expect( win.clientPrefs ).not.toHaveBeenCalled();
+	} );
+
 	it( 'does nothing when the page has no site column', () => {
 		document.body.innerHTML = '';
 		const prefs = { get: vi.fn(), set: vi.fn() };
