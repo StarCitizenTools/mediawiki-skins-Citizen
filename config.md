@@ -226,7 +226,7 @@ $wgCitizenEnableManifest = true;
 
 ### `$wgCitizenManifestOptions`
 
-Customizes the web app manifest, such as the app description, colors, icons, shortcuts, and screenshots.
+Sets members of the web app manifest, such as the app description, colors, icons, shortcuts, and screenshots. They replace the values Citizen generates.
 
 ::: details View default configuration
 
