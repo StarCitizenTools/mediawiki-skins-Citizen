@@ -327,15 +327,16 @@ class SkinCitizen extends SkinMustache {
 
 		$parentData['is-mainpage'] = $isMainPageView;
 
-		// Core has no message for the associated-pages menu, so SkinComponentMenu
-		// falls back to the raw menu name (T252727) and the heading reads
-		// "associated-pages". Nobody saw that while the heading was
-		// screen-reader-only in the bar; it is a visible row heading once the
-		// menu moves into the overflow card. Matched on the fallback rather than
-		// set outright, so a message added upstream would win.
-		if ( ( $parentData['data-portlets']['data-associated-pages']['label'] ?? null ) === 'associated-pages' ) {
-			$parentData['data-portlets']['data-associated-pages']['label'] =
-				$this->msg( 'citizen-page-associated-pages' )->text();
+		// SkinComponentMenu falls back to the raw menu name (T252727). Replace
+		// only that fallback so labels supplied by core or the wiki still win.
+		$menuLabels = [
+			'associated-pages' => 'citizen-page-associated-pages',
+			'user-interface-preferences' => 'citizen-preferences-section-appearance',
+		];
+		foreach ( $menuLabels as $name => $message ) {
+			if ( ( $parentData['data-portlets']["data-$name"]['label'] ?? null ) === $name ) {
+				$parentData['data-portlets']["data-$name"]['label'] = $this->msg( $message )->text();
+			}
 		}
 
 		// The column is worth its width only when something in it stays in

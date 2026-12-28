@@ -341,6 +341,24 @@ class SkinCitizenTest extends MediaWikiIntegrationTestCase {
 	}
 
 	/**
+	 * @covers \MediaWiki\Skins\Citizen\SkinCitizen::getTemplateData
+	 */
+	public function testPortletsWithoutCoreMessagesUseLocalizedLabels(): void {
+		$skin = $this->createSkinForRequest( Title::newFromText( 'PortletLabelsTest' ) );
+
+		$portlets = $skin->getTemplateData()['data-portlets'];
+
+		$this->assertSame(
+			$skin->msg( 'citizen-page-associated-pages' )->text(),
+			$portlets['data-associated-pages']['label']
+		);
+		$this->assertSame(
+			$skin->msg( 'citizen-preferences-section-appearance' )->text(),
+			$portlets['data-user-interface-preferences']['label']
+		);
+	}
+
+	/**
 	 * A skin rendering $title for $queryParams, with a last-modified timestamp on the
 	 * output, so Last modified always has content: what the tests below observe is
 	 * whether that flow panel is joined by anything that opens the column.
