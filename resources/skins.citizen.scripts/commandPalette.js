@@ -40,10 +40,10 @@ function createCommandPalette( { document, mw } ) {
 
 	/**
 	 * Mirror palette open/closed state onto the `<details>` element. The
-	 * `[ open ]` attribute drives the search-trigger CSS that morphs the
-	 * magnifier glyph into an X icon (Search__button.less). `triggerOpen`
-	 * and `close` are the canonical paths and may be invoked from
-	 * keyboard shortcuts or external triggers, so the toggle has to be
+	 * `[ open ]` attribute drives the trigger's active state, and the
+	 * backdrop and scroll lock on small screens (Dropdown.less).
+	 * `triggerOpen` and `close` are the canonical paths and may be invoked
+	 * from keyboard shortcuts or external triggers, so the toggle has to be
 	 * driven from code rather than the browser's auto-toggle.
 	 *
 	 * @param {boolean} open
