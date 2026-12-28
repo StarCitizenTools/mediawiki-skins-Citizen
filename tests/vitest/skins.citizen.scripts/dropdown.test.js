@@ -283,6 +283,28 @@ describe( 'Dropdown', () => {
 
 			expect( details.open ).toBe( true );
 		} );
+
+		// The watchlist popover, opened from a menu item but rendered at the
+		// end of the body.
+		it.each( [ 'mousedown', 'touchstart', 'focusin' ] )( 'should not dismiss on %s inside a Codex popover', ( type ) => {
+			const dropdown = create();
+			dropdown.init();
+			details.open = true;
+
+			const toggleHandler = details.addEventListener.mock.calls
+				.find( ( call ) => call[ 0 ] === 'toggle' )[ 1 ];
+			toggleHandler();
+
+			const popoverButton = {
+				closest: vi.fn( ( selector ) => selector === '.cdx-popover' ? {} : null )
+			};
+
+			const handler = win.addEventListener.mock.calls
+				.find( ( call ) => call[ 0 ] === type )[ 1 ];
+			handler( { target: popoverButton } );
+
+			expect( details.open ).toBe( true );
+		} );
 	} );
 
 	describe( 'dismissOnLinkClick', () => {

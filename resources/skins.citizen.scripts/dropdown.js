@@ -75,10 +75,16 @@ class Dropdown {
 	/**
 	 * Dismiss the target when event is outside the target and summary.
 	 *
+	 * MediaWiki renders Codex popovers at the end of the body, so one opened
+	 * from the card, like the watchlist popover, is outside it but belongs to it.
+	 *
 	 * @param {Event} event
 	 */
 	dismissIfExternalEventTarget( event ) {
-		if ( !this.target.contains( event.target ) && !this.summary.contains( event.target ) ) {
+		const target = /** @type {Element|null} */ ( event.target );
+		const inPopover = !!target && typeof target.closest === 'function' &&
+			!!target.closest( '.cdx-popover' );
+		if ( !inPopover && !this.target.contains( target ) && !this.summary.contains( target ) ) {
 			this.dismiss();
 		}
 	}
