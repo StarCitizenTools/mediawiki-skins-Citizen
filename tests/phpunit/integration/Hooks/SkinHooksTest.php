@@ -345,6 +345,42 @@ class SkinHooksTest extends MediaWikiIntegrationTestCase {
 		$this->assertSame( [], $request->response()->getCookies() );
 	}
 
+	/**
+	 * Run the hook and return the inline script it put in the page head.
+	 *
+	 * @param bool $preferences Whether the preferences panel is enabled
+	 * @return string
+	 */
+	private function inlineScript( bool $preferences ): string {
+		$out = $this->createPreviewOutputPage( new FauxRequest(), [
+			'CitizenEnablePreferences' => $preferences,
+		] );
+		$script = '';
+		$out->method( 'addHeadItem' )->willReturnCallback(
+			static function ( string $name, string $value ) use ( &$script ): void {
+				if ( $name === 'skin.citizen.inline' ) {
+					$script = $value;
+				}
+			}
+		);
+
+		$this->newSkinHooks()->onBeforePageDisplay( $out, $this->createCitizenSkinMock() );
+
+		return $script;
+	}
+
+	public function testOnBeforePageDisplayRestoresEverySavedPreferenceWithThePanel(): void {
+		$script = $this->inlineScript( true );
+
+		$this->assertStringContainsString( ';clientPrefs();', $script );
+	}
+
+	public function testOnBeforePageDisplayRestoresOnlyTheSiteColumnWithoutThePanel(): void {
+		$script = $this->inlineScript( false );
+
+		$this->assertStringContainsString( ';clientPrefs(["citizen-feature-site-column-open"]);', $script );
+	}
+
 	public function testOnBeforePageDisplaySkipsNonCitizen(): void {
 		$out = $this->createMock( OutputPage::class );
 		$out->expects( $this->never() )->method( 'addModuleStyles' );
