@@ -181,11 +181,9 @@
 		}
 	}
 
-	// Reserve the TOC button's footprint, but only where the button is
-	// rendered: the aside can be present without an outline (a heading-less
-	// article still has Last modified), so the body class alone would reserve
-	// space for a button that is not there.
-	.citizen-page-aside-enabled:has( #citizen-toc ) .citizen-page-actions {
+	// Reserve the footprint of the control in the opposite corner, but only
+	// where one is rendered: the main page and the edit form can have neither.
+	body:has( #citizen-toc, .citizen-back-to-top ) .citizen-page-actions {
 		max-inline-size: ~'calc( 100% - var( --toolbar-size ) - var( --space-xs ) * 3 )';
 	}
 
