@@ -30,6 +30,7 @@ These are the preferences Citizen ships, and the keys, values and message keys a
 | :--- | :--- | :--- | :--- | :--- |
 | `citizen-feature-autohide-navigation` | Automatically hide navigation | `switch` | `1` | `tablet-viewport` |
 | `citizen-feature-performance-mode` | Performance mode | `switch` | `1` | `always` |
+| `citizen-feature-site-column-open` | — | `switch` | `0` | `hidden` |
 
 ### Option values
 

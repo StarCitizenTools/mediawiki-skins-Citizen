@@ -1,11 +1,11 @@
 ---
-url: /features/side-column.md
+url: /features/page-column.md
 description: >-
   Add your own panel to the column beside the article, next to Last modified and
   the table of contents.
 ---
 
-# Side column
+# Page column
 
 On wide screens, Citizen shows a column of **panels** beside the article: the built-in **Last modified** and **Contents**, and any panel your wiki adds. A panel is either:
 
