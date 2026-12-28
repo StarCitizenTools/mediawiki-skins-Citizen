@@ -5,7 +5,6 @@ declare( strict_types=1 );
 namespace MediaWiki\Skins\Citizen;
 
 use MediaWiki\Utils\UrlUtils;
-use Wikimedia\Minify\CSSMin;
 
 /**
  * Reads on-wiki share service configuration from MediaWiki:Citizen-share-services.json.
@@ -92,33 +91,11 @@ class ShareConfigProvider {
 		}
 
 		$sanitized = array_intersect_key( $service, array_flip( self::SERVICE_FIELDS ) );
-		$iconImage = $this->iconResolver->resolve( $service ) ?? self::getLegacyIconImage( $service );
+		$iconImage = $this->iconResolver->resolve( $service );
 		if ( $iconImage !== null ) {
 			$sanitized['iconImage'] = $iconImage;
 		}
 		return $sanitized;
-	}
-
-	/**
-	 * An `icon` that names no source OnWikiIconResolver accepts, such as an
-	 * external image URL or a value wrapped in CSS `url()`, passed on as the
-	 * share panel has always taken it.
-	 */
-	private static function getLegacyIconImage( array $service ): ?string {
-		$icon = $service['icon'] ?? null;
-		if ( !is_string( $icon ) ) {
-			return null;
-		}
-
-		$icon = trim( $icon );
-		if ( preg_match( '/^url\s*\(\s*(.*?)\s*\)$/is', $icon, $matches ) === 1 ) {
-			$icon = $matches[1];
-			if ( preg_match( '/^([\'"])(.*)\1$/s', $icon, $quoted ) === 1 ) {
-				$icon = $quoted[2];
-			}
-			$icon = trim( $icon );
-		}
-		return $icon === '' ? null : CSSMin::buildUrlValue( $icon );
 	}
 
 	private function hasAllowedProtocol( string $url ): bool {

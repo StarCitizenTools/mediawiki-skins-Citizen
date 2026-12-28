@@ -119,6 +119,7 @@ class OnWikiIconResolverTest extends MediaWikiIntegrationTestCase {
 		yield 'bare name' => [ [ 'file' => 'Example icon.svg' ] ];
 		yield 'with File: prefix' => [ [ 'file' => 'File:Example icon.svg' ] ];
 		yield 'blank icon' => [ [ 'icon' => ' ', 'file' => 'Example icon.svg' ] ];
+		yield 'unsupported icon' => [ [ 'icon' => 'https://example.com/icon.svg', 'file' => 'Example icon.svg' ] ];
 	}
 
 	/**
@@ -147,14 +148,6 @@ class OnWikiIconResolverTest extends MediaWikiIntegrationTestCase {
 		$image = $resolver->resolve( [ 'icon' => self::SVG_DATA_URI, 'file' => 'Example.svg' ] );
 
 		$this->assertSame( 'url(' . self::SVG_DATA_URI . ')', $image );
-	}
-
-	public function testResolveKeepsAnUnsupportedIconOverAFile(): void {
-		$resolver = $this->createResolver();
-
-		$image = $resolver->resolve( [ 'icon' => 'https://example.com/icon.svg', 'file' => 'Example.svg' ] );
-
-		$this->assertNull( $image );
 	}
 
 	public function testResolveReturnsNullWithoutIconOrFile(): void {

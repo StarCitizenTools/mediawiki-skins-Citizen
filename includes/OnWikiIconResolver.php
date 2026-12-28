@@ -48,23 +48,25 @@ class OnWikiIconResolver {
 	}
 
 	/**
-	 * `icon` wins whenever it is set, even when it names no supported source,
-	 * so a wiki never sees a different icon from the one it chose.
+	 * `icon` wins when it names a supported source. Otherwise `file` is used,
+	 * so adding an upload is enough to replace an icon that no longer resolves.
 	 *
 	 * @param array $entry An entry with optional `icon` and `file` fields
 	 * @return ?string A CSS `url()` value, or null when the entry names no supported source
 	 */
 	public function resolve( array $entry ): ?string {
-		$icon = self::getStringField( $entry, 'icon' );
-		if ( $icon !== null ) {
-			if ( preg_match( self::SVG_DATA_URI_PATTERN, $icon ) === 1 ) {
-				return CSSMin::buildUrlValue( $icon );
-			}
-			return $this->resolveCodexIcon( $icon );
-		}
+		return $this->resolveIcon( self::getStringField( $entry, 'icon' ) )
+			?? $this->resolveFile( self::getStringField( $entry, 'file' ) );
+	}
 
-		$file = self::getStringField( $entry, 'file' );
-		return $file === null ? null : $this->resolveFile( $file );
+	private function resolveIcon( ?string $icon ): ?string {
+		if ( $icon === null ) {
+			return null;
+		}
+		if ( preg_match( self::SVG_DATA_URI_PATTERN, $icon ) === 1 ) {
+			return CSSMin::buildUrlValue( $icon );
+		}
+		return $this->resolveCodexIcon( $icon );
 	}
 
 	/**
@@ -133,7 +135,10 @@ class OnWikiIconResolver {
 	 * An uploaded file, through Special:Redirect so the URL keeps working when
 	 * the file is reuploaded. A `File:` prefix is optional.
 	 */
-	private function resolveFile( string $file ): ?string {
+	private function resolveFile( ?string $file ): ?string {
+		if ( $file === null ) {
+			return null;
+		}
 		$title = $this->titleFactory->newFromText( $file, NS_FILE );
 		if ( !$title || !$title->inNamespace( NS_FILE ) ) {
 			return null;

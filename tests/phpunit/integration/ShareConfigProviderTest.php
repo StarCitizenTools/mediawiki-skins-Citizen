@@ -149,35 +149,11 @@ class ShareConfigProviderTest extends MediaWikiIntegrationTestCase {
 		$result = $provider->sanitizeServices( [
 			[ 'label' => 'Pasted', 'url' => 'https://example.com/', 'icon' => $dataUri ],
 			[ 'label' => 'Uploaded', 'url' => 'https://example.com/', 'file' => 'Example.svg' ],
-			[ 'label' => 'None', 'url' => 'https://example.com/' ],
+			[ 'label' => 'Unsupported', 'url' => 'https://example.com/', 'icon' => 'https://example.com/icon.svg' ],
 		] );
 
 		$this->assertSame( "url($dataUri)", $result[0]['iconImage'] );
 		$this->assertStringEndsWith( '/Special:Redirect/file/Example.svg)', $result[1]['iconImage'] );
 		$this->assertArrayNotHasKey( 'iconImage', $result[2] );
-	}
-
-	public static function provideLegacyIcons(): iterable {
-		yield 'external URL' => [ 'https://example.com/icon.svg', 'url(https://example.com/icon.svg)' ];
-		yield 'url() wrapper with quotes' => [
-			' url( "https://example.com/a.svg" ) ',
-			'url(https://example.com/a.svg)',
-		];
-		yield 'url() wrapper without quotes' => [ 'URL(https://example.com/b.svg)', 'url(https://example.com/b.svg)' ];
-		yield 'quote in the URL' => [ 'https://example.com/a"b.svg', 'url("https://example.com/a\\"b.svg")' ];
-		yield 'empty url() wrapper' => [ 'url("")', null ];
-	}
-
-	/**
-	 * @dataProvider provideLegacyIcons
-	 */
-	public function testSanitizeServicesPassesLegacyIconsThrough( string $icon, ?string $expected ): void {
-		$provider = $this->createProvider();
-
-		$result = $provider->sanitizeServices( [
-			[ 'label' => 'Legacy', 'url' => 'https://example.com/', 'icon' => $icon, 'file' => 'Example.svg' ],
-		] );
-
-		$this->assertSame( $expected, $result[0]['iconImage'] ?? null );
 	}
 }
