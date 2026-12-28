@@ -11,7 +11,7 @@
 	"citizen-prefs-talkpage": "[[mw:Skin_talk:Citizen|Diskussion]]",
 	"citizen.css": "/* All CSS här kommer laddas in för användare av utseendet Citizen */",
 	"citizen.js": "/* All JavaScript här kommer laddas in för användare av utseendet Citizen */",
-	"citizen-drawer-toggle": "Visa/dölj menyn",
+	"citizen-site-column-toggle": "Visa/dölj menyn",
 	"citizen-usermenu-toggle": "Växla personlig meny",
 	"citizen-preferences-toggle": "Växla inställningsmenyn",
 	"citizen-search-toggle": "Visa/dölj sök",

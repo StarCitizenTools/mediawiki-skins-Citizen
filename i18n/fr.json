@@ -27,7 +27,7 @@
 	"citizen-prefs-talkpage": "[[mw:Skin_talk:Citizen|Discussion]]",
 	"citizen.css": "/* La totalité du CSS placé ici s’appliquera aux utilisateurs de l’habillage Citizen. */",
 	"citizen.js": "/* Tout code JavaScript placé ici sera chargé avec les pages accédées par les utilisateurs de l’habillage Citizen. */",
-	"citizen-drawer-toggle": "Basculer le menu",
+	"citizen-site-column-toggle": "Basculer le menu",
 	"citizen-usermenu-toggle": "Basculer le menu personnel",
 	"citizen-preferences-toggle": "Changer de menu des préférences",
 	"citizen-preferences-load-retry": "Réessayer",

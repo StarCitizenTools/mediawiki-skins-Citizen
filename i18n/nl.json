@@ -12,7 +12,7 @@
 	"citizen-prefs-talkpage": "[[mw:Skin_talk:Citizen|Overleg]]",
 	"citizen.css": "/* Alle hier geplaatste CSS-code wordt geladen voor gebruikers van de vormgeving Citizen */",
 	"citizen.js": "/* Alle hier geplaatste JavaScript-code wordt geladen voor gebruikers van de vormgeving Citizen */",
-	"citizen-drawer-toggle": "Menu weergeven/verbergen",
+	"citizen-site-column-toggle": "Menu weergeven/verbergen",
 	"citizen-usermenu-toggle": "Persoonlijk menu weergeven/verbergen",
 	"citizen-preferences-toggle": "Voorkeurenmenu omschakelen",
 	"citizen-preferences-load-error": "De voorkeuren konden niet worden geladen. Controleer uw verbinding en probeer het opnieuw.",

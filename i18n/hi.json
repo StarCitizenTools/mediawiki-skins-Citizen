@@ -9,7 +9,7 @@
 	"citizen-prefs-talkpage": "[[mw:Skin_talk:Citizen|चर्चा]]",
 	"citizen.css": "/* यहाँ के CSS को Citizen स्किन के उपयोगकर्ताओं के लिए लोड किया जाएगा */",
 	"citizen.js": "/* यहाँ की जावास्क्रिप्ट को Citizen स्किन के उपयोगकर्ताओं के लिए लोड किया जाएगा */",
-	"citizen-drawer-toggle": "मेन्यू टॉगल करें",
+	"citizen-site-column-toggle": "मेन्यू टॉगल करें",
 	"citizen-usermenu-toggle": "व्यक्तिगत मेन्यू टॉगल करें",
 	"citizen-preferences-toggle": "वरीयता मेन्यू टॉगल करें",
 	"citizen-search-toggle": "खोज टॉगल करें",

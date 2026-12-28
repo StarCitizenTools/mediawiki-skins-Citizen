@@ -21,7 +21,7 @@
 	"citizen-prefs-talkpage": "[[mw:Skin_talk:Citizen|Tartışma]]",
 	"citizen.css": "/* Buradaki tüm CSS'ler Citizen görünüm  kullanıcıları için yüklenecek */",
 	"citizen.js": "/* Buradaki tüm JavaScript Citizen  görünümü kullanıcıları için yüklenecek */",
-	"citizen-drawer-toggle": "Menüyü aç / kapat",
+	"citizen-site-column-toggle": "Menüyü aç / kapat",
 	"citizen-usermenu-toggle": "Kişisel menüyü aç / kapat",
 	"citizen-preferences-toggle": "Tercihler menüsünü aç / kapat",
 	"citizen-preferences-load-error": "Tercihler yüklenemedi. Bağlantınızı kontrol edin ve yeniden deneyin.",

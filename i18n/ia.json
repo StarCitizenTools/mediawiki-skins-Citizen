@@ -8,7 +8,7 @@
 	"citizen-prefs-talkpage": "[[mw:Skin_talk:Citizen|Discussion]]",
 	"citizen.css": "/* Le codice CSS placiate essera cargate pro le usatores del apparentia Citizen */",
 	"citizen.js": "/* Le codice JavaScript placiate hic essera cargate pro le usatores del apparentia Citizen */",
-	"citizen-drawer-toggle": "Commutar menu",
+	"citizen-site-column-toggle": "Commutar menu",
 	"citizen-usermenu-toggle": "Commutar menu personal",
 	"citizen-preferences-toggle": "Cambiar de menu de preferentias",
 	"citizen-preferences-load-error": "Impossibile cargar preferentias. Verifica tu connexion e tenta lo de novo.",

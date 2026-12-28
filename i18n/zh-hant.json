@@ -22,7 +22,7 @@
 	"citizen-prefs-talkpage": "[[mw:Skin_talk:Citizen|討論]]",
 	"citizen.css": "/* 此處所有的 CSS 都會在使用者使用 Citizen 外觀時載入 */",
 	"citizen.js": "/* 此處所有的 JavaScript 都會在使用者使用 Citizen 外觀時載入 */",
-	"citizen-drawer-toggle": "打開/關閉選單",
+	"citizen-site-column-toggle": "打開/關閉選單",
 	"citizen-usermenu-toggle": "打開/關閉個人選單",
 	"citizen-preferences-toggle": "打開/關閉外觀設定選單",
 	"citizen-preferences-load-error": "無法載入外觀設定。請檢查您的網路連線並重試。",

@@ -72,12 +72,12 @@ The upload link is the one MediaWiki builds, so it only appears for people who a
 A name that doesn't match a menu in `MediaWiki:Sidebar` isn't an error — Citizen creates a new menu with that name, so a typo gets you a stray menu rather than a warning.
 :::
 
-### `$wgCitizenEnableDrawerSiteStats`
+### `$wgCitizenEnableSiteColumnStats`
 
 Shows the article count at the foot of the [site column](../features/site-column.md). Selecting it lists the other statistics: files, users and edits. A count that is zero is left out.
 
 ```php [LocalSettings.php]
-$wgCitizenEnableDrawerSiteStats = true;
+$wgCitizenEnableSiteColumnStats = true;
 ```
 
 **Values**: `true`, `false`

@@ -27,7 +27,7 @@
 	"citizen-prefs-talkpage": "[[mw:Skin_talk:Citizen|Diskussion]]",
 	"citizen.css": "/* Das folgende CSS wird für Benutzer des Citizen-Skins geladen */",
 	"citizen.js": "/* Das folgende JavaScript wird für Benutzer des Citizen-Skins geladen */",
-	"citizen-drawer-toggle": "Menü aufrufen",
+	"citizen-site-column-toggle": "Menü aufrufen",
 	"citizen-usermenu-toggle": "Persönliches Menü aufrufen",
 	"citizen-search-toggle": "Suche aufrufen",
 	"citizen-notifications-title": "Meldungen",

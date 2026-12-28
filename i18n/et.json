@@ -7,7 +7,7 @@
 	},
 	"citizen-skin-desc": "Ilus, kasutatav ja mobiilisõbralik MediaWiki kujundus, mis muudab laiendused tervikliku kogemuse osaks. Algselt loodud [https://starcitizen.tools/ Star Citizen Wiki] jaoks.",
 	"citizen-prefs-talkpage": "[[mw:Skin_talk:Citizen|Arutelu]]",
-	"citizen-drawer-toggle": "Menüü avamine/sulgemine",
+	"citizen-site-column-toggle": "Menüü avamine/sulgemine",
 	"citizen-usermenu-toggle": "Isiklik menüü sisse/välja",
 	"citizen-preferences-toggle": "Eelistuste menüü sisse/välja",
 	"citizen-preferences-load-error": "Eelistusi ei õnnestunud laadida. Kontrolli ühendust ja proovi uuesti.",

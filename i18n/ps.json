@@ -8,7 +8,7 @@
 	"citizen-prefs-talkpage": "[[mw:Skin_talk:Citizen|شننه]]",
 	"citizen.css": "/* دلته ټول سي‌اېس‌اېس به د ښاروندۍ پوښۍ کارنانو ته بار شي */",
 	"citizen.js": "/* دلته ټول جاواسکريپټ به د ښاروندۍ پوښۍ کارنانو ته بار شي */",
-	"citizen-drawer-toggle": "غوره‌نۍ بدلول",
+	"citizen-site-column-toggle": "غوره‌نۍ بدلول",
 	"citizen-usermenu-toggle": "ځانواله غوره‌نۍ بدلول",
 	"citizen-preferences-toggle": "د غوره‌توبونو غوره‌نۍ بدلول",
 	"citizen-preferences-load-error": "سرچينې نشي بارېدی. خپله نښلېدا وگورئ او بياځلي هڅه وکړئ.",

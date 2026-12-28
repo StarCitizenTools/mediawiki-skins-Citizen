@@ -9,7 +9,7 @@
 	"citizen-prefs-talkpage": "[[mw:Skin_talk:Citizen|Разговор]]",
 	"citizen.css": "/* Сиот тука поставен JavaScript ќе им се вчитува на корисниците што го користат рувото „Граѓанин“ */",
 	"citizen.js": "/* Сиот тука поставен JavaScript ќе им се вчитува на корисниците што го користат рувото „Граѓанин“ */",
-	"citizen-drawer-toggle": "Дај/скриј мени",
+	"citizen-site-column-toggle": "Дај/скриј мени",
 	"citizen-usermenu-toggle": "Дај/скриј лично мени",
 	"citizen-preferences-toggle": "Префрли мени за нагодувања",
 	"citizen-preferences-load-retry": "Пробај пак",

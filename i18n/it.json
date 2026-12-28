@@ -15,7 +15,7 @@
 	"citizen-prefs-talkpage": "[[mw:Skin_talk:Citizen|Discussione]]",
 	"citizen.css": "/* Gli stili CSS inseriti qui vengono caricati dagli utenti che usano il tema Citizen */",
 	"citizen.js": "/* Il codice JavaScript inserito qui viene caricato dagli utenti che usano il tema Citizen */",
-	"citizen-drawer-toggle": "Apri/Chiudi il menu",
+	"citizen-site-column-toggle": "Apri/Chiudi il menu",
 	"citizen-usermenu-toggle": "Apri/Chiudi il menu personale",
 	"citizen-preferences-load-retry": "Riprova",
 	"citizen-search-toggle": "Apri/Chiudi la barra di ricerca",

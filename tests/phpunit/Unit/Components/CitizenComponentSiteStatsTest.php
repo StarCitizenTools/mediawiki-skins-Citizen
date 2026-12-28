@@ -25,7 +25,7 @@ class CitizenComponentSiteStatsTest extends MediaWikiUnitTestCase {
 	 */
 	public function testGetTemplateDataWhenDisabled(): void {
 		$component = new CitizenComponentSiteStats(
-			new HashConfig( [ 'CitizenEnableDrawerSiteStats' => false ] ),
+			new HashConfig( [ 'CitizenEnableSiteColumnStats' => false ] ),
 			$this->createMock( MessageLocalizer::class ),
 			$this->createMock( Language::class ),
 			$this->createMock( LanguageNameUtils::class )

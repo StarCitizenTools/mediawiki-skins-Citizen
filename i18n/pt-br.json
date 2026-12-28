@@ -14,7 +14,7 @@
 	"citizen-prefs-talkpage": "[[mw:Skin_talk:Citizen|Discussão]]",
 	"citizen.css": "/* Todo o CSS aqui será carregado para usuários do tema Citizen */",
 	"citizen.js": "/* Todo o JavaScript aqui será carregado para os usuários do tema Citizen */",
-	"citizen-drawer-toggle": "Ativa o menu",
+	"citizen-site-column-toggle": "Ativa o menu",
 	"citizen-usermenu-toggle": "Alternar menu pessoal",
 	"citizen-preferences-toggle": "Alternar menu de preferências",
 	"citizen-preferences-load-error": "Não foi possível carregar as preferências. Verifique sua conexão e tente novamente.",

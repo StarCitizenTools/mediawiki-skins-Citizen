@@ -79,7 +79,7 @@
 					],
 					"messages": [
 						"citizen-actions-more-toggle",
-						"citizen-drawer-toggle",
+						"citizen-site-column-toggle",
 						"citizen-jumptocontent",
 						"citizen-jumptotop",
 						"citizen-languages-toggle",
@@ -1123,10 +1123,10 @@
 			"descriptionmsg": "citizen-config-enablecollapsiblesections",
 			"public": true
 		},
-		"EnableDrawerSiteStats": {
+		"EnableSiteColumnStats": {
 			"value": true,
-			"description": "Enables the site statistics in drawer menu",
-			"descriptionmsg": "citizen-config-enabledrawersitestats",
+			"description": "Shows the site statistics in the site column",
+			"descriptionmsg": "citizen-config-enablesitecolumnstats",
 			"public": true
 		},
 		"EnableCJKFonts": {
