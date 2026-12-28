@@ -81,7 +81,7 @@
 	}
 
 	&.mw-ui-progressive {
-		&:not( :disabled ) {
+		&:not( :disabled ):not( .mw-ui-quiet ) {
 			color: var( --color-inverted-primary );
 			background-color: var( --background-color-progressive );
 			border-color: var( --background-color-progressive );
@@ -112,8 +112,6 @@
 
 		&.mw-ui-quiet {
 			color: var( --color-progressive );
-			background-color: transparent;
-			border-color: transparent;
 
 			input[ type='checkbox' ]:hover + &,
 			&:hover {
@@ -138,7 +136,7 @@
 	}
 
 	&.mw-ui-destructive {
-		&:not( :disabled ) {
+		&:not( :disabled ):not( .mw-ui-quiet ) {
 			color: var( --color-inverted-fixed );
 			background-color: var( --background-color-destructive );
 			border-color: var( --background-color-destructive );
@@ -169,8 +167,6 @@
 
 		&.mw-ui-quiet {
 			color: var( --color-destructive );
-			background-color: transparent;
-			border-color: transparent;
 
 			input[ type='checkbox' ]:hover + &,
 			&:hover {
@@ -183,6 +179,7 @@
 			&:focus {
 				color: var( --color-destructive );
 				border-color: var( --color-destructive );
+				box-shadow: inset 0 0 0 1px var( --color-destructive ), inset 0 0 0 2px var( --color-surface-0 );
 			}
 
 			input[ type='checkbox' ]:active + &,
