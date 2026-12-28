@@ -9,8 +9,10 @@
 */
 
 .cm-editor {
+	// Selected code keeps its syntax colors, so the highlight must stay a subtle tint.
+	// The lighter -subtle step disappears against the editor background in dark mode.
 	.cm-selectionBackground {
-		background-color: var( --color-progressive ) !important;
+		background-color: var( --background-color-progressive-subtle--hover ) !important;
 	}
 
 	.cm-gutters {
