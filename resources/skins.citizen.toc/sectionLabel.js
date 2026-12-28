@@ -146,6 +146,17 @@ class SectionLabel {
 			return false;
 		}
 
+		const actions = this.document.querySelector( '.citizen-page-actions' );
+		if ( actions ) {
+			const root = this.document.documentElement;
+			const observer = new ResizeObserver( () => {
+				const available = root.clientWidth - actions.getBoundingClientRect().width;
+				summary.style.setProperty( '--toc-available-width', `${ available }px` );
+			} );
+			observer.observe( actions, { box: 'border-box' } );
+			observer.observe( root );
+		}
+
 		// A div, not a span: Dropdown.less screen-reader-onlys every non-icon
 		// span that is a direct child of a summary, which is how the "Contents"
 		// label beside this is hidden. A span here would be clipped to 1px and

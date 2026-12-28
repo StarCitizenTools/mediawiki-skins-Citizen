@@ -339,14 +339,10 @@
 	// left to shrink-to-fit: the summary is a flex item inside a fixed,
 	// shrink-to-fit block, and an auto width resolves through that chain to the
 	// min-content of a track that is allowed to reach zero — which is zero.
-	// Bounded so it can never reach the page actions at the other edge; both
-	// are fixed to the same block position and neither knows the other is there.
 	.citizen-toc--tracking .citizen-dropdown-summary {
 		inline-size: max-content;
-		// Against the viewport, not the parent: this control's own ancestors are
-		// content-sized, so a percentage here resolves against a box that is
-		// itself waiting on this one.
-		max-inline-size: ~'calc( 100vw - var( --toolbar-size ) * 4 - var( --space-xs ) * 4 )';
+		// Leave both outer insets and one gap between the controls.
+		max-inline-size: ~'calc( var( --toc-available-width, 100vw ) - var( --space-xs ) * 3 )';
 		padding-inline: var( --space-sm );
 		overflow: hidden;
 	}
