@@ -24,7 +24,7 @@ class ShareConfigProviderTest extends MediaWikiIntegrationTestCase {
 				$services->getTitleFactory()
 			),
 			$services->getUrlUtils(),
-			new OnWikiIconResolver( $services->getTitleFactory() )
+			new OnWikiIconResolver( $services->getTitleFactory(), $services->getMainConfig(), 'en', 'ltr' )
 		);
 	}
 

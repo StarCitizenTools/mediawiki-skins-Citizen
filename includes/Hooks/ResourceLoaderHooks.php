@@ -133,7 +133,12 @@ class ResourceLoaderHooks {
 				$mwServices->getTitleFactory()
 			),
 			$mwServices->getUrlUtils(),
-			new OnWikiIconResolver( $mwServices->getTitleFactory() )
+			new OnWikiIconResolver(
+				$mwServices->getTitleFactory(),
+				$config,
+				$context->getLanguage(),
+				$context->getDirection()
+			)
 		);
 
 		$extensionRegistry = ExtensionRegistry::getInstance();
