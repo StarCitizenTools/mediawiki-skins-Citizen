@@ -1,5 +1,5 @@
 /**
- * The side column's client-side panel registry.
+ * The page column's client-side panel registry.
  *
  * Fires `citizen.pageAside.register` once with `{ register }`. A registration
  * builds the same chrome the server renders for its own panels — root,

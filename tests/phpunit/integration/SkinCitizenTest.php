@@ -420,7 +420,7 @@ class SkinCitizenTest extends MediaWikiIntegrationTestCase {
 
 	/**
 	 * The counterpart of the gate above: the same panel content on an ordinary title
-	 * still opens the side column.
+	 * still opens the page column.
 	 *
 	 * @covers \MediaWiki\Skins\Citizen\SkinCitizen::getTemplateData
 	 */

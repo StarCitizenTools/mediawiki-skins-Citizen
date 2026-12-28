@@ -103,7 +103,7 @@ class PageAsideRenderTest extends MediaWikiIntegrationTestCase {
 		// it: TableOfContents__line includes itself for nested sections.
 		$parser->enableRecursivePartials( true );
 		$html = $parser->processTemplate( 'PageAside', [
-			'msg-citizen-page-aside-label' => 'Side column',
+			'msg-citizen-page-aside-label' => 'Page column',
 			// Differs from the ToC panel's label, so the heading assertion shows
 			// which of the two renders there.
 			'msg-toc' => 'Table of contents',
@@ -147,7 +147,7 @@ class PageAsideRenderTest extends MediaWikiIntegrationTestCase {
 		$aside = $this->single( $xpath, '//aside' );
 
 		$this->assertSame( 'citizen-page-aside', $aside->getAttribute( 'class' ) );
-		$this->assertSame( 'Side column', $aside->getAttribute( 'aria-label' ) );
+		$this->assertSame( 'Page column', $aside->getAttribute( 'aria-label' ) );
 	}
 
 	public function testFlowPanelRendersTheChrome(): void {
