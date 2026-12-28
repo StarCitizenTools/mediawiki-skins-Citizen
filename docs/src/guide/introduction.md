@@ -22,7 +22,7 @@ Unlike the other standard MediaWiki skins, Citizen has a lot more to offer:
         Users are able to personalise the wiki by choosing between light, dark, or even darker themes.
     </LinkCard>
     <LinkCard title="Cohesive extension styles" href="../config/extensions">
-        With tons of the skin's supported extensions, it has been made to blend with the skin's UI.
+        Many extensions are styled to blend in with the skin's UI.
     </LinkCard>
     <LinkCard title="Extensible preferences" href="../features/preferences">
         Let users personalize their experience, and let gadgets add their own options.
