@@ -6,7 +6,9 @@ const
 	DROPDOWN_CONTAINER_SELECTOR = '.citizen-dropdown',
 	DROPDOWN_DETAILS_SELECTOR = '.citizen-dropdown-details',
 	DROPDOWN_SUMMARY_SELECTOR = '.citizen-dropdown-summary',
-	DROPDOWN_TARGET_SELECTOR = '.citizen-menu__card';
+	DROPDOWN_TARGET_SELECTOR = '.citizen-menu__card',
+	// Set by siteColumn.js on the docked site column, which closes only from its own button
+	DROPDOWN_PERSISTENT_CLASS = 'citizen-dropdown-details--persistent';
 
 // `alt` is deliberately absent: MediaWiki names both `alt` and `option`, and
 // they are different keys, so ⌥ would advertise a key Windows and Linux lack.
@@ -37,7 +39,8 @@ class Dropdown {
 	}
 
 	dismiss() {
-		if ( this.details && this.details.open ) {
+		if ( this.details && this.details.open &&
+			!this.details.classList.contains( DROPDOWN_PERSISTENT_CLASS ) ) {
 			this.details.open = false;
 		}
 	}
@@ -49,7 +52,10 @@ class Dropdown {
 	 * by keyup has already collapsed, so the expanded state this reads is only
 	 * available before it runs. `role="combobox"` is what marks a control that
 	 * owns Escape — the table of contents and notification toggles carry
-	 * aria-expanded without handling any key.
+	 * aria-expanded without handling any key. A disclosure open inside the
+	 * card owns it too, so that one press closes one layer. That is checked in
+	 * the card rather than from focus: Safari leaves focus on the body after a
+	 * click on a summary.
 	 *
 	 * @param {KeyboardEvent} event
 	 */
@@ -57,9 +63,10 @@ class Dropdown {
 		if ( event.key !== 'Escape' ) {
 			return;
 		}
-		const target = event.target;
-		if ( target && typeof target.closest === 'function' &&
-			target.closest( '[role="combobox"][aria-expanded="true"]' ) ) {
+		const target = /** @type {Element|null} */ ( event.target );
+		const comboboxOpen = !!target && typeof target.closest === 'function' &&
+			!!target.closest( '[role="combobox"][aria-expanded="true"]' );
+		if ( comboboxOpen || this.target.querySelector( 'details[open]' ) ) {
 			return;
 		}
 		this.dismiss();
@@ -82,7 +89,7 @@ class Dropdown {
 	 * @param {Event} event
 	 */
 	dismissOnLinkClick( event ) {
-		const eventTarget = event.target;
+		const eventTarget = /** @type {Element|null} */ ( event.target );
 		if ( eventTarget && eventTarget.closest( 'a' ) ) {
 			this.dismiss();
 		}
@@ -123,10 +130,17 @@ class Dropdown {
 	}
 
 	onDetailsToggle() {
-		if ( this.details.open ) {
+		// A persistent dropdown never dismisses, so it needs no listeners.
+		if ( this.details.open && !this.details.classList.contains( DROPDOWN_PERSISTENT_CLASS ) ) {
 			this.bind();
 		} else {
 			this.unbind();
+		}
+		// Disclosures in the card close with it, so it reopens without them.
+		if ( !this.details.open ) {
+			this.target.querySelectorAll( 'details[open]' ).forEach( ( disclosure ) => {
+				/** @type {HTMLDetailsElement} */ ( disclosure ).open = false;
+			} );
 		}
 	}
 
@@ -183,7 +197,7 @@ class Dropdown {
 /**
  * Enhance a single dropdown container.
  *
- * @param {HTMLElement} container
+ * @param {Element} container
  * @param {Object} deps
  * @param {Window} deps.window
  * @param {Document} deps.document
@@ -224,5 +238,6 @@ function init( { document, window } ) {
 module.exports = {
 	init,
 	initDropdown,
-	Dropdown
+	Dropdown,
+	DROPDOWN_PERSISTENT_CLASS
 };
