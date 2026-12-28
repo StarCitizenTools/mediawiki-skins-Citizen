@@ -10,21 +10,24 @@ setCodexStubs( {} );
 
 let App;
 
-function mountApp() {
+const HeaderStub = {
+	name: 'CommandPaletteHeader',
+	props: [ 'tokens', 'freeText', 'activeMode' ],
+	emits: [ 'update:freeText', 'exit-mode' ],
+	template: '<div></div>',
+	// Opening focuses the input through the header's exposed API.
+	methods: {
+		focus() {},
+		getInputElement: () => null
+	}
+};
+
+function mountApp( provide = {} ) {
 	const noResults = { getResults: () => Promise.resolve( [] ) };
 	return shallowMount( App, {
 		global: {
 			mocks: { $i18n: ( key ) => ( { text: () => key } ) },
-			stubs: {
-				// Opening focuses the input through the header's exposed API.
-				CommandPaletteHeader: {
-					template: '<div></div>',
-					methods: {
-						focus() {},
-						getInputElement: () => null
-					}
-				}
-			},
+			stubs: { CommandPaletteHeader: HeaderStub },
 			provide: {
 				providers: [],
 				recentItemsService: null,
@@ -40,7 +43,8 @@ function mountApp() {
 					processContext: () => {},
 					triggerForAnchor: () => {},
 					onReady: () => {}
-				}
+				},
+				...provide
 			}
 		}
 	} );
@@ -58,5 +62,32 @@ describe( 'App', () => {
 		await nextTick();
 
 		expect( wrapper.get( '.citizen-command-palette' ).attributes( 'tabindex' ) ).toBe( '-1' );
+	} );
+
+	it( 'clears what was typed in a mode when the back button leaves it', async () => {
+		const mode = { id: 'smw', getResults: () => Promise.resolve( [] ) };
+		const wrapper = mountApp( {
+			findModeByQuery: ( query ) => query.startsWith( '/smw:' ) ? { mode, trigger: '/smw:' } : null,
+			getTokenPatterns: () => [ {
+				modeId: 'smw',
+				activeIn: 'smw',
+				match: ( text ) => text.startsWith( '[[City]]' ) ? { label: 'City', raw: '[[City]]' } : null
+			} ]
+		} );
+		wrapper.vm.open( '/smw:' );
+		await nextTick();
+		const header = wrapper.getComponent( HeaderStub );
+		header.vm.$emit( 'update:freeText', '[[City]]Berlin' );
+		await nextTick();
+		expect( header.props() ).toMatchObject( {
+			activeMode: { id: 'smw' },
+			tokens: [ { label: 'City' } ],
+			freeText: 'Berlin'
+		} );
+
+		header.vm.$emit( 'exit-mode' );
+		await nextTick();
+
+		expect( header.props() ).toMatchObject( { activeMode: null, tokens: [], freeText: '' } );
 	} );
 } );
