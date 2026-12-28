@@ -167,6 +167,7 @@
 	"citizen-config-enablearfonts": "Naložite priloženo arabsko pisavo Noto Nask za vikije, ki prikazujejo arabščino",
 	"citizen-config-enablecjkfonts": "Naložite priložene pisave Noto Sans CJK za vikije, ki podpirajo kitajščino, japonščino ali korejščino",
 	"citizen-config-enablecollapsiblesections": "Omogočanje ali onemogočanje skrčljivih razdelkov na vsebinskih straneh",
+	"citizen-config-enablesitecolumnstats": "Prikaži statistiko spletnega mesta v meniju predala",
 	"citizen-config-enablemanifest": "Omogočanje ali onemogočanje manifesta spletne aplikacije",
 	"citizen-config-enablepreferences": "Omogoči ali onemogoči panel nastavitev",
 	"citizen-config-enableshare": "Omogočanje ali onemogočanje gumba za deljenje",

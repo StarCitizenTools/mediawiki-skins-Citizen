@@ -96,6 +96,7 @@
 	"citizen-user-info-text-temp": "To konto tymczasowe zostało utworzone automatycznie po wykonaniu edycji bez konta na tej przeglądarce i urządzeniu.",
 	"citizen-user-info-edits-label": "Edycje",
 	"citizen-user-info-joined-label": "Członek od",
+	"citizen-user-regdate-anniversary": "Rocznica założenia konta",
 	"citizen-command-palette-action-view": "Zobacz",
 	"citizen-command-palette-back": "Wstecz",
 	"citizen-command-palette-heading-recent": "Ostatnie",
