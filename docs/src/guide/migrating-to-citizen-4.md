@@ -18,6 +18,7 @@ Citizen 4 requires MediaWiki 1.47 or later. Wikis on MediaWiki 1.43–1.46 can s
 - **The main menu becomes the site column** — it can stay open beside the page on wide screens, and its classes are renamed; see [The main menu becomes the site column](#the-main-menu-becomes-the-site-column).
 - **`$wgCitizenEnableDrawerSiteStats` is renamed** to `$wgCitizenEnableSiteColumnStats`; see [Renamed setting and message](#renamed-setting-and-message).
 - **Share icons no longer take image URLs** — use a Codex icon name, an embedded SVG or an uploaded file; see [Share icons from image URLs stop showing](#share-icons-from-image-urls-stop-showing).
+- **The web app manifest moves to the REST API** — `api.php?action=appmanifest` is removed; see [The web app manifest moves](#the-web-app-manifest-moves).
 
 ## Before you upgrade
 
@@ -211,3 +212,7 @@ If your wiki changed the menu button's label, move `MediaWiki:Citizen-drawer-tog
 In `MediaWiki:Citizen-share-services.json`, a service's `icon` now takes only a [Codex icon](../features/share.md#icons) name or an embedded SVG data URI. An image URL, on your wiki or another site, draws nothing, and so does any value wrapped in `url()`.
 
 For each such service, upload the image and add a `file` field with its filename. Citizen uses `file` whenever `icon` isn't one of the supported values, so you can leave the old `icon` in place, though removing it keeps the page tidy.
+
+## The web app manifest moves
+
+Citizen now serves the [web app manifest](../features/progressive-web-app.md) at `rest.php/citizen/v0/manifest`. If `$wgCitizenManifestOptions` or `$wgLogos` has relative addresses, such as `images/icon.png`, change them to start with `/` or `https://`, or browsers will look for them in the wrong place.

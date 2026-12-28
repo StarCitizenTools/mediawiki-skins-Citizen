@@ -37,7 +37,6 @@
 				"LanguageNameUtils",
 				"PermissionManager",
 				"UserGroupManager",
-				"UrlUtils",
 				"TempUserConfig",
 				"SpecialPageFactory",
 				"UserRegistrationLookup"
@@ -122,17 +121,20 @@
 		"MediaWiki\\Skins\\Citizen\\": "includes/",
 		"MediaWiki\\Skins\\Citizen\\Tests\\": "tests/phpunit/"
 	},
-	"APIModules": {
-		"appmanifest": {
-			"class": "MediaWiki\\Skins\\Citizen\\Api\\ApiWebappManifest",
+	"RestRoutes": [
+		{
+			"path": "/citizen/v0/manifest",
+			"method": "GET",
+			"class": "MediaWiki\\Skins\\Citizen\\Rest\\WebAppManifestHandler",
 			"services": [
+				"MainConfig",
 				"ContentLanguage",
 				"HttpRequestFactory",
 				"UrlUtils",
 				"MainWANObjectCache"
 			]
 		}
-	},
+	],
 	"HookHandlers": {
 		"ArticleHooks": {
 			"class": "MediaWiki\\Skins\\Citizen\\Hooks\\ArticleHooks",

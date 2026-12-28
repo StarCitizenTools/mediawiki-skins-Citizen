@@ -6,6 +6,7 @@ namespace MediaWiki\Skins\Citizen\Hooks;
 use MediaWiki\Hook\SidebarBeforeOutputHook;
 use MediaWiki\Hook\SkinBuildSidebarHook;
 use MediaWiki\Html\Html;
+use MediaWiki\MainConfigNames;
 use MediaWiki\Output\Hook\BeforePageDisplayHook;
 use MediaWiki\Output\Hook\OutputPageAfterGetHeadLinksArrayHook;
 use MediaWiki\Output\OutputPage;
@@ -13,6 +14,7 @@ use MediaWiki\ResourceLoader as RL;
 use MediaWiki\Skin\Skin;
 use MediaWiki\Skins\Citizen\Menu\MenuItemDecorator;
 use MediaWiki\Skins\Citizen\PreviewChannel;
+use MediaWiki\Skins\Citizen\Rest\WebAppManifestHandler;
 use MediaWiki\Skins\Hook\SkinPageReadyConfigHook;
 
 /**
@@ -95,7 +97,7 @@ class SkinHooks implements
 	}
 
 	/**
-	 * Replace the viewport meta tag with a more sane one
+	 * Link Citizen's web app manifest and adjust the viewport meta tag
 	 *
 	 * @param array &$tags
 	 * @param OutputPage $out
@@ -104,6 +106,8 @@ class SkinHooks implements
 		if ( $out->getSkin()->getSkinName() !== 'citizen' ) {
 			return;
 		}
+
+		self::addManifestLink( $tags, $out );
 
 		if ( !isset( $tags['meta-viewport'] ) ) {
 			return;
@@ -119,6 +123,30 @@ class SkinHooks implements
 		$tags['meta-viewport'] = Html::element( 'meta', [
 			'name' => 'viewport',
 			'content' => 'width=device-width,initial-scale=1,viewport-fit=cover',
+		] );
+	}
+
+	/**
+	 * Link Citizen's manifest, unless the page already has MediaWiki's own.
+	 *
+	 * Browsers use the first manifest link they find. MediaWiki 1.48 and later
+	 * only add theirs when the site admin sets $wgWebAppManifest, so it is the
+	 * one to keep.
+	 */
+	private static function addManifestLink( array &$tags, OutputPage $out ): void {
+		$config = $out->getConfig();
+
+		if (
+			isset( $tags['manifest'] ) ||
+			$config->get( 'CitizenEnableManifest' ) !== true ||
+			$config->get( MainConfigNames::GroupPermissions )['*']['read'] !== true
+		) {
+			return;
+		}
+
+		$tags['manifest'] = Html::element( 'link', [
+			'rel' => 'manifest',
+			'href' => wfScript( 'rest' ) . WebAppManifestHandler::PATH,
 		] );
 	}
 

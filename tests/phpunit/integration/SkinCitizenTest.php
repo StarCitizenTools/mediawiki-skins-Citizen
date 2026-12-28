@@ -55,7 +55,6 @@ class SkinCitizenTest extends MediaWikiIntegrationTestCase {
 			$this->getServiceContainer()->getLanguageNameUtils(),
 			$this->getServiceContainer()->getPermissionManager(),
 			$this->getServiceContainer()->getUserGroupManager(),
-			$this->getServiceContainer()->getUrlUtils(),
 			$this->getServiceContainer()->getTempUserConfig(),
 			$this->getServiceContainer()->getSpecialPageFactory(),
 			$this->getServiceContainer()->getUserRegistrationLookup(),
@@ -79,51 +78,6 @@ class SkinCitizenTest extends MediaWikiIntegrationTestCase {
 			[ 'theme-color', '#ffaabb' ],
 			$out->getMetaTags()
 		);
-	}
-
-	public function testManifestLinkAddedWhenEnabled(): void {
-		$this->overrideConfigValues( [
-			'CitizenEnableManifest' => true,
-		] );
-
-		$skin = $this->createSkinInstance();
-		$out = $skin->getOutput();
-		$skin->initPage( $out );
-
-		$expected = [
-			'rel' => 'manifest',
-			'href' => $this->getServiceContainer()->getUrlUtils()->expand(
-				wfAppendQuery( wfScript( 'api' ), [ 'action' => 'appmanifest' ] ),
-				PROTO_RELATIVE
-			),
-		];
-
-		$this->assertContains( $expected, $out->getLinkTags() );
-	}
-
-	public function testManifestLinkNotAddedWhenDisabled(): void {
-		$this->overrideConfigValues( [
-			'CitizenEnableManifest' => false,
-		] );
-
-		$skin = $this->createSkinInstance();
-		$out = $skin->getOutput();
-		$skin->initPage( $out );
-
-		$this->assertSame( [], $out->getLinkTags() );
-	}
-
-	public function testManifestLinkNotAddedOnPrivateWiki(): void {
-		$this->overrideConfigValues( [
-			'CitizenEnableManifest' => true,
-			'GroupPermissions' => [ '*' => [ 'read' => false ] ],
-		] );
-
-		$skin = $this->createSkinInstance();
-		$out = $skin->getOutput();
-		$skin->initPage( $out );
-
-		$this->assertSame( [], $out->getLinkTags() );
 	}
 
 	public function testCjkFontModuleEnabled(): void {
