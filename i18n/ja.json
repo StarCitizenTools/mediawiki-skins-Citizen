@@ -21,7 +21,7 @@
 	"citizen-prefs-talkpage": "[[mw:Skin_talk:Citizen|議論]]",
 	"citizen.css": "/* ここに記述したCSSは、Citizen外装の利用者に読み込まれます */",
 	"citizen.js": "/* ここに記述したJavaScriptは、Citizen外装の利用者に読み込まれます */",
-	"citizen-drawer-toggle": "メニューを切り替える",
+	"citizen-site-column-toggle": "メニューを切り替える",
 	"citizen-usermenu-toggle": "個人メニューを切り替える",
 	"citizen-preferences-toggle": "個人設定メニューを切り替える",
 	"citizen-preferences-load-error": "個人設定を読み込むことができませんでした。インターネット接続を確認して、もう一度お試しください。",

@@ -16,6 +16,7 @@ Citizen 4 requires MediaWiki 1.47 or later. Wikis on MediaWiki 1.43–1.46 can s
 - **`$wgCitizenThemeDefault` is removed** — set the default theme in `MediaWiki:Citizen-preferences.json` instead; see [Set the default theme on the wiki](#set-the-default-theme-on-the-wiki).
 - **The `skins.citizen.commandPalette.registerCommand` hook is removed** — register commands through `citizen.commandPalette.register`; see [Migration from previous API](../features/command-palette.md#migration-from-previous-api).
 - **The main menu becomes the site column** — it can stay open beside the page on wide screens, and its classes are renamed; see [The main menu becomes the site column](#the-main-menu-becomes-the-site-column).
+- **`$wgCitizenEnableDrawerSiteStats` is renamed** to `$wgCitizenEnableSiteColumnStats`; see [Renamed setting and message](#renamed-setting-and-message).
 
 ## Before you upgrade
 
@@ -197,3 +198,9 @@ The main menu now sits in the [site column](../features/site-column.md), which c
 | `.citizen-drawer__menu` | `.citizen-site-column__menu` |
 
 The column's head shows the wordmark without the logo, so `.citizen-drawer__logo` and `.citizen-drawer__siteinfo` are gone. The site statistics (`.citizen-siteStats`) move to the column's foot, `.citizen-site-column__footer`, where they show the article count and open a list of all the counts.
+
+## Renamed setting and message
+
+`$wgCitizenEnableDrawerSiteStats` is now `$wgCitizenEnableSiteColumnStats`. If `LocalSettings.php` sets the old name, rename it: the old name is ignored, so the statistics show.
+
+If your wiki changed the menu button's label, move `MediaWiki:Citizen-drawer-toggle` to `MediaWiki:Citizen-site-column-toggle`.

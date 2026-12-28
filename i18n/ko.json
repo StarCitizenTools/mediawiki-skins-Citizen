@@ -19,7 +19,7 @@
 	"citizen-prefs-talkpage": "[[mw:Skin_talk:Citizen|토론]]",
 	"citizen.css": "/* 이 CSS 설정은 시티즌 스킨을 사용하는 사용자에게 적용됩니다 */",
 	"citizen.js": "/* 이 자바스크립트 설정은 시티즌 스킨을 사용하는 사용자에게 적용됩니다 */",
-	"citizen-drawer-toggle": "메뉴 여닫기",
+	"citizen-site-column-toggle": "메뉴 여닫기",
 	"citizen-usermenu-toggle": "개인 메뉴 여닫기",
 	"citizen-preferences-toggle": "환경 설정 메뉴 여닫기",
 	"citizen-preferences-load-error": "환경 설정을 불러올 수 없습니다. 연결 상태를 확인한 후 다시 시도해 주세요.",

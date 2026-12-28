@@ -20,7 +20,7 @@
 	"citizen-prefs-talkpage": "[[mw:Skin_talk:Citizen|Обсуждение]]",
 	"citizen.css": "/* Размещённый здесь CSS-код будет загружаться для пользователей, использующих тему оформления Citizen */",
 	"citizen.js": "/* Размещённый здесь код JavaScript будет загружаться для пользователей, использующих тему оформления Citizen */",
-	"citizen-drawer-toggle": "Переключить меню",
+	"citizen-site-column-toggle": "Переключить меню",
 	"citizen-usermenu-toggle": "Переключить персональное меню",
 	"citizen-preferences-toggle": "Переключить меню настроек",
 	"citizen-preferences-load-error": "Не удалось загрузить настройки. Проверьте подключение и попробуйте ещё раз.",

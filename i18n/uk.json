@@ -13,7 +13,7 @@
 	"citizen-prefs-talkpage": "[[mw:Skin_talk:Citizen|Обговорення]]",
 	"citizen.css": "/* Увесь розміщений тут CSS буде завантажений для всіх користувачів теми оформлення «Громадянин» */",
 	"citizen.js": "/* Увесь розміщений тут код JavaScript буде завантажений для всіх користувачів теми оформлення «Громадянин» */",
-	"citizen-drawer-toggle": "Переключити меню",
+	"citizen-site-column-toggle": "Переключити меню",
 	"citizen-usermenu-toggle": "Переключити особисте меню",
 	"citizen-search-toggle": "Переключити пошук",
 	"citizen-notifications-retry": "Повторити",

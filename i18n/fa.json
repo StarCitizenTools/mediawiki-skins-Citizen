@@ -16,7 +16,7 @@
 	"citizen-prefs-talkpage": "[[mw:Skin_talk:Citizen|بحث]]",
 	"citizen.css": "/* همه کدهای سی‌اس‌اس که در این بخش قرار بگیرد برای کاربرانی که از پوستهٔ شهروند استفاده کنند بارگذاری می‌شود */",
 	"citizen.js": "/ * همه کدهای جاوااسکریپتی که در اینجا قرار می‌گیرند برای کاربران پوستهٔ مدرن بارگیری می‌شود * /",
-	"citizen-drawer-toggle": "تغییر منو",
+	"citizen-site-column-toggle": "تغییر منو",
 	"citizen-usermenu-toggle": "تغییر منوی شخصی",
 	"citizen-preferences-load-retry": "تلاش دوباره",
 	"citizen-search-toggle": "تغییر جستجو",

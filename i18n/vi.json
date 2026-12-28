@@ -13,7 +13,7 @@
 	},
 	"citizen-skin-desc": "Giao diện MediaWiki đẹp, và phản hồi nhanh giúp các phần mở rộng trở thành một phần của trải nghiệm gắn kết. Ban đầu được tạo cho [https://starcitizen.tools/ Star Citizen Wiki].",
 	"citizen-prefs-talkpage": "[[mw:Skin_talk:Citizen|Thảo luận]]",
-	"citizen-drawer-toggle": "Bật tắt bảng chọn",
+	"citizen-site-column-toggle": "Bật tắt bảng chọn",
 	"citizen-usermenu-toggle": "Bật tắt bảng chọn cá nhân",
 	"citizen-preferences-toggle": "Bật tắt bảng tùy chỉnh",
 	"citizen-preferences-load-error": "Không thể tải tùy chọn. Vui lòng kiểm tra kết nối và thử lại.",

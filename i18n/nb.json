@@ -8,7 +8,7 @@
 	"citizen-skin-desc": "Ei responsiv drakt utviklet for Star Citizen Wiki",
 	"citizen.css": "/* CSS her blir lastet for de som bruker drakta Citizen */",
 	"citizen.js": "/* Javascript i denne fila vil gjelde brukere av drakta Citizen */",
-	"citizen-drawer-toggle": "Vis/skjul meny",
+	"citizen-site-column-toggle": "Vis/skjul meny",
 	"citizen-search-toggle": "Vis/skjul søk",
 	"citizen-footer-desc": "Rediger denne teksten i [[MediaWiki:Citizen-footer-desc/nb]]",
 	"citizen-footer-tagline": "Rediger denne teksten i [[MediaWiki:Citizen-footer-tagline/nb]]",

@@ -10,7 +10,7 @@
 	"citizen-prefs-talkpage": "[[mw:Skin_talk:Citizen|Талқылау]]",
 	"citizen.css": "/* Мұндағы барлық CSS Citizen мұқабасы бар қатысушыларға жүктеледі */",
 	"citizen.js": "/* Мұндағы барлық JavaScript Citizen мұқабасы бар қатысушыларға жүктеледі */",
-	"citizen-drawer-toggle": "Мәзірді ашу",
+	"citizen-site-column-toggle": "Мәзірді ашу",
 	"citizen-usermenu-toggle": "Жеке мәзірді ашу",
 	"citizen-search-toggle": "Іздеу",
 	"citizen-languages-toggle": "Басқа тілдер",
