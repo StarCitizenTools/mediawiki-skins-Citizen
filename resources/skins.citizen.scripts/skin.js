@@ -64,6 +64,8 @@ function main( window ) {
 		{ createNotifications } = require( './notifications.js' ),
 		search = require( './search.js' ),
 		dropdown = require( './dropdown.js' ),
+		{ createSiteColumn } = require( './siteColumn.js' ),
+		clientPrefs = require( '../skins.citizen.preferences/clientPrefs.polyfill.js' ),
 		{ createLastModified } = require( './lastModified.js' ),
 		{ createPageAside } = require( './pageAside.js' ),
 		{ createShare } = require( './share.js' ),
@@ -97,6 +99,7 @@ function main( window ) {
 		setupObservers.init( { document, window, mw, IntersectionObserver } );
 	}, 2 );
 	dropdown.init( { document, window } );
+	createSiteColumn( { document, window, clientPrefs: clientPrefs() } ).init();
 	createPageTools( { document, window } ).init();
 	createLastModified( { document, Intl } ).init();
 	createPageAside( { document, mw } ).init();

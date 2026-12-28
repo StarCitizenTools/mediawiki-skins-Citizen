@@ -19,6 +19,28 @@
 	backdrop-filter: var( --backdrop-filter-frosted-glass );
 }
 
+// From the docking breakpoint up, give @property the space a docked site column
+// takes on its side: whatever the header takes there, which is nothing beside
+// a top or bottom header, plus the column. Apply it to each element that
+// clears the header. Docking is not routed through the header tokens
+// themselves: changing an inherited custom property restyles every element
+// under it, which on a long article costs far more than the layout change.
+.mixin-citizen-site-column-docked-start( @property ) {
+	@media ( min-width: @min-width-breakpoint-site-column-dock ) {
+		.client-js.citizen-feature-site-column-open-clientpref-1:not( .citizen-header-position-right ) & {
+			@{property}: ~'calc( var( --header-size-inline-start ) + var( --header-border-inline-end-width ) + var( --width-site-column ) )';
+		}
+	}
+}
+
+.mixin-citizen-site-column-docked-end( @property ) {
+	@media ( min-width: @min-width-breakpoint-site-column-dock ) {
+		.client-js.citizen-feature-site-column-open-clientpref-1.citizen-header-position-right & {
+			@{property}: ~'calc( var( --header-size-inline-end ) + var( --header-border-inline-start-width ) + var( --width-site-column ) )';
+		}
+	}
+}
+
 // Pick the closed-state direction for a card.
 // @direction: up | down | left | right (trigger sits on the OPPOSITE side).
 .mixin-citizen-card-expand( @direction ) {
@@ -26,8 +48,8 @@
 	--citizen-translate-closed: ~'var( --citizen-translate-expand-@{direction} )';
 }
 
-// Header card popups
-.mixin-citizen-header-card( @position ) {
+// Popups from the header's end
+.mixin-citizen-header-card() {
 	right: 0;
 	bottom: 100%;
 	left: 0;
@@ -37,7 +59,7 @@
 	// mobile/tablet. citizen-header-position-mobile-top stays in the
 	// markup at desktop widths too, but is inert there — desktop
 	// positioning is driven by the separate citizen-header-position-*
-	// class (Dropdown.less/Drawer.less), so scope this to mobile only.
+	// class (Dropdown.less), so scope this to mobile only.
 	@media ( max-width: @max-width-breakpoint-tablet ) {
 		.citizen-header-position-mobile-top & {
 			top: 100%;
@@ -46,27 +68,13 @@
 	}
 
 	@media ( min-width: @min-width-breakpoint-tablet ) {
-		& when (@position =start) {
-			right: unset;
-		}
-
-		& when (@position =end) {
-			left: unset;
-		}
+		left: unset;
 	}
 
 	@media ( min-width: @min-width-breakpoint-desktop ) {
 		right: unset;
+		bottom: 0;
 		left: 100%;
-
-		& when (@position =start) {
-			top: 0;
-			bottom: unset;
-		}
-
-		& when (@position =end) {
-			bottom: 0;
-		}
 	}
 }
 

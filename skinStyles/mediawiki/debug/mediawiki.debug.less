@@ -9,6 +9,7 @@
 */
 
 @import '../../../resources/variables.less';
+@import ( reference ) '../../../resources/mixins.less';
 
 // $wgDebugToolbar = true;
 @height-debug-toolbar: 54px;
@@ -20,6 +21,8 @@
 	width: -moz-available;
 	margin-block-end: var( --header-size-block-end );
 	margin-inline: var( --header-size-inline-start ) var( --header-size-inline-end );
+	.mixin-citizen-site-column-docked-start( margin-inline-start );
+	.mixin-citizen-site-column-docked-end( margin-inline-end );
 }
 
 .mw-debug {

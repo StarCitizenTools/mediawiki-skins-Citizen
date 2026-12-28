@@ -192,7 +192,9 @@ export function buildReference(channels, messages, defaults) {
 							label: label(pref),
 							type: pref.type,
 							default: defaults[key],
-							visibility: pref.visibilityCondition ?? "always",
+							visibility: pref.hidden
+								? "hidden"
+								: (pref.visibilityCondition ?? "always"),
 						}
 					: undefined;
 

@@ -51,6 +51,7 @@
 	--height-sticky-header: 0px;
 	// Width or height of citizen-header, depending on the orientation
 	--header-size: @header-size;
+	--width-site-column: @width-site-column;
 	// Max-height allowed for header card. Uses dvh, not vh: on mobile vh
 	// resolves to the largest viewport (address bar retracted), so the card
 	// overflows the visible area while the bar is showing. dvh tracks the
@@ -159,7 +160,7 @@
 	// Card open animation — page-level direction cascade.
 	// The default below is overridden by the per-position cascade inside the
 	// header-position media query a few lines down. Header-anchored cards
-	// (drawer, header__end menus) inherit these values without local
+	// (header__end menus) inherit these values without local
 	// declarations; cards with a fixed direction call .mixin-citizen-card-expand
 	// in their own scope.
 	.mixin-citizen-card-expand( up );

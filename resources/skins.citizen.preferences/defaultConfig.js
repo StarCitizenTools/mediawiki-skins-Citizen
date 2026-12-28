@@ -78,6 +78,14 @@ function getDefaultConfig() {
 				labelMsg: 'citizen-feature-performance-mode-name',
 				descriptionMsg: 'citizen-feature-performance-mode-description',
 				visibilityCondition: 'always'
+			},
+			// The site column's menu button sets this, so the panel leaves it out;
+			// it is here so that a wiki can give it a default.
+			'citizen-feature-site-column-open': {
+				section: 'behavior',
+				options: [ '0', '1' ],
+				type: 'switch',
+				hidden: true
 			}
 		}
 	};
