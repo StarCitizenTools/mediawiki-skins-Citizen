@@ -9,6 +9,7 @@ use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Registration\ExtensionRegistry;
 use MediaWiki\ResourceLoader as RL;
+use MediaWiki\Skins\Citizen\OnWikiIconResolver;
 use MediaWiki\Skins\Citizen\OnWikiJsonReader;
 use MediaWiki\Skins\Citizen\PreferencesConfigProvider;
 use MediaWiki\Skins\Citizen\ShareConfigProvider;
@@ -131,7 +132,8 @@ class ResourceLoaderHooks {
 				$mwServices->getRevisionLookup(),
 				$mwServices->getTitleFactory()
 			),
-			$mwServices->getUrlUtils()
+			$mwServices->getUrlUtils(),
+			new OnWikiIconResolver( $mwServices->getTitleFactory() )
 		);
 
 		$extensionRegistry = ExtensionRegistry::getInstance();
