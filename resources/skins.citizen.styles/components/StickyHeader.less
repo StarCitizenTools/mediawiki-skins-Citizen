@@ -33,9 +33,9 @@
 		left: 0;
 		z-index: @z-index-sticky;
 		visibility: hidden;
-		// Clear the site header when it occupies the top edge —
-		// --header-size-block-start is 0px in every other placement
-		margin-top: var( --header-size-block-start );
+		// Clear the site header and its border when it occupies the top edge —
+		// both tokens are 0px in every other placement
+		margin-top: ~'calc( var( --header-size-block-start ) + var( --header-border-block-end-width ) )';
 		transform: translateY( -100% );
 		transition-timing-function: var( --transition-timing-function-ease-out );
 		transition-duration: var( --transition-duration-medium );
@@ -60,7 +60,9 @@
 		align-items: center;
 		justify-content: space-between;
 		max-width: var( --width-page );
-		min-height: 3.25rem;
+		// With the border below, the bar is --header-size tall, level with the
+		// header's logo cell
+		min-height: ~'calc( var( --header-size ) - var( --border-width-base ) )';
 		padding-block: var( --space-xxs );
 		margin-inline: auto;
 	}
