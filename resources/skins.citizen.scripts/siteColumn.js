@@ -86,11 +86,18 @@ function createSiteColumn( { document, window, clientPrefs } ) {
 			}
 			sync();
 		} );
-		// A page restored from the back-forward cache keeps its old <details> state.
+		// A page restored from the back-forward cache keeps the <html> class and
+		// <details> state it was left with, though another page may have changed
+		// the choice since: take it from storage again, as inline.js does on load.
 		window.addEventListener( 'pageshow', ( event ) => {
-			if ( event.persisted ) {
-				sync();
+			if ( !event.persisted ) {
+				return;
 			}
+			const restore = window.clientPrefs;
+			if ( typeof restore === 'function' ) {
+				restore( [ FEATURE ] );
+			}
+			sync();
 		} );
 		// Open already means the button was pressed before this script ran,
 		// which on a wide window asks for the menu to dock.
