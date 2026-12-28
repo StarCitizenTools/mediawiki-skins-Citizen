@@ -21,7 +21,7 @@ const TOC = `
 	</nav>`;
 
 const ASIDE = `
-<aside class="citizen-page-aside" aria-label="Side column">${ LASTMOD }
+<aside class="citizen-page-aside" aria-label="Page column">${ LASTMOD }
 	<div class="citizen-page-aside__sticky">${ TOC }
 	</div>
 </aside>`;
@@ -35,20 +35,20 @@ const DECLARED = `
 		</div>`;
 
 const DECLARED_ASIDE = `
-<aside class="citizen-page-aside" aria-label="Side column">${ LASTMOD }
+<aside class="citizen-page-aside" aria-label="Page column">${ LASTMOD }
 	<div class="citizen-page-aside__sticky">${ TOC }${ DECLARED }
 	</div>
 </aside>`;
 
 // A page whose only panel scrolls with it, so no sticky block is rendered.
 const STICKY_LESS_ASIDE = `
-<aside class="citizen-page-aside" aria-label="Side column">${ LASTMOD }
+<aside class="citizen-page-aside" aria-label="Page column">${ LASTMOD }
 </aside>`;
 
 // Markup from before the sticky block and data-order existed: the outline is
 // a direct child of the aside and no panel carries the attribute.
 const STALE_ASIDE = `
-<aside class="citizen-page-aside" aria-label="Side column">${ LASTMOD }${ TOC }
+<aside class="citizen-page-aside" aria-label="Page column">${ LASTMOD }${ TOC }
 </aside>`.replace( / data-order="\d+"/g, '' );
 
 /**

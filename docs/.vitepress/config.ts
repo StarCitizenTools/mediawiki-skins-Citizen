@@ -22,6 +22,7 @@ const redirects = {
 	"/customization/performance-mode": withBase("/features/performance-mode"),
 	"/customization/preferences": withBase("/features/preferences"),
 	"/customization/share": withBase("/features/share"),
+	"/features/side-column": withBase("/features/page-column"),
 };
 
 export default defineConfig({
@@ -115,6 +116,10 @@ export default defineConfig({
 						link: "/features/overflow",
 					},
 					{
+						text: "Page column",
+						link: "/features/page-column",
+					},
+					{
 						text: "Performance mode",
 						link: "/features/performance-mode",
 					},
@@ -129,10 +134,6 @@ export default defineConfig({
 					{
 						text: "Share",
 						link: "/features/share",
-					},
-					{
-						text: "Side column",
-						link: "/features/side-column",
 					},
 					{
 						text: "Site column",
