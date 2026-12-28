@@ -50,6 +50,7 @@
 		.citizen-page-header,
 		.citizen-page-heading,
 		.citizen-toc,
+		.citizen-back-to-top,
 		.citizen-page-actions {
 			// use ease-out when scrolling up, in consistence with the title bar (.citizen-sticky-header-container)
 			transition-timing-function: var( --transition-timing-function-ease-out );
@@ -67,6 +68,11 @@
 			transition-property: transform, opacity;
 		}
 
+		// Turns hidden once faded out, rather than cutting the fade short
+		.citizen-back-to-top {
+			transition-property: transform, opacity, visibility;
+		}
+
 		.citizen-page-heading {
 			transition-property: opacity;
 		}
@@ -76,6 +82,7 @@
 			.citizen-sticky-header-container,
 			.citizen-header,
 			.citizen-toc,
+			.citizen-back-to-top,
 			.citizen-page-actions {
 				transition-timing-function: var( --transition-timing-function-ease-in );
 			}
@@ -85,10 +92,16 @@
 			}
 
 			.citizen-toc,
+			.citizen-back-to-top,
 			.citizen-page-actions {
 				pointer-events: none;
 				opacity: 0;
 				transform: translate3d( 0, var( --header-offset-block-end ), 0 );
+			}
+
+			// Out of the tab order too, not only faded
+			.citizen-back-to-top {
+				visibility: hidden;
 			}
 
 			&.citizen-sticky-header-visible {

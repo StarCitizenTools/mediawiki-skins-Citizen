@@ -450,6 +450,53 @@ class SkinCitizenTest extends MediaWikiIntegrationTestCase {
 	}
 
 	/**
+	 * @covers \MediaWiki\Skins\Citizen\SkinCitizen::getTemplateData
+	 */
+	public function testBackToTopLinkIsRenderedWithoutAnOutline(): void {
+		$skin = $this->createSkinForRequest( Title::newFromText( 'BackToTopTest' ) );
+
+		$data = $skin->getTemplateData();
+
+		$this->assertTrue( $data['back-to-top-enabled'] );
+	}
+
+	/**
+	 * The table of contents carries its own link back to the top.
+	 *
+	 * @covers \MediaWiki\Skins\Citizen\SkinCitizen::getTemplateData
+	 */
+	public function testBackToTopLinkIsNotRenderedWithAnOutline(): void {
+		$skin = $this->createSkinForRequest( Title::newFromText( 'BackToTopTest' ) );
+		$this->addOutline( $skin );
+
+		$data = $skin->getTemplateData();
+
+		$this->assertFalse( $data['back-to-top-enabled'] );
+	}
+
+	/**
+	 * @covers \MediaWiki\Skins\Citizen\SkinCitizen::getTemplateData
+	 */
+	public function testBackToTopLinkIsNotRenderedOnTheMainPageView(): void {
+		$skin = $this->createSkinForRequest( Title::newMainPage() );
+
+		$data = $skin->getTemplateData();
+
+		$this->assertFalse( $data['back-to-top-enabled'] );
+	}
+
+	/**
+	 * @covers \MediaWiki\Skins\Citizen\SkinCitizen::getTemplateData
+	 */
+	public function testBackToTopLinkIsNotRenderedOnTheEditForm(): void {
+		$skin = $this->createSkinForRequest( Title::newFromText( 'BackToTopTest' ), [ 'action' => 'edit' ] );
+
+		$data = $skin->getTemplateData();
+
+		$this->assertFalse( $data['back-to-top-enabled'] );
+	}
+
+	/**
 	 * Last modified has content on almost every page, and a column of flow panels
 	 * is blank below the first screen, so it does not open the column on its own.
 	 *

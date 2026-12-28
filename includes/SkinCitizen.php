@@ -350,6 +350,12 @@ class SkinCitizen extends SkinMustache {
 		$parentData['aside-enabled'] = !$isMainPageView
 			&& $parentData['data-page-aside']['has-sticky-panels'];
 
+		// The link shows once the page title is scrolled past, which the main
+		// page and the edit form never report: their styles hide the sentinel.
+		$parentData['back-to-top-enabled'] = !$tocHasContent
+			&& !$isMainPageView
+			&& $this->getActionName() !== 'edit';
+
 		if ( $parentData['aside-enabled'] ) {
 			// This body class depends on template data so it can't move to
 			// getHtmlElementAttributes(). Safe here because getTemplateData()

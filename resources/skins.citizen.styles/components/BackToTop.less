@@ -1,0 +1,25 @@
+// Takes the place of the contents control on pages without one
+.citizen-back-to-top {
+	display: none;
+}
+
+@media ( max-width: @max-width-breakpoint-tablet ) {
+	.citizen-back-to-top {
+		.mixin-citizen-floating-control();
+		position: fixed;
+		bottom: ~'calc( var( --header-size-block-end ) + max( env( safe-area-inset-bottom ), var( --space-xs ) ) )';
+		left: var( --space-xs );
+		z-index: @z-index-sticky;
+		visibility: hidden;
+		width: ~'calc( var( --toolbar-size ) + var( --border-width-base ) * 2 )';
+
+		// On the icon, out of reach of the link and visited colors
+		.citizen-ui-icon {
+			color: var( --color-base );
+		}
+	}
+
+	.citizen-below-page-title .citizen-back-to-top {
+		visibility: visible;
+	}
+}

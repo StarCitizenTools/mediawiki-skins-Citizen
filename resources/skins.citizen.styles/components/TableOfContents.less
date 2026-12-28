@@ -252,31 +252,11 @@
 
 		.citizen-dropdown {
 			&-summary {
+				.mixin-citizen-floating-control();
 				box-sizing: border-box;
-				display: flex;
 				gap: var( --space-xs );
-				align-items: center;
-				justify-content: center;
 				width: auto;
-				// Border-box with a 1px border, so a bare --toolbar-size would
-				// leave a 38px content box and stand 2px shorter than the page
-				// actions beside it. Same expression they use, so the two agree
-				// by construction rather than by coincidence.
 				min-width: ~'calc( var( --toolbar-size ) + var( --border-width-base ) * 2 )';
-				height: ~'calc( var( --toolbar-size ) + var( --border-width-base ) * 2 )';
-				background-color: var( --color-surface-1 );
-				border: 1px solid var( --border-color-base );
-				border-radius: var( --border-radius-medium );
-				box-shadow: var( --box-shadow-large );
-
-				// The hover state colors are not great but it will do for now
-				&:hover {
-					background: ~'linear-gradient( var( --background-color-button-quiet--hover ), var( --background-color-button-quiet--hover ) ) var( --color-surface-1 )';
-				}
-
-				&:active {
-					background: ~'linear-gradient( var( --background-color-button-quiet--active ), var( --background-color-button-quiet--active ) ) var( --color-surface-1 )';
-				}
 			}
 
 			&-details[ open ] {
