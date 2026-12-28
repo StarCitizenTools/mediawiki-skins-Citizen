@@ -10,7 +10,7 @@
 let clientPrefsRestore;
 
 beforeAll( async () => {
-	// inline.js assigns to window.clientPrefs and auto-executes.
+	// inline.js assigns window.clientPrefs; SkinHooks.php adds the call.
 	// Import it to get the function registered on window.
 	await import( '../../../resources/skins.citizen.scripts/inline.js' );
 	clientPrefsRestore = window.clientPrefs;
@@ -72,5 +72,20 @@ describe( 'clientPrefs (inline)', () => {
 		expect( document.documentElement.className ).toContain( 'custom-pref-clientpref-enabled' );
 		expect( document.documentElement.className ).not.toContain( 'clientpref-os' );
 		expect( document.documentElement.className ).not.toContain( 'clientpref-0' );
+	} );
+
+	it( 'should restore only the features it is given', () => {
+		document.documentElement.className =
+			'skin-theme-clientpref-os citizen-feature-site-column-open-clientpref-0';
+		localStorage.setItem(
+			'mwclientpreferences',
+			'skin-theme-clientpref-night,citizen-feature-site-column-open-clientpref-1'
+		);
+
+		clientPrefsRestore( [ 'citizen-feature-site-column-open' ] );
+
+		expect( document.documentElement.className ).toContain( 'citizen-feature-site-column-open-clientpref-1' );
+		expect( document.documentElement.className ).toContain( 'skin-theme-clientpref-os' );
+		expect( document.documentElement.className ).not.toContain( 'skin-theme-clientpref-night' );
 	} );
 } );

@@ -34,8 +34,8 @@ class SkinHooks implements
 	private static ?string $inlineScript = null;
 
 	/**
-	 * Adds the inline theme switcher script and applies the preview
-	 * channel for the current request.
+	 * Adds the inline script that applies saved client preferences, and applies
+	 * the preview channel for the current request.
 	 *
 	 * @param OutputPage $out
 	 * @param Skin $skin
@@ -46,15 +46,19 @@ class SkinHooks implements
 			return;
 		}
 
-		if ( $out->getConfig()->get( 'CitizenEnablePreferences' ) === true ) {
-			self::$inlineScript ??= Html::inlineScript(
-				RL\ResourceLoader::filter(
-					'minify-js',
-					file_get_contents( __DIR__ . '/../../resources/skins.citizen.scripts/inline.js' )
-				)
-			);
-			$out->addHeadItem( 'skin.citizen.inline', self::$inlineScript );
-		}
+		self::$inlineScript ??= RL\ResourceLoader::filter(
+			'minify-js',
+			file_get_contents( __DIR__ . '/../../resources/skins.citizen.scripts/inline.js' )
+		);
+		// Without the preferences panel, the site column's button is the only
+		// control left that saves a choice, so only that one is restored.
+		$features = $out->getConfig()->get( 'CitizenEnablePreferences' ) === true
+			? ''
+			: json_encode( [ 'citizen-feature-site-column-open' ] );
+		$out->addHeadItem(
+			'skin.citizen.inline',
+			Html::inlineScript( self::$inlineScript . ";clientPrefs($features);" )
+		);
 
 		self::applyPreviewChannel( $out );
 	}

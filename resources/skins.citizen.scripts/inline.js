@@ -7,9 +7,12 @@
 /**
  * Apply the stored client preferences to <html> before the first paint, like
  * core's inline client preferences script, but from localStorage, where
- * Citizen saves them for every user (skins.citizen.preferences).
+ * Citizen saves them for every user (skins.citizen.preferences). SkinHooks.php
+ * adds the call, naming the features to restore when not all of them are.
+ *
+ * @param {string[]} [features] Restore only these; every stored one when left out.
  */
-window.clientPrefs = () => {
+window.clientPrefs = ( features ) => {
 	let className = document.documentElement.className;
 	let storage;
 	try {
@@ -22,9 +25,11 @@ window.clientPrefs = () => {
 	if ( storage ) {
 		// TODO: Just use array for localStorage
 		storage.split( ',' ).forEach( ( pref ) => {
-			const pattern = new RegExp(
-				'(^| )' + pref.replace( /-clientpref-\w+$|[^\w-]+/g, '' ) + '-clientpref-\\w+( |$)'
-			);
+			const feature = pref.replace( /-clientpref-\w+$|[^\w-]+/g, '' );
+			if ( features && !features.includes( feature ) ) {
+				return;
+			}
+			const pattern = new RegExp( '(^| )' + feature + '-clientpref-\\w+( |$)' );
 			if ( pattern.test( className ) ) {
 				// Replace existing class (built-in prefs rendered by PHP)
 				className = className.replace( pattern, '$1' + pref + '$2' );
@@ -36,7 +41,3 @@ window.clientPrefs = () => {
 		document.documentElement.className = className;
 	}
 };
-
-( () => {
-	window.clientPrefs();
-} )();
