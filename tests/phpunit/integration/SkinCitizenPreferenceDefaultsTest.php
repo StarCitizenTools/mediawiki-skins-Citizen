@@ -38,7 +38,6 @@ class SkinCitizenPreferenceDefaultsTest extends MediaWikiIntegrationTestCase {
 			$this->getServiceContainer()->getLanguageNameUtils(),
 			$this->getServiceContainer()->getPermissionManager(),
 			$this->getServiceContainer()->getUserGroupManager(),
-			$this->getServiceContainer()->getUrlUtils(),
 			$this->getServiceContainer()->getTempUserConfig(),
 			$this->getServiceContainer()->getSpecialPageFactory(),
 			$this->getServiceContainer()->getUserRegistrationLookup(),

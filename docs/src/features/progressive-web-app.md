@@ -11,7 +11,7 @@ If progressive web apps are new to you, [web.dev](https://web.dev/explore/progre
 
 ## How it works
 
-When the manifest is enabled, Citizen adds `<link rel="manifest">` to every page, pointing at `api.php?action=appmanifest`. That endpoint builds the manifest from your wiki's settings:
+When the manifest is enabled, Citizen adds `<link rel="manifest">` to every page, pointing at `rest.php/citizen/v0/manifest`. That endpoint builds the manifest from your wiki's settings:
 
 | Manifest member | Where it comes from |
 | :--- | :--- |
@@ -22,9 +22,11 @@ When the manifest is enabled, Citizen adds `<link rel="manifest">` to every page
 | `shortcuts` | [Manifest options](#shortcuts), or Citizen's defaults |
 | `theme_color`, `background_color` | [Manifest options](#manifest-options) |
 | `start_url` | Your wiki's main page |
-| `scope` | Your whole server, so `index.php` URLs stay inside the app |
+| `scope` | The directory that holds both your articles and `index.php`, so all of your wiki stays inside the app |
 | `lang`, `dir` | Your wiki's content language |
-| `display`, `orientation` | Always `standalone` and `natural` |
+| `display`, `orientation` | `standalone` and `natural` |
+
+Anything you set in the [manifest options](#manifest-options) replaces the generated value.
 
 Citizen also sets a `<meta name="theme-color">` tag from [`$wgCitizenThemeColor`](/config/#wgcitizenthemecolor). That one tints browser UI during an ordinary visit, and is separate from the manifest's `theme_color`, which applies to the installed app.
 
@@ -67,7 +69,7 @@ $wgCitizenEnableManifest = true;
 
 ### Manifest options
 
-Everything else lives in `$wgCitizenManifestOptions`.
+Everything else lives in `$wgCitizenManifestOptions`, which takes the same members as any [web app manifest](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference). These are the ones most wikis want.
 
 ::: details View default configuration
 
@@ -103,7 +105,7 @@ Both are empty by default, and an empty value is left out of the manifest entire
 
 #### `icons`
 
-The icons the installed app is represented by, as defined by the [manifest `icons` member](https://www.w3.org/TR/appmanifest/#icons-member). Each entry may set `src`, `sizes`, `type`, and `purpose`; any other key is dropped.
+The icons the installed app is represented by, as defined by the [manifest `icons` member](https://www.w3.org/TR/appmanifest/#icons-member). Each entry may set `src`, `sizes`, `type`, and `purpose`.
 
 ```php [LocalSettings.php]
 $wgCitizenManifestOptions['icons'] = [
@@ -116,7 +118,7 @@ Leave the list empty to derive the icons from [`$wgLogos`](https://www.mediawiki
 
 #### `shortcuts`
 
-The shortcuts a long press or right click on the installed app offers, as defined by the [manifest `shortcuts` member](https://www.w3.org/TR/appmanifest/#shortcuts-member). Each entry may set `name`, `short_name`, `description`, `url`, and `icons`; any other key is dropped. `name` and `url` are both required — the spec says so, and Citizen drops entries missing either rather than shipping them incomplete.
+The shortcuts a long press or right click on the installed app offers, as defined by the [manifest `shortcuts` member](https://www.w3.org/TR/appmanifest/#shortcuts-member). Each entry may set `name`, `short_name`, `description`, `url`, and `icons`. `name` and `url` are both required.
 
 ```php [LocalSettings.php]
 $wgCitizenManifestOptions['shortcuts'] = [
@@ -137,7 +139,7 @@ Leave the option unset to get Citizen's defaults — Search, Random, and Recent 
 
 #### `screenshots`
 
-Pictures of your wiki that browsers show in the install dialog, as defined by the [manifest `screenshots` member](https://www.w3.org/TR/appmanifest/#screenshots-member). Each entry may set `src`, `sizes`, `type`, `form_factor`, `label`, and `platform`; any other key is dropped. `src` is required — entries without one are dropped.
+Pictures of your wiki that browsers show in the install dialog, as defined by the [manifest `screenshots` member](https://www.w3.org/TR/appmanifest/#screenshots-member). Each entry may set `src`, `sizes`, `type`, `form_factor`, `label`, and `platform`. `src` is required.
 
 ```php [LocalSettings.php]
 $wgCitizenManifestOptions['screenshots'] = [
@@ -161,6 +163,10 @@ $wgCitizenManifestOptions['screenshots'] = [
 Citizen ships no screenshots by default, because they have to be pictures of your wiki. Leave the option unset and the manifest leaves the member out.
 
 Set `form_factor` on every entry, and supply at least one of each value — an entry that leaves it out can end up shown in one place and never the other.
+
+## MediaWiki's own manifest
+
+On MediaWiki 1.48 and later, setting [`$wgWebAppManifest`](https://www.mediawiki.org/wiki/Manual:$wgWebAppManifest) replaces Citizen's manifest with MediaWiki's.
 
 ## Service worker
 

@@ -4,7 +4,7 @@ declare( strict_types=1 );
 
 namespace MediaWiki\Skins\Citizen\Tests\Unit;
 
-use MediaWiki\Skins\Citizen\Api\ApiWebappManifest;
+use MediaWiki\Skins\Citizen\Rest\WebAppManifestHandler;
 use MediaWiki\Skins\Citizen\SkinCitizen;
 use MediaWikiUnitTestCase;
 use ReflectionClass;
@@ -19,7 +19,7 @@ use ReflectionNamedType;
  * nothing else in the suite constructs these through skin.json, so the
  * TypeError would first surface on a real request — a page view for the skin
  * (Special:Preferences among them, which instantiates every registered skin
- * and so goes down with it), or ?action=appmanifest for the API module.
+ * and so goes down with it), or the web app manifest for its REST handler.
  *
  * @group Citizen
  * @coversNothing
@@ -33,14 +33,8 @@ class SkinJsonServiceWiringTest extends MediaWikiUnitTestCase {
 		'MobileFrontend.Context' => 'MobileContext',
 		'ContentLanguage' => 'Language',
 		'MainWANObjectCache' => 'WANObjectCache',
+		'MainConfig' => 'Config',
 	];
-
-	/**
-	 * ApiModuleManager hands ObjectFactory the parent ApiMain and the module
-	 * name as extraArgs, so an API module's declared services start at the
-	 * third constructor parameter.
-	 */
-	private const API_MODULE_EXTRA_ARGS = 2;
 
 	private function readSkinJson(): array {
 		return json_decode(
@@ -54,11 +48,11 @@ class SkinJsonServiceWiringTest extends MediaWikiUnitTestCase {
 	/**
 	 * @return string[] Constructor parameter type short names, in order
 	 */
-	private function getConstructorParameterTypes( string $class, int $skip = 0 ): array {
+	private function getConstructorParameterTypes( string $class ): array {
 		$constructor = ( new ReflectionClass( $class ) )->getConstructor();
 		$types = [];
 
-		foreach ( array_slice( $constructor->getParameters(), $skip ) as $parameter ) {
+		foreach ( $constructor->getParameters() as $parameter ) {
 			$type = $parameter->getType();
 			if ( !( $type instanceof ReflectionNamedType ) || $type->isBuiltin() ) {
 				// The trailing $options array; services stop here.
@@ -93,15 +87,26 @@ class SkinJsonServiceWiringTest extends MediaWikiUnitTestCase {
 		);
 	}
 
-	public function testApiModuleServiceOrderMatchesConstructorParameterOrder(): void {
-		$spec = $this->readSkinJson()['APIModules']['appmanifest'];
+	private function getManifestRoute(): array {
+		$routes = array_column( $this->readSkinJson()['RestRoutes'], null, 'class' );
 
-		$declared = array_merge( $spec['services'], $spec['optional_services'] ?? [] );
+		return $routes[WebAppManifestHandler::class];
+	}
+
+	public function testManifestRouteServiceOrderMatchesConstructorParameterOrder(): void {
+		$route = $this->getManifestRoute();
 
 		$this->assertSame(
-			$this->toClassShortNames( $declared ),
-			$this->getConstructorParameterTypes( ApiWebappManifest::class, self::API_MODULE_EXTRA_ARGS ),
-			'skin.json service order must match ApiWebappManifest constructor parameter order'
+			$this->toClassShortNames( $route['services'] ),
+			$this->getConstructorParameterTypes( WebAppManifestHandler::class ),
+			'skin.json service order must match WebAppManifestHandler constructor parameter order'
 		);
+	}
+
+	/**
+	 * Pages link to the constant, while MediaWiki serves the path in skin.json.
+	 */
+	public function testManifestRoutePathMatchesTheLinkedPath(): void {
+		$this->assertSame( WebAppManifestHandler::PATH, $this->getManifestRoute()['path'] );
 	}
 }

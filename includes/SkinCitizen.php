@@ -4,12 +4,10 @@ declare( strict_types=1 );
 
 namespace MediaWiki\Skins\Citizen;
 
-use BadMethodCallException;
 use MediaWiki\Cache\GenderCache;
 use MediaWiki\Config\Config;
 use MediaWiki\Languages\LanguageConverterFactory;
 use MediaWiki\Languages\LanguageNameUtils;
-use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Output\OutputPage;
 use MediaWiki\Parser\ParserOutputFlags;
@@ -37,7 +35,6 @@ use MediaWiki\User\TempUser\TempUserConfig;
 use MediaWiki\User\UserFactory;
 use MediaWiki\User\UserGroupManager;
 use MediaWiki\User\UserIdentityLookup;
-use MediaWiki\Utils\UrlUtils;
 use MobileContext;
 
 /**
@@ -90,7 +87,6 @@ class SkinCitizen extends SkinMustache {
 		private readonly LanguageNameUtils $languageNameUtils,
 		private readonly PermissionManager $permissionManager,
 		private readonly UserGroupManager $userGroupManager,
-		private readonly UrlUtils $urlUtils,
 		private readonly TempUserConfig $tempUserConfig,
 		private readonly SpecialPageFactory $specialPageFactory,
 		private readonly UserRegistrationLookup $userRegistrationLookup,
@@ -117,7 +113,7 @@ class SkinCitizen extends SkinMustache {
 	 */
 	public function initPage( OutputPage $out ): void {
 		parent::initPage( $out );
-		$this->addMetadata( $out, $this->getConfig() );
+		$out->addMeta( 'theme-color', $this->getConfig()->get( 'CitizenThemeColor' ) );
 	}
 
 	/**
@@ -217,6 +213,7 @@ class SkinCitizen extends SkinMustache {
 
 		// Held in a variable because two decisions need it: the aside renders it
 		// as a panel, and the scroll spy is queued only when it has sections.
+		// @phan-suppress-next-line SecurityCheck-XSS Section lines are pre-escaped HTML from the parser
 		$tocPanel = new CitizenAsidePanelTableOfContents(
 			$parentData['data-toc'] ?? [],
 			$localizer,
@@ -533,32 +530,6 @@ class SkinCitizen extends SkinMustache {
 				$options['styles'][] = $module;
 			}
 		}
-	}
-
-	/**
-	 * Adds metadata to the output page (theme-color and manifest)
-	 */
-	private function addMetadata( OutputPage $out, Config $config ): void {
-		$out->addMeta( 'theme-color', $config->get( 'CitizenThemeColor' ) );
-
-		if (
-			$config->get( 'CitizenEnableManifest' ) !== true ||
-			$config->get( MainConfigNames::GroupPermissions )['*']['read'] !== true
-		) {
-			return;
-		}
-
-		try {
-			$href = $this->urlUtils->expand( wfAppendQuery( wfScript( 'api' ),
-					[ 'action' => 'appmanifest' ] ), PROTO_RELATIVE );
-		} catch ( BadMethodCallException ) {
-			$href = '';
-		}
-
-		$out->addLink( [
-			'rel' => 'manifest',
-			'href' => $href,
-		] );
 	}
 
 	/**

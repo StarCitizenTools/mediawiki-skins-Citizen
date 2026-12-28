@@ -45,18 +45,10 @@ class SkinHooksTest extends MediaWikiIntegrationTestCase {
 	}
 
 	public function testOnOutputPageAfterGetHeadLinksArrayReplacesViewport(): void {
-		$skinMock = $this->createMock( Skin::class );
-		$skinMock->method( 'getSkinName' )->willReturn( 'citizen' );
-
-		$out = $this->createMock( OutputPage::class );
-		$out->method( 'getSkin' )->willReturn( $skinMock );
-
-		$tags = [
+		$tags = $this->getHeadLinks( [
 			'meta-viewport' => '<meta name="viewport" content="width=device-width,' .
 				'initial-scale=1,user-scalable=yes,minimum-scale=0.25,maximum-scale=5.0">',
-		];
-
-		$this->newSkinHooks()->onOutputPageAfterGetHeadLinksArray( $tags, $out );
+		], [] );
 
 		$this->assertStringContainsString( 'viewport-fit=cover', $tags['meta-viewport'] );
 		$this->assertStringNotContainsString( 'user-scalable', $tags['meta-viewport'] );
@@ -80,17 +72,56 @@ class SkinHooksTest extends MediaWikiIntegrationTestCase {
 	}
 
 	public function testOnOutputPageAfterGetHeadLinksArraySkipsWhenNoViewportTag(): void {
-		$skinMock = $this->createMock( Skin::class );
-		$skinMock->method( 'getSkinName' )->willReturn( 'citizen' );
+		$tags = $this->getHeadLinks( [], [] );
 
+		$this->assertArrayNotHasKey( 'meta-viewport', $tags );
+	}
+
+	/**
+	 * @return array Head tags after the hook ran on a Citizen page
+	 */
+	private function getHeadLinks( array $tags, array $config ): array {
 		$out = $this->createMock( OutputPage::class );
-		$out->method( 'getSkin' )->willReturn( $skinMock );
-
-		$tags = [];
+		$out->method( 'getSkin' )->willReturn( $this->createCitizenSkinMock() );
+		$out->method( 'getConfig' )->willReturn( new HashConfig( $config + [
+			'CitizenEnableManifest' => true,
+			MainConfigNames::GroupPermissions => [ '*' => [ 'read' => true ] ],
+		] ) );
 
 		$this->newSkinHooks()->onOutputPageAfterGetHeadLinksArray( $tags, $out );
 
-		$this->assertArrayNotHasKey( 'meta-viewport', $tags );
+		return $tags;
+	}
+
+	public function testLinksManifest(): void {
+		$tags = $this->getHeadLinks( [], [] );
+
+		$this->assertSame(
+			'<link rel="manifest" href="' . wfScript( 'rest' ) . '/citizen/v0/manifest">',
+			$tags['manifest']
+		);
+	}
+
+	public function testDoesNotLinkManifestWhenDisabled(): void {
+		$tags = $this->getHeadLinks( [], [ 'CitizenEnableManifest' => false ] );
+
+		$this->assertArrayNotHasKey( 'manifest', $tags );
+	}
+
+	public function testDoesNotLinkManifestOnPrivateWiki(): void {
+		$tags = $this->getHeadLinks( [], [
+			MainConfigNames::GroupPermissions => [ '*' => [ 'read' => false ] ],
+		] );
+
+		$this->assertArrayNotHasKey( 'manifest', $tags );
+	}
+
+	public function testKeepsMediaWikiManifestLink(): void {
+		$coreLink = '<link rel="manifest" href="/w/rest.php/site/v1/manifest">';
+
+		$tags = $this->getHeadLinks( [ 'manifest' => $coreLink ], [] );
+
+		$this->assertSame( [ 'manifest' => $coreLink ], $tags );
 	}
 
 	public function testToolboxMenuRemovesSiteTools(): void {
