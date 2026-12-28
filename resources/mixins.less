@@ -75,7 +75,7 @@
 // whole document on every toggle. The default state inherits the root token.
 .mixin-citizen-header-offset-block-start() {
 	.citizen-sticky-header-visible & {
-		--header-offset-block-start: ~'calc( var( --header-size-block-start ) + var( --height-sticky-header ) )';
+		--header-offset-block-start: ~'calc( var( --header-size-block-start ) + var( --header-border-block-end-width ) + var( --height-sticky-header ) )';
 	}
 
 	@media ( max-width: @max-width-breakpoint-tablet ) {
