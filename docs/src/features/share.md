@@ -110,13 +110,16 @@ Icons are [Simple Icons](https://simpleicons.org/) (CC0).
 | `color` | string | Background color of the tile. Match the service's brand color when possible. |
 | `open_in_modal` | boolean | Open in a small popup window instead of a new tab. Useful for services that show a share dialog, like X. `mailto:` links always open in the same tab and ignore this flag. |
 | `icon` | string | The icon shown on the tile: a Codex icon name or an embedded SVG. See [Icons](#icons) below. |
-| `file` | string | Alternative to `icon`: the filename of an SVG uploaded to your wiki. See [Icons](#icons) below. |
+| `file` | string | The filename of an SVG uploaded to your wiki, used when `icon` is missing or isn't one of the supported values. See [Icons](#icons) below. |
 
 #### Icons
 
-The icon is shown in white on the brand color, so single-color glyphs work best. Four ways to provide one:
+The icon is shown in white on the brand color, so single-color glyphs work best. Three ways to provide one:
 
 1. **A Codex icon** — set `icon` to the name of any [Codex icon](https://doc.wikimedia.org/codex/latest/icons/all-icons.html), such as `message` (or `cdxIconMessage`). Codex has no brand logos, so this suits services like email. Icons that point one way are mirrored for right-to-left languages, just like in Codex itself. Which icons exist depends on the Codex version your MediaWiki ships.
-2. **Embedded** — paste the SVG directly into the JSON as a `data:image/svg+xml;base64,...` value (like the starter pack above). Nothing extra to upload, nothing external to depend on. Best for most wikis.
-3. **From your wiki's media library** — upload the SVG via `Special:Upload`, then leave `icon` out and add a `file` field with the filename. Useful if you already maintain icons as wiki files.
-4. **External URL** — point `icon` at any image URL. Quick to set up, but the icon comes from a third party — first-time visitors pay a network round-trip for it (cached afterwards), and your share panel breaks if that host goes down or removes the file. Best avoided.
+2. **Embedded** — paste the SVG directly into the JSON as a data URI, such as `data:image/svg+xml;base64,...` (like the starter pack above). Nothing extra to upload, nothing external to depend on. Best for most wikis.
+3. **From your wiki's media library** — upload the SVG via `Special:Upload`, then add a `file` field with the filename. Useful if you already maintain icons as wiki files.
+
+::: warning Image URLs no longer work
+Before Citizen 4.0, `icon` also took any image URL, such as one on another site. Since 4.0, such a value, or any value wrapped in `url()`, draws nothing. Upload the image and name it in `file`, which is used whenever `icon` isn't a Codex icon name or an SVG data URI.
+:::
