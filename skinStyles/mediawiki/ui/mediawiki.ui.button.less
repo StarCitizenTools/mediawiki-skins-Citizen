@@ -82,13 +82,14 @@
 
 	&.mw-ui-progressive {
 		&:not( :disabled ) {
-			background-color: var( --color-progressive );
-			border-color: var( --color-progressive );
+			color: var( --color-inverted-primary );
+			background-color: var( --background-color-progressive );
+			border-color: var( --background-color-progressive );
 
 			&:hover {
 				color: var( --color-inverted-primary );
-				background-color: var( --color-progressive--hover );
-				border-color: var( --color-progressive--hover );
+				background-color: var( --background-color-progressive--hover );
+				border-color: var( --background-color-progressive--hover );
 			}
 
 			&:focus {
@@ -98,8 +99,8 @@
 			&:active,
 			&.is-on {
 				color: var( --color-inverted-primary );
-				background-color: var( --color-progressive--active );
-				border-color: var( --color-progressive--active );
+				background-color: var( --background-color-progressive--active );
+				border-color: var( --background-color-progressive--active );
 			}
 		}
 
@@ -111,6 +112,8 @@
 
 		&.mw-ui-quiet {
 			color: var( --color-progressive );
+			background-color: transparent;
+			border-color: transparent;
 
 			input[ type='checkbox' ]:hover + &,
 			&:hover {
@@ -127,21 +130,23 @@
 
 			input[ type='checkbox' ]:active + &,
 			&:active {
-				background-color: var( --color-progressive--active );
-				border-color: var( --color-progressive--active );
+				color: var( --color-inverted-primary );
+				background-color: var( --background-color-progressive--active );
+				border-color: var( --background-color-progressive--active );
 			}
 		}
 	}
 
 	&.mw-ui-destructive {
 		&:not( :disabled ) {
-			background-color: var( --color-destructive );
-			border-color: var( --color-destructive );
+			color: var( --color-inverted-fixed );
+			background-color: var( --background-color-destructive );
+			border-color: var( --background-color-destructive );
 
 			&:hover {
 				color: var( --color-inverted-fixed );
-				background-color: var( --color-destructive--hover );
-				border-color: var( --color-destructive--hover );
+				background-color: var( --background-color-destructive--hover );
+				border-color: var( --background-color-destructive--hover );
 			}
 
 			&:focus {
@@ -151,8 +156,8 @@
 			&:active,
 			&.is-on {
 				color: var( --color-inverted-fixed );
-				background-color: var( --color-destructive--active );
-				border-color: var( --color-destructive--active );
+				background-color: var( --background-color-destructive--active );
+				border-color: var( --background-color-destructive--active );
 			}
 		}
 
@@ -164,6 +169,8 @@
 
 		&.mw-ui-quiet {
 			color: var( --color-destructive );
+			background-color: transparent;
+			border-color: transparent;
 
 			input[ type='checkbox' ]:hover + &,
 			&:hover {
@@ -180,8 +187,9 @@
 
 			input[ type='checkbox' ]:active + &,
 			&:active {
-				background-color: var( --color-destructive--active );
-				border-color: var( --color-destructive--active );
+				color: var( --color-inverted-fixed );
+				background-color: var( --background-color-destructive--active );
+				border-color: var( --background-color-destructive--active );
 			}
 		}
 	}
