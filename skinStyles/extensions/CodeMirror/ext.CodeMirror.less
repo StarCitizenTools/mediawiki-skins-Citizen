@@ -9,10 +9,10 @@
 */
 
 .cm-editor {
-	// Selected code keeps its syntax colors, so the highlight must stay a subtle tint.
-	// The lighter -subtle step disappears against the editor background in dark mode.
+	// Citizen's ::selection turns selected text white, and CodeMirror only clears
+	// the native selection's background, so its drawn highlight needs the same fill.
 	.cm-selectionBackground {
-		background-color: var( --background-color-progressive-subtle--hover ) !important;
+		background-color: var( --background-color-progressive ) !important;
 	}
 
 	.cm-gutters {
