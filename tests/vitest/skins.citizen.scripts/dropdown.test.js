@@ -1,4 +1,4 @@
-const { Dropdown, initDropdown } = require( '../../../resources/skins.citizen.scripts/dropdown.js' );
+const { Dropdown, initDropdown, DROPDOWN_PERSISTENT_CLASS } = require( '../../../resources/skins.citizen.scripts/dropdown.js' );
 
 describe( 'Dropdown', () => {
 	let details;
@@ -10,6 +10,7 @@ describe( 'Dropdown', () => {
 	beforeEach( () => {
 		details = {
 			open: false,
+			classList: { contains: vi.fn().mockReturnValue( false ) },
 			addEventListener: vi.fn(),
 			removeEventListener: vi.fn()
 		};
@@ -20,6 +21,7 @@ describe( 'Dropdown', () => {
 			contains: vi.fn().mockReturnValue( false ),
 			addEventListener: vi.fn(),
 			removeEventListener: vi.fn(),
+			querySelector: vi.fn().mockReturnValue( null ),
 			querySelectorAll: vi.fn().mockReturnValue( [] )
 		};
 		win = {
@@ -65,6 +67,16 @@ describe( 'Dropdown', () => {
 			dropdown.dismiss();
 
 			expect( details.open ).toBe( false );
+		} );
+
+		it( 'should keep a persistent dropdown open', () => {
+			const dropdown = create();
+			details.open = true;
+			details.classList.contains.mockImplementation( ( name ) => name === DROPDOWN_PERSISTENT_CLASS );
+
+			dropdown.dismiss();
+
+			expect( details.open ).toBe( true );
 		} );
 
 		it( 'should no-op when details is already closed', () => {
@@ -181,6 +193,24 @@ describe( 'Dropdown', () => {
 			expect( details.open ).toBe( false );
 		} );
 
+		it( 'should leave Escape to a disclosure open inside its card, wherever focus is', () => {
+			const dropdown = create();
+			dropdown.init();
+			details.open = true;
+			const toggleHandler = details.addEventListener.mock.calls
+				.find( ( call ) => call[ 0 ] === 'toggle' )[ 1 ];
+			toggleHandler();
+			target.querySelector.mockImplementation(
+				( selector ) => selector === 'details[open]' ? {} : null
+			);
+
+			const keydownHandler = win.addEventListener.mock.calls
+				.find( ( call ) => call[ 0 ] === 'keydown' )[ 1 ];
+			keydownHandler( { key: 'Escape', target: null } );
+
+			expect( details.open ).toBe( true );
+		} );
+
 		it( 'should not dismiss on other keys', () => {
 			const dropdown = create();
 			dropdown.init();
@@ -290,6 +320,37 @@ describe( 'Dropdown', () => {
 	} );
 
 	describe( 'bind/unbind', () => {
+		it( 'should not bind listeners while persistent, since it never dismisses', () => {
+			const dropdown = create();
+			dropdown.init();
+			details.open = true;
+			details.classList.contains.mockImplementation( ( name ) => name === DROPDOWN_PERSISTENT_CLASS );
+
+			const toggleHandler = details.addEventListener.mock.calls
+				.find( ( call ) => call[ 0 ] === 'toggle' )[ 1 ];
+			toggleHandler();
+
+			expect( win.addEventListener ).not.toHaveBeenCalledWith(
+				'mousedown', expect.any( Function )
+			);
+		} );
+
+		it( 'should close disclosures inside its card when it closes', () => {
+			const dropdown = create();
+			dropdown.init();
+			const inner = { open: true };
+			target.querySelectorAll.mockImplementation(
+				( selector ) => selector === 'details[open]' ? [ inner ] : []
+			);
+			details.open = false;
+
+			const toggleHandler = details.addEventListener.mock.calls
+				.find( ( call ) => call[ 0 ] === 'toggle' )[ 1 ];
+			toggleHandler();
+
+			expect( inner.open ).toBe( false );
+		} );
+
 		it( 'should bind listeners when details opens', () => {
 			const dropdown = create();
 			dropdown.init();
