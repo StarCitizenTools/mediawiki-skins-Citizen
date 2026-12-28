@@ -415,9 +415,16 @@ module.exports = exports = defineComponent( {
 		 * @param {number} newIndex The index received from the hover event.
 		 */
 		const handleHover = ( newIndex ) => {
-			if ( newIndex !== listNav.highlightedIndex.value ) {
-				listNav.highlightedIndex.value = newIndex;
+			if ( newIndex === listNav.highlightedIndex.value ) {
+				return;
 			}
+			// A focused action button belongs to the row being left, and
+			// Enter would press its counterpart on the hovered row.
+			if ( actionNav.isActive.value ) {
+				actionNav.deactivate();
+				focusInput();
+			}
+			listNav.highlightedIndex.value = newIndex;
 		};
 
 		const handleFreeTextUpdate = ( text ) => {
