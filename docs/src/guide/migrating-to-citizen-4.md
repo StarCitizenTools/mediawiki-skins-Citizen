@@ -15,6 +15,7 @@ Citizen 4 requires MediaWiki 1.47 or later. Wikis on MediaWiki 1.43–1.46 can s
 - **Pure black mode becomes the Black theme** — the switch is retired in favor of a real theme; see [Pure black mode becomes the Black theme](#pure-black-mode-becomes-the-black-theme).
 - **`$wgCitizenThemeDefault` is removed** — set the default theme in `MediaWiki:Citizen-preferences.json` instead; see [Set the default theme on the wiki](#set-the-default-theme-on-the-wiki).
 - **The `skins.citizen.commandPalette.registerCommand` hook is removed** — register commands through `citizen.commandPalette.register`; see [Migration from previous API](../features/command-palette.md#migration-from-previous-api).
+- **The main menu becomes the site column** — it can stay open beside the page on wide screens, and its classes are renamed; see [The main menu becomes the site column](#the-main-menu-becomes-the-site-column).
 
 ## Before you upgrade
 
@@ -183,3 +184,16 @@ The JSON uses the theme values, not the old config's words:
 | A wiki-defined theme | The same value |
 
 Then remove `$wgCitizenThemeDefault` from `LocalSettings.php`.
+
+## The main menu becomes the site column
+
+The main menu now sits in the [site column](../features/site-column.md), which can stay open beside the page on wide screens. If your site CSS styles the menu, update its selectors:
+
+| Citizen 3 | Citizen 4 |
+| :--- | :--- |
+| `.citizen-drawer` | `.citizen-site-column` |
+| `.citizen-drawer__card` | `.citizen-site-column__card` |
+| `.citizen-drawer__header` | `.citizen-site-column__header` |
+| `.citizen-drawer__menu` | `.citizen-site-column__menu` |
+
+The column's head shows the wordmark without the logo, so `.citizen-drawer__logo` and `.citizen-drawer__siteinfo` are gone. The site statistics (`.citizen-siteStats`) move to the column's foot, `.citizen-site-column__footer`, where they show the article count and open a list of all the counts.

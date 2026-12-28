@@ -234,10 +234,12 @@
 				"resources/skins.citizen.scripts/serviceWorker.js",
 				"resources/skins.citizen.scripts/setupObservers.js",
 				"resources/skins.citizen.scripts/share.js",
+				"resources/skins.citizen.scripts/siteColumn.js",
 				"resources/skins.citizen.scripts/triggerNativeShare.js",
 				"resources/skins.citizen.scripts/speculationRules.js",
 				"resources/skins.citizen.scripts/stickyHeader.js",
-				"resources/skins.citizen.scripts/vueBatch.js"
+				"resources/skins.citizen.scripts/vueBatch.js",
+				"resources/skins.citizen.preferences/clientPrefs.polyfill.js"
 			],
 			"messages": [
 				"citizen-command-palette-load-error",
@@ -806,6 +808,7 @@
 				"logIn",
 				"logOut",
 				"logoWikidata",
+				"menu",
 				"message",
 				"move",
 				"printer",

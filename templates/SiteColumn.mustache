@@ -1,0 +1,32 @@
+{{!
+	string msg-citizen-drawer-toggle The label used by the site column button.
+	string msg-sitetitle the contents of the sitesubtitle message key
+}}
+<div class="citizen-site-column citizen-header__item citizen-dropdown">
+	<details class="citizen-dropdown-details">
+		{{>SiteColumn__button}}
+	</details>
+	<div id="citizen-site-column__card" class="citizen-site-column__card citizen-menu__card">
+		<div class="citizen-menu__card-content">
+			<div class="citizen-site-column__header">
+				{{! Not the shared Wordmark partial: only here is a long name cut short,
+				    after two lines, so only here does it need its full text on hover. }}
+				{{#data-logos}}
+				{{#wordmark}}
+				<img class="mw-logo-wordmark" alt="{{msg-sitetitle}}"
+					src="{{src}}" width="{{width}}" height="{{height}}">
+				{{/wordmark}}
+				{{^wordmark}}
+				<div class="mw-logo-wordmark" title="{{msg-sitetitle}}">{{msg-sitetitle}}</div>
+				{{/wordmark}}
+				{{/data-logos}}
+			</div>
+			{{#data-main-menu}}
+				{{>MainMenu}}
+			{{/data-main-menu}}
+			{{#data-site-stats}}
+			<div class="citizen-site-column__footer">{{>SiteStats}}</div>
+			{{/data-site-stats}}
+		</div>
+	</div>
+</div>

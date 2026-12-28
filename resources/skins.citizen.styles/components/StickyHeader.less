@@ -52,6 +52,9 @@
 			margin-right: var( --header-size-inline-end );
 			margin-left: var( --header-size-inline-start );
 		}
+
+		.mixin-citizen-site-column-docked-start( margin-left );
+		.mixin-citizen-site-column-docked-end( margin-right );
 	}
 
 	&-inner {
@@ -61,7 +64,7 @@
 		justify-content: space-between;
 		max-width: var( --width-page );
 		// With the border below, the bar is --header-size tall, level with the
-		// header's logo cell
+		// header's logo cell and the site column's head
 		min-height: ~'calc( var( --header-size ) - var( --border-width-base ) )';
 		padding-block: var( --space-xxs );
 		margin-inline: auto;

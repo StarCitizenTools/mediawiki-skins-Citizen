@@ -154,6 +154,18 @@ describe("buildReference", () => {
 		expect(markdown).not.toContain("Channel");
 	});
 
+	it("shows a preference the panel leaves out as hidden", () => {
+		const markdown = buildReference(
+			channels({ "a-switch": { ...PREFS.unlabelledSwitch, hidden: true } }),
+			MESSAGES,
+			{ "a-switch": "0" },
+		);
+
+		expect(markdown).toContain(
+			"| `a-switch` | Pure black mode | `switch` | `0` | `hidden` |\n",
+		);
+	});
+
 	it("keeps the channel column on every row while the channels differ", () => {
 		const markdown = buildReference(
 			channels(

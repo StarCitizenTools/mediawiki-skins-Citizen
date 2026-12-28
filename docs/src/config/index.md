@@ -74,7 +74,7 @@ A name that doesn't match a menu in `MediaWiki:Sidebar` isn't an error — Citiz
 
 ### `$wgCitizenEnableDrawerSiteStats`
 
-Shows site statistics, such as the total page count, at the header of the side drawer menu.
+Shows the article count at the foot of the [site column](../features/site-column.md). Selecting it lists the other statistics: files, users and edits. A count that is zero is left out.
 
 ```php [LocalSettings.php]
 $wgCitizenEnableDrawerSiteStats = true;

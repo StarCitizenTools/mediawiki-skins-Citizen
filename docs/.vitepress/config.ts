@@ -134,6 +134,10 @@ export default defineConfig({
 						text: "Side column",
 						link: "/features/side-column",
 					},
+					{
+						text: "Site column",
+						link: "/features/site-column",
+					},
 				],
 			},
 			{

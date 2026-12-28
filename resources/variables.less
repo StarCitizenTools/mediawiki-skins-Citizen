@@ -80,6 +80,11 @@
 @width-layout:	1080px;
 // TODO: Revise this number, fixed value isn't great but we need it for b
 @width-page-aside: 240px;
+// The site column
+@width-site-column: @width-page-aside;
+// From here up an open site column docks beside the header instead of covering the page.
+// Any narrower and the column squeezes the article and the page aside. Mirrored in siteColumn.js.
+@min-width-breakpoint-site-column-dock: 1400px;
 
 // Paddings
 @padding-page:	16px;

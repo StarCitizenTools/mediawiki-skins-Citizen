@@ -9,6 +9,11 @@
 	flex-direction: var( --header-direction );
 	gap: var( --space-xxs );
 	padding: ~'var( --space-xs ) max( env( safe-area-inset-right ), var( --space-xs ) ) max( env( safe-area-inset-bottom ), var( --space-xs ) ) max( env( safe-area-inset-left ), var( --space-xs ) )';
+	// Its buttons get clicked in quick succession, docking and undocking the
+	// site column, and a double click would select their hidden labels and the
+	// logo between them. It holds no text to copy.
+	-webkit-user-select: none;
+	user-select: none;
 	background-color: var( --color-surface-0 );
 	border-color: var( --border-color-base );
 	border-style: solid;
@@ -152,8 +157,8 @@
 
 		// On a side header the divider runs edge to edge, and closes the top
 		// band at --header-size: the header's padding, the logo button, and
-		// the padding under it less the border. The sticky header ends on the
-		// same line.
+		// the padding under it less the border. The site column's head and the
+		// sticky header end on the same line.
 		.citizen-header-position-left &__logo,
 		.citizen-header-position-right &__logo {
 			padding: 0 var( --space-xs ) ~'calc( var( --space-xs ) - var( --border-width-base ) )';
