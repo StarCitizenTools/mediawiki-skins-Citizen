@@ -20,7 +20,7 @@ class CitizenAsidePanelDeclared implements CitizenAsidePanel {
 	public const PAGE_NAME = 'Citizen-page-aside.json';
 
 	/** Same as the client registry, so an id it accepts is accepted here. */
-	private const ID_PATTERN = '/^[a-z][a-z0-9-]*$/';
+	public const ID_PATTERN = '/^[a-z][a-z0-9-]*$/';
 
 	/** Same as the client registry, so a declaration and a register() call agree. */
 	private const DEFAULT_ORDER = 100;

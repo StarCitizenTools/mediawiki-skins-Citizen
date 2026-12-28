@@ -30,6 +30,7 @@ use MediaWiki\Skins\Citizen\Components\CitizenComponentSiteStats;
 use MediaWiki\Skins\Citizen\Components\CitizenComponentStickyHeader;
 use MediaWiki\Skins\Citizen\Components\CitizenComponentUserInfo;
 use MediaWiki\Skins\Citizen\Menu\NavigationMenuTransformer;
+use MediaWiki\Skins\Citizen\Menu\SiteColumnMenu;
 use MediaWiki\SpecialPage\SpecialPageFactory;
 use MediaWiki\Title\Title;
 use MediaWiki\User\Registration\UserRegistrationLookup;
@@ -76,6 +77,15 @@ class SkinCitizen extends SkinMustache {
 	 * placeholder-rows: bool[]
 	 */
 	private ?array $notificationData = null;
+
+	/**
+	 * Sections from MediaWiki:Citizen-site-column.json, read once per request
+	 * because both the sidebar and the main menu need them. False until read,
+	 * null when the wiki declares no menu there.
+	 *
+	 * @var array<string, array{label: string, items: list<array>}>|false|null
+	 */
+	private array|false|null $siteColumnMenuSections = false;
 
 	/**
 	 * Overrides template, styles and scripts module
@@ -235,7 +245,11 @@ class SkinCitizen extends SkinMustache {
 					'data-footer-icons' => $parentData['data-portlets']['data-footer-icons'] ?? [],
 				]
 			),
-			'data-main-menu' => new CitizenComponentMainMenu( $sidebar ),
+			'data-main-menu' => new CitizenComponentMainMenu(
+				$sidebar,
+				$localizer,
+				$this->getSiteColumnMenuSections() ?? []
+			),
 			'data-page-footer' => new CitizenComponentPageFooter(
 				$localizer,
 				$parentData['data-portlets']['data-footer-info'] ?? []
@@ -432,6 +446,67 @@ class SkinCitizen extends SkinMustache {
 	private function getOnWikiDefaults(): array {
 		$data = $this->readOnWikiJsonPerView( PreferencesConfigProvider::PAGE_NAME );
 		return $data === null ? [] : PreferencesConfigProvider::extractDefaults( $data );
+	}
+
+	/**
+	 * A menu in MediaWiki:Citizen-site-column.json takes the place of
+	 * MediaWiki:Sidebar's, so the sidebar is built without MediaWiki:Sidebar
+	 * when there is one. placeSiteColumnMenuSections() adds its sections.
+	 * Core caches what this builds per reader language, so adding or removing
+	 * the menu reaches other languages as their caches expire.
+	 *
+	 * @inheritDoc
+	 */
+	public function addToSidebar( &$bar, $message ) {
+		if ( $message !== 'sidebar' || $this->getSiteColumnMenuSections() === null ) {
+			parent::addToSidebar( $bar, $message );
+		}
+	}
+
+	/**
+	 * Each section of MediaWiki:Citizen-site-column.json becomes a sidebar menu
+	 * under its key, first and in order, holding anything a hook added under
+	 * that key. Hooks and settings that find a sidebar menu by name, such as
+	 * $wgCitizenGlobalToolsPortlet, find a section that way, and
+	 * CitizenComponentMainMenu draws the section's items in its place.
+	 *
+	 * This runs after core's sidebar cache, which is kept per reader language
+	 * but cleared only for the content language when the page is edited, so
+	 * the sections are always those whose items are drawn.
+	 *
+	 * @internal For SkinHooks::onSidebarBeforeOutput()
+	 * @param array &$sidebar
+	 */
+	public function placeSiteColumnMenuSections( array &$sidebar ): void {
+		$sections = $this->getSiteColumnMenuSections();
+		if ( $sections === null ) {
+			return;
+		}
+		$placed = [];
+		foreach ( array_keys( $sections ) as $key ) {
+			$placed[$key] = $sidebar[$key] ?? [];
+			unset( $sidebar[$key] );
+		}
+		$sidebar = $placed + $sidebar;
+	}
+
+	/**
+	 * @return ?array<string, array{label: string, items: list<array>}>
+	 */
+	private function getSiteColumnMenuSections(): ?array {
+		if ( $this->siteColumnMenuSections === false ) {
+			$data = $this->readOnWikiJsonPerView( SiteColumnMenu::PAGE_NAME );
+			$services = MediaWikiServices::getInstance();
+			$this->siteColumnMenuSections = $data === null ? null : ( new SiteColumnMenu(
+				$data,
+				$this->getContext(),
+				$services->getTitleFactory(),
+				$this->urlUtils,
+				$services->getLinkRenderer(),
+				$this->getConfig()
+			) )->getSections();
+		}
+		return $this->siteColumnMenuSections;
 	}
 
 	/**
