@@ -188,6 +188,84 @@ describe( 'sectionLabel', () => {
 		expect( toc().classList.contains( 'citizen-toc--tracking' ) ).toBe( false );
 	} );
 
+	describe( 'beside the page actions', () => {
+		// The observer and the computed bounds are the browser's; jsdom has
+		// neither, so the window supplies both and the test drives the resize.
+		const withBounds = ( bounds ) => {
+			let onResize;
+			return {
+				...win(),
+				ResizeObserver: class {
+					constructor( callback ) {
+						onResize = callback;
+					}
+
+					observe() {}
+				},
+				getComputedStyle: () => bounds,
+				resize: () => onResize()
+			};
+		};
+
+		beforeEach( () => {
+			document.body.innerHTML = FIXTURE + '<div class="citizen-page-actions"></div>';
+		} );
+
+		it( 'keeps the glyph while there is no room to name the section', () => {
+			const w = withBounds( { minInlineSize: '56px', maxInlineSize: '22px' } );
+			const label = createSectionLabel( { document, window: w } );
+			label.init();
+			w.resize();
+
+			label.update( 'toc-Care' );
+
+			expect( toc().classList.contains( 'citizen-toc--tracking' ) ).toBe( false );
+			expect( track().textContent ).toBe( 'Care' );
+		} );
+
+		it( 'gives the glyph back when the room shrinks', () => {
+			const bounds = { minInlineSize: '56px', maxInlineSize: '120px' };
+			const w = withBounds( bounds );
+			const label = createSectionLabel( { document, window: w } );
+			label.init();
+			w.resize();
+			label.update( 'toc-Care' );
+
+			bounds.maxInlineSize = '22px';
+			w.resize();
+
+			expect( toc().classList.contains( 'citizen-toc--tracking' ) ).toBe( false );
+		} );
+
+		it( 'names the section again once the room comes back', () => {
+			const bounds = { minInlineSize: '56px', maxInlineSize: '22px' };
+			const w = withBounds( bounds );
+			const label = createSectionLabel( { document, window: w } );
+			label.init();
+			w.resize();
+			label.update( 'toc-Health' );
+
+			bounds.maxInlineSize = '120px';
+			w.resize();
+
+			expect( toc().classList.contains( 'citizen-toc--tracking' ) ).toBe( true );
+			expect( track().textContent ).toBe( 'Health' );
+		} );
+
+		it( 'stays the glyph in the lead when the room comes back', () => {
+			const bounds = { minInlineSize: '56px', maxInlineSize: '22px' };
+			const w = withBounds( bounds );
+			const label = createSectionLabel( { document, window: w } );
+			label.init();
+			w.resize();
+
+			bounds.maxInlineSize = '120px';
+			w.resize();
+
+			expect( toc().classList.contains( 'citizen-toc--tracking' ) ).toBe( false );
+		} );
+	} );
+
 	it( 'ignores a repeat of the section already shown', () => {
 		const label = createSectionLabel( { document, window: win() } );
 		label.init();

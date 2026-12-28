@@ -31,6 +31,7 @@ class SectionLabel {
 		this.toc = null;
 		this.track = null;
 		this.currentId = null;
+		this.hasRoom = true;
 	}
 
 	/**
@@ -84,7 +85,7 @@ class SectionLabel {
 		const forward = this.indexOf( id ) > this.indexOf( this.currentId );
 		this.currentId = text ? id : null;
 
-		this.toc.classList.toggle( TRACKING_CLASS, !!text );
+		this.toc.classList.toggle( TRACKING_CLASS, !!text && this.hasRoom );
 
 		const leaving = this.track.querySelector( '.' + LINE_CLASS + ':not( .is-leaving )' );
 		const reduced = this.prefersReducedMotion();
@@ -137,6 +138,24 @@ class SectionLabel {
 	}
 
 	/**
+	 * Show the value only while the room beside the page actions holds the
+	 * chevron and a few characters. Narrower than that the pill would name
+	 * neither the section nor what the control opens, so it stays the glyph,
+	 * which Pagetools.less always leaves room for. The value keeps following
+	 * the reader meanwhile, so it is right when the room comes back.
+	 *
+	 * @param {HTMLElement} current
+	 */
+	measureRoom( current ) {
+		// The bounds are TableOfContents.less's own, so the two cannot disagree
+		// about what fits. Outside the narrow layout they are not lengths, and
+		// NaN compares false: the value is then never withheld.
+		const style = this.window.getComputedStyle( current );
+		this.hasRoom = !( parseFloat( style.minInlineSize ) > parseFloat( style.maxInlineSize ) );
+		this.toc.classList.toggle( TRACKING_CLASS, !!this.currentId && this.hasRoom );
+	}
+
+	/**
 	 * @return {boolean} Whether there was a control to give a value to.
 	 */
 	init() {
@@ -144,17 +163,6 @@ class SectionLabel {
 		const summary = this.toc && this.toc.querySelector( SUMMARY_SELECTOR );
 		if ( !summary ) {
 			return false;
-		}
-
-		const actions = this.document.querySelector( '.citizen-page-actions' );
-		if ( actions ) {
-			const root = this.document.documentElement;
-			const observer = new ResizeObserver( () => {
-				const available = root.clientWidth - actions.getBoundingClientRect().width;
-				summary.style.setProperty( '--toc-available-width', `${ available }px` );
-			} );
-			observer.observe( actions, { box: 'border-box' } );
-			observer.observe( root );
 		}
 
 		// A div, not a span: Dropdown.less screen-reader-onlys every non-icon
@@ -178,6 +186,18 @@ class SectionLabel {
 		current.appendChild( chevron );
 
 		summary.appendChild( current );
+
+		const actions = this.document.querySelector( '.citizen-page-actions' );
+		if ( actions ) {
+			const root = this.document.documentElement;
+			const observer = new this.window.ResizeObserver( () => {
+				const available = root.clientWidth - actions.getBoundingClientRect().width;
+				summary.style.setProperty( '--toc-available-width', `${ available }px` );
+				this.measureRoom( current );
+			} );
+			observer.observe( actions, { box: 'border-box' } );
+			observer.observe( root );
+		}
 		return true;
 	}
 }

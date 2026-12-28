@@ -330,8 +330,16 @@
 @media ( max-width: ( @max-width-breakpoint-tablet ) ) {
 	// Absent until there is a section to name, which is also the state of every
 	// page with no headings — the control is then the glyph it has always been.
+	// Both bounds are set here even while it is absent: sectionLabel.js reads
+	// them to decide whether to show it at all, and keeps the glyph whenever
+	// the room is narrower than the floor.
 	.citizen-toc-current {
 		display: none;
+		// The chevron and the first few characters of the section.
+		min-inline-size: ~'calc( var( --size-icon ) + var( --space-xs ) + 2em )';
+		// The pill may reach the page actions less both outer insets and one gap
+		// between the controls; this is that, less the pill's padding and border.
+		max-inline-size: ~'calc( var( --toc-available-width, 100vw ) - var( --space-xs ) * 3 - var( --space-sm ) * 2 - var( --border-width-base ) * 2 )';
 	}
 
 	// The control carries the section you are in as its value, so it is a pill
@@ -341,8 +349,6 @@
 	// min-content of a track that is allowed to reach zero — which is zero.
 	.citizen-toc--tracking .citizen-dropdown-summary {
 		inline-size: max-content;
-		// Leave both outer insets and one gap between the controls.
-		max-inline-size: ~'calc( var( --toc-available-width, 100vw ) - var( --space-xs ) * 3 )';
 		padding-inline: var( --space-sm );
 		overflow: hidden;
 	}
@@ -358,7 +364,6 @@
 			display: flex;
 			gap: var( --space-xs );
 			align-items: center;
-			min-width: 0;
 
 			> .citizen-ui-icon {
 				flex: none;
