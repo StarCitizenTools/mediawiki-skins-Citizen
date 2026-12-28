@@ -54,7 +54,7 @@ $wgCitizenShowPageTools = true;
 
 - `true`: Always visible to everyone
 - `'login'`: Visible only to logged-in users
-- `'permission'`: Visible only to users with specific permissions
+- `'permission-<right>'`: Visible only to users with that permission, such as `'permission-edit'`
 
 ### `$wgCitizenGlobalToolsPortlet`
 
