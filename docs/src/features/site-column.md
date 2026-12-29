@@ -59,6 +59,7 @@ The menu lists the links in `MediaWiki:Sidebar` until you give it its own. To gr
 
 - **It replaces `MediaWiki:Sidebar`'s menus in Citizen only.** Other skins keep reading `MediaWiki:Sidebar`, and Citizen goes back to it when the page has no valid `menu`. Menus that extensions add still show, after your sections.
 - **An item with `items` is a group.** Clicking it opens a panel: beside the column with a mouse on a screen at least 1120px wide, or in the menu's place on smaller screens and touchscreens. With a mouse, resting on a group opens its panel too. The panel lists the item's own `link` first, as "Overview", then its children. A group inside a panel opens beside it in the same way, or in the panel's place, with a button back. A group can hold groups, three levels of items in all. Items deeper than that are listed at the third level, so no link is lost.
+- **The page being read is highlighted**, and so is each group that holds it. On smaller screens and touchscreens, opening the menu opens the panels down to that page. A link to a redirect doesn't highlight the page it leads to, so link the page itself.
 - **Labels and links are used as typed.** For a label that follows the reader's language, name a message with `labelMsg` instead.
 - **The upload link** goes at the end of the first section, or of the section [`$wgCitizenGlobalToolsPortlet`](../config/index.md#wgcitizenglobaltoolsportlet) names.
 

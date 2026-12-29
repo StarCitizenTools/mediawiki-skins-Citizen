@@ -25,11 +25,13 @@ class CitizenComponentMainMenu implements CitizenComponent {
 	 * @param MessageLocalizer $localizer
 	 * @param array<string, array{label: string, items: list<array>}> $menuSections Sections from
 	 *   SiteColumnMenu::getSections(), by sidebar menu key
+	 * @param string $currentPage The page being viewed, by prefixed DB key
 	 */
 	public function __construct(
 		private readonly array $sidebarData,
 		private readonly MessageLocalizer $localizer,
-		private readonly array $menuSections
+		private readonly array $menuSections,
+		private readonly string $currentPage
 	) {
 	}
 
@@ -85,6 +87,7 @@ class CitizenComponentMainMenu implements CitizenComponent {
 			'text' => $item['label'],
 			'icon-class' => $iconClass ?? false,
 			'is-branch' => $isBranch,
+			'holds-current-page' => $isBranch && $this->holdsCurrentPage( $item ),
 			'data-link' => !$isBranch && $hasLink ? $this->getLinkData( $item, $item['label'], $iconClass ) : false,
 			'data-overview' => $isBranch && $hasLink ? $this->getLinkData(
 				$item,
@@ -96,6 +99,26 @@ class CitizenComponentMainMenu implements CitizenComponent {
 				$item['items']
 			),
 		];
+	}
+
+	/**
+	 * Matches the page whatever the action, so its history or edit form still
+	 * shows where it sits in the menu.
+	 */
+	private function isCurrentPage( array $item ): bool {
+		return $item['page'] === $this->currentPage;
+	}
+
+	private function holdsCurrentPage( array $item ): bool {
+		if ( $this->isCurrentPage( $item ) ) {
+			return true;
+		}
+		foreach ( $item['items'] as $child ) {
+			if ( $this->holdsCurrentPage( $child ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**
@@ -112,6 +135,9 @@ class CitizenComponentMainMenu implements CitizenComponent {
 		}
 		if ( $class !== null ) {
 			$attributes['class'] = $class;
+		}
+		if ( $this->isCurrentPage( $item ) ) {
+			$attributes['aria-current'] = 'page';
 		}
 
 		$list = [];

@@ -101,7 +101,27 @@
 			&:focus {
 				text-decoration: none;
 			}
+
+			&[ aria-current='page' ] {
+				font-weight: var( --font-weight-semi-bold );
+				color: var( --color-progressive );
+				background-color: var( --background-color-progressive-subtle );
+
+				&:hover {
+					background-color: var( --background-color-progressive-subtle--hover );
+				}
+
+				&:active {
+					background-color: var( --background-color-progressive-subtle--active );
+				}
+			}
 		}
+	}
+
+	// A group that holds the page being viewed
+	.citizen-menu__branch--current > .citizen-menu__branch-label {
+		font-weight: var( --font-weight-semi-bold );
+		color: var( --color-progressive );
 	}
 }
 

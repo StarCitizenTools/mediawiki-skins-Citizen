@@ -251,7 +251,12 @@ class SkinCitizen extends SkinMustache {
 					'data-footer-icons' => $parentData['data-portlets']['data-footer-icons'] ?? [],
 				]
 			),
-			'data-main-menu' => new CitizenComponentMainMenu( $sidebar, $localizer, $menuSections ),
+			'data-main-menu' => new CitizenComponentMainMenu(
+				$sidebar,
+				$localizer,
+				$menuSections,
+				$title->getPrefixedDBkey()
+			),
 			'data-page-footer' => new CitizenComponentPageFooter(
 				$localizer,
 				$parentData['data-portlets']['data-footer-info'] ?? []

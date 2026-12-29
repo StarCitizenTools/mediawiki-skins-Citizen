@@ -171,6 +171,20 @@ class SiteColumnMenuTest extends MediaWikiIntegrationTestCase {
 		$this->assertSame( [ 'href' ], array_keys( $items[0]['link'] ) );
 	}
 
+	public function testGetSectionsNamesThePageEachTitleLinkOpens(): void {
+		$sections = $this->getSections( [ [ 'label' => 'Section', 'items' => [
+			self::link( 'Page', 'Some page#Part' ),
+			self::link( 'Special', 'Special:Recentchanges' ),
+			self::link( 'External', 'https://example.org/' ),
+			[ 'label' => 'Group', 'items' => [ self::link( 'Child' ) ] ],
+		] ] ] );
+
+		$this->assertSame(
+			[ 'Some_page', 'Special:RecentChanges', null, null ],
+			array_column( $sections['Section']['items'], 'page' )
+		);
+	}
+
 	public function testGetSectionsGivesExternalLinksTheSidebarsAttributes(): void {
 		$this->overrideConfigValues( [
 			MainConfigNames::NoFollowLinks => true,

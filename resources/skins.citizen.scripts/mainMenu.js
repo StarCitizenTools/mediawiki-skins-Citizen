@@ -8,12 +8,14 @@
  * column, or beside the panel that holds its group, on a click or once the
  * pointer rests on the button. Otherwise it takes the place of the level it
  * opened from, with a button back. Arrow keys move focus within a level.
+ * A column opened over the page opens the panels down to the page being
+ * viewed.
  *
  * The open levels form a path, outermost first. Opening a group closes any
  * level open beside it or inside that.
  */
 
-const { DROPDOWN_LAYER_CLASS, isInOpenCombobox } = require( './dropdown.js' );
+const { DROPDOWN_LAYER_CLASS, DROPDOWN_PERSISTENT_CLASS, isInOpenCombobox } = require( './dropdown.js' );
 
 // Mirrors @min-width-breakpoint-desktop. Narrower, or by touch, panels open in place.
 const FLYOUT_QUERY = '(min-width: 1120px) and (hover: hover) and (pointer: fine)';
@@ -88,6 +90,8 @@ function createMainMenu( { document, window, mw } ) {
 	let isFlyout = false;
 	// Whether the pointer resting on its button opened the outermost, so leaving closes them
 	let isHoverOpened = false;
+	// Whether the open panels are those opened for the page being viewed, untouched by the reader
+	let isOpenedForPage = false;
 	let panelCount = 0;
 	/** @type {ReturnType<typeof setTimeout>|undefined} */
 	let openTimer;
@@ -127,10 +131,12 @@ function createMainMenu( { document, window, mw } ) {
 	}
 
 	/**
-	 * While a level is open, the column's dropdown leaves Escape to this script.
+	 * While a level is open, the column's dropdown leaves Escape to this
+	 * script. Panels opened for the page being viewed were not asked for, so
+	 * until the reader opens or closes one, Escape closes the column with them.
 	 */
 	function syncLayer() {
-		menu.classList.toggle( DROPDOWN_LAYER_CLASS, path.length > 0 );
+		menu.classList.toggle( DROPDOWN_LAYER_CLASS, path.length > 0 && !isOpenedForPage );
 	}
 
 	/**
@@ -298,6 +304,7 @@ function createMainMenu( { document, window, mw } ) {
 		if ( path.length === 0 ) {
 			isFlyout = false;
 			isHoverOpened = false;
+			isOpenedForPage = false;
 			cancelHoverClose();
 			unbindWhileOpen();
 		}
@@ -324,8 +331,10 @@ function createMainMenu( { document, window, mw } ) {
 	 * @param {HTMLElement} branch
 	 * @param {Object} [options]
 	 * @param {boolean} [options.isHover] Whether the pointer resting on its button opens it
+	 * @param {boolean} [options.takesFocus] Whether a panel that hides its button
+	 *  takes focus in its place, as it does when the reader opens it
 	 */
-	function open( branch, { isHover = false } = {} ) {
+	function open( branch, { isHover = false, takesFocus = true } = {} ) {
 		clearTimeout( openTimer );
 		cancelHoverClose();
 		const parent = parentOf( branch );
@@ -360,13 +369,39 @@ function createMainMenu( { document, window, mw } ) {
 			menu.scrollTop = 0;
 		}
 		// The panel hides the button that opened it
-		/** @type {HTMLElement} */ ( panel.querySelector( `.${ TITLE_CLASS }` ) ).focus();
+		if ( takesFocus ) {
+			/** @type {HTMLElement} */ ( panel.querySelector( `.${ TITLE_CLASS }` ) ).focus();
+		}
+	}
+
+	/**
+	 * Open the panels down to the page being viewed, in place, so a column
+	 * opened over the page shows where the reader is. Beside the column they
+	 * would cover more of the page, so there, as in a docked column, the
+	 * groups that hold the page are only marked.
+	 */
+	function openCurrent() {
+		const current = menu.querySelector( 'a[aria-current="page"]' );
+		/** @type {HTMLElement[]} */
+		const branches = [];
+		let branch = current && /** @type {HTMLElement|null} */ ( current.closest( `.${ BRANCH_CLASS }` ) );
+		while ( branch ) {
+			branches.unshift( branch );
+			branch = parentOf( branch );
+		}
+		if ( branches.length > 0 && !canFlyout() ) {
+			branches.forEach( ( level ) => open( level, { takesFocus: false } ) );
+			isOpenedForPage = true;
+			syncLayer();
+		}
 	}
 
 	/**
 	 * @param {MouseEvent} event
 	 */
 	function onClick( event ) {
+		isOpenedForPage = false;
+		syncLayer();
 		const target = /** @type {Element} */ ( event.target );
 		if ( target.closest( `.${ BACK_CLASS }` ) ) {
 			buttonOf( closeLevel() ).focus();
@@ -406,6 +441,10 @@ function createMainMenu( { document, window, mw } ) {
 		}
 		const column = menu.closest( '.citizen-site-column' ) || menu;
 		if ( !isFlyout && !column.contains( target ) && target !== document.body ) {
+			return;
+		}
+		// The column's dropdown closes the column, with these
+		if ( isOpenedForPage ) {
 			return;
 		}
 		const branch = path[ path.length - 1 ];
@@ -690,6 +729,8 @@ function createMainMenu( { document, window, mw } ) {
 			details.addEventListener( 'toggle', () => {
 				if ( !details.open ) {
 					closeAll();
+				} else if ( !details.classList.contains( DROPDOWN_PERSISTENT_CLASS ) ) {
+					openCurrent();
 				}
 			} );
 		}

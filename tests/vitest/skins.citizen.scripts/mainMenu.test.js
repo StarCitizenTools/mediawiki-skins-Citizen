@@ -64,8 +64,11 @@ describe( 'createMainMenu', () => {
 		msg: ( key, ...params ) => params.length > 0 ? `(${ key }: ${ params.join( ', ' ) })` : `(${ key })`
 	};
 
-	function setup( { matches = true, popover = true } = {} ) {
+	function setup( { matches = true, popover = true, current = null } = {} ) {
 		document.body.innerHTML = MENU;
+		if ( current ) {
+			document.querySelector( `a[href="/wiki/${ current }"]` ).setAttribute( 'aria-current', 'page' );
+		}
 		query = {
 			matches,
 			listeners: [],
@@ -670,6 +673,69 @@ describe( 'createMainMenu', () => {
 
 			expect( whileOpen ).toBe( true );
 			expect( menu.classList.contains( DROPDOWN_LAYER_CLASS ) ).toBe( false );
+		} );
+	} );
+
+	describe( 'the page being viewed', () => {
+		function openColumn( { docked = false } = {} ) {
+			const details = document.querySelector( '.citizen-dropdown-details' );
+			details.classList.toggle( 'citizen-dropdown-details--persistent', docked );
+			details.open = true;
+			details.dispatchEvent( new Event( 'toggle' ) );
+		}
+
+		it( 'opens the panels down to it in place when the column opens over the page, leaving focus', () => {
+			setup( { matches: false, current: 'Rifles' } );
+			document.querySelector( '.citizen-dropdown-summary' ).focus();
+
+			openColumn();
+
+			expect( openNames() ).toEqual( [ 'Items', 'Weapons' ] );
+			expect( document.activeElement ).toBe( document.querySelector( '.citizen-dropdown-summary' ) );
+		} );
+
+		it( 'opens the panel of a group whose own page it is', () => {
+			setup( { matches: false, current: 'Items' } );
+
+			openColumn();
+
+			expect( openNames() ).toEqual( [ 'Items' ] );
+		} );
+
+		it( 'leaves Escape to the column\'s dropdown while only those panels are open', () => {
+			setup( { matches: false, current: 'Rifles' } );
+			document.querySelector( '.citizen-dropdown-summary' ).focus();
+			openColumn();
+
+			press( 'Escape' );
+
+			const menu = document.querySelector( '.citizen-main-menu' );
+			expect( menu.classList.contains( DROPDOWN_LAYER_CLASS ) ).toBe( false );
+			expect( openNames() ).toEqual( [ 'Items', 'Weapons' ] );
+		} );
+
+		it( 'steps back with Escape once the reader has opened or closed a panel', () => {
+			setup( { matches: false, current: 'Rifles' } );
+			openColumn();
+			panel( 'Weapons' ).querySelector( '.citizen-menu__panel-back' ).click();
+
+			press( 'Escape', button( 'Weapons' ) );
+
+			expect( openNames() ).toEqual( [] );
+			expect( document.querySelector( '.citizen-dropdown-details' ).open ).toBe( true );
+		} );
+
+		it.each( [
+			[ 'when the column docks', { matches: false, current: 'Rifles' }, { docked: true } ],
+			[ 'beside the column', { current: 'Rifles' }, {} ],
+			[ 'when no group holds it', { matches: false, current: 'Home' }, {} ],
+			[ 'when the menu does not link it', { matches: false }, {} ]
+		] )( 'opens nothing %s', ( _, options, column ) => {
+			setup( options );
+
+			openColumn( column );
+
+			expect( openNames() ).toEqual( [] );
 		} );
 	} );
 
