@@ -84,7 +84,11 @@ class Dropdown {
 		) {
 			return;
 		}
+		const hasFocusInside = this.target.contains( this.document.activeElement );
 		this.dismiss();
+		if ( hasFocusInside && !this.details.open ) {
+			this.summary.focus();
+		}
 	}
 
 	/**

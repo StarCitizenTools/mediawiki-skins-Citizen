@@ -21,7 +21,8 @@ describe( 'Dropdown', () => {
 			removeEventListener: vi.fn()
 		};
 		summary = {
-			contains: vi.fn().mockReturnValue( false )
+			contains: vi.fn().mockReturnValue( false ),
+			focus: vi.fn()
 		};
 		target = {
 			contains: vi.fn().mockReturnValue( false ),
@@ -42,6 +43,7 @@ describe( 'Dropdown', () => {
 			}
 		};
 		doc = {
+			activeElement: null,
 			createElement: vi.fn().mockReturnValue( {
 				classList: { add: vi.fn() },
 				innerText: ''
@@ -234,6 +236,46 @@ describe( 'Dropdown', () => {
 			keydownHandler( { key: 'Enter', target: null } );
 
 			expect( details.open ).toBe( true );
+		} );
+
+		it( 'should restore focus to summary when focus was inside target', () => {
+			const dropdown = create();
+			dropdown.init();
+			details.open = true;
+
+			const toggleHandler = details.addEventListener.mock.calls
+				.find( ( call ) => call[ 0 ] === 'toggle' )[ 1 ];
+			toggleHandler();
+
+			const focusedLink = {};
+			doc.activeElement = focusedLink;
+			target.contains.mockImplementation( ( el ) => el === focusedLink );
+
+			const keydownHandler = win.addEventListener.mock.calls
+				.find( ( call ) => call[ 0 ] === 'keydown' )[ 1 ];
+			keydownHandler( { key: 'Escape', target: null } );
+
+			expect( details.open ).toBe( false );
+			expect( summary.focus ).toHaveBeenCalledTimes( 1 );
+		} );
+
+		it( 'should not restore focus to summary when focus was outside dropdown', () => {
+			const dropdown = create();
+			dropdown.init();
+			details.open = true;
+
+			const toggleHandler = details.addEventListener.mock.calls
+				.find( ( call ) => call[ 0 ] === 'toggle' )[ 1 ];
+			toggleHandler();
+
+			doc.activeElement = {};
+
+			const keydownHandler = win.addEventListener.mock.calls
+				.find( ( call ) => call[ 0 ] === 'keydown' )[ 1 ];
+			keydownHandler( { key: 'Escape', target: null } );
+
+			expect( details.open ).toBe( false );
+			expect( summary.focus ).not.toHaveBeenCalled();
 		} );
 	} );
 
