@@ -18,6 +18,8 @@ use MediaWiki\Parser\Sanitizer;
  */
 class CitizenComponentMainMenu implements CitizenComponent {
 
+	private const ICON_CLASS = 'citizen-menu__icon';
+
 	/**
 	 * @param array $sidebarData
 	 * @param MessageLocalizer $localizer
@@ -74,20 +76,21 @@ class CitizenComponentMainMenu implements CitizenComponent {
 	 */
 	private function getItemData( array $item ): array {
 		$isBranch = $item['items'] !== [];
-		$link = $item['link'] === null ? false : [
-			'text' => $isBranch ?
-				$this->localizer->msg( 'citizen-site-column-menu-overview' )->text() :
-				$item['label'],
-			'icon' => false,
-			'array-attributes' => $this->getLinkAttributes( $item ),
-		];
+		// SiteColumnMenuIconsModule draws the icon before the element with these classes
+		$iconClass = $item['icon'] === null ? null : self::ICON_CLASS . ' ' . $item['icon']['class'];
+		$hasLink = $item['link'] !== null;
 
 		return [
 			'item-id' => $item['id'] === null ? false : Sanitizer::escapeIdForAttribute( 'n-' . $item['id'] ),
 			'text' => $item['label'],
+			'icon-class' => $iconClass ?? false,
 			'is-branch' => $isBranch,
-			'data-link' => $isBranch ? false : $link,
-			'data-overview' => $isBranch ? $link : false,
+			'data-link' => !$isBranch && $hasLink ? $this->getLinkData( $item, $item['label'], $iconClass ) : false,
+			'data-overview' => $isBranch && $hasLink ? $this->getLinkData(
+				$item,
+				$this->localizer->msg( 'citizen-site-column-menu-overview' )->text(),
+				null
+			) : false,
 			'array-items' => array_map(
 				fn ( array $child ): array => $this->getItemData( $child ),
 				$item['items']
@@ -98,10 +101,8 @@ class CitizenComponentMainMenu implements CitizenComponent {
 	/**
 	 * An item with an `id` takes the tooltip and access key core gives that
 	 * id, as a MediaWiki:Sidebar item does.
-	 *
-	 * @return list<array{key: string, value: string}>
 	 */
-	private function getLinkAttributes( array $item ): array {
+	private function getLinkData( array $item, string $text, ?string $class ): array {
 		$attributes = $item['link'];
 		if ( $item['id'] !== null ) {
 			$attributes += array_filter(
@@ -109,11 +110,14 @@ class CitizenComponentMainMenu implements CitizenComponent {
 				static fn ( $value ): bool => is_string( $value ) && $value !== ''
 			);
 		}
+		if ( $class !== null ) {
+			$attributes['class'] = $class;
+		}
 
 		$list = [];
 		foreach ( $attributes as $key => $value ) {
 			$list[] = [ 'key' => $key, 'value' => $value ];
 		}
-		return $list;
+		return [ 'text' => $text, 'icon' => false, 'array-attributes' => $list ];
 	}
 }

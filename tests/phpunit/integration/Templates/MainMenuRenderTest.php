@@ -44,8 +44,13 @@ class MainMenuRenderTest extends MediaWikiIntegrationTestCase {
 			'id' => null,
 			'label' => $label,
 			'link' => $href === null ? null : [ 'href' => $href ],
+			'icon' => null,
 			'items' => $children,
 		];
+	}
+
+	private static function icon( string $name ): array {
+		return [ 'icon' => [ 'class' => "citizen-menu__icon--$name", 'icon' => $name, 'file' => null ] ];
 	}
 
 	private function render(): DOMXPath {
@@ -53,8 +58,8 @@ class MainMenuRenderTest extends MediaWikiIntegrationTestCase {
 			'guides' => [ 'label' => 'Guides', 'items' => [
 				self::item( 'Items', '/wiki/Items', [
 					self::item( 'Weapons', null, [ self::item( 'Rifles', '/wiki/Rifles' ) ] ),
-					self::item( 'Armor', '/wiki/Armor' ),
-				], [ 'id' => 'items' ] ),
+					self::item( 'Armor', '/wiki/Armor', [], self::icon( 'armor' ) ),
+				], [ 'id' => 'items' ] + self::icon( 'items' ) ),
 				self::item( 'Crafting <b>', '/wiki/Crafting' ),
 			] ],
 			'citizen-site-column-section-1' => [ 'label' => '', 'items' => [
@@ -105,7 +110,7 @@ class MainMenuRenderTest extends MediaWikiIntegrationTestCase {
 		$branch = $xpath->query( '//li[@id="n-items"]' )->item( 0 );
 		$entries = $xpath->query( './ul[@class="citizen-menu__branch-list"]/li', $branch );
 
-		$label = $xpath->query( './span[@class="citizen-menu__branch-label"]', $branch )->item( 0 );
+		$label = $xpath->query( './span[contains(@class, "citizen-menu__branch-label")]', $branch )->item( 0 );
 		$this->assertSame( 'Items', $label->textContent );
 		$this->assertSame( 3, $entries->length );
 		$overview = $xpath->query( './a', $entries->item( 0 ) )->item( 0 );
@@ -114,6 +119,23 @@ class MainMenuRenderTest extends MediaWikiIntegrationTestCase {
 		$this->assertStringContainsString( 'citizen-menu__branch', $entries->item( 1 )->getAttribute( 'class' ) );
 		$armor = $xpath->query( './a', $entries->item( 2 ) )->item( 0 );
 		$this->assertSame( '/wiki/Armor', $armor->getAttribute( 'href' ) );
+	}
+
+	public function testIconsGoBesideTheLabelTheyBelongTo(): void {
+		$xpath = $this->render();
+
+		$label = $xpath->query( '//li[@id="n-items"]/span' )->item( 0 );
+		$overview = $xpath->query( '//li[@id="n-items"]//li[contains(@class, "citizen-menu__overview")]/a' )->item( 0 );
+		$armor = $xpath->query( '//a[@href="/wiki/Armor"]' )->item( 0 );
+		$rifles = $xpath->query( '//a[@href="/wiki/Rifles"]' )->item( 0 );
+
+		$this->assertSame(
+			'citizen-menu__branch-label citizen-menu__icon citizen-menu__icon--items',
+			$label->getAttribute( 'class' )
+		);
+		$this->assertFalse( $overview->hasAttribute( 'class' ) );
+		$this->assertSame( 'citizen-menu__icon citizen-menu__icon--armor', $armor->getAttribute( 'class' ) );
+		$this->assertFalse( $rifles->hasAttribute( 'class' ) );
 	}
 
 	public function testNestedItemsNeverTakeTheirParentsId(): void {

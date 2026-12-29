@@ -31,8 +31,8 @@ The menu lists the links in `MediaWiki:Sidebar` until you give it its own. To gr
         {
             "labelMsg": "navigation",
             "items": [
-                { "id": "mainpage-description", "labelMsg": "mainpage-description", "link": "Main Page" },
-                { "label": "Recent changes", "link": "Special:RecentChanges" }
+                { "id": "mainpage-description", "labelMsg": "mainpage-description", "link": "Main Page", "icon": "home" },
+                { "label": "Recent changes", "link": "Special:RecentChanges", "icon": "recentChanges" }
             ]
         },
         {
@@ -77,10 +77,21 @@ The menu lists the links in `MediaWiki:Sidebar` until you give it its own. To gr
 | `labelMsg` / `label` | string | Required. The link text, as an i18n message key or literal text; `labelMsg` wins if both are set. |
 | `link` | string | A page title, such as `Special:RecentChanges`, or a URL. Required unless the item has `items`. |
 | `id` | string | Optional. The same pattern as a section's. It gives the item the HTML id `n-<id>`, along with the tooltip and access key MediaWiki has for that id: `mainpage-description` brings back <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> for the main page. |
+| `icon` | string | Optional. Shown before the label: a Codex icon name or an embedded SVG. See [Icons](#icons) below. |
+| `file` | string | Optional. The filename of an SVG uploaded to your wiki, used when `icon` is missing or isn't one of the supported values. See [Icons](#icons) below. |
 | `items` | array | Optional. Makes the item a group of these items. |
+
+### Icons
+
+An icon is drawn in the color of the text beside it, so single-color glyphs work best. Three ways to provide one, the same as for [share services](./share.md#icons):
+
+1. **A Codex icon**: set `icon` to the name of any [Codex icon](https://doc.wikimedia.org/codex/latest/icons/all-icons.html), such as `home` (or `cdxIconHome`). Icons that point one way are mirrored for right-to-left languages, just like in Codex itself. Which icons exist depends on the Codex version your MediaWiki ships.
+2. **Embedded**: paste the SVG into the JSON as a data URI, such as `data:image/svg+xml;base64,...`.
+3. **From your wiki's media library**: upload the SVG via `Special:Upload`, then add a `file` field with the filename.
 
 ### Troubleshooting
 
 - **A section or item is missing.** Citizen skips one with an invalid field, so check it against the fields above, including the names a section can't go by. An item without `items` also needs a `link`.
 - **The menu still shows `MediaWiki:Sidebar`.** Check that `menu` is a list with at least one section that has items.
+- **An icon is missing.** Check the name against the [Codex icon list](https://doc.wikimedia.org/codex/latest/icons/all-icons.html), or that the file named in `file` exists. An icon name that resolves to nothing is left out, and the item shows without it. A `file` that doesn't exist leaves a blank space where the icon would be.
 - **A change doesn't show.** Cached pages keep their old menu until the cache expires or the page is purged.

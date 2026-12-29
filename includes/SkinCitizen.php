@@ -237,6 +237,12 @@ class SkinCitizen extends SkinMustache {
 		// mutated state and only happens to give the same answer.
 		$tocHasContent = $tocPanel->hasContent();
 
+		$menuSections = $this->getSiteColumnMenuSections() ?? [];
+		// The markup only names the menu's icons; their images come in a stylesheet
+		if ( SiteColumnMenu::getIcons( $menuSections ) !== [] ) {
+			$out->addModuleStyles( [ 'skins.citizen.menuIcons' ] );
+		}
+
 		$components = [
 			'data-footer' => new CitizenComponentFooter(
 				$localizer,
@@ -245,11 +251,7 @@ class SkinCitizen extends SkinMustache {
 					'data-footer-icons' => $parentData['data-portlets']['data-footer-icons'] ?? [],
 				]
 			),
-			'data-main-menu' => new CitizenComponentMainMenu(
-				$sidebar,
-				$localizer,
-				$this->getSiteColumnMenuSections() ?? []
-			),
+			'data-main-menu' => new CitizenComponentMainMenu( $sidebar, $localizer, $menuSections ),
 			'data-page-footer' => new CitizenComponentPageFooter(
 				$localizer,
 				$parentData['data-portlets']['data-footer-info'] ?? []
@@ -495,16 +497,7 @@ class SkinCitizen extends SkinMustache {
 	 */
 	private function getSiteColumnMenuSections(): ?array {
 		if ( $this->siteColumnMenuSections === false ) {
-			$data = $this->readOnWikiJsonPerView( SiteColumnMenu::PAGE_NAME );
-			$services = MediaWikiServices::getInstance();
-			$this->siteColumnMenuSections = $data === null ? null : ( new SiteColumnMenu(
-				$data,
-				$this->getContext(),
-				$services->getTitleFactory(),
-				$this->urlUtils,
-				$services->getLinkRenderer(),
-				$this->getConfig()
-			) )->getSections();
+			$this->siteColumnMenuSections = SiteColumnMenu::readSections( $this->getContext(), $this->getConfig() );
 		}
 		return $this->siteColumnMenuSections;
 	}
@@ -536,39 +529,15 @@ class SkinCitizen extends SkinMustache {
 	/**
 	 * A JSON page under the MediaWiki namespace, for a read on every page view.
 	 *
-	 * Read through MessageCache, which serves NS_MEDIAWIKI pages from its
-	 * individual-page cache (APCu → WAN → DB), so the steady-state cost is a
-	 * local-server-cache (APCu) lookup — measured ~44µs per request, and
-	 * ~1ms on a wiki with no local server cache configured, where every
-	 * view falls through to the WAN cache. Web edits invalidate promptly;
-	 * an edit made from the CLI reaches php-fpm workers on the next local
-	 * server cache cycle (or a restart). Never OnWikiJsonReader here: it
-	 * reads the latest revision from the database every time.
-	 *
 	 * @param string $pageName Title text under the MediaWiki namespace
 	 * @return ?array Null when the page is missing, empty or not a JSON object
 	 */
 	private function readOnWikiJsonPerView( string $pageName ): ?array {
 		$services = MediaWikiServices::getInstance();
-		$messageCache = $services->getMessageCache();
-		// A disabled cache means the wiki is not serving MediaWiki-namespace
-		// content at all ($wgUseDatabaseMessages off, or a load failure), so
-		// there is no on-wiki page to honour. Asking anyway would also trip a
-		// deprecation inside core: the individual-page cache key is built from
-		// the main cache's hash, which a disabled cache never has.
-		if ( $messageCache->isDisabled() ) {
-			return null;
-		}
-
-		$text = $messageCache->getMsgFromNamespace(
-			$pageName,
+		return ( new MessageCacheJsonReader(
+			$services->getMessageCache(),
 			$services->getContentLanguage()->getCode()
-		);
-		if ( !is_string( $text ) || $text === '' ) {
-			return null;
-		}
-		$data = json_decode( $text, true );
-		return is_array( $data ) ? $data : null;
+		) )->read( $pageName );
 	}
 
 	/**
