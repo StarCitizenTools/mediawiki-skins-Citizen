@@ -219,6 +219,7 @@
 				"resources/skins.citizen.scripts/keyboardLayout.js",
 				"resources/skins.citizen.scripts/lastModified.js",
 				"resources/skins.citizen.scripts/loadingIndicator.js",
+				"resources/skins.citizen.scripts/mainMenu.js",
 				"resources/skins.citizen.scripts/overflowElements/index.js",
 				"resources/skins.citizen.scripts/overflowElements/wrapper.js",
 				"resources/skins.citizen.scripts/overflowElements/float.js",
@@ -245,6 +246,8 @@
 				"citizen-command-palette-load-error",
 				"citizen-share",
 				"citizen-share-copied",
+				"citizen-site-column-menu-back",
+				"citizen-site-column-menu-main",
 				"citizen-user-regdate-anniversary"
 			],
 			"dependencies": [

@@ -58,7 +58,7 @@ The menu lists the links in `MediaWiki:Sidebar` until you give it its own. To gr
 ```
 
 - **It replaces `MediaWiki:Sidebar`'s menus in Citizen only.** Other skins keep reading `MediaWiki:Sidebar`, and Citizen goes back to it when the page has no valid `menu`. Menus that extensions add still show, after your sections.
-- **An item with `items` is a group.** The group lists the item's own `link` first, as "Overview", then its children. A group can hold groups, three levels of items in all. Items deeper than that are listed at the third level, so no link is lost.
+- **An item with `items` is a group.** Clicking it opens a panel: beside the column with a mouse on a screen at least 1120px wide, or in the menu's place on smaller screens and touchscreens. With a mouse, resting on a group opens its panel too. The panel lists the item's own `link` first, as "Overview", then its children. A group inside a panel opens beside it in the same way, or in the panel's place, with a button back. A group can hold groups, three levels of items in all. Items deeper than that are listed at the third level, so no link is lost.
 - **Labels and links are used as typed.** For a label that follows the reader's language, name a message with `labelMsg` instead.
 - **The upload link** goes at the end of the first section, or of the section [`$wgCitizenGlobalToolsPortlet`](../config/index.md#wgcitizenglobaltoolsportlet) names.
 
@@ -76,7 +76,7 @@ The menu lists the links in `MediaWiki:Sidebar` until you give it its own. To gr
 | :--- | :--- | :--- |
 | `labelMsg` / `label` | string | Required. The link text, as an i18n message key or literal text; `labelMsg` wins if both are set. |
 | `link` | string | A page title, such as `Special:RecentChanges`, or a URL. Required unless the item has `items`. |
-| `id` | string | Optional. The same pattern as a section's. It gives the item the HTML id `n-<id>`, along with the tooltip and access key MediaWiki has for that id: `mainpage-description` brings back <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> for the main page. |
+| `id` | string | Optional. The same pattern as a section's. It gives the item the HTML id `n-<id>`, along with the tooltip and access key MediaWiki has for that id: `mainpage-description` brings back <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> for the main page. On a group, they go to its "Overview" link, so the access key works only while the group's panel is open. |
 | `icon` | string | Optional. Shown before the label: a Codex icon name or an embedded SVG. See [Icons](#icons) below. |
 | `file` | string | Optional. The filename of an SVG uploaded to your wiki, used when `icon` is missing or isn't one of the supported values. See [Icons](#icons) below. |
 | `items` | array | Optional. Makes the item a group of these items. |
