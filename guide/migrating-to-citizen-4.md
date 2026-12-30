@@ -18,7 +18,7 @@ Citizen 4 requires MediaWiki 1.47 or later. Wikis on MediaWiki 1.43–1.46 can s
 * **The main menu becomes the site column** — it can stay open beside the page on wide screens, and its classes are renamed; see [The main menu becomes the site column](#the-main-menu-becomes-the-site-column).
 * **`$wgCitizenEnableDrawerSiteStats` is renamed** to `$wgCitizenEnableSiteColumnStats`; see [Renamed setting and message](#renamed-setting-and-message).
 * **Page controls on phones and tablets move to one toolbar** — the contents button and page actions at the bottom of the screen are now the dock; see [The bottom controls become the dock](#the-bottom-controls-become-the-dock).
-* **The page's "More" and languages menus are popovers** — their buttons are now real buttons, and the sticky header no longer has copies of the menus; see [The page menus become popovers](#the-page-menus-become-popovers).
+* **Menus are popovers** — the page's "More" and languages menus, and the search, preferences, notifications and user menus in the header, open from real buttons, and the sticky header no longer has copies of the page menus; see [The menus become popovers](#the-menus-become-popovers).
 * **Menus are no longer `<nav>` elements** — each menu, such as `#p-tb`, is now a `<div>`, so that screen readers list only a few navigation regions. Site CSS that names the tag, like `nav#p-tb`, needs to drop it.
 * **Share icons no longer take image URLs** — use a Codex icon name, an embedded SVG or an uploaded file; see [Share icons from image URLs stop showing](#share-icons-from-image-urls-stop-showing).
 * **The web app manifest moves to the REST API** — `api.php?action=appmanifest` is removed; see [The web app manifest moves](#the-web-app-manifest-moves).
@@ -230,9 +230,9 @@ Gadgets can use [`mw.util.addPortletLink()`](https://doc.wikimedia.org/mediawiki
 mw.util.addPortletLink( 'p-dock-bottom', { href: '#feedback', text: 'Feedback' } );
 ```
 
-## The page menus become popovers
+## The menus become popovers
 
-The "More" and languages menus of a page used to be `<details>` elements, and the sticky header had a copy of each. Every button now opens the same menu, which the browser shows as a [popover](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API). Menus in the header, such as the user menu, have not changed.
+The page's "More" and languages menus, and the menus in the header, used to be `<details>` elements. The browser now shows them as [popovers](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API). The sticky header had its own copies of the page menus, and its buttons now open the same menus as the page's. The main menu has not changed.
 
 ### Add links to a menu
 
@@ -268,6 +268,10 @@ Only site CSS, and gadgets that open or close the menus, need the new selectors:
 | --- | --- |
 | `.citizen-page-actions .citizen-dropdown-summary` | `.citizen-page-actions [popovertarget]` |
 | `.citizen-page-languages .citizen-dropdown-summary` | `.citizen-languages-button` |
+| `.citizen-userMenu .citizen-dropdown-summary` | `.citizen-userMenu [popovertarget]` |
+| `#citizen-preferences-details` | `.citizen-preferences-dropdown [popovertarget]` |
+| `#citizen-notifications-details` | `.citizen-notifications-button` |
+| `#citizen-search-details`, `#citizen-search-summary` | `#citizen-search-button` |
 | `.citizen-dropdown-details[open] + .citizen-menu__card` | `.citizen-menu__card:popover-open` |
 | `#citizen-sticky-header-more`, `#citizen-sticky-header-languages` | `.citizen-sticky-header [popovertarget]` |
 
