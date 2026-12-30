@@ -8,7 +8,6 @@
  * Date: 2026-12-30
 */
 
-@import '../../../../resources/variables.less';
 @import '../dark.less';
 
 .mixin-srf-dark( {
@@ -24,15 +23,15 @@
 
 	.srf-ui-legendList.basic {
 		background-color: var( --color-surface-0 );
-		border: var( --border-width-base ) solid @dark-bg-20;
+		border: var( --border-width-base ) solid var( --border-color-base );
 	}
 
 	.srf-ui-legendList.top.basic {
-		background-image: linear-gradient( to top, var( --color-surface-0 ), @dark-bg-10 );
+		background-image: linear-gradient( to top, var( --color-surface-0 ), var( --color-surface-1 ) );
 	}
 
 	.srf-ui-legendList.bottom.basic {
-		background-image: linear-gradient( to bottom, var( --color-surface-0 ), @dark-bg-10 );
+		background-image: linear-gradient( to bottom, var( --color-surface-0 ), var( --color-surface-1 ) );
 	}
 
 	.srf-ui-legend-square {
@@ -48,7 +47,7 @@
 	}
 
 	.srf-calendarpane fieldset {
-		border: var( --border-width-base ) solid @dark-bg-20;
+		border: var( --border-width-base ) solid var( --border-color-base );
 	}
 
 	.srf-calendarpane .section-header {
@@ -69,21 +68,21 @@
 	}
 
 	.srf-calendarpane .mini-calendar .options input {
-		border: var( --border-width-base ) solid @dark-bg-30;
+		border: var( --border-width-base ) solid var( --border-color-base );
 		-webkit-box-shadow: 0 1px 3px rgba( 0, 0, 0, 0.1 ) inset, 0 1px 0 rgba( 0, 0, 0, 0.2 );
 		-moz-box-shadow: 0 1px 3px rgba( 0, 0, 0, 0.1 ) inset, 0 1px 0 rgba( 0, 0, 0, 0.2 );
 		box-shadow: 0 1px 3px rgba( 0, 0, 0, 0.1 ) inset, 0 1px 0 rgba( 0, 0, 0, 0.2 );
 	}
 
 	.srf-calendarpane select {
-		border: var( --border-width-base ) solid @dark-bg-30;
+		border: var( --border-width-base ) solid var( --border-color-base );
 		-webkit-box-shadow: 0 1px 3px rgba( 0, 0, 0, 0.1 ) inset, 0 1px 0 rgba( 0, 0, 0, 0.2 );
 		-moz-box-shadow: 0 1px 3px rgba( 0, 0, 0, 0.1 ) inset, 0 1px 0 rgba( 0, 0, 0, 0.2 );
 		box-shadow: 0 1px 3px rgba( 0, 0, 0, 0.1 ) inset, 0 1px 0 rgba( 0, 0, 0, 0.2 );
 	}
 
 	.srf-calendarpane input[ readonly='readonly' ] {
-		background-color: @dark-bg-20;
+		background-color: var( --color-surface-2 );
 	}
 
 	.srf-calendarpane .legend fieldset {

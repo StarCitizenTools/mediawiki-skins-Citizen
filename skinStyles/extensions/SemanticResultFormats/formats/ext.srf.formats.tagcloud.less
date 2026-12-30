@@ -8,13 +8,12 @@
  * Date: 2026-12-30
 */
 
-@import '../../../../resources/variables.less';
 @import '../dark.less';
 
 .mixin-srf-dark( {
 	.srf-tagcloud ul {
 		background-color: var( --color-surface-0 );
-		border: 4px solid @dark-bg-50;
+		border: 4px solid var( --border-color-base );
 	}
 
 	.srf-tagcloud-sphere canvas#gradient {

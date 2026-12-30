@@ -94,9 +94,8 @@
 @transition-menu: var( --transition-duration-medium ) var( --transition-timing-function-ease-out );
 
 // Legacy colors
-// They are used by the SMW skinstyles and a few MW UI stuff.
-// Those styles should be updated to the new standard.
-// After that we can remove all theses LESS variables.
+// Only mediawiki.widgets.DateInputWidget.styles still uses them. Remove
+// them once it uses the theme tokens.
 @dark-bg-10: #1d2129;
 @dark-bg-20: #22262d;
 @dark-bg-30: #24272f;

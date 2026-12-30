@@ -8,15 +8,14 @@
  * Date: 2026-12-30
 */
 
-@import '../../../../resources/variables.less';
 @import '../dark.less';
 
 .mixin-srf-dark( {
 	.ui-multiselect-filter input {
-		border: var( --border-width-base ) solid @dark-bg-10;
+		border: var( --border-width-base ) solid var( --border-color-base );
 	}
 
 	.ui-multiselect-menu {
-		background: @dark-bg-20;
+		background: var( --color-surface-2 );
 	}
 } );

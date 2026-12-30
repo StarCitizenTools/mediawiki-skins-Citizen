@@ -8,16 +8,15 @@
  * Date: 2026-12-30
 */
 
-@import '../../../../resources/variables.less';
 @import '../dark.less';
 
 .mixin-srf-dark( {
 	.ui-jqgrid .ui-jqgrid-resize-mark {
-		background-color: @dark-bg-60;
+		background-color: var( --color-surface-4 );
 	}
 
 	.ui-jqgrid .ui-separator {
-		border-right: var( --border-width-base ) solid @dark-bg-30;
-		border-left: var( --border-width-base ) solid @dark-bg-30;
+		border-right: var( --border-width-base ) solid var( --border-color-base );
+		border-left: var( --border-width-base ) solid var( --border-color-base );
 	}
 } );

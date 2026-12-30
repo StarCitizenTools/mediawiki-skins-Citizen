@@ -8,12 +8,11 @@
  * Date: 2026-12-30
 */
 
-@import '../../../../resources/variables.less';
 @import '../dark.less';
 
 .mixin-srf-dark( {
 	.irs-grid-pol {
-		background: @dark-bg-40;
+		background: var( --color-surface-3 );
 	}
 
 	.irs-grid-text {
@@ -40,7 +39,7 @@
 
 	.lt-ie9 .irs-min,
 	.lt-ie9 .irs-max {
-		background: @dark-bg-30;
+		background: var( --color-surface-3 );
 	}
 
 	.irs-from,
@@ -53,6 +52,6 @@
 	.lt-ie9 .irs-from,
 	.lt-ie9 .irs-to,
 	.lt-ie9 .irs-single {
-		background: @dark-bg-50;
+		background: var( --color-surface-3 );
 	}
 } );

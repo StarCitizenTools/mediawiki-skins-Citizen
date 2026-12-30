@@ -8,7 +8,6 @@
  * Date: 2026-12-30
 */
 
-@import '../../../../resources/variables.less';
 @import '../dark.less';
 
 .mixin-srf-dark( {
@@ -34,29 +33,29 @@
 	table.jqplot-table-legend,
 	table.jqplot-cursor-legend {
 		background-color: var( --color-surface-0 );
-		border: var( --border-width-base ) solid @dark-bg-20;
+		border: var( --border-width-base ) solid var( --border-color-base );
 	}
 
 	div.jqplot-table-legend-swatch-outline {
-		border: var( --border-width-base ) solid @dark-bg-20;
+		border: var( --border-width-base ) solid var( --border-color-base );
 	}
 
 	table.jqplot-cursor-tooltip {
-		border: var( --border-width-base ) solid @dark-bg-20;
+		border: var( --border-width-base ) solid var( --border-color-base );
 	}
 
 	.jqplot-cursor-tooltip {
-		background: @dark-bg-30;
-		border: var( --border-width-base ) solid @dark-bg-20;
+		background: var( --color-surface-3 );
+		border: var( --border-width-base ) solid var( --border-color-base );
 	}
 
 	.jqplot-highlighter-tooltip,
 	.jqplot-canvasOverlay-tooltip {
-		background: @dark-bg-30;
-		border: var( --border-width-base ) solid @dark-bg-20;
+		background: var( --color-surface-3 );
+		border: var( --border-width-base ) solid var( --border-color-base );
 	}
 
 	div.jqplot-noData-container {
-		background-color: @dark-bg-10;
+		background-color: var( --color-surface-1 );
 	}
 } );

@@ -8,7 +8,6 @@
  * Date: 2026-12-30
 */
 
-@import '../../../../resources/variables.less';
 @import '../dark.less';
 
 .mixin-srf-dark( {
@@ -20,7 +19,7 @@
 		&.blockMsg {
 			color: var( --color-emphasized ) !important;
 			background-color: var( --color-surface-0 ) !important;
-			border: var( --border-width-thick ) solid @dark-bg-20 !important;
+			border: var( --border-width-thick ) solid var( --border-color-base ) !important;
 		}
 	}
 } );
