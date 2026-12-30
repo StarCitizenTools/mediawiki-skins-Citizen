@@ -80,6 +80,9 @@
 	--space-lg: calc( 1.25 * var( --space-unit ) );
 	--space-xl: calc( 1.5 * var( --space-unit ) );
 	--space-xxl: calc( 2 * var( --space-unit ) );
+	// Where a menu's icons and labels start, from the edge of what holds it:
+	// its rows stand --space-xs in and pad their content by --space-sm
+	--space-menu-text-inset: calc( var( --space-xs ) + var( --space-sm ) );
 	.mixin-citizen-content-space( var( --space-md ) );
 
 	// Multiples of the heading's own font size. Both heading markups read these,

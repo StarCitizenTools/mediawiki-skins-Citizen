@@ -74,7 +74,7 @@
 		flex-shrink: 0;
 		align-items: center;
 		height: var( --header-size );
-		padding: 0 ~'calc( var( --space-xs ) + var( --space-md ) )';
+		padding: 0 var( --space-menu-text-inset );
 		border-bottom: var( --border-width-base ) solid var( --border-color-base );
 
 		// The whole width and two lines are room for most wiki names. The
@@ -94,30 +94,23 @@
 		}
 	}
 
-	// Inset so the statistics button's text lines up with the menu's links.
-	// Positioned for the statistics list, which opens upward from here.
+	// Inset so the statistics button's text lines up with the menu's links,
+	// less the button's own padding. Positioned for the statistics list,
+	// which opens upward from here.
 	&__footer {
 		position: relative;
 		flex-shrink: 0;
-		padding: var( --space-xs ) var( --space-md );
+		padding: var( --space-xs ) ~'calc( var( --space-menu-text-inset ) - var( --space-xs ) )';
 		border-top: var( --border-width-base ) solid var( --border-color-base );
 	}
 
 	&__menu {
 		--size-icon: 1rem;
-		display: grid;
 		flex-grow: 1;
-		grid-template-columns: minmax( 0, 1fr );
-		gap: var( --space-sm );
-		align-content: start;
 		min-height: 0;
-		padding: var( --space-xs );
 		overflow: auto;
 		overscroll-behavior: contain;
-
-		.mw-list-item a {
-			border-radius: var( --border-radius-base );
-		}
+		.mixin-citizen-menu-container();
 	}
 }
 

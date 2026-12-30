@@ -359,8 +359,9 @@ module.exports = exports = defineComponent( {
 	padding-block: var( --space-md );
 }
 
+// On the line the menus' icons and labels start from
 .citizen-preferences-section {
-	margin-inline: var( --space-md );
+	margin-inline: var( --space-menu-text-inset );
 
 	&__heading {
 		margin-bottom: var( --space-sm );
