@@ -8,6 +8,8 @@
  * Date: 2026-12-30
 */
 
+@import '../../../resources/mixins.less';
+
 /* wikibase.less */
 .wb-entitypage .ui-state-disabled input,
 .wb-entitypage input.ui-state-disabled,
@@ -19,6 +21,11 @@
 .wikibase-statementgrouplistview :target,
 .wikibase-statementgrouplistview .wikibase-statementlistview .wikibase-statementview:target {
 	outline-color: var( --color-progressive );
+}
+
+.wikibase-statementgrouplistview .wikibase-statementgroupview-property .wikibase-statementgroupview-property-label {
+	.mixin-citizen-header-offset-block-start();
+	top: calc( var( --header-offset-block-start ) + 10px );
 }
 
 div .wikibase-snakview-value span.error.wb-format-error,
@@ -54,4 +61,25 @@ span.wikibase-snakview-variation-somevaluesnak,
 span.wikibase-snakview-variation-novaluesnak,
 .wikibase-statementview-references-heading {
 	color: var( --color-subtle );
+}
+
+/* jquery.wikibase.entitytermsview.less */
+.wikibase-entitytermsview .wikibase-toolbar-container .wikibase-toolbar-container {
+	.mixin-citizen-header-offset-block-start();
+	top: var( --header-offset-block-start );
+}
+
+// wikibase.view.ControllerViewFactory loads the files of the rules below again later, so the rules
+// have to be more specific than Wikibase's
+
+/* jquery.wikibase.entitytermsforlanguagelistview.less */
+.wikibase-entitytermsview .wikibase-entitytermsforlanguagelistview .wikibase-entitytermsforlanguagelistview-header .wikibase-entitytermsforlanguagelistview-header-row .wikibase-entitytermsforlanguagelistview-cell {
+	.mixin-citizen-header-offset-block-start();
+	top: var( --header-offset-block-start );
+}
+
+/* jquery.wikibase.sitelinkgroupview.less */
+.wikibase-entityview .wikibase-sitelinkgroupview .wikibase-sitelinkgroupview-heading-section {
+	.mixin-citizen-header-offset-block-start();
+	top: var( --header-offset-block-start );
 }
