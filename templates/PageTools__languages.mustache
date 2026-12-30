@@ -1,7 +1,6 @@
 {{!
 	object data-page-languages
 	object data-page-variants
-	bool is-uls-ready
 }}
 <div
 	id="citizen-page-languages-dropdown"
@@ -9,7 +8,7 @@
 >
 	<button
 		type="button"
-		class="citizen-languages-button citizen-cdx-button--size-large cdx-button cdx-button--weight-quiet cdx-button--icon-only{{#is-uls-ready}} mw-interlanguage-selector{{/is-uls-ready}}"
+		class="citizen-languages-button citizen-cdx-button--size-large cdx-button cdx-button--weight-quiet cdx-button--icon-only"
 		popovertarget="citizen-languages__card"
 		title="{{msg-citizen-languages-toggle}}"
 		data-counter-text="{{int-language-count}}">

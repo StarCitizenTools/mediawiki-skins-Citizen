@@ -48,7 +48,6 @@ class PageAsideRenderTest extends MediaWikiIntegrationTestCase {
 		$mock = $this->createMock( CitizenAsidePanel::class );
 		$mock->method( 'getId' )->willReturn( $id );
 		$mock->method( 'getLabel' )->willReturn( $label );
-		$mock->method( 'getIcon' )->willReturn( 'article' );
 		$mock->method( 'getOrder' )->willReturn( $order );
 		$mock->method( 'hasContent' )->willReturn( true );
 		$mock->method( 'getPlacement' )->willReturn( $placement );
@@ -62,7 +61,6 @@ class PageAsideRenderTest extends MediaWikiIntegrationTestCase {
 			'title' => 'This page was last edited on 15 March 2024, at 10:00.',
 			'datetime' => '2024-03-15T10:00:00Z',
 			'date' => '15 March 2024',
-			'icon' => 'history',
 		] );
 	}
 

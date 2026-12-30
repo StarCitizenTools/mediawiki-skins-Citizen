@@ -73,7 +73,6 @@ class CitizenAsidePanelLastModifiedTest extends MediaWikiUnitTestCase {
 	/**
 	 * @covers ::getId
 	 * @covers ::getLabel
-	 * @covers ::getIcon
 	 * @covers ::getOrder
 	 * @covers ::getPlacement
 	 */
@@ -82,7 +81,6 @@ class CitizenAsidePanelLastModifiedTest extends MediaWikiUnitTestCase {
 
 		$this->assertSame( 'lastmod', $component->getId() );
 		$this->assertSame( 'Last modified', $component->getLabel() );
-		$this->assertSame( 'history', $component->getIcon() );
 		$this->assertSame( CitizenAsidePanel::PLACEMENT_FLOW, $component->getPlacement() );
 		$this->assertIsInt( $component->getOrder() );
 	}
@@ -111,13 +109,12 @@ class CitizenAsidePanelLastModifiedTest extends MediaWikiUnitTestCase {
 		// and time fields, never from core's HTML sentence.
 		$this->assertStringNotContainsString( '<', $data['title'] );
 		// Flat and complete: the chrome partial owns id, class and label, and
-		// the template reads nothing but these five keys.
+		// the template reads nothing but these four keys.
 		$this->assertSame( [
 			'href' => 'mock-url',
 			'title' => 'This page was last edited on March 15, 2024, at 10:00.',
 			'datetime' => '2024-03-15T10:00:00Z',
 			'date' => 'March 15, 2024',
-			'icon' => 'history',
 		], $data );
 	}
 }

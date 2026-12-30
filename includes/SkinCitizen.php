@@ -331,9 +331,6 @@ class SkinCitizen extends SkinMustache {
 		$stickyHeader = new CitizenComponentStickyHeader( $pageActions );
 		$parentData['data-sticky-header'] = $stickyHeader->getTemplateData();
 
-		// TODO: Pass the home icon through the component instead of injecting into logos data
-		$parentData['data-logos']['icon-home'] = 'home';
-
 		// Returned by NavigationMenuTransformer while the navigation menus were
 		// built (inside parent::getTemplateData above). Drives the
 		// notifications dropdown in Header.mustache.
@@ -363,7 +360,7 @@ class SkinCitizen extends SkinMustache {
 		}
 
 		$parentData['aside-enabled'] = !$isMainPageView
-			&& $parentData['data-page-aside']['has-sticky-panels'];
+			&& ( $parentData['data-page-aside']['has-sticky-panels'] ?? false );
 
 		$dock = new CitizenComponentDock(
 			match ( true ) {

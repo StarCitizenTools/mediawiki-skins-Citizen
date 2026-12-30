@@ -34,9 +34,6 @@ interface CitizenAsidePanel {
 	/** Heading when open; the control's accessible name when collapsed. */
 	public function getLabel(): string;
 
-	/** Codex icon name, or an empty string for none. */
-	public function getIcon(): string;
-
 	/** Position within its placement zone, ascending. */
 	public function getOrder(): int;
 

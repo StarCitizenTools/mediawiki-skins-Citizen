@@ -281,7 +281,6 @@ class CitizenAsidePanelTableOfContentsTest extends MediaWikiUnitTestCase {
 	/**
 	 * @covers ::getId
 	 * @covers ::getLabel
-	 * @covers ::getIcon
 	 * @covers ::getOrder
 	 * @covers ::getPlacement
 	 */
@@ -296,7 +295,6 @@ class CitizenAsidePanelTableOfContentsTest extends MediaWikiUnitTestCase {
 
 		$this->assertSame( 'toc', $component->getId() );
 		$this->assertSame( 'Contents', $component->getLabel() );
-		$this->assertSame( 'listBullet', $component->getIcon() );
 		$this->assertSame( CitizenAsidePanel::PLACEMENT_STICKY, $component->getPlacement() );
 		$this->assertIsInt( $component->getOrder() );
 	}
