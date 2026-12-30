@@ -3,8 +3,11 @@
 @import '../variables.less';
 @import '../mixins.less';
 
-// Common — color tokens come from skins.citizen.tokens (loaded by SkinHooks).
-@import 'tokens-citizen.less';
+// The color tokens are in skins.citizen.tokens, in the same layer
+@layer citizen-tokens {
+	@import 'tokens-citizen.less';
+}
+
 @import 'fonts.less';
 @import 'icons.less';
 @import 'common/typography.less';
