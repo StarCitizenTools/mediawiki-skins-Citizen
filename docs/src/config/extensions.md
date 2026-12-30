@@ -138,4 +138,3 @@ Citizen provides custom styles for many popular extensions via [skinStyles](http
 - [VisualEditor](https://www.mediawiki.org/wiki/Extension:VisualEditor)
 - [Wikibase](https://www.mediawiki.org/wiki/Extension:Wikibase)
 - [WikiEditor](https://www.mediawiki.org/wiki/Extension:WikiEditor)
-- [WSSearchFront](https://www.mediawiki.org/wiki/Extension:WSSearchFront)
