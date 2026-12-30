@@ -15,7 +15,6 @@ use MediaWiki\Title\Title;
 use MediaWiki\User\Registration\UserRegistrationLookup;
 use MediaWiki\User\User;
 use MediaWiki\User\UserFactory;
-use MediaWiki\User\UserIdentityLookup;
 use MediaWiki\Utils\MWTimestamp;
 
 /**
@@ -27,7 +26,6 @@ class CitizenComponentPageHeading implements CitizenComponent {
 	public function __construct(
 		private readonly UserFactory $userFactory,
 		private readonly GenderCache $genderCache,
-		private readonly UserIdentityLookup $userIdentityLookup,
 		private readonly UserRegistrationLookup $userRegistrationLookup,
 		private readonly LanguageConverterFactory $languageConverterFactory,
 		private readonly Language $lang,
@@ -43,12 +41,9 @@ class CitizenComponentPageHeading implements CitizenComponent {
 	 * which has no account to describe.
 	 */
 	private function buildPageUserObject(): ?User {
-		$userIdentity = $this->userIdentityLookup->getUserIdentityByName( $this->title->getText() );
-		if ( $userIdentity && $userIdentity->isRegistered() ) {
-			return $this->userFactory->newFromId( $userIdentity->getId() );
-		}
+		$user = $this->userFactory->newFromName( $this->title->getText() );
 
-		return null;
+		return $user?->isRegistered() ? $user : null;
 	}
 
 	/**

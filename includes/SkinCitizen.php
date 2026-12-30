@@ -37,7 +37,6 @@ use MediaWiki\User\Registration\UserRegistrationLookup;
 use MediaWiki\User\TempUser\TempUserConfig;
 use MediaWiki\User\UserFactory;
 use MediaWiki\User\UserGroupManager;
-use MediaWiki\User\UserIdentityLookup;
 use MobileContext;
 
 /**
@@ -94,7 +93,6 @@ class SkinCitizen extends SkinMustache {
 	public function __construct(
 		private readonly UserFactory $userFactory,
 		private readonly GenderCache $genderCache,
-		private readonly UserIdentityLookup $userIdentityLookup,
 		private readonly LanguageConverterFactory $languageConverterFactory,
 		private readonly LanguageNameUtils $languageNameUtils,
 		private readonly PermissionManager $permissionManager,
@@ -256,7 +254,6 @@ class SkinCitizen extends SkinMustache {
 			'data-page-heading' => new CitizenComponentPageHeading(
 				$this->userFactory,
 				$this->genderCache,
-				$this->userIdentityLookup,
 				$this->userRegistrationLookup,
 				$this->languageConverterFactory,
 				$lang,
