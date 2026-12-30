@@ -431,6 +431,8 @@ $wgCitizenEnableCJKFonts = false;
 
 Enables the user [preferences panel](/features/preferences), allowing visitors to customize their experience. The panel is extensible — admins can add custom preferences via on-wiki JSON, and gadgets can register their own options at runtime.
 
+When set to `false`, the header has no preferences button, and choices that visitors saved in the panel earlier are not applied. [Defaults set on-wiki](/features/preferences#defaults) still apply.
+
 ```php [LocalSettings.php]
 $wgCitizenEnablePreferences = true;
 ```
