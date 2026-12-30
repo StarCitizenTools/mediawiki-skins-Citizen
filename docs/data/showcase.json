@@ -23,6 +23,7 @@
   { "name": "GameBrew", "url": "https://www.gamebrew.org", "tags": ["games"] },
   { "name": "THE FINALS Wiki", "url": "https://www.thefinals.wiki", "tags": ["games"] },
   { "name": "SCP: Secret Laboratory Wiki", "url": "https://en.scpslgame.com", "tags": ["games"] },
+  { "name": "Call of Dragons Wiki", "url": "https://codwiki.net", "tags": ["games"] },
   { "name": "Tolkien Gateway", "url": "https://tolkiengateway.net", "tags": ["media"], "expectUnreachable": true },
   { "name": "Battlestar Wiki", "url": "https://en.battlestarwiki.org", "tags": ["media"] },
   { "name": "Vocawiki", "url": "https://voca.wiki", "tags": ["media"] },
