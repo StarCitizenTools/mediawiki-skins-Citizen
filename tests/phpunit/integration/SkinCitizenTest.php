@@ -353,6 +353,26 @@ class SkinCitizenTest extends MediaWikiIntegrationTestCase {
 		$this->assertStringNotContainsString( 'pt-userpage', $data['data-portlets']['data-user-menu']['html-items'] );
 	}
 
+	public static function providePreferencesSettings(): iterable {
+		yield 'enabled' => [ true ];
+		yield 'disabled' => [ false ];
+	}
+
+	/**
+	 * @covers \MediaWiki\Skins\Citizen\SkinCitizen::getTemplateData
+	 * @dataProvider providePreferencesSettings
+	 */
+	public function testHeaderHasThePreferencesButtonOnlyWithThePanel( bool $enabled ): void {
+		$this->overrideConfigValue( 'CitizenEnablePreferences', $enabled );
+		$skin = $this->createSkinForRequest( Title::makeTitle( NS_MAIN, 'PreferencesButtonTest' ) );
+		$templateParser = TestingAccessWrapper::newFromObject( $skin )->getTemplateParser();
+
+		$html = $templateParser->processTemplate( 'Header', $skin->getTemplateData() );
+
+		$this->assertStringContainsString( 'citizen-userMenu', $html );
+		$this->assertSame( $enabled, str_contains( $html, 'citizen-preferences' ) );
+	}
+
 	/**
 	 * A skin rendering $title for $queryParams, with a last-modified timestamp on the
 	 * output, so Last modified always has content: what the tests below observe is

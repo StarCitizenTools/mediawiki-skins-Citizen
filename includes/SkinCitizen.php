@@ -333,6 +333,8 @@ class SkinCitizen extends SkinMustache {
 		// notifications dropdown in Header.mustache.
 		$parentData['data-notifications'] = $this->notificationData;
 
+		$parentData['preferences-enabled'] = $config->get( 'CitizenEnablePreferences' ) === true;
+
 		$parentData['is-mainpage'] = $isMainPageView;
 
 		// SkinComponentMenu falls back to the raw menu name (T252727). Replace
