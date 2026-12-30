@@ -1,0 +1,40 @@
+// Citizen
+//
+// Core MediaWiki mixins, extended for Citizen's themes
+//
+// SkinLessImportPaths puts this folder ahead of core's, so this file answers
+// every `@import 'mediawiki.mixins.less'` in a module compiled for Citizen,
+// including those of core and extensions.
+//
+// Use // comments only: a block comment is copied into the CSS of every module
+// that imports this file.
+
+// The path has to miss in this folder and match from core's import directory,
+// or this file would import itself.
+@import '../../src/mediawiki.less/mediawiki.mixins.less';
+
+// Less runs every definition of a mixin, so this adds to core's, which only
+// covers the Dark and Automatic themes. Both selectors keep the specificity of
+// core's, which skinStyles rely on to override it.
+.darkmode-override( @rules ) {
+	// For browsers without style queries
+	@media screen {
+		html.skin-theme-clientpref-black & {
+			@rules();
+		}
+	}
+
+	// Any theme with a dark color-scheme, including those a wiki defines.
+	// less.php drops the outer selector inside a nested @container but keeps it
+	// inside @supports, so this closes an empty @supports and opens the
+	// @container itself. It stays out of @media: less.php joins nested @media
+	// conditions, and `( … ) and screen` is invalid. Print needs no exception,
+	// as its color-scheme is always light.
+	@citizen-dark-query: ~'( top: 0 ){}@container style( --citizen-color-scheme: #000 )';
+
+	@supports @citizen-dark-query {
+		html[ class ] & {
+			@rules();
+		}
+	}
+}
