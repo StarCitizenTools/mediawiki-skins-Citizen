@@ -15,8 +15,8 @@ use MediaWiki\Title\TitleFactory;
 use MediaWiki\Utils\UrlUtils;
 
 /**
- * The main menu a wiki declares under `menu` in MediaWiki:Citizen-site-column.json,
- * which takes the place of MediaWiki:Sidebar's menus.
+ * The main menu a wiki declares in MediaWiki:Citizen-main-menu.json, a list of
+ * sections, which takes the place of MediaWiki:Sidebar's menus.
  *
  * Each section is keyed the way MediaWiki:Sidebar keys a menu, so the hooks
  * and settings that find a sidebar menu by name find a section too. Labels
@@ -28,7 +28,7 @@ use MediaWiki\Utils\UrlUtils;
 final class SiteColumnMenu {
 
 	/** Page under the MediaWiki namespace holding the declaration. */
-	public const PAGE_NAME = 'Citizen-site-column.json';
+	public const PAGE_NAME = 'Citizen-main-menu.json';
 
 	/**
 	 * Sidebar keys core keeps for its own menus. A section under one would not
@@ -50,7 +50,7 @@ final class SiteColumnMenu {
 	private const ICON_CLASS_PREFIX = 'citizen-menu__icon--';
 
 	public function __construct(
-		private readonly array $config,
+		private readonly array $entries,
 		private readonly MessageLocalizer $localizer,
 		private readonly TitleFactory $titleFactory,
 		private readonly UrlUtils $urlUtils,
@@ -91,13 +91,12 @@ final class SiteColumnMenu {
 	 *   sidebar menu key, or null when the page declares no usable menu
 	 */
 	public function getSections(): ?array {
-		$entries = $this->config['menu'] ?? null;
-		if ( !is_array( $entries ) || !array_is_list( $entries ) ) {
+		if ( !array_is_list( $this->entries ) ) {
 			return null;
 		}
 
 		$sections = [];
-		foreach ( $entries as $index => $entry ) {
+		foreach ( $this->entries as $index => $entry ) {
 			$section = is_array( $entry ) ? $this->parseSection( $entry, $index ) : null;
 			if ( $section === null ) {
 				continue;

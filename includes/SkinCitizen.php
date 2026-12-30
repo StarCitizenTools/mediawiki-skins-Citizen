@@ -78,7 +78,7 @@ class SkinCitizen extends SkinMustache {
 	private ?array $notificationData = null;
 
 	/**
-	 * Sections from MediaWiki:Citizen-site-column.json, read once per request
+	 * Sections from MediaWiki:Citizen-main-menu.json, read once per request
 	 * because both the sidebar and the main menu need them. False until read,
 	 * null when the wiki declares no menu there.
 	 *
@@ -445,7 +445,7 @@ class SkinCitizen extends SkinMustache {
 	}
 
 	/**
-	 * A menu in MediaWiki:Citizen-site-column.json takes the place of
+	 * A menu in MediaWiki:Citizen-main-menu.json takes the place of
 	 * MediaWiki:Sidebar's, so the sidebar is built without MediaWiki:Sidebar
 	 * when there is one. placeSiteColumnMenuSections() adds its sections.
 	 * Core caches what this builds per reader language, so adding or removing
@@ -460,7 +460,7 @@ class SkinCitizen extends SkinMustache {
 	}
 
 	/**
-	 * Each section of MediaWiki:Citizen-site-column.json becomes a sidebar menu
+	 * Each section of MediaWiki:Citizen-main-menu.json becomes a sidebar menu
 	 * under its key, first and in order, holding anything a hook added under
 	 * that key. Hooks and settings that find a sidebar menu by name, such as
 	 * $wgCitizenGlobalToolsPortlet, find a section that way, and

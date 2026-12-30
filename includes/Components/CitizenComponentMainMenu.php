@@ -11,7 +11,7 @@ use MediaWiki\Parser\Sanitizer;
 /**
  * CitizenComponentMainMenu component
  *
- * Sections from MediaWiki:Citizen-site-column.json arrive as empty sidebar
+ * Sections from MediaWiki:Citizen-main-menu.json arrive as empty sidebar
  * menus under their keys (see SkinCitizen::addToSidebar()). Each is drawn from
  * its section, followed by any items that hooks added to the menu, such as
  * the upload link.

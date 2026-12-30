@@ -11,7 +11,7 @@ use MediaWiki\Skins\Citizen\Menu\SiteColumnMenu;
 use MediaWiki\Skins\Citizen\OnWikiIconResolver;
 
 /**
- * The icons of the menu in MediaWiki:Citizen-site-column.json.
+ * The icons of the menu in MediaWiki:Citizen-main-menu.json.
  *
  * The menu's markup names each icon by the class SiteColumnMenu makes from
  * its sources. This stylesheet gives each class the image those sources

@@ -29,9 +29,9 @@ class SiteColumnMenuIconsModuleTest extends MediaWikiIntegrationTestCase {
 	}
 
 	private function declareItems( array $items ): void {
-		$this->editPage( 'MediaWiki:Citizen-site-column.json', json_encode( [ 'menu' => [
+		$this->editPage( 'MediaWiki:Citizen-main-menu.json', json_encode( [
 			[ 'label' => 'Section', 'items' => $items ],
-		] ] ) );
+		] ) );
 	}
 
 	private function newModule(): SiteColumnMenuIconsModule {

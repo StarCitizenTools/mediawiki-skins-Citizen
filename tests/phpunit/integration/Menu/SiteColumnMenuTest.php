@@ -16,12 +16,12 @@ use MediaWikiIntegrationTestCase;
  */
 class SiteColumnMenuTest extends MediaWikiIntegrationTestCase {
 
-	private function getSections( mixed $menu ): ?array {
+	private function getSections( array $menu ): ?array {
 		$services = $this->getServiceContainer();
 		$context = new DerivativeContext( RequestContext::getMain() );
 		$context->setLanguage( 'qqx' );
 		return ( new SiteColumnMenu(
-			[ 'menu' => $menu ],
+			$menu,
 			$context,
 			$services->getTitleFactory(),
 			$services->getUrlUtils(),
@@ -35,16 +35,15 @@ class SiteColumnMenuTest extends MediaWikiIntegrationTestCase {
 	}
 
 	public static function provideUnusableMenus(): iterable {
-		yield 'missing' => [ null ];
+		yield 'empty' => [ [] ];
 		yield 'not a list' => [ [ 'items' => [] ] ];
-		yield 'a string' => [ 'menu' ];
 		yield 'no valid section' => [ [ [ 'label' => 'Empty', 'items' => [] ], 'not a section' ] ];
 	}
 
 	/**
 	 * @dataProvider provideUnusableMenus
 	 */
-	public function testGetSectionsReturnsNullForUnusableMenu( mixed $menu ): void {
+	public function testGetSectionsReturnsNullForUnusableMenu( array $menu ): void {
 		$sections = $this->getSections( $menu );
 
 		$this->assertNull( $sections );
