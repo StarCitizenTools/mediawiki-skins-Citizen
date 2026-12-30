@@ -306,7 +306,8 @@ class SkinCitizen extends SkinMustache {
 				$user,
 				$this->userRegistrationLookup,
 				$this->tempUserConfig,
-				$parentData['data-portlets']['data-user-page']
+				$parentData['data-portlets']['data-user-page'],
+				$parentData['data-portlets']['data-' . NavigationMenuTransformer::ACCOUNT_MENU]['html-items'] ?? ''
 			),
 			'data-sticky-header' => new CitizenComponentStickyHeader(
 				visualEditorTabPositionFirst: $this->isVisualEditorTabPositionFirst(

@@ -283,24 +283,25 @@ class NavigationMenuTransformerTest extends MediaWikiUnitTestCase {
 		$this->assertArrayHasKey( 'mytalk', $links['user-menu'] );
 	}
 
-	public function testUserMenuMovesAccountLinksBeforeLogoutForTemp(): void {
+	public function testUserMenuMovesAccountLinksOutAndEndsWithLogoutForTemp(): void {
 		$sktemplate = $this->createSkinTemplateWithUser( true, true );
 		$links = [
 			'user-menu' => [
 				'userpage' => [ 'id' => 'pt-userpage' ],
+				'logout' => [ 'id' => 'pt-logout' ],
 				'createaccount' => [ 'id' => 'pt-createaccount' ],
 				'login' => [ 'id' => 'pt-login' ],
 				'mytalk' => [ 'id' => 'pt-mytalk' ],
 				'mycontris' => [ 'id' => 'pt-mycontris' ],
-				'logout' => [ 'id' => 'pt-logout' ],
 			],
 		];
 
 		$this->newTransformer()->transform( $sktemplate, $links );
 
+		$this->assertSame( [ 'mytalk', 'mycontris', 'logout' ], array_keys( $links['user-menu'] ) );
 		$this->assertSame(
-			[ 'mytalk', 'mycontris', 'createaccount', 'login', 'logout' ],
-			array_keys( $links['user-menu'] )
+			[ 'login', 'createaccount' ],
+			array_keys( $links[NavigationMenuTransformer::ACCOUNT_MENU] )
 		);
 	}
 
@@ -309,14 +310,65 @@ class NavigationMenuTransformerTest extends MediaWikiUnitTestCase {
 		$links = [
 			'user-menu' => [
 				'anonuserpage' => [ 'id' => 'pt-anonuserpage' ],
-				'login' => [ 'id' => 'pt-login' ],
+				'anontalk' => [ 'id' => 'pt-anontalk' ],
 			],
 		];
 
 		$this->newTransformer()->transform( $sktemplate, $links );
 
 		$this->assertArrayNotHasKey( 'anonuserpage', $links['user-menu'] );
-		$this->assertArrayHasKey( 'login', $links['user-menu'] );
+		$this->assertArrayHasKey( 'anontalk', $links['user-menu'] );
+	}
+
+	public function testUserMenuMovesAccountLinksOutLoginFirstForAnon(): void {
+		$sktemplate = $this->createSkinTemplateWithUser( false, false );
+		$links = [
+			'user-menu' => [
+				'anontalk' => [ 'text' => 'Talk', 'href' => '/wiki/Special:MyTalk' ],
+				'createaccount' => [ 'text' => 'Create account', 'href' => '/wiki/Special:CreateAccount' ],
+				'login' => [ 'text' => 'Log in', 'href' => '/wiki/Special:UserLogin', 'icon' => 'logIn' ],
+			],
+		];
+
+		$this->newTransformer()->transform( $sktemplate, $links );
+
+		$this->assertSame( [ 'anontalk' ], array_keys( $links['user-menu'] ) );
+		$account = $links[NavigationMenuTransformer::ACCOUNT_MENU];
+		$this->assertSame( [ 'login', 'createaccount' ], array_keys( $account ) );
+		// In core's personal tools format, as the user menu's own links are
+		$this->assertSame( 'pt-login', $account['login']['id'] );
+		$this->assertSame( 'pt-login', $account['login']['links'][0]['single-id'] );
+		$this->assertSame( '/wiki/Special:UserLogin', $account['login']['links'][0]['href'] );
+		$this->assertStringContainsString( 'mw-ui-icon-logIn', $account['login']['links'][0]['link-html'] );
+	}
+
+	public function testUserMenuMovesPrivateWikiLoginOut(): void {
+		$sktemplate = $this->createSkinTemplateWithUser( false, false );
+		$links = [
+			'user-menu' => [
+				'login-private' => [ 'text' => 'Log in', 'href' => '/wiki/Special:UserLogin' ],
+			],
+		];
+
+		$this->newTransformer()->transform( $sktemplate, $links );
+
+		$this->assertSame( [], $links['user-menu'] );
+		$this->assertSame( [ 'login-private' ], array_keys( $links[NavigationMenuTransformer::ACCOUNT_MENU] ) );
+	}
+
+	public function testUserMenuAddsNoAccountMenuForRegistered(): void {
+		$sktemplate = $this->createSkinTemplateWithUser( true, false );
+		$links = [
+			'user-menu' => [
+				'mytalk' => [ 'id' => 'pt-mytalk' ],
+				'logout' => [ 'id' => 'pt-logout' ],
+			],
+		];
+
+		$this->newTransformer()->transform( $sktemplate, $links );
+
+		$this->assertArrayNotHasKey( NavigationMenuTransformer::ACCOUNT_MENU, $links );
+		$this->assertSame( [ 'mytalk', 'logout' ], array_keys( $links['user-menu'] ) );
 	}
 
 	public function testViewsMenuAddsCdxButtonClasses(): void {

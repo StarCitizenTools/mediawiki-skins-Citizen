@@ -30,6 +30,7 @@ class CitizenComponentUserInfo implements CitizenComponent {
 		private readonly UserRegistrationLookup $userRegistrationLookup,
 		private readonly TempUserConfig $tempUserConfig,
 		private readonly array $userPageData,
+		private readonly string $htmlAccountItems = '',
 	) {
 	}
 
@@ -254,6 +255,10 @@ class CitizenComponentUserInfo implements CitizenComponent {
 				'title' => $localizer->msg( 'notloggedin' ),
 				'text' => $localizer->msg( $anonText )
 			];
+		}
+
+		if ( $this->htmlAccountItems !== '' ) {
+			$data['html-account-items'] = $this->htmlAccountItems;
 		}
 
 		return $data;
