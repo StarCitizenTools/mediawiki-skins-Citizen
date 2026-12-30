@@ -59,7 +59,6 @@
 
 .results-info {
 	font-size: var( --font-size-small );
-	color: var( --color-subtle );
 	white-space: nowrap;
 }
 
@@ -77,10 +76,6 @@
 	.divider {
 		border-color: var( --border-color-base );
 	}
-}
-
-#mw-search-interwiki {
-	border-color: var( --border-color-base );
 }
 
 .searchdidyoumean {
@@ -117,7 +112,6 @@
 
 	&-data {
 		font-size: var( --font-size-small );
-		color: var( --color-subtle );
 	}
 }
 
@@ -142,19 +136,6 @@
 	}
 }
 
-// Somehow got overridden
-.citizen-body {
-	.search-types {
-		ul {
-			margin: 0;
-		}
-	}
-
-	.mw-search-results {
-		margin: 0;
-	}
-}
-
 @media ( max-width: @max-width-breakpoint-tablet ) {
 	.results-info {
 		display: none;
@@ -164,11 +145,5 @@
 	#mw-searchoptions {
 		max-height: 20vh;
 		overflow: auto;
-	}
-
-	.mw-search-createlink,
-	.mw-search-exists {
-		float: none;
-		max-width: none;
 	}
 }
