@@ -8,7 +8,6 @@
  * Date: 2026-12-30
 */
 
-@import '../../../../resources/variables.less';
 @import '../dark.less';
 
 .mixin-srf-dark( {
@@ -16,7 +15,7 @@
 		--srf-media-bg: var( --color-surface-1 );
 		--srf-media-list-bg: var( --color-surface-2 );
 		--srf-media-text: var( --color-base );
-		--srf-media-track: @dark-bg-50;
+		--srf-media-track: var( --color-surface-3 );
 	}
 
 	.srf-media .srf-media-element,
@@ -25,7 +24,7 @@
 	}
 
 	.srf-media .srf-media-ui {
-		border-bottom-color: @dark-bg-20;
+		border-bottom-color: var( --border-color-base );
 	}
 
 	.srf-media .srf-media-times,
@@ -35,7 +34,7 @@
 
 	.srf-media .srf-media-group-transport .srf-media-button {
 		background: var( --color-surface-0 );
-		border-color: @dark-bg-50;
+		border-color: var( --border-color-base );
 	}
 
 	.srf-media .srf-media-button:hover,
@@ -52,6 +51,6 @@
 	}
 
 	.srf-media ol.srf-media-playlist li {
-		border-bottom-color: @dark-bg-50;
+		border-bottom-color: var( --border-color-base );
 	}
 } );

@@ -8,20 +8,19 @@
  * Date: 2026-12-30
 */
 
-@import '../../../../resources/variables.less';
 @import '../dark.less';
 
 .mixin-srf-dark( {
 	.filtered-filters .filtered-distance {
-		border: var( --border-width-base ) solid @dark-bg-50;
+		border: var( --border-width-base ) solid var( --border-color-base );
 
 		.filtered-distance-readout {
 			color: var( --color-emphasized );
 		}
 
 		.filtered-distance-slider {
-			background: @dark-bg-10;
-			border: var( --border-width-base ) solid @dark-bg-50;
+			background: var( --color-surface-1 );
+			border: var( --border-width-base ) solid var( --border-color-base );
 		}
 	}
 } );

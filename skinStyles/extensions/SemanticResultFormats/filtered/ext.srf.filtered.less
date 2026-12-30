@@ -8,13 +8,12 @@
  * Date: 2026-12-30
 */
 
-@import '../../../../resources/variables.less';
 @import '../dark.less';
 
 .mixin-srf-dark( {
 	.filtered {
 		.filtered-filters {
-			border: var( --border-width-base ) solid @dark-bg-50;
+			border: var( --border-width-base ) solid var( --border-color-base );
 
 			.filtered-filter {
 				.filtered-filter-label {
@@ -38,20 +37,20 @@
 		}
 
 		.filtered-views {
-			border: var( --border-width-base ) solid @dark-bg-50;
+			border: var( --border-width-base ) solid var( --border-color-base );
 
 			.filtered-views-selectors-container {
-				border-bottom: var( --border-width-base ) solid @dark-bg-50;
+				border-bottom: var( --border-width-base ) solid var( --border-color-base );
 
 				.filtered-view-selector {
-					border-right: var( --border-width-base ) solid @dark-bg-50;
+					border-right: var( --border-width-base ) solid var( --border-color-base );
 
 					&.selected {
-						background-color: @dark-bg-10;
+						background-color: var( --color-surface-1 );
 					}
 
 					&.active {
-						background-color: @dark-bg-20;
+						background-color: var( --color-surface-2 );
 					}
 				}
 			}

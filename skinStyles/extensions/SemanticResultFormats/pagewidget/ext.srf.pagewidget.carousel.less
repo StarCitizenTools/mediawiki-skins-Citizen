@@ -8,28 +8,27 @@
  * Date: 2026-12-30
 */
 
-@import '../../../../resources/variables.less';
 @import '../dark.less';
 
 .mixin-srf-dark( {
 	.srf-pagewidget-carousel-source {
-		border: var( --border-width-base ) solid @dark-bg-20;
+		border: var( --border-width-base ) solid var( --border-color-base );
 	}
 
 	.srf-pagewidget-carousel-prev {
-		border: var( --border-width-base ) solid @dark-bg-20;
+		border: var( --border-width-base ) solid var( --border-color-base );
 	}
 
 	.srf-pagewidget-carousel-next {
-		border: var( --border-width-base ) solid @dark-bg-20;
+		border: var( --border-width-base ) solid var( --border-color-base );
 	}
 
 	.srf-pagewidget-carousel-next:hover,
 	.srf-pagewidget-carousel-prev:hover {
-		background-color: @dark-bg-10;
+		background-color: var( --color-surface-1 );
 	}
 
 	.srf-pagewidget-carousel-disabled {
-		background-color: @dark-bg-10;
+		background-color: var( --color-surface-1 );
 	}
 } );

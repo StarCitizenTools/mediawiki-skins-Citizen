@@ -8,7 +8,6 @@
  * Date: 2026-12-30
 */
 
-@import '../../../../resources/variables.less';
 @import '../dark.less';
 
 .mixin-srf-dark( {
@@ -30,8 +29,8 @@
 
 	.srf-flot-tooltip {
 		color: var( --color-emphasized );
-		background-color: @dark-bg-10;
+		background-color: var( --color-surface-1 );
 		background-image: none;
-		border: var( --border-width-base ) solid @dark-bg-20;
+		border: var( --border-width-base ) solid var( --border-color-base );
 	}
 } );

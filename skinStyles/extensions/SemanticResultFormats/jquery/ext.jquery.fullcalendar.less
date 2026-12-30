@@ -8,7 +8,6 @@
  * Date: 2026-12-30
 */
 
-@import '../../../../resources/variables.less';
 @import '../dark.less';
 
 .srf-container {
@@ -35,9 +34,9 @@
 	.fc-state-default {
 		color: var( --color-base );
 		text-shadow: 0 1px 1px rgba( 0, 0, 0, 0.75 );
-		background-color: @dark-bg-10;
+		background-color: var( --color-surface-1 );
 		background-image: none;
-		border-color: @dark-bg-20 @dark-bg-20 @dark-bg-30;
+		border-color: var( --border-color-base );
 		box-shadow: inset 0 1px 0 rgba( 0, 0, 0, 0.2 ), 0 1px 2px rgba( 0, 0, 0, 0.05 );
 	}
 
@@ -46,7 +45,7 @@
 	.fc-state-active,
 	.fc-state-disabled {
 		color: var( --color-base );
-		background-color: @dark-bg-20;
+		background-color: var( --color-surface-2 );
 	}
 
 	.fc-state-hover {
@@ -55,7 +54,7 @@
 
 	.fc-state-down,
 	.fc-state-active {
-		background-color: @dark-bg-30;
+		background-color: var( --color-surface-3 );
 		box-shadow: inset 0 2px 4px rgba( 0, 0, 0, 0.15 ), 0 1px 2px rgba( 0, 0, 0, 0.05 );
 	}
 
@@ -111,7 +110,7 @@
 	.fc-unthemed .fc-popover,
 	.fc-unthemed .fc-list-view,
 	.fc-unthemed .fc-list-heading td {
-		border-color: @dark-bg-30;
+		border-color: var( --border-color-base );
 	}
 
 	.fc-unthemed .fc-popover {
@@ -121,7 +120,7 @@
 	.fc-unthemed .fc-divider,
 	.fc-unthemed .fc-popover .fc-header,
 	.fc-unthemed .fc-list-heading td {
-		background: @dark-bg-20;
+		background: var( --color-surface-2 );
 	}
 
 	.fc-unthemed .fc-popover .fc-header .fc-close {
@@ -129,15 +128,15 @@
 	}
 
 	.fc-unthemed td.fc-today {
-		background: @dark-bg-50;
+		background: var( --color-surface-3 );
 	}
 
 	.fc-unthemed .fc-disabled-day {
-		background: @dark-bg-30;
+		background: var( --color-surface-2 );
 	}
 
 	.fc-unthemed .fc-list-item:hover td {
-		background-color: @dark-bg-10;
+		background-color: var( --color-surface-1 );
 	}
 
 	.ui-widget .fc-event {
@@ -150,7 +149,7 @@
 
 	.fc-basic-view .fc-day-top .fc-week-number {
 		color: var( --color-subtle );
-		background-color: @dark-bg-20;
+		background-color: var( --color-surface-2 );
 	}
 
 	.fc-time-grid-event.fc-selected .fc-resizer {
@@ -158,6 +157,6 @@
 	}
 
 	.fc-unthemed .fc-list-empty {
-		background-color: @dark-bg-20;
+		background-color: var( --color-surface-2 );
 	}
 } );

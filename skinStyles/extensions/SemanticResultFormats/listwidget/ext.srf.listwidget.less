@@ -8,21 +8,20 @@
  * Date: 2026-12-30
 */
 
-@import '../../../../resources/variables.less';
 @import '../dark.less';
 
 .mixin-srf-dark( {
 	.srf-listwidget-navigation .ln-letters a {
-		border: var( --border-width-base ) solid @dark-bg-20;
+		border: var( --border-width-base ) solid var( --border-color-base );
 	}
 
 	.srf-listwidget-navigation .ln-letters a.ln-last {
-		border-right: var( --border-width-base ) solid @dark-bg-20;
+		border-right: var( --border-width-base ) solid var( --border-color-base );
 	}
 
 	.srf-listwidget-navigation .ln-letters a:hover,
 	.srf-listwidget-navigation .ln-letters a.ln-selected {
-		background-color: @dark-bg-10;
+		background-color: var( --color-surface-1 );
 	}
 
 	.srf-listwidget-navigation .ln-letters a.ln-disabled {
@@ -34,12 +33,12 @@
 	}
 
 	.srf-listwidget .lm-wrapper .lm-letters a {
-		border: var( --border-width-base ) solid @dark-bg-20;
+		border: var( --border-width-base ) solid var( --border-color-base );
 	}
 
 	.srf-listwidget .lm-wrapper .lm-letters a:hover,
 	.srf-listwidget .lm-wrapper .lm-letters a.lm-selected {
-		background-color: @dark-bg-10;
+		background-color: var( --color-surface-1 );
 	}
 
 	.srf-listwidget .lm-wrapper .lm-letters a.lm-disabled {
@@ -47,7 +46,7 @@
 	}
 
 	.srf-listwidget .lm-wrapper .lm-letters a.lm-last {
-		border-right: var( --border-width-base ) solid @dark-bg-20;
+		border-right: var( --border-width-base ) solid var( --border-color-base );
 	}
 
 	.srf-listwidget .lm-wrapper .lm-letter-count {
@@ -55,9 +54,9 @@
 	}
 
 	.srf-listwidget .lm-wrapper .lm-menu {
-		background: @dark-bg-10;
-		border: var( --border-width-base ) solid @dark-bg-20;
-		border-top: var( --border-width-base ) solid @dark-bg-20;
+		background: var( --color-surface-1 );
+		border: var( --border-width-base ) solid var( --border-color-base );
+		border-top: var( --border-width-base ) solid var( --border-color-base );
 	}
 
 	.srf-listwidget .lm-wrapper .lm-menu .lm-no-match {
@@ -66,16 +65,16 @@
 
 	.srf-listwidget-navigation a,
 	.ellipse {
-		border: var( --border-width-base ) solid @dark-bg-20;
+		border: var( --border-width-base ) solid var( --border-color-base );
 	}
 
 	.srf-listwidget-navigation a.last_link {
-		border-right: var( --border-width-base ) solid @dark-bg-20;
+		border-right: var( --border-width-base ) solid var( --border-color-base );
 	}
 
 	.srf-listwidget-navigation a:hover,
 	.srf-listwidget-navigation a.page_link.active_page {
-		background-color: @dark-bg-10;
+		background-color: var( --color-surface-1 );
 	}
 
 	.srf-listwidget-navigation a.ln-disabled {
