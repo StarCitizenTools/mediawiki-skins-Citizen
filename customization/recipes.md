@@ -62,6 +62,31 @@ The sticky header and some overlays use a frosted glass effect — a heavier blu
 }
 ```
 
+## Add a button to the header
+
+To link to your community from the header, add a button to `.citizen-header__extra` in `MediaWiki:Citizen.js`. The group is empty by default and sits next to the menu button:
+
+```js
+$( () => {
+  const button = document.createElement( 'a' );
+  button.className = 'citizen-cdx-button--size-large cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only';
+  button.href = 'https://discord.gg/example';
+  button.title = 'Discord';
+  button.innerHTML = '<span class="citizen-ui-icon header-icon-discord"></span><span>Discord</span>';
+  document.querySelector( '.citizen-header__extra' ).append( button );
+} );
+```
+
+Then upload a single-color SVG and set it as the icon in `MediaWiki:Citizen.css`. It takes the color of the other header icons:
+
+```css
+.header-icon-discord::before {
+    mask-image: url( /images/a/ab/Discord.svg );
+}
+```
+
+Citizen hides the buttons that don't fit. With notifications showing, a 360px wide phone has room for one, and a 320px one has none. Add the link to the [main menu](../features/site-column.md#customize-the-menu) too, so everyone can reach it.
+
 ## Remove or modify preferences
 
 Admins can remove or customize any built-in preference through `MediaWiki:Citizen-preferences.json`. See the [preferences documentation](/features/preferences) for the full schema.
