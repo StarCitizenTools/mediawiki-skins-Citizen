@@ -3,9 +3,9 @@
  *
  * SkinStyles for Extension:SemanticMediaWiki
  * Module: ext.smw.styles
- * Version: 5.0.2
+ * Version: 7.5.2 (ca488b2)
  *
- * Date: 2025-06-12
+ * Date: 2026-12-30
 */
 
 /* smw/ext.smw.css */
@@ -94,10 +94,6 @@ div.smwhr hr {
 }
 
 span.smwwarning {
-	color: var( --background-color-icon );
-}
-
-span.smwsearchicon {
 	color: var( --background-color-icon );
 }
 
@@ -481,11 +477,6 @@ a.smw-ask-action-btn-lblue:active {
 }
 
 /* smw/smw.indicators.css */
-.smw-indicator-vertical-bar-loader {
-	/* This can cause significant layout shift on pages, hide it completely. */
-	display: none;
-}
-
 .smw-icon-indicator-placeholder {
 	background-color: var( --color-surface-2 );
 }
@@ -494,75 +485,6 @@ a.smw-ask-action-btn-lblue:active {
 	color: var( --color-emphasized );
 	border-bottom-color: var( --border-color-base );
 }
-
-/*
- * TODO: Figure what are those
- * I honestly have no idea what these do
- */
-/*
-.smw-indicator-accordion-tab {
-  color: var( --color-surface-0 );
-}
-
-.smw-indicator-accordion-tab-label {
-  background: transparent;
-  color: var( --color-subtle );
-  border-bottom-color: var( --color-surface-0 );
-}
-
-.smw-indicator-accordion-tab-label:hover {
-  background: var( --background-color-button-quiet--hover );
-  color: var( --color-base );
-}
-
-// Added active state
-.smw-indicator-accordion-tab-label:active {
-    background: var( --background-color-button-quiet--active );
-    color: var( --color-base );
-  }
-
-.smw-indicator-accordion-tab:last-child .smw-indicator-accordion-tab-label {
-  border-bottom-color: var( --color-surface-0 );
-}
-
-.smw-indicator-accordion-tab-content {
-  max-height: 0;
-  padding: 0 0.8em;
-  color: #2c3e50;
-  transition: all .35s;
-}
-
-.smw-indicator-accordion-tab-close {
-  display: flex;
-  justify-content: flex-end;
-  padding: 1em;
-  font-size: 0.75em;
-  background: #2c3e50;
-  cursor: pointer;
-}
-
-.smw-indicator-accordion-tab .smw-indicator-accordion-tab-label {
-  border-top: var( --border-width-base ) solid #ebebeb;
-  border-bottom: 0px solid var( --color-inverted-fixed );
-}
-
-.smw-indicator-accordion-tab-close:hover {
-  background: #333;
-}
-
-input:checked + .smw-indicator-accordion-tab-label {
-  background: #333;
-  color: var( --color-inverted-fixed );
-}
-
-input:checked + .smw-indicator-accordion-tab-label::after {
-    color: var( --color-inverted-fixed );
-    width: 20px;
-    margin-top: 2px;
-  -webkit-transform: rotate(90deg);
-          transform: rotate(90deg);
-}
-*/
 
 // It is not great but it works
 div,
