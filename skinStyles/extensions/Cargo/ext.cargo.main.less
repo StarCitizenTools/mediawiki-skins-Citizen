@@ -128,7 +128,7 @@ div.specialCargoQuery-extraPane {
 		}
 
 		/* Reset border radius between thead tbody, tbody tfoot, etc. */
-		> :where( thead, tbody, tfoot ):has( + :where( thead, tbody, tfoot ):not( :empty ) ) {
+		> :where( thead, tbody, tfoot ):nth-last-child( n + 2 of :where( :is( thead, tbody, tfoot ):not( :empty ) ) ) {
 			tr:last-of-type {
 				th,
 				td {

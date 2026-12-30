@@ -89,7 +89,7 @@ final class NavigationMenuTransformer {
 		}
 
 		if ( isset( $links['views'] ) ) {
-			$this->updateViewsMenu( $links );
+			$this->updateViewsMenu( $skin, $links );
 		}
 
 		return $notificationData;
@@ -317,7 +317,7 @@ final class NavigationMenuTransformer {
 	/**
 	 * Update views menu items
 	 */
-	private function updateViewsMenu( array &$links ): void {
+	private function updateViewsMenu( SkinTemplate $skin, array &$links ): void {
 		// Most icons are not mapped yet in the views menu
 		$iconMap = [
 			'view' => 'eye',
@@ -352,6 +352,16 @@ final class NavigationMenuTransformer {
 			if ( isset( $links['views'][$key] ) ) {
 				MenuItemDecorator::setProgressiveAction( $links['views'][$key]['link-class'] );
 			}
+		}
+
+		// Core selects the view tab on diffs and old revisions too, where it leads
+		// to the latest revision. Menu.less hides selected tabs without this class.
+		$request = $skin->getRequest();
+		if (
+			isset( $links['views']['view'] ) &&
+			( $request->getCheck( 'diff' ) || $request->getInt( 'oldid' ) !== 0 )
+		) {
+			MenuItemDecorator::appendClassToItem( $links['views']['view']['class'], [ 'citizen-view-latest' ] );
 		}
 
 		if ( isset( $links['views']['history'] ) ) {

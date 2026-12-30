@@ -5,6 +5,7 @@ declare( strict_types=1 );
 namespace MediaWiki\Skins\Citizen\Tests\Unit\Menu;
 
 use MediaWiki\Message\Message;
+use MediaWiki\Request\FauxRequest;
 use MediaWiki\Skin\SkinTemplate;
 use MediaWiki\Skins\Citizen\Menu\NavigationMenuTransformer;
 use MediaWiki\SpecialPage\SpecialPageFactory;
@@ -47,7 +48,7 @@ class NavigationMenuTransformerTest extends MediaWikiUnitTestCase {
 		return new NavigationMenuTransformer( $specialPageFactory );
 	}
 
-	private function createSkinTemplateMock( string $skinName = 'citizen' ): SkinTemplate {
+	private function createSkinTemplateMock( string $skinName = 'citizen', array $query = [] ): SkinTemplate {
 		$user = $this->createMock( User::class );
 		$user->method( 'isRegistered' )->willReturn( true );
 		$user->method( 'isTemp' )->willReturn( false );
@@ -55,6 +56,7 @@ class NavigationMenuTransformerTest extends MediaWikiUnitTestCase {
 		$sktemplate = $this->createMock( SkinTemplate::class );
 		$sktemplate->method( 'getSkinName' )->willReturn( $skinName );
 		$sktemplate->method( 'getUser' )->willReturn( $user );
+		$sktemplate->method( 'getRequest' )->willReturn( new FauxRequest( $query ) );
 		$sktemplate->method( 'msg' )->willReturnCallback(
 			fn ( string $key ): Message => $this->createConfiguredMock( Message::class, [ 'text' => $key ] )
 		);
@@ -136,6 +138,29 @@ class NavigationMenuTransformerTest extends MediaWikiUnitTestCase {
 		yield 'talk page in another namespace' => [ 'associated-pages', 'project_talk', true ];
 		yield 'article' => [ 'associated-pages', 'main', false ];
 		yield 'special page tab' => [ 'associated-pages', '0', false ];
+	}
+
+	/**
+	 * @dataProvider provideViewTabQueries
+	 */
+	public function testMarksTheViewTabWhereItLeadsToTheLatestRevision( array $query, bool $isMarked ): void {
+		$sktemplate = $this->createSkinTemplateMock( query: $query );
+		$links = [ 'views' => [ 'view' => [ 'class' => 'selected' ] ] ];
+
+		$this->newTransformer()->transform( $sktemplate, $links );
+
+		$this->assertSame(
+			$isMarked ? 'selected citizen-view-latest' : 'selected',
+			$links['views']['view']['class']
+		);
+	}
+
+	public static function provideViewTabQueries(): iterable {
+		yield 'the page itself' => [ [], false ];
+		yield 'old revision' => [ [ 'oldid' => '12' ], true ];
+		yield 'diff' => [ [ 'diff' => 'prev', 'oldid' => '12' ], true ];
+		yield 'diff with the previous revision' => [ [ 'diff' => '12' ], true ];
+		yield 'empty oldid' => [ [ 'oldid' => '' ], false ];
 	}
 
 	public function testHistoryWithoutAnIconKeepsItsLabel(): void {
