@@ -3,11 +3,12 @@
  *
  * SkinStyles for Extension:UploadWizard
  * Module: ext.uploadWizard
- * Version: REL1_43
+ * Version: REL1_47 e235ae7
+ *
+ * Date: 2026-12-30
 */
 
 @import '../../../resources/variables.less';
-@import '../../../resources/mixins.less';
 
 // Disable sticky header
 #citizen-page-header-sticky-sentinel {
@@ -75,10 +76,6 @@
 			// Extend clickable area of radio
 			display: block;
 		}
-	}
-
-	&-files {
-		max-width: none;
 	}
 
 	&-add-file-container {
@@ -235,7 +232,6 @@
 				padding-top: var( --space-xs );
 				padding-bottom: var( --space-md );
 				margin-bottom: var( --space-md );
-				font-size: var( --font-size-small );
 				border-bottom-width: 1px;
 				border-bottom-right-radius: var( --border-radius-base );
 				border-bottom-left-radius: var( --border-radius-base );
@@ -261,15 +257,12 @@
 				&-thirdparty {
 					padding-top: var( --space-lg );
 					margin-top: var( --space-lg );
-					margin-left: 0;
 				}
 			}
 		}
 
 		&-form-internal {
 			.mwe-upwiz-label-title {
-				margin-top: 0;
-				font-size: inherit;
 				font-weight: var( --font-weight-medium );
 				color: var( --color-emphasized );
 			}

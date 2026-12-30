@@ -3,7 +3,9 @@
  *
  * SkinStyles for Extension:UploadWizard
  * Module: ext.uploadWizard.page.styles
- * Version: REL1_43
+ * Version: REL1_47 e235ae7
+ *
+ * Date: 2026-12-30
 */
 
 // Needed extra specificity
@@ -12,13 +14,7 @@
 	margin-top: var( --space-md );
 }
 
-.skin-citizen {
-	.mwe-first-spinner {
-		min-width: auto;
-		max-width: none;
-	}
-
-	.mw-spinner-container > div::after {
-		background: var( --color-progressive );
-	}
+// MediaWiki 1.47.0 and 1.47.1 still draw the spinner with these elements
+.skin-citizen .mw-spinner-container > div::after {
+	background: var( --color-progressive );
 }
