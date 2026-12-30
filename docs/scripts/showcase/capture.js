@@ -108,6 +108,39 @@ function firstLine(message) {
 	return message.split("\n")[0].replaceAll(ANSI_ESCAPE, "").trim();
 }
 
+/** Carries the status, so a refusal can be told apart from a wiki that is down. */
+export class HttpError extends Error {
+	/** @param {number|undefined} status */
+	constructor(status) {
+		super(`HTTP ${status ?? "no response"}`);
+		this.name = "HttpError";
+		this.status = status;
+	}
+}
+
+/**
+ * Tries a second browser when the first is refused.
+ *
+ * Only a 403 earns the second attempt: any other failure is the wiki's own, and
+ * a different browser would meet it too.
+ *
+ * @template T
+ * @param {() => Promise<T>} first
+ * @param {() => Promise<T>} second
+ * @returns {Promise<T>}
+ */
+export async function retryIfRefused(first, second) {
+	try {
+		return await first();
+	} catch (error) {
+		if (error.status !== 403) {
+			throw error;
+		}
+
+		return second();
+	}
+}
+
 async function capture(page, url) {
 	const response = await page.goto(url, {
 		waitUntil: "load",
@@ -120,7 +153,7 @@ async function capture(page, url) {
 	 * wiki's screenshot. No shot is better than a wrong one.
 	 */
 	if (!response?.ok()) {
-		throw new Error(`HTTP ${response?.status() ?? "no response"}`);
+		throw new HttpError(response?.status());
 	}
 
 	/**
@@ -134,6 +167,16 @@ async function capture(page, url) {
 	await page.evaluate(() => document.fonts.ready);
 
 	return page.screenshot({ type: "webp", quality: 78 });
+}
+
+async function captureIn(context, url) {
+	const page = await context.newPage();
+
+	try {
+		return await capture(page, url);
+	} finally {
+		await page.close();
+	}
 }
 
 async function main() {
@@ -181,28 +224,45 @@ async function main() {
 		 * this list the only evidence is a line in the run log, and the pull request
 		 * asks a human to check a preview that looks entirely correct.
 		 */
-		failures = [];
-	let captured = 0;
-
-	try {
-		const context = await browser.newContext({
+		failures = [],
+		contextOptions = {
 			viewport: VIEWPORT,
-			userAgent: desktopUserAgent(browser),
 			/**
 			 * As served. newContext defaults to light, which forces a wiki whose
 			 * own default is dark into a scheme its readers never see.
 			 */
 			colorScheme: null,
+		};
+	let captured = 0,
+		headedBrowser = null,
+		headedContext = null;
+
+	/**
+	 * Coasterpedia's Cloudflare challenge refuses headless Chromium and serves its
+	 * front page to the same browser with a window. Opened on the first refusal
+	 * only, because the window appears on the screen of whoever runs this.
+	 */
+	async function captureHeaded(url) {
+		headedBrowser ??= await chromium.launch({ headless: false });
+		headedContext ??= await headedBrowser.newContext(contextOptions);
+
+		return captureIn(headedContext, url);
+	}
+
+	try {
+		const context = await browser.newContext({
+			...contextOptions,
+			userAgent: desktopUserAgent(browser),
 		});
 
 		for (const entry of sources) {
-			let page = null,
-				shot = null;
+			let shot = null;
 
 			try {
-				page = await context.newPage();
-
-				const bytes = await capture(page, entry.url);
+				const bytes = await retryIfRefused(
+					() => captureIn(context, entry.url),
+					() => captureHeaded(entry.url),
+				);
 
 				shot = shotKey(bytes);
 
@@ -214,8 +274,6 @@ async function main() {
 			} catch (error) {
 				console.warn(`${entry.name}: ${error.message}`);
 				failures.push(`${entry.name} (${entry.url}): ${firstLine(error.message)}`);
-			} finally {
-				await page?.close();
 			}
 
 			if (shot === null) {
@@ -248,6 +306,7 @@ async function main() {
 	} finally {
 		/** A browser that crashed cannot be closed cleanly, and must not take the run's captures with it. */
 		await browser.close().catch(() => {});
+		await headedBrowser?.close().catch(() => {});
 
 		const manifest = `${JSON.stringify(next, null, "\t")}\n`;
 
