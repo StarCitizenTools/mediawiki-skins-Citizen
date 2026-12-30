@@ -162,6 +162,7 @@ Add a block to `MediaWiki:Citizen.css` keyed to your theme's value, starting wit
     --opacity-glass: 0.8;
     --shadow-opacity: 0.44;
     --filter-invert: invert( 1 ) hue-rotate( 180deg );
+    --mix-blend-mode-blend: screen;
 
     /* Your palette — override only what differs from the default dark theme */
     --color-primary-oklch__h: 220;
