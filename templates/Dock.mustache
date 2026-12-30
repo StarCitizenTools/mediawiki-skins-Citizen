@@ -2,6 +2,9 @@
 	Controls fixed to the bottom of the viewport. The toolbar shows below
 	desktop, where it stands in for controls that are elsewhere in the page: it
 	opens their cards as popovers, matched by id, and passes clicks on to them.
+	A button is named by its text: with an aria-label, the equal title would be
+	read out as well. The contents button has no title for the same reason, as
+	sectionLabel.js adds the current section to its text.
 
 	bool has-toc whether the page has a table of contents to open
 	bool has-back-to-top whether the page needs its own link back to the top, having no table of contents to hold one
@@ -23,15 +26,15 @@
 			<button
 				type="button"
 				class="citizen-dock__toc"
-				popovertarget="mw-panel-toc"
-				title="{{msg-toc}}"
-				aria-label="{{msg-toc}}">
+				popovertarget="mw-panel-toc">
 				<span class="citizen-ui-icon mw-ui-icon-wikimedia-listBullet"></span>
+				<span class="screen-reader-text">{{msg-toc}}</span>
 			</button>
 			{{/has-toc}}
 			{{#has-back-to-top}}
-			<a class="citizen-back-to-top" href="#top" title="{{msg-citizen-jumptotop}}" aria-label="{{msg-citizen-jumptotop}}">
+			<a class="citizen-back-to-top" href="#top" title="{{msg-citizen-jumptotop}}">
 				<span class="citizen-ui-icon mw-ui-icon-wikimedia-arrowUp"></span>
+				<span class="screen-reader-text">{{msg-citizen-jumptotop}}</span>
 			</a>
 			{{/has-back-to-top}}
 		</div>
@@ -42,9 +45,9 @@
 				type="button"
 				class="citizen-dock__button citizen-cdx-button--size-large cdx-button cdx-button--weight-quiet cdx-button--icon-only"
 				data-mw-citizen-click-target="{{target}}"
-				title="{{text}}"
-				aria-label="{{text}}">
+				title="{{text}}">
 				{{#icon}}{{>Icon}}{{/icon}}
+				<span>{{text}}</span>
 			</button>
 			{{/array-share}}
 			{{#data-page-tools.has-languages}}
@@ -53,9 +56,9 @@
 				class="citizen-dock__button citizen-dock__languages citizen-cdx-button--size-large cdx-button cdx-button--weight-quiet cdx-button--icon-only"
 				popovertarget="citizen-languages__card"
 				data-counter-text="{{data-page-tools.int-language-count}}"
-				title="{{msg-citizen-languages-toggle}}"
-				aria-label="{{msg-citizen-languages-toggle}}">
+				title="{{msg-citizen-languages-toggle}}">
 				<span class="citizen-ui-icon mw-ui-icon-wikimedia-language"></span>
+				<span>{{msg-citizen-languages-toggle}}</span>
 			</button>
 			{{/data-page-tools.has-languages}}
 			{{#has-edit}}
@@ -65,9 +68,9 @@
 					href="{{href}}"
 					class="citizen-dock__button {{class}} cdx-button--icon-only"
 					data-mw-citizen-click-target="{{target}}"
-					title="{{text}}"
-					aria-label="{{text}}">
+					title="{{text}}">
 					{{#icon}}{{>Icon}}{{/icon}}
+					<span>{{text}}</span>
 				</a>
 				{{/array-edit}}
 			</div>
@@ -77,9 +80,9 @@
 				type="button"
 				class="citizen-dock__button citizen-cdx-button--size-large cdx-button cdx-button--weight-quiet cdx-button--icon-only"
 				popovertarget="citizen-page-actions-more__card"
-				title="{{msg-citizen-actions-more-toggle}}"
-				aria-label="{{msg-citizen-actions-more-toggle}}">
+				title="{{msg-citizen-actions-more-toggle}}">
 				<span class="citizen-ui-icon mw-ui-icon-wikimedia-ellipsis"></span>
+				<span>{{msg-citizen-actions-more-toggle}}</span>
 			</button>
 			{{/data-page-tools.has-overflow}}
 		</div>

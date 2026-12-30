@@ -17,8 +17,9 @@ const FIXTURE = `
 	</div>
 </nav>
 <div class="citizen-dock">
-	<button type="button" class="citizen-dock__toc" popovertarget="mw-panel-toc" aria-label="Contents">
+	<button type="button" class="citizen-dock__toc" popovertarget="mw-panel-toc">
 		<span class="citizen-ui-icon mw-ui-icon-wikimedia-listBullet"></span>
+		<span class="screen-reader-text">Contents</span>
 	</button>
 </div>`;
 
@@ -50,7 +51,7 @@ describe( 'sectionLabel', () => {
 
 		const button = document.querySelector( '.citizen-dock__toc' );
 		expect( button.querySelector( '.citizen-toc-current' ).getAttribute( 'aria-hidden' ) ).toBe( 'true' );
-		expect( button.getAttribute( 'aria-label' ) ).toBe( 'Contents' );
+		expect( button.querySelector( '.screen-reader-text' ).textContent ).toBe( 'Contents' );
 	} );
 
 	it( 'does nothing on a page with no contents control', () => {
