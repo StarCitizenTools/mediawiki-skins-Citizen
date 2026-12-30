@@ -1,0 +1,21 @@
+/*
+ * Citizen
+ *
+ * SkinStyles for Extension:Echo
+ * Module: ext.echo.styles.special
+ * Version: REL1_47 (6c22d55)
+ *
+ * Date: 2026-12-30
+ */
+
+// Echo uses the placeholder colour for text, which is too faint in dark themes.
+// JavaScript replaces the first element with the second.
+.mw-echo-special-container,
+.mw-echo-ui-notificationsInboxWidget {
+	--color-placeholder: var( --color-subtle );
+}
+
+/* The list shown without JavaScript */
+.mw-echo-special-notifications .mw-echo-notification:hover {
+	background-color: var( --background-color-interactive-subtle );
+}

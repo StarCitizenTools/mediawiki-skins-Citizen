@@ -1,0 +1,19 @@
+/*
+ * Citizen
+ *
+ * SkinStyles for Extension:Echo
+ * Module: ext.echo.ui
+ * Version: REL1_47 (6c22d55)
+ *
+ * Date: 2026-12-30
+ */
+
+// Citizen has its own notifications popup, so only what Special:Notifications shows
+// needs styles here.
+.mw-echo-ui-notificationItemWidget {
+	// Echo hard-codes a light grey here and only corrects it for the dark and
+	// automatic themes, which leaves out every other dark theme.
+	&:hover {
+		background-color: var( --background-color-interactive-subtle );
+	}
+}
