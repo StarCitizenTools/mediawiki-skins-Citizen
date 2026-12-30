@@ -67,7 +67,7 @@ describe( 'createMainMenu', () => {
 		msg: ( key, ...params ) => params.length > 0 ? `(${ key }: ${ params.join( ', ' ) })` : `(${ key })`
 	};
 
-	function setup( { matches = true, popover = true, current = null, isColumnOpen = false } = {} ) {
+	function setup( { matches = true, popover = true, current = null } = {} ) {
 		document.body.innerHTML = MENU;
 		if ( current ) {
 			document.querySelector( `a[href="/wiki/${ current }"]` ).setAttribute( 'aria-current', 'page' );
@@ -82,9 +82,6 @@ describe( 'createMainMenu', () => {
 		vi.spyOn( window, 'matchMedia' ).mockReturnValue( query );
 		if ( popover ) {
 			restorePopovers = stubPopovers( window );
-		}
-		if ( isColumnOpen ) {
-			column().showPopover();
 		}
 		createMainMenu( { document, window, mw } ).init();
 	}
@@ -747,65 +744,15 @@ describe( 'createMainMenu', () => {
 		} );
 	} );
 
-	describe( 'the page being viewed', () => {
-		it( 'opens the panels down to it in place when the column opens over the page, leaving focus', () => {
-			setup( { matches: false, current: 'Rifles' } );
-			document.getElementById( 'menu-button' ).focus();
+	it.each( [
+		[ 'in place', { matches: false, current: 'Rifles' } ],
+		[ 'beside the column', { current: 'Rifles' } ]
+	] )( 'opens on the outermost level when a group holds the page being viewed, %s', ( _, options ) => {
+		setup( options );
 
-			column().showPopover();
+		column().showPopover();
 
-			expect( openNames() ).toEqual( [ 'Items', 'Weapons' ] );
-			expect( document.activeElement ).toBe( document.getElementById( 'menu-button' ) );
-		} );
-
-		it( 'opens the panels when the column was open before the script ran', () => {
-			setup( { matches: false, current: 'Rifles', isColumnOpen: true } );
-
-			expect( openNames() ).toEqual( [ 'Items', 'Weapons' ] );
-		} );
-
-		it( 'opens the panel of a group whose own page it is', () => {
-			setup( { matches: false, current: 'Items' } );
-
-			column().showPopover();
-
-			expect( openNames() ).toEqual( [ 'Items' ] );
-		} );
-
-		it( 'leaves Escape to the column while only those panels are open', () => {
-			setup( { matches: false, current: 'Rifles' } );
-			document.getElementById( 'menu-button' ).focus();
-			column().showPopover();
-
-			press( 'Escape' );
-
-			const menu = document.querySelector( '.citizen-main-menu' );
-			expect( menu.classList.contains( LAYER_CLASS ) ).toBe( false );
-			expect( openNames() ).toEqual( [ 'Items', 'Weapons' ] );
-		} );
-
-		it( 'steps back with Escape once the reader has opened or closed a panel', () => {
-			setup( { matches: false, current: 'Rifles' } );
-			column().showPopover();
-			panel( 'Weapons' ).querySelector( '.citizen-menu__panel-back' ).click();
-
-			press( 'Escape', button( 'Weapons' ) );
-
-			expect( openNames() ).toEqual( [] );
-			expect( column().matches( ':popover-open' ) ).toBe( true );
-		} );
-
-		it.each( [
-			[ 'beside the column', { current: 'Rifles' } ],
-			[ 'when no group holds it', { matches: false, current: 'Home' } ],
-			[ 'when the menu does not link it', { matches: false } ]
-		] )( 'opens nothing %s', ( _, options ) => {
-			setup( options );
-
-			column().showPopover();
-
-			expect( openNames() ).toEqual( [] );
-		} );
+		expect( openNames() ).toEqual( [] );
 	} );
 
 	describe( 'closing everything', () => {
