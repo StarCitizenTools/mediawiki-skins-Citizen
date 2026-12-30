@@ -342,13 +342,13 @@ $wgCitizenShowPageTools = true;
 
 ### `$wgCitizenGlobalToolsPortlet`
 
-Chooses which sidebar menu Citizen moves the "Upload file" link into. Leave it empty and Citizen uses the first menu in [`MediaWiki:Sidebar`](https://www.mediawiki.org/wiki/Manual:Interface/Sidebar) that isn't `SEARCH`, `TOOLBOX` or `LANGUAGES` — Navigation on a stock wiki — or the first section of a menu from [`MediaWiki:Citizen-site-column.json`](../features/site-column.md#customize-the-menu).
+Chooses which sidebar menu Citizen moves the "Upload file" link into. Leave it empty and Citizen uses the first menu in [`MediaWiki:Sidebar`](https://www.mediawiki.org/wiki/Manual:Interface/Sidebar) that isn't `SEARCH`, `TOOLBOX` or `LANGUAGES` — Navigation on a stock wiki — or the first section of a menu from [`MediaWiki:Citizen-main-menu.json`](../features/site-column.md#customize-the-menu).
 
 ```php [LocalSettings.php]
 $wgCitizenGlobalToolsPortlet = '';
 ```
 
-**Values**: A menu name from `MediaWiki:Sidebar`, such as `'navigation'`, or a section from `MediaWiki:Citizen-site-column.json`, by its `id`, else its label's message key or text. A leading `p-` is optional, so `'p-navigation'` works the same way.
+**Values**: A menu name from `MediaWiki:Sidebar`, such as `'navigation'`, or a section from `MediaWiki:Citizen-main-menu.json`, by its `id`, else its label's message key or text. A leading `p-` is optional, so `'p-navigation'` works the same way.
 
 The upload link is the one MediaWiki builds, so it only appears for people who are allowed to upload — see [point the upload link somewhere else](../customization/recipes.md#point-the-upload-link-somewhere-else).
 
@@ -1260,30 +1260,47 @@ The defaults cover `citizen-table-nowrap` and the table classes used by common e
 ---
 url: /features/page-column.md
 description: >-
-  Add your own panel to the column beside the article, next to Last modified and
-  the table of contents.
+  A column beside the article for Last modified, the table of contents and your
+  own panels.
 ---
 
 # Page column
 
-On wide screens, Citizen shows a column of **panels** beside the article: the built-in **Last modified** and **Contents**, and any panel your wiki adds. A panel is either:
+On wide screens, Citizen shows a column of [panels](./panels.md) beside the article: the built-in **Last modified** and **Contents**, and any panel your wiki adds for the current page. A panel's `placement` makes it either:
 
 * **Flow**, like Last modified: it scrolls away with the page.
 * **Sticky**, like Contents: it stays in view. Sticky panels share their space with the outline, which shrinks to fit them.
 
-The column only appears on pages with at least one sticky panel, and never on the main page. Flow panels show up only where the column already is.
+The column only appears on pages with a table of contents, and never on the main page. Your own panels show up only where the column already is. On narrower screens, the column shows only the Contents control.
+
+To add your own, see [Adding a panel](./panels.md#adding-a-panel). Content about the whole wiki goes in the [site column](./site-column.md) instead.
+
+---
+
+---
+url: /features/panels.md
+description: Add your own content to the page column or the site column.
+---
+
+# Panels
+
+A panel is a heading with content that your wiki's script fills. It goes in one of two columns:
+
+* **The [page column](./page-column.md)**, beside the article, for content about the current page, like the built-in **Last modified** and **Contents**.
+* **The [site column](./site-column.md)**, below the main menu, for content about the whole wiki, like a list of [recent changes](../customization/recipes.md#show-recent-changes-in-the-site-column).
+
+To add links rather than content, use the [main menu](./site-column.md#customize-the-menu).
 
 ## Adding a panel
 
-A panel takes a script that fills it and a declaration that tells Citizen to draw it. The declaration puts the panel on the page before the script runs, and lets a sticky panel bring the column to pages without a table of contents.
-
-### 1. Write the script
+Register the panel from a script, and fill the body you get back:
 
 ```js
-mw.hook( 'citizen.pageAside.register' ).add( function ( data ) {
+mw.hook( 'citizen.panels.register' ).add( function ( data ) {
     var body = data.register( {
         id: 'mygadget-notes',
         label: 'Notes',
+        column: 'page',
         placement: 'sticky',
         order: 30
     } );
@@ -1295,85 +1312,55 @@ mw.hook( 'citizen.pageAside.register' ).add( function ( data ) {
 } );
 ```
 
-If the script has nothing to show on a page, it still has to register the panel, then [remove it](#removing-a-panel). Otherwise the declared panel's heading stays with nothing under it.
+Load the script in one of two places:
 
-Load the script in one of two places, and note its ResourceLoader module for the next step:
+* **A [gadget](https://www.mediawiki.org/wiki/Extension:Gadgets)**, for a panel on some pages or for some readers. The gadget's settings decide where the panel appears.
+* **A site script**, `MediaWiki:Citizen.js`, for a panel on every page that has the column.
 
-* **A [gadget](https://www.mediawiki.org/wiki/Extension:Gadgets)**, for a panel on some pages or for some readers. The gadget's settings decide where the panel appears. The module is `ext.gadget.` plus the gadget's name, such as `ext.gadget.MyNotes`.
-* **A site script** (`MediaWiki:Common.js` or `MediaWiki:Citizen.js`), for a panel on every page. The module is `site`. A sticky panel loaded this way puts the column on every page except the main page.
-
-### 2. Declare the panel
-
-In `MediaWiki:Citizen-page-aside.json`, add the panel under `panels`, keyed by the same id:
-
-```json
-{
-    "panels": {
-        "mygadget-notes": {
-            "module": "ext.gadget.MyNotes",
-            "labelMsg": "mygadget-notes-label",
-            "placement": "sticky",
-            "order": 30
-        }
-    }
-}
-```
-
-Citizen now draws the panel's heading and an empty body on the pages that load the module, wherever the column is, and `register()` hands that body to your script. If the declaration and the script disagree on a [field](#panel-fields), the declaration wins.
-
-### 3. Reserve its space
-
-Give the empty body a height in `MediaWiki:Citizen.css`, so the content below doesn't move when the script fills it:
-
-```css
-.citizen-page-aside__panel--mygadget-notes .citizen-page-aside__body:empty {
-    min-height: 6rem;
-}
-```
+The panel appears once the script runs, and pushes down any panel below it. In the page column, use `placement: 'sticky'` with an `order` above `20` to put it after Contents, so Contents doesn't move.
 
 ### Troubleshooting
 
-* **The panel doesn't appear.** Check that the script runs on the page and that `module` names the module it's loaded in. Citizen ignores a declaration with an invalid field, so check it against [Panel fields](#panel-fields).
-* **It only appears on pages with headings.** It isn't declared, or it's declared as a flow panel.
-* **The heading shows with nothing under it.** The script never registered the declared id. Check that the ids match.
-* **It's missing on narrow screens.** Below the desktop breakpoint, the column shows only the Contents control.
-* **A change to the declaration doesn't show.** Cached pages keep their old panels until the cache expires or the page is purged.
-* **The console warns `citizen.pageAside.register: …`.** The definition is malformed, or a panel with that id is already on the page.
+* **It only appears on pages with headings.** It's in the page column, which needs a table of contents.
+* **It's missing on narrow screens.** Below the desktop breakpoint, the page column shows only the Contents control.
+* **The console warns `citizen.panels.register: …`.** The definition is malformed, or a panel with that id is already on the page.
 
 ## Reference
 
 ### Panel fields
 
-The declaration and `register()` take the same fields, except where noted.
-
 | Field | Type | Description |
 | :--- | :--- | :--- |
-| id | string | Required. Lowercase letters, digits and hyphens, starting with a letter: the key under `panels` in the declaration, `id` in `register()`. `lastmod` and `toc` are taken. Prefix it with a name of your own, such as `mygadget-`, so a built-in panel added later can't take it. |
-| `module` | string | Declaration only, required. The module the page loads the script in: a gadget's, or `site`. A module that another script loads later doesn't count. |
-| `labelMsg` / `label` | string | The heading, as an i18n message key or literal text. The declaration takes either, and `labelMsg` wins if both are set; `register()` requires `label`. |
-| `placement` | string | Optional. `"flow"` (default) or `"sticky"`. Only a declared sticky panel brings the column to a page. |
-| `order` | number | Optional, default `100`; a whole number in the declaration. Sorts panels within their zone: Last modified is `10`, Contents is `20`. Flow panels always come before sticky ones, whatever their order. |
+| `id` | string | Required. Lowercase letters, digits and hyphens, starting with a letter. `lastmod` and `toc` are taken. Prefix it with a name of your own, such as `mygadget-`, so a built-in panel added later can't take it. |
+| `label` | string | Required. The heading, as plain text. |
+| `column` | string | Optional. `"page"` (default) or `"site"`. |
+| `placement` | string | Optional. `"flow"` (default) or `"sticky"`, for the [page column](./page-column.md) only. |
+| `order` | number | Optional, default `100`. Sorts the panels in a column. In the page column, Last modified is `10` and Contents is `20`, and flow panels always come before sticky ones, whatever their order. |
 
 Keep sticky panels short: each one takes height from the outline, and a tall one can push past the bottom of the screen.
 
 ### JavaScript API
 
-The `citizen.pageAside.register` hook passes `{ register }`. Your callback runs whether your script loads before or after Citizen's.
+The `citizen.panels.register` hook passes `{ register }`. Your callback runs whether your script loads before or after Citizen's.
 
-`register( definition )` returns the panel's body to fill:
+`register( definition )` returns:
 
-* For a declared id, the declared panel's body. Without a declaration, the same call adds the panel itself, but only where the column already is.
+* The panel's empty body, for you to fill.
 * `null`, silently, on pages without the column.
-* `null` with a warning through `mw.log.warn` when the definition is invalid or the id is taken, including registering a declared id twice.
+* `null` with a warning through `mw.log.warn` when the definition is invalid or the id is taken.
 
-Citizen removes a declared panel whose module fails to load, and hides declared panels when JavaScript is off.
+### Waiting until the panel is seen
+
+The site column is closed until the reader opens it, so a panel there that fetches its content should wait. An [`IntersectionObserver`](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) on the body tells you when it comes into view, as in the [recent changes recipe](../customization/recipes.md#show-recent-changes-in-the-site-column).
 
 ### Filling the body
 
-The body has no padding of its own. Give text or a plain list `padding-inline: var( --space-xs )` to line up with the heading, or use the classes the built-in panels use for button-style rows:
+The site column is only 240px wide on most screens and cuts off what doesn't fit, so put wide content, such as a table, in an element with `overflow-x: auto`.
+
+The body has no padding of its own. Give text or a plain list `padding-inline: var( --space-panel-inset )` to line up with the heading in either column, or use the classes the built-in panels use for button-style rows:
 
 ```html
-<a class="citizen-page-aside__link cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet" href="/wiki/Special:RecentChanges">
+<a class="citizen-panel__link cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet" href="/wiki/Special:RecentChanges">
     Show more…
 </a>
 ```
@@ -1388,18 +1375,18 @@ body.parentElement.remove();
 
 ### Styling a panel
 
-Target your panel with its modifier class, such as `.citizen-page-aside__panel--mygadget-notes`. Don't restyle `.citizen-page-aside__heading` or `.citizen-page-aside__body` on their own, because every panel uses them.
+Target your panel with its modifier class, such as `.citizen-panel--mygadget-notes`. Don't restyle `.citizen-panel__heading` or `.citizen-panel__body` on their own, because every panel uses them.
 
 ### Panel markup
 
 ```html
-<div id="citizen-page-aside-{id}" class="citizen-page-aside__panel citizen-page-aside__panel--{id}" data-order="{order}">
-    <div id="citizen-page-aside-{id}-heading" class="citizen-page-aside__heading">{label}</div>
-    <div class="citizen-page-aside__body">…</div>
+<div id="citizen-panel-{id}" class="citizen-panel citizen-panel--{id}" data-order="{order}">
+    <div id="citizen-panel-{id}-heading" class="citizen-panel__heading">{label}</div>
+    <div class="citizen-panel__body">…</div>
 </div>
 ```
 
-Flow panels are direct children of `aside.citizen-page-aside`; sticky panels sit in its `div.citizen-page-aside__sticky`.
+In the page column, flow panels are direct children of `aside.citizen-page-aside`, and sticky panels sit in its `div.citizen-page-aside__sticky`. In the site column, panels are direct children of `div.citizen-site-column__panels`.
 
 ---
 
@@ -2161,7 +2148,7 @@ description: A column beside the header that holds the main menu.
 
 # Site column
 
-The site column sits beside the header and holds what belongs to the whole wiki: the main menu, with its items from `MediaWiki:Sidebar` or [its own page](#customize-the-menu), and the [site statistics](../config/index.md#wgcitizenenablesitecolumnstats). Panels about the current page go in the [page column](./page-column.md).
+The site column sits beside the header and holds what belongs to the whole wiki: the main menu, with its items from `MediaWiki:Sidebar` or [its own page](#customize-the-menu), any [panels](#add-a-panel) your wiki adds, and the [site statistics](../config/index.md#wgcitizenenablesitecolumnstats). Panels about the current page go in the [page column](./page-column.md).
 
 The menu button opens and closes it. On screens at least 1400px wide, it stays open beside the page until the reader closes it, and Citizen remembers that choice. On phones, it opens as a card next to the header, like the other menus.
 
@@ -2177,43 +2164,45 @@ The column starts closed. To open it for readers who haven't chosen yet, add a d
 }
 ```
 
+## Add a panel
+
+To show content below the menu, such as a list of [recent changes](../customization/recipes.md#show-recent-changes-in-the-site-column), add a [panel](./panels.md#adding-a-panel) with `column` set to `"site"`.
+
 ## Customize the menu
 
-The menu shows the links in `MediaWiki:Sidebar` until you give it its own. Declare it under `menu` in `MediaWiki:Citizen-site-column.json`:
+The menu shows the links in `MediaWiki:Sidebar` until you give it its own. List its sections in `MediaWiki:Citizen-main-menu.json`:
 
 ```json
-{
-    "menu": [
-        {
-            "labelMsg": "navigation",
-            "items": [
-                { "id": "mainpage-description", "labelMsg": "mainpage-description", "link": "Main Page", "icon": "home" },
-                { "label": "Recent changes", "link": "Special:RecentChanges", "icon": "recentChanges" }
-            ]
-        },
-        {
-            "label": "Database",
-            "items": [
-                {
-                    "label": "Locations",
-                    "link": "Locations",
-                    "items": [
-                        { "label": "Arcadia", "link": "Arcadia" },
-                        { "label": "Port Vell", "link": "Port Vell" }
-                    ]
-                }
-            ]
-        },
-        {
-            "items": [
-                { "label": "Discord", "link": "https://discord.gg/example" }
-            ]
-        }
-    ]
-}
+[
+    {
+        "labelMsg": "navigation",
+        "items": [
+            { "id": "mainpage-description", "labelMsg": "mainpage-description", "link": "Main Page", "icon": "home" },
+            { "label": "Recent changes", "link": "Special:RecentChanges", "icon": "recentChanges" }
+        ]
+    },
+    {
+        "label": "Database",
+        "items": [
+            {
+                "label": "Locations",
+                "link": "Locations",
+                "items": [
+                    { "label": "Arcadia", "link": "Arcadia" },
+                    { "label": "Port Vell", "link": "Port Vell" }
+                ]
+            }
+        ]
+    },
+    {
+        "items": [
+            { "label": "Discord", "link": "https://discord.gg/example" }
+        ]
+    }
+]
 ```
 
-Other skins keep using `MediaWiki:Sidebar`, and so does Citizen if the page has no valid `menu`. Menus that extensions add show after your sections.
+Other skins keep using `MediaWiki:Sidebar`, and so does Citizen if the page has no valid section. Menus that extensions add show after your sections.
 
 An item with `items` is a group, which opens its items in a panel. If the group has a `link`, the panel starts with it, as "Overview". Items nest up to three levels deep, so a group at the third level doesn't open: its link and items are listed in its place.
 
@@ -2247,7 +2236,7 @@ Icons take the color of the text beside them, so single-color glyphs work best. 
 ### Troubleshooting
 
 * **A section or item is missing.** Citizen skips one with an invalid field, so check it against the tables above.
-* **The menu still shows `MediaWiki:Sidebar`.** Check that `menu` is a list with at least one section that has items.
+* **The menu still shows `MediaWiki:Sidebar`.** Check that the page is a list with at least one section that has items.
 * **An icon is missing, or there's a blank space where it should be.** Check the name against the [Codex icon list](https://doc.wikimedia.org/codex/latest/icons/all-icons.html), or that the file named in `file` exists.
 * **The current page isn't highlighted.** Its link probably points to a redirect. Link the page itself.
 * **A change doesn't show.** Cached pages keep their old menu until the cache expires or the page is purged.
@@ -2557,6 +2546,59 @@ Then upload a single-color SVG and set it as the icon in `MediaWiki:Citizen.css`
 ```
 
 Citizen hides the buttons that don't fit. With notifications showing, a 360px wide phone has room for one, and a 320px one has none. Add the link to the [main menu](../features/site-column.md#customize-the-menu) too, so everyone can reach it.
+
+## Show recent changes in the site column
+
+This adds a [panel](../features/panels.md) with the five pages changed last, below the main menu. Add it to `MediaWiki:Citizen.js`. The script waits until the reader sees the panel, because the site column can be closed:
+
+```js
+mw.hook( 'citizen.panels.register' ).add( ( { register } ) => {
+  const body = register( { id: 'mywiki-recent', label: 'Recent changes', column: 'site' } );
+  if ( !body ) {
+    return;
+  }
+
+  const showChanges = async () => {
+    await mw.loader.using( 'mediawiki.api' );
+    const { query } = await new mw.Api().get( {
+      action: 'query',
+      list: 'recentchanges',
+      rcprop: 'title|user',
+      rcnamespace: 0,
+      rctype: 'edit|new',
+      rcshow: '!bot',
+      rctoponly: true,
+      rclimit: 5,
+      maxage: 120,
+      smaxage: 120,
+      formatversion: 2
+    } );
+    if ( query.recentchanges.length === 0 ) {
+      body.parentElement.remove();
+      return;
+    }
+    body.append( ...query.recentchanges.map( ( { title, user } ) => {
+      const link = document.createElement( 'a' );
+      link.className = 'citizen-panel__link cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet';
+      link.href = mw.util.getUrl( title );
+      // Missing when an admin has hidden it
+      link.title = user || '';
+      link.textContent = title;
+      return link;
+    } ) );
+  };
+
+  const observer = new IntersectionObserver( ( entries ) => {
+    if ( entries.some( ( { isIntersecting } ) => isIntersecting ) ) {
+      observer.disconnect();
+      showChanges().catch( () => body.parentElement.remove() );
+    }
+  } );
+  observer.observe( body );
+} );
+```
+
+To change what it lists, see the [`recentchanges` API](https://www.mediawiki.org/wiki/API:RecentChanges).
 
 ## Remove or modify preferences
 
@@ -2920,7 +2962,7 @@ Citizen fires several [`mw.hook`](https://doc.wikimedia.org/mediawiki-core/REL1_
 | Hook | Parameters | Description |
 | :--- | :--- | :--- |
 | `citizen.commandPalette.register` | `{ register }` | Register custom modes and commands in the [command palette](/features/command-palette#extending-the-command-palette). `register( entry )` accepts a mode or command object. |
-| `citizen.pageAside.register` | `{ register }` | Add a panel to the [page column](/features/page-column#javascript-api). `register( definition )` takes `{ id, label, placement, order }`, where `placement` is `'flow'` (default) or `'sticky'`, and returns the panel's body element, or `null`. |
+| `citizen.panels.register` | `{ register }` | Add a [panel](/features/panels#javascript-api) to the page column or the site column. `register( definition )` takes `{ id, label, column, placement, order }`, where `column` is `'page'` (default) or `'site'`, and returns the panel's body element, or `null`. |
 | `citizen.preferences.register` | `register` | Register custom sections and preferences in the [preferences panel](/features/preferences#javascript-api). `register( config )` accepts a config object with `sections` and `preferences`. |
 | `citizen.preferences.changed` | `featureName, value` | Fired when a user changes a preference. Use this to [react to changes](/features/preferences#reacting-to-a-preference) in real time. |
 
@@ -2949,7 +2991,7 @@ mw.hook( 'citizen.preferences.changed' ).add( function ( featureName, value ) {
 ```
 
 ```js
-mw.hook( 'citizen.pageAside.register' ).add( function ( data ) {
+mw.hook( 'citizen.panels.register' ).add( function ( data ) {
     var body = data.register( { id: 'my-panel', label: 'My panel' } );
     if ( body ) {
         body.appendChild( myContent );
@@ -2966,8 +3008,9 @@ mw.hook( 'citizen.pageAside.register' ).add( function ( data ) {
 | Hook | Removed in | Replacement |
 | :--- | :--- | :--- |
 | `skins.citizen.commandPalette.registerCommand` | 4.0 | [`citizen.commandPalette.register`](/features/command-palette#migration-from-previous-api) |
+| `citizen.pageAside.register` | 4.0 | [`citizen.panels.register`](/guide/migrating-to-citizen-4#panels-have-one-api-for-both-columns) |
 
-A handler on a removed hook never runs. See the [migration guide](/features/command-palette#migration-from-previous-api) for details.
+A handler on a removed hook never runs.
 
 ---
 
@@ -3711,6 +3754,7 @@ Citizen 4 requires MediaWiki 1.47 or later. Wikis on MediaWiki 1.43–1.46 can s
 * **`$wgCitizenThemeDefault` is removed** — set the default theme in `MediaWiki:Citizen-preferences.json` instead; see [Set the default theme on the wiki](#set-the-default-theme-on-the-wiki).
 * **The `skins.citizen.commandPalette.registerCommand` hook is removed** — register commands through `citizen.commandPalette.register`; see [Migration from previous API](../features/command-palette.md#migration-from-previous-api).
 * **The main menu becomes the site column** — it can stay open beside the page on wide screens, and its classes are renamed; see [The main menu becomes the site column](#the-main-menu-becomes-the-site-column).
+* **Panels have one API for both columns** — the `citizen.pageAside.register` hook, `MediaWiki:Citizen-page-aside.json` and the panel classes are renamed; see [Panels have one API for both columns](#panels-have-one-api-for-both-columns).
 * **`$wgCitizenEnableDrawerSiteStats` is renamed** to `$wgCitizenEnableSiteColumnStats`; see [Renamed setting and message](#renamed-setting-and-message).
 * **Page controls on phones and tablets move to one toolbar** — the contents button and page actions at the bottom of the screen are now the dock; see [The bottom controls become the dock](#the-bottom-controls-become-the-dock).
 * **Menus are popovers** — the main menu, the page's "More" and languages menus, and the search, preferences, notifications and user menus in the header, open from real buttons, and the sticky header no longer has copies of the page menus; see [The menus become popovers](#the-menus-become-popovers).
@@ -3901,6 +3945,26 @@ The main menu now sits in the [site column](../features/site-column.md), which c
 | `.citizen-drawer__menu` | `.citizen-site-column__menu` |
 
 The column's head shows the wordmark without the logo, so `.citizen-drawer__logo` and `.citizen-drawer__siteinfo` are gone. The site statistics (`.citizen-siteStats`) move to the column's foot, `.citizen-site-column__footer`, where they show the article count and open a list of all the counts.
+
+## Panels have one API for both columns
+
+[Panels](../features/panels.md) can now go in the site column too, so the names that said "page aside" have changed. If your wiki or a gadget adds a panel, update them. The old names do nothing.
+
+| Citizen 3 | Citizen 4 |
+| :--- | :--- |
+| `citizen.pageAside.register` | `citizen.panels.register` |
+| `#citizen-page-aside-{id}` | `#citizen-panel-{id}` |
+| `.citizen-page-aside__panel` | `.citizen-panel` |
+| `.citizen-page-aside__panel--{id}` | `.citizen-panel--{id}` |
+| `.citizen-page-aside__heading` | `.citizen-panel__heading` |
+| `.citizen-page-aside__body` | `.citizen-panel__body` |
+| `.citizen-page-aside__link` | `.citizen-panel__link` |
+
+`register()` works as before. A panel about the whole wiki, such as recent changes, can move to the site column with `column: 'site'`. The column itself is still `.citizen-page-aside`.
+
+Citizen 4 no longer reads `MediaWiki:Citizen-page-aside.json`, so you can delete it: `register()` adds the panel on its own. Check that the call sets `label`, `placement` and `order`, because the page used to override them. A sticky panel no longer brings the page column to pages without a table of contents.
+
+A gadget that also runs on Citizen 3 can add the same callback to both hooks, because each version fires only its own.
 
 ## Renamed setting and message
 

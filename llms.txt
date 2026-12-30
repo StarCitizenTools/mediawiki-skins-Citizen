@@ -21,7 +21,8 @@ A beautiful, usable, and responsive MediaWiki skin
 
 - [Command palette](/features/command-palette.md): A keyboard-driven palette for jumping to pages, running actions, and searching the wiki.
 - [Overflow handling](/features/overflow.md): Stop wide tables and code blocks from pushing the whole page sideways — Citizen scrolls them in place, with navigation buttons and sticky headers.
-- [Page column](/features/page-column.md): Add your own panel to the column beside the article, next to Last modified and the table of contents.
+- [Page column](/features/page-column.md): A column beside the article for Last modified, the table of contents and your own panels.
+- [Panels](/features/panels.md): Add your own content to the page column or the site column.
 - [Performance mode](/features/performance-mode.md): A lightweight mode that strips animations and visual effects for fast page loads.
 - [Preferences](/features/preferences.md): A panel for personalizing the skin, extensible with on-wiki JSON or JavaScript.
 - [Progressive web app](/features/progressive-web-app.md): Citizen generates a web app manifest so readers can install your wiki as a standalone app.

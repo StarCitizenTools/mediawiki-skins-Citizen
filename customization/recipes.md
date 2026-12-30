@@ -87,6 +87,59 @@ Then upload a single-color SVG and set it as the icon in `MediaWiki:Citizen.css`
 
 Citizen hides the buttons that don't fit. With notifications showing, a 360px wide phone has room for one, and a 320px one has none. Add the link to the [main menu](../features/site-column.md#customize-the-menu) too, so everyone can reach it.
 
+## Show recent changes in the site column
+
+This adds a [panel](../features/panels.md) with the five pages changed last, below the main menu. Add it to `MediaWiki:Citizen.js`. The script waits until the reader sees the panel, because the site column can be closed:
+
+```js
+mw.hook( 'citizen.panels.register' ).add( ( { register } ) => {
+  const body = register( { id: 'mywiki-recent', label: 'Recent changes', column: 'site' } );
+  if ( !body ) {
+    return;
+  }
+
+  const showChanges = async () => {
+    await mw.loader.using( 'mediawiki.api' );
+    const { query } = await new mw.Api().get( {
+      action: 'query',
+      list: 'recentchanges',
+      rcprop: 'title|user',
+      rcnamespace: 0,
+      rctype: 'edit|new',
+      rcshow: '!bot',
+      rctoponly: true,
+      rclimit: 5,
+      maxage: 120,
+      smaxage: 120,
+      formatversion: 2
+    } );
+    if ( query.recentchanges.length === 0 ) {
+      body.parentElement.remove();
+      return;
+    }
+    body.append( ...query.recentchanges.map( ( { title, user } ) => {
+      const link = document.createElement( 'a' );
+      link.className = 'citizen-panel__link cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet';
+      link.href = mw.util.getUrl( title );
+      // Missing when an admin has hidden it
+      link.title = user || '';
+      link.textContent = title;
+      return link;
+    } ) );
+  };
+
+  const observer = new IntersectionObserver( ( entries ) => {
+    if ( entries.some( ( { isIntersecting } ) => isIntersecting ) ) {
+      observer.disconnect();
+      showChanges().catch( () => body.parentElement.remove() );
+    }
+  } );
+  observer.observe( body );
+} );
+```
+
+To change what it lists, see the [`recentchanges` API](https://www.mediawiki.org/wiki/API:RecentChanges).
+
 ## Remove or modify preferences
 
 Admins can remove or customize any built-in preference through `MediaWiki:Citizen-preferences.json`. See the [preferences documentation](/features/preferences) for the full schema.

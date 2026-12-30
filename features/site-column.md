@@ -5,7 +5,7 @@ description: A column beside the header that holds the main menu.
 
 # Site column
 
-The site column sits beside the header and holds what belongs to the whole wiki: the main menu, with its items from `MediaWiki:Sidebar` or [its own page](#customize-the-menu), and the [site statistics](../config/index.md#wgcitizenenablesitecolumnstats). Panels about the current page go in the [page column](./page-column.md).
+The site column sits beside the header and holds what belongs to the whole wiki: the main menu, with its items from `MediaWiki:Sidebar` or [its own page](#customize-the-menu), any [panels](#add-a-panel) your wiki adds, and the [site statistics](../config/index.md#wgcitizenenablesitecolumnstats). Panels about the current page go in the [page column](./page-column.md).
 
 The menu button opens and closes it. On screens at least 1400px wide, it stays open beside the page until the reader closes it, and Citizen remembers that choice. On phones, it opens as a card next to the header, like the other menus.
 
@@ -21,43 +21,45 @@ The column starts closed. To open it for readers who haven't chosen yet, add a d
 }
 ```
 
+## Add a panel
+
+To show content below the menu, such as a list of [recent changes](../customization/recipes.md#show-recent-changes-in-the-site-column), add a [panel](./panels.md#adding-a-panel) with `column` set to `"site"`.
+
 ## Customize the menu
 
-The menu shows the links in `MediaWiki:Sidebar` until you give it its own. Declare it under `menu` in `MediaWiki:Citizen-site-column.json`:
+The menu shows the links in `MediaWiki:Sidebar` until you give it its own. List its sections in `MediaWiki:Citizen-main-menu.json`:
 
 ```json
-{
-    "menu": [
-        {
-            "labelMsg": "navigation",
-            "items": [
-                { "id": "mainpage-description", "labelMsg": "mainpage-description", "link": "Main Page", "icon": "home" },
-                { "label": "Recent changes", "link": "Special:RecentChanges", "icon": "recentChanges" }
-            ]
-        },
-        {
-            "label": "Database",
-            "items": [
-                {
-                    "label": "Locations",
-                    "link": "Locations",
-                    "items": [
-                        { "label": "Arcadia", "link": "Arcadia" },
-                        { "label": "Port Vell", "link": "Port Vell" }
-                    ]
-                }
-            ]
-        },
-        {
-            "items": [
-                { "label": "Discord", "link": "https://discord.gg/example" }
-            ]
-        }
-    ]
-}
+[
+    {
+        "labelMsg": "navigation",
+        "items": [
+            { "id": "mainpage-description", "labelMsg": "mainpage-description", "link": "Main Page", "icon": "home" },
+            { "label": "Recent changes", "link": "Special:RecentChanges", "icon": "recentChanges" }
+        ]
+    },
+    {
+        "label": "Database",
+        "items": [
+            {
+                "label": "Locations",
+                "link": "Locations",
+                "items": [
+                    { "label": "Arcadia", "link": "Arcadia" },
+                    { "label": "Port Vell", "link": "Port Vell" }
+                ]
+            }
+        ]
+    },
+    {
+        "items": [
+            { "label": "Discord", "link": "https://discord.gg/example" }
+        ]
+    }
+]
 ```
 
-Other skins keep using `MediaWiki:Sidebar`, and so does Citizen if the page has no valid `menu`. Menus that extensions add show after your sections.
+Other skins keep using `MediaWiki:Sidebar`, and so does Citizen if the page has no valid section. Menus that extensions add show after your sections.
 
 An item with `items` is a group, which opens its items in a panel. If the group has a `link`, the panel starts with it, as "Overview". Items nest up to three levels deep, so a group at the third level doesn't open: its link and items are listed in its place.
 
@@ -91,7 +93,7 @@ Icons take the color of the text beside them, so single-color glyphs work best. 
 ### Troubleshooting
 
 * **A section or item is missing.** Citizen skips one with an invalid field, so check it against the tables above.
-* **The menu still shows `MediaWiki:Sidebar`.** Check that `menu` is a list with at least one section that has items.
+* **The menu still shows `MediaWiki:Sidebar`.** Check that the page is a list with at least one section that has items.
 * **An icon is missing, or there's a blank space where it should be.** Check the name against the [Codex icon list](https://doc.wikimedia.org/codex/latest/icons/all-icons.html), or that the file named in `file` exists.
 * **The current page isn't highlighted.** Its link probably points to a redirect. Link the page itself.
 * **A change doesn't show.** Cached pages keep their old menu until the cache expires or the page is purged.
