@@ -18,7 +18,7 @@ use MediaWikiUnitTestCase;
  */
 class CitizenAsidePanelTableOfContentsTest extends MediaWikiUnitTestCase {
 
-	private function createLocalizer(): \MessageLocalizer {
+	private function createLocalizer(): MessageLocalizer {
 		$message = $this->createMock( Message::class );
 		$message->method( 'rawParams' )->willReturnSelf();
 		$message->method( 'escaped' )->willReturn( 'Toggle Test subsection' );

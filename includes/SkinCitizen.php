@@ -6,8 +6,8 @@ namespace MediaWiki\Skins\Citizen;
 
 use MediaWiki\Cache\GenderCache;
 use MediaWiki\Config\Config;
-use MediaWiki\Languages\LanguageConverterFactory;
-use MediaWiki\Languages\LanguageNameUtils;
+use MediaWiki\Language\LanguageConverterFactory;
+use MediaWiki\Language\LanguageNameUtils;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Output\OutputPage;
 use MediaWiki\Parser\ParserOutputFlags;
