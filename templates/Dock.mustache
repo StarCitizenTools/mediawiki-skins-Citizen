@@ -1,0 +1,88 @@
+{{!
+	Controls fixed to the bottom of the viewport. The toolbar shows below
+	desktop, where it stands in for controls that are elsewhere in the page: it
+	opens their cards as popovers, matched by id, and passes clicks on to them.
+
+	bool has-toc whether the page has a table of contents to open
+	bool has-back-to-top whether the page needs its own link back to the top, having no table of contents to hold one
+	bool has-actions whether there is any page action to show
+	object[] array-share the share action, when the page has one. see PageActions.php
+	bool has-edit whether there is an editor to open
+	object[] array-edit the editors, in the order the page shows them. see PageActions.php
+	object data-page-tools see PageTools.mustache
+}}
+<div class="citizen-dock noprint">
+	{{#data-portlets.data-dock-bottom}}
+	<div id="{{id}}" class="{{class}}">
+		<ul>{{{html-items}}}</ul>
+	</div>
+	{{/data-portlets.data-dock-bottom}}
+	<div class="citizen-dock__toolbar">
+		<div class="citizen-dock__start">
+			{{#has-toc}}
+			<button
+				type="button"
+				class="citizen-dock__toc"
+				popovertarget="mw-panel-toc"
+				title="{{msg-toc}}"
+				aria-label="{{msg-toc}}">
+				<span class="citizen-ui-icon mw-ui-icon-wikimedia-listBullet"></span>
+			</button>
+			{{/has-toc}}
+			{{#has-back-to-top}}
+			<a class="citizen-back-to-top" href="#top" title="{{msg-citizen-jumptotop}}" aria-label="{{msg-citizen-jumptotop}}">
+				<span class="citizen-ui-icon mw-ui-icon-wikimedia-arrowUp"></span>
+			</a>
+			{{/has-back-to-top}}
+		</div>
+		{{#has-actions}}
+		<div class="citizen-dock__end">
+			{{#array-share}}
+			<button
+				type="button"
+				class="citizen-dock__button citizen-cdx-button--size-large cdx-button cdx-button--weight-quiet cdx-button--icon-only"
+				data-mw-citizen-click-target="{{target}}"
+				title="{{text}}"
+				aria-label="{{text}}">
+				{{#icon}}{{>Icon}}{{/icon}}
+			</button>
+			{{/array-share}}
+			{{#data-page-tools.has-languages}}
+			<button
+				type="button"
+				class="citizen-dock__button citizen-dock__languages citizen-cdx-button--size-large cdx-button cdx-button--weight-quiet cdx-button--icon-only"
+				popovertarget="citizen-languages__card"
+				data-counter-text="{{data-page-tools.int-language-count}}"
+				title="{{msg-citizen-languages-toggle}}"
+				aria-label="{{msg-citizen-languages-toggle}}">
+				<span class="citizen-ui-icon mw-ui-icon-wikimedia-language"></span>
+			</button>
+			{{/data-page-tools.has-languages}}
+			{{#has-edit}}
+			<div class="citizen-dock__edit">
+				{{#array-edit}}
+				<a
+					href="{{href}}"
+					class="citizen-dock__button {{class}} cdx-button--icon-only"
+					data-mw-citizen-click-target="{{target}}"
+					title="{{text}}"
+					aria-label="{{text}}">
+					{{#icon}}{{>Icon}}{{/icon}}
+				</a>
+				{{/array-edit}}
+			</div>
+			{{/has-edit}}
+			{{#data-page-tools.has-overflow}}
+			<button
+				type="button"
+				class="citizen-dock__button citizen-cdx-button--size-large cdx-button cdx-button--weight-quiet cdx-button--icon-only"
+				popovertarget="citizen-page-actions-more__card"
+				title="{{msg-citizen-actions-more-toggle}}"
+				aria-label="{{msg-citizen-actions-more-toggle}}">
+				<span class="citizen-ui-icon mw-ui-icon-wikimedia-ellipsis"></span>
+			</button>
+			{{/data-page-tools.has-overflow}}
+		</div>
+		{{/has-actions}}
+	</div>
+</div>

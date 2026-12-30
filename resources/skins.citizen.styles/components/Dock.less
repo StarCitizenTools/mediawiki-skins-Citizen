@@ -1,0 +1,146 @@
+.citizen-dock {
+	position: fixed;
+	inset: auto var( --space-xs ) var( --offset-dock );
+	z-index: @z-index-sticky;
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xs );
+	// The header can stand at this side on desktop
+	margin-right: var( --header-size-inline-end );
+	pointer-events: none;
+	.mixin-citizen-site-column-docked-end( margin-right );
+
+	// Only the controls take taps, not the gaps between them
+	.mw-portlet-dock-bottom,
+	&__start > *,
+	&__end {
+		pointer-events: auto;
+	}
+
+	.mw-portlet-dock-bottom {
+		align-self: flex-end;
+
+		ul {
+			display: flex;
+			flex-direction: column-reverse;
+			gap: var( --space-xs );
+			align-items: center;
+			margin: 0;
+			list-style: none;
+		}
+
+		// A link that brings no look of its own
+		a:not( [ class ] ) {
+			.mixin-citizen-floating-control();
+			padding-inline: var( --space-sm );
+			color: var( --color-base );
+			text-decoration: none;
+		}
+	}
+
+	&__toolbar {
+		display: none;
+	}
+}
+
+// Without script it could open nothing
+.client-nojs .citizen-dock {
+	display: none;
+}
+
+@media ( max-width: @max-width-breakpoint-tablet ) {
+	.citizen-dock {
+		&__toolbar {
+			display: flex;
+			gap: var( --space-xs );
+			align-items: center;
+		}
+
+		// Takes whatever the page actions leave, which is what the contents
+		// button fits itself to
+		&__start {
+			display: flex;
+			flex: 1 1 0;
+			min-width: var( --height-dock );
+			container: citizen-dock-start ~'/' inline-size;
+		}
+
+		&__end {
+			display: flex;
+			flex: none;
+			gap: var( --space-xxs );
+			.mixin-citizen-floating-surface();
+		}
+
+		&__edit {
+			display: flex;
+		}
+
+		// Two classes to outrank Codex's own radius
+		& &__button {
+			border-radius: var( --border-radius-medium );
+		}
+
+		// Two editors make one button
+		& &__edit > :not( :last-child ) {
+			border-top-right-radius: 0;
+			border-bottom-right-radius: 0;
+		}
+
+		& &__edit > :not( :first-child ) {
+			border-left: var( --border-subtle );
+			border-top-left-radius: 0;
+			border-bottom-left-radius: 0;
+		}
+
+		&__toc {
+			.mixin-citizen-floating-control();
+			min-width: var( --height-dock );
+			max-width: 100%;
+			padding-block: 0;
+			padding-inline: 0;
+			overflow: hidden;
+			font: inherit;
+			color: var( --color-base );
+			cursor: pointer;
+		}
+	}
+
+	.citizen-back-to-top {
+		.mixin-citizen-floating-control();
+		visibility: hidden;
+		width: var( --height-dock );
+
+		// On the icon, out of reach of the link and visited colors
+		.citizen-ui-icon {
+			color: var( --color-base );
+		}
+	}
+
+	.citizen-below-page-title .citizen-back-to-top {
+		visibility: visible;
+	}
+
+	// The cards the dock opens. An open popover is in the top layer, so no
+	// ancestor can clip it, move it or paint over it. Its place is stated against
+	// the viewport: above the dock, at the end its button is on.
+	.client-js {
+		.citizen-menu__card[ popover ] {
+			position: fixed;
+			// Longhands: CSSJanus does not mirror `inset`
+			top: auto;
+			right: var( --space-xs );
+			bottom: ~'calc( var( --offset-dock ) + var( --height-dock ) + var( --space-xs ) )';
+			width: 24rem;
+			max-height: 60vh;
+			margin: 0;
+			.mixin-citizen-card-expand( up );
+		}
+
+		.citizen-toc-card.citizen-menu__card[ popover ] {
+			right: auto;
+			left: var( --space-xs );
+			width: max-content;
+		}
+	}
+}

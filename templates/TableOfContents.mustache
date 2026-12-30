@@ -3,7 +3,7 @@
 	going through PageAsidePanel: its root is a nav, and below desktop it
 	carries a control between heading and body. The body doubles as the
 	dropdown card, which Dropdown.less requires to be the next sibling of the
-	details element. The button opens the same card as a popover where the
+	details element. The dock opens the same card as a popover where the
 	outline is not a standing list and script is available.
 	string panel-label from the aside entry, reached through the context stack
 	number panel-order from the aside entry, like panel-label
@@ -12,14 +12,6 @@
 {{#data-toc}}
 <nav id="citizen-toc" class="citizen-toc citizen-dropdown citizen-page-aside__panel citizen-page-aside__panel--toc{{#citizen-is-collapse-sections-enabled}} citizen-toc--collapse-enabled{{/citizen-is-collapse-sections-enabled}}" aria-labelledby="citizen-page-aside-toc-heading" data-order="{{panel-order}}">
 	<div id="citizen-page-aside-toc-heading" class="citizen-page-aside__heading">{{panel-label}}</div>
-	<button
-		type="button"
-		class="citizen-dropdown-button citizen-toc-button"
-		popovertarget="mw-panel-toc"
-		title="{{msg-toc}}"
-		aria-label="{{msg-toc}}">
-		<span class="citizen-ui-icon mw-ui-icon-wikimedia-listBullet"></span>
-	</button>
 	<details class="citizen-dropdown-details">
 		<summary
 			class="citizen-dropdown-summary"

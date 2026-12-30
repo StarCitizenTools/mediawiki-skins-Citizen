@@ -211,20 +211,21 @@
 	}
 }
 
-// Control floating over the page below desktop: the contents button, and the
-// back to top link that takes its place.
-.mixin-citizen-floating-control() {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	// Border-box with a border, so a bare --toolbar-size would stand shorter
-	// than the page actions beside it. Same expression they use, so the two
-	// agree by construction rather than by coincidence.
-	height: ~'calc( var( --toolbar-size ) + var( --border-width-base ) * 2 )';
+// What stands on the page rather than in it
+.mixin-citizen-floating-surface() {
+	height: var( --height-dock );
 	background-color: var( --color-surface-1 );
 	border: var( --border-base );
 	border-radius: var( --border-radius-medium );
 	box-shadow: var( --box-shadow-large );
+}
+
+// A single control that is its own floating surface
+.mixin-citizen-floating-control() {
+	.mixin-citizen-floating-surface();
+	display: flex;
+	align-items: center;
+	justify-content: center;
 
 	// The hover state colors are not great but it will do for now
 	&:hover {

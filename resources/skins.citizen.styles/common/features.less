@@ -49,9 +49,7 @@
 		.citizen-header,
 		.citizen-page-header,
 		.citizen-page-heading,
-		.citizen-toc,
-		.citizen-back-to-top,
-		.citizen-page-actions {
+		.citizen-dock {
 			// use ease-out when scrolling up, in consistence with the title bar (.citizen-sticky-header-container)
 			transition-timing-function: var( --transition-timing-function-ease-out );
 			// use the same duration as the title bar
@@ -63,14 +61,8 @@
 		}
 
 		.citizen-page-header,
-		.citizen-toc,
-		.citizen-page-actions {
+		.citizen-dock {
 			transition-property: transform, opacity;
-		}
-
-		// Turns hidden once faded out, rather than cutting the fade short
-		.citizen-back-to-top {
-			transition-property: transform, opacity, visibility;
 		}
 
 		.citizen-page-heading {
@@ -81,9 +73,7 @@
 			// header should use the same timing function
 			.citizen-sticky-header-container,
 			.citizen-header,
-			.citizen-toc,
-			.citizen-back-to-top,
-			.citizen-page-actions {
+			.citizen-dock {
 				transition-timing-function: var( --transition-timing-function-ease-in );
 			}
 
@@ -91,17 +81,14 @@
 				transform: translate3d( 0, 100%, 0 );
 			}
 
-			.citizen-toc,
-			.citizen-back-to-top,
-			.citizen-page-actions {
-				pointer-events: none;
+			// Still in the tab order, and shown once the keyboard is in it
+			.citizen-dock:not( :has( :focus-visible ) ) {
 				opacity: 0;
 				transform: translate3d( 0, var( --header-offset-block-end ), 0 );
-			}
 
-			// Out of the tab order too, not only faded
-			.citizen-back-to-top {
-				visibility: hidden;
+				* {
+					pointer-events: none;
+				}
 			}
 
 			&.citizen-sticky-header-visible {

@@ -19,9 +19,6 @@ function buildStickyHeaderDom() {
 			</button>
 		</div>
 		<button id="real-target" title="Edit"><span>Edit page</span></button>
-		<div id="ca-edit-sticky-header">
-			<span class="citizen-ui-icon mw-ui-icon-wikimedia-wikiText"></span>
-		</div>
 	`;
 
 	return {
@@ -470,36 +467,6 @@ describe( 'StickyHeader', () => {
 			header.show();
 
 			expect( document.documentElement.style.getPropertyValue( '--height-sticky-header' ) ).toBe( '72px' );
-		} );
-	} );
-
-	describe( 'updateEditIcon', () => {
-		it( 'should swap wikiText icon to edit icon when VE button is absent', () => {
-			buildStickyHeaderDom();
-			const stickyEl = document.getElementById( 'citizen-sticky-header' );
-			const header = createStickyHeader( stickyEl );
-
-			header.updateEditIcon();
-
-			const icon = document.querySelector( '#ca-edit-sticky-header .citizen-ui-icon' );
-			expect( icon.classList.contains( 'mw-ui-icon-wikimedia-wikiText' ) ).toBe( false );
-			expect( icon.classList.contains( 'mw-ui-icon-wikimedia-edit' ) ).toBe( true );
-		} );
-
-		it( 'should not swap icon when VE button is present', () => {
-			buildStickyHeaderDom();
-			// Add the visual edit button so both are present
-			const veButton = document.createElement( 'div' );
-			veButton.id = 'ca-ve-edit-sticky-header';
-			document.body.appendChild( veButton );
-			const stickyEl = document.getElementById( 'citizen-sticky-header' );
-			const header = createStickyHeader( stickyEl );
-
-			header.updateEditIcon();
-
-			const icon = document.querySelector( '#ca-edit-sticky-header .citizen-ui-icon' );
-			expect( icon.classList.contains( 'mw-ui-icon-wikimedia-wikiText' ) ).toBe( true );
-			expect( icon.classList.contains( 'mw-ui-icon-wikimedia-edit' ) ).toBe( false );
 		} );
 	} );
 } );

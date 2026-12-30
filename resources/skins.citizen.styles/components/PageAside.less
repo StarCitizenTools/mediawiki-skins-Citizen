@@ -121,4 +121,16 @@
 	.citizen-page-aside:not( :has( .citizen-toc ) ) {
 		display: none;
 	}
+
+	// Without script the outline has no dock to open it, so it goes first
+	.client-nojs {
+		.citizen-page-aside-enabled .citizen-body-container {
+			grid-template-areas: 'aside' 'content' 'footer';
+		}
+
+		.citizen-page-aside {
+			grid-area: aside;
+			margin-block: var( --space-sm );
+		}
+	}
 }

@@ -6,9 +6,6 @@ const { createSectionLabel } = require( '../../../resources/skins.citizen.toc/se
 const FIXTURE = `
 <nav id="citizen-toc" class="citizen-toc citizen-dropdown citizen-page-aside__panel citizen-page-aside__panel--toc">
 	<div id="citizen-page-aside-toc-heading" class="citizen-page-aside__heading">Contents</div>
-	<button type="button" class="citizen-toc-button" popovertarget="mw-panel-toc" aria-label="Contents">
-		<span class="citizen-ui-icon mw-ui-icon-wikimedia-listBullet"></span>
-	</button>
 	<div id="mw-panel-toc" popover class="citizen-page-aside__body citizen-toc-card citizen-menu__card">
 		<div class="citizen-menu__card-content">
 			<ul id="mw-panel-toc-list" class="citizen-toc-list">
@@ -18,13 +15,18 @@ const FIXTURE = `
 			</ul>
 		</div>
 	</div>
-</nav>`;
+</nav>
+<div class="citizen-dock">
+	<button type="button" class="citizen-dock__toc" popovertarget="mw-panel-toc" aria-label="Contents">
+		<span class="citizen-ui-icon mw-ui-icon-wikimedia-listBullet"></span>
+	</button>
+</div>`;
 
 const win = ( reduced = false ) => ( {
 	matchMedia: () => ( { matches: reduced } )
 } );
 
-const toc = () => document.getElementById( 'citizen-toc' );
+const control = () => document.querySelector( '.citizen-dock__toc' );
 const track = () => document.querySelector( '.citizen-toc-current__track' );
 const lines = () => Array.from( document.querySelectorAll( '.citizen-toc-current__line' ) );
 
@@ -46,7 +48,7 @@ describe( 'sectionLabel', () => {
 
 		expect( label.init() ).toBe( true );
 
-		const button = document.querySelector( '.citizen-toc-button' );
+		const button = document.querySelector( '.citizen-dock__toc' );
 		expect( button.querySelector( '.citizen-toc-current' ).getAttribute( 'aria-hidden' ) ).toBe( 'true' );
 		expect( button.getAttribute( 'aria-label' ) ).toBe( 'Contents' );
 	} );
@@ -66,7 +68,7 @@ describe( 'sectionLabel', () => {
 		label.update( 'toc-Care' );
 
 		expect( track().textContent ).toBe( 'Care' );
-		expect( toc().classList.contains( 'citizen-toc--tracking' ) ).toBe( true );
+		expect( control().classList.contains( 'citizen-toc--tracking' ) ).toBe( true );
 	} );
 
 	it( 'falls back to no value in the lead, where there is no section yet', () => {
@@ -77,7 +79,7 @@ describe( 'sectionLabel', () => {
 		label.update( null );
 
 		expect( track().textContent ).toBe( '' );
-		expect( toc().classList.contains( 'citizen-toc--tracking' ) ).toBe( false );
+		expect( control().classList.contains( 'citizen-toc--tracking' ) ).toBe( false );
 	} );
 
 	it( 'pushes the arriving label the way the reader is travelling', () => {
@@ -168,7 +170,7 @@ describe( 'sectionLabel', () => {
 		label.syncFromCard();
 
 		expect( track().textContent ).toBe( 'Health' );
-		expect( toc().classList.contains( 'citizen-toc--tracking' ) ).toBe( true );
+		expect( control().classList.contains( 'citizen-toc--tracking' ) ).toBe( true );
 	} );
 
 	it( 'clears the value when the card marks nothing', () => {
@@ -179,85 +181,7 @@ describe( 'sectionLabel', () => {
 		label.syncFromCard();
 
 		expect( track().textContent ).toBe( '' );
-		expect( toc().classList.contains( 'citizen-toc--tracking' ) ).toBe( false );
-	} );
-
-	describe( 'beside the page actions', () => {
-		// The observer and the computed bounds are the browser's; jsdom has
-		// neither, so the window supplies both and the test drives the resize.
-		const withBounds = ( bounds ) => {
-			let onResize;
-			return {
-				...win(),
-				ResizeObserver: class {
-					constructor( callback ) {
-						onResize = callback;
-					}
-
-					observe() {}
-				},
-				getComputedStyle: () => bounds,
-				resize: () => onResize()
-			};
-		};
-
-		beforeEach( () => {
-			document.body.innerHTML = FIXTURE + '<div class="citizen-page-actions"></div>';
-		} );
-
-		it( 'keeps the glyph while there is no room to name the section', () => {
-			const w = withBounds( { minInlineSize: '56px', maxInlineSize: '22px' } );
-			const label = createSectionLabel( { document, window: w } );
-			label.init();
-			w.resize();
-
-			label.update( 'toc-Care' );
-
-			expect( toc().classList.contains( 'citizen-toc--tracking' ) ).toBe( false );
-			expect( track().textContent ).toBe( 'Care' );
-		} );
-
-		it( 'gives the glyph back when the room shrinks', () => {
-			const bounds = { minInlineSize: '56px', maxInlineSize: '120px' };
-			const w = withBounds( bounds );
-			const label = createSectionLabel( { document, window: w } );
-			label.init();
-			w.resize();
-			label.update( 'toc-Care' );
-
-			bounds.maxInlineSize = '22px';
-			w.resize();
-
-			expect( toc().classList.contains( 'citizen-toc--tracking' ) ).toBe( false );
-		} );
-
-		it( 'names the section again once the room comes back', () => {
-			const bounds = { minInlineSize: '56px', maxInlineSize: '22px' };
-			const w = withBounds( bounds );
-			const label = createSectionLabel( { document, window: w } );
-			label.init();
-			w.resize();
-			label.update( 'toc-Health' );
-
-			bounds.maxInlineSize = '120px';
-			w.resize();
-
-			expect( toc().classList.contains( 'citizen-toc--tracking' ) ).toBe( true );
-			expect( track().textContent ).toBe( 'Health' );
-		} );
-
-		it( 'stays the glyph in the lead when the room comes back', () => {
-			const bounds = { minInlineSize: '56px', maxInlineSize: '22px' };
-			const w = withBounds( bounds );
-			const label = createSectionLabel( { document, window: w } );
-			label.init();
-			w.resize();
-
-			bounds.maxInlineSize = '120px';
-			w.resize();
-
-			expect( toc().classList.contains( 'citizen-toc--tracking' ) ).toBe( false );
-		} );
+		expect( control().classList.contains( 'citizen-toc--tracking' ) ).toBe( false );
 	} );
 
 	it( 'ignores a repeat of the section already shown', () => {

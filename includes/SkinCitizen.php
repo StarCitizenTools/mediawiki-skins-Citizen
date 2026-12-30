@@ -18,6 +18,7 @@ use MediaWiki\Skins\Citizen\Components\CitizenAsidePanelDeclared;
 use MediaWiki\Skins\Citizen\Components\CitizenAsidePanelLastModified;
 use MediaWiki\Skins\Citizen\Components\CitizenAsidePanelTableOfContents;
 use MediaWiki\Skins\Citizen\Components\CitizenComponentBodyContent;
+use MediaWiki\Skins\Citizen\Components\CitizenComponentDock;
 use MediaWiki\Skins\Citizen\Components\CitizenComponentFooter;
 use MediaWiki\Skins\Citizen\Components\CitizenComponentMainMenu;
 use MediaWiki\Skins\Citizen\Components\CitizenComponentPageAside;
@@ -28,6 +29,7 @@ use MediaWiki\Skins\Citizen\Components\CitizenComponentSiteStats;
 use MediaWiki\Skins\Citizen\Components\CitizenComponentStickyHeader;
 use MediaWiki\Skins\Citizen\Components\CitizenComponentUserInfo;
 use MediaWiki\Skins\Citizen\Menu\NavigationMenuTransformer;
+use MediaWiki\Skins\Citizen\Menu\PageActions;
 use MediaWiki\Skins\Citizen\Menu\SiteColumnMenu;
 use MediaWiki\SpecialPage\SpecialPageFactory;
 use MediaWiki\Title\Title;
@@ -309,12 +311,6 @@ class SkinCitizen extends SkinMustache {
 				$parentData['data-portlets']['data-user-page'],
 				$parentData['data-portlets']['data-' . NavigationMenuTransformer::ACCOUNT_MENU]['html-items'] ?? ''
 			),
-			'data-sticky-header' => new CitizenComponentStickyHeader(
-				visualEditorTabPositionFirst: $this->isVisualEditorTabPositionFirst(
-					$parentData['data-portlets']['data-views']
-				),
-				enableShare: $config->get( 'CitizenEnableShare' ) && $title->exists() && $title->isContentPage()
-			),
 			'data-body-content' => new CitizenComponentBodyContent(
 				$parentData['html-body-content'],
 				$this->shouldMakeSections( $config, $title )
@@ -331,6 +327,16 @@ class SkinCitizen extends SkinMustache {
 		// `{{#data-toc}}` outside `{{#is-toc}}` would silently render it in
 		// place of the enriched one.
 		unset( $parentData['data-toc'] );
+
+		$pageActions = new PageActions(
+			$parentData['data-page-tools'],
+			array_merge(
+				$parentData['data-portlets']['data-views']['array-items'] ?? [],
+				$parentData['data-portlets']['data-associated-pages']['array-items'] ?? []
+			)
+		);
+		$stickyHeader = new CitizenComponentStickyHeader( $pageActions );
+		$parentData['data-sticky-header'] = $stickyHeader->getTemplateData();
 
 		// TODO: Pass tagline through the component instead of reaching across template data
 		$parentData['data-sticky-header']['html-sticky-header-tagline'] =
@@ -370,11 +376,18 @@ class SkinCitizen extends SkinMustache {
 		$parentData['aside-enabled'] = !$isMainPageView
 			&& $parentData['data-page-aside']['has-sticky-panels'];
 
-		// The link shows once the page title is scrolled past, which the main
-		// page and the edit form never report: their styles hide the sentinel.
-		$parentData['back-to-top-enabled'] = !$tocHasContent
-			&& !$isMainPageView
-			&& $this->getActionName() !== 'edit';
+		$dock = new CitizenComponentDock(
+			match ( true ) {
+				$tocHasContent => $parentData['aside-enabled'] ? CitizenComponentDock::START_TOC : null,
+				// The link shows once the page title is scrolled past, which the main
+				// page and the edit form never report: their styles hide the sentinel.
+				$isMainPageView, $this->getActionName() === 'edit' => null,
+				default => CitizenComponentDock::START_BACK_TO_TOP,
+			},
+			$parentData['data-page-tools'],
+			$pageActions
+		);
+		$parentData['data-dock'] = $dock->getTemplateData();
 
 		if ( $parentData['aside-enabled'] ) {
 			// This body class depends on template data so it can't move to
@@ -413,22 +426,6 @@ class SkinCitizen extends SkinMustache {
 		}
 
 		return [ $sidebar, $pageToolsMenu ];
-	}
-
-	/**
-	 * Check whether Visual Editor Tab Position is first
-	 * From Vector 2022
-	 */
-	private function isVisualEditorTabPositionFirst( array $dataViews ): bool {
-		foreach ( $dataViews[ 'array-items' ] as $item ) {
-			if ( $item[ 'name' ] === 've-edit' ) {
-				return true;
-			}
-			if ( $item[ 'name' ] === 'edit' ) {
-				return false;
-			}
-		}
-		return false;
 	}
 
 	/**

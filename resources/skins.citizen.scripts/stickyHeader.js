@@ -9,6 +9,7 @@ const
 	TAB_STOP_SELECTOR = 'a[href], button, input, select, textarea, summary, [tabindex], .citizen-menu__card-content';
 
 const { initDropdown } = require( './dropdown.js' );
+const { forwardClick, getOriginal } = require( './standIns.js' );
 
 /**
  * Copies attribute from an element to another.
@@ -46,9 +47,11 @@ function copyButtonAttributes( from, to ) {
  */
 function prepareMenuDropdown( menuDropdown ) {
 	const
-		menuDropdownClone = menuDropdown.cloneNode( true ),
+		menuDropdownClone = /** @type {HTMLElement} */ ( menuDropdown.cloneNode( true ) ),
 		menuDropdownStickyElementsWithIds = menuDropdownClone.querySelectorAll( '[ id ]' ),
-		menuDropdownButton = menuDropdownClone.querySelector( '.citizen-dropdown-summary' );
+		menuDropdownButton = /** @type {HTMLElement} */ (
+			menuDropdownClone.querySelector( '.citizen-dropdown-summary' )
+		);
 
 	// The descendant sweep below never matches the clone root — strip its id
 	// explicitly or the page ends up with two elements sharing it.
@@ -116,30 +119,12 @@ class StickyHeader {
 	}
 
 	/**
-	 * Get the target element of a fake button.
-	 *
-	 * @param {HTMLElement} fakeButton
-	 * @return {HTMLElement | null}
-	 */
-	getClickTarget( fakeButton ) {
-		return this.document.querySelector( fakeButton.getAttribute( 'data-mw-citizen-click-target' ) );
-	}
-
-	/**
 	 * Handle click on a fake button.
 	 *
 	 * @param {MouseEvent} event
 	 */
 	handleClick( event ) {
-		const fakeButton = event.target.closest( '[data-mw-citizen-click-target]' );
-		if ( fakeButton ) {
-			const target = this.getClickTarget( fakeButton );
-			if ( target !== null ) {
-				event.preventDefault();
-				event.stopPropagation();
-				target.click();
-			}
-		}
+		forwardClick( event, this.document );
 	}
 
 	/**
@@ -187,7 +172,7 @@ class StickyHeader {
 		const fakeButtons = this.stickyHeaderElement.querySelectorAll( '.cdx-button[data-mw-citizen-click-target]' );
 
 		fakeButtons.forEach( ( fakeButton ) => {
-			const target = this.getClickTarget( fakeButton );
+			const target = getOriginal( fakeButton, this.document );
 
 			if ( !target ) {
 				fakeButton.remove();
@@ -197,24 +182,6 @@ class StickyHeader {
 			copyButtonAttributes( target, fakeButton );
 			fakeButton.classList.add( 'citizen-sticky-header-fake-button' );
 		} );
-	}
-
-	/**
-	 * Update edit icon if visual editor is not present.
-	 */
-	updateEditIcon() {
-		// If the visual editor is not present, the source editor becomes the primary
-		// edit button and should use the 'edit' icon instead of the 'wikiText' icon.
-		const sourceEditButton = this.document.getElementById( 'ca-edit-sticky-header' );
-		const visualEditButton = this.document.getElementById( 'ca-ve-edit-sticky-header' );
-
-		if ( sourceEditButton && !visualEditButton ) {
-			const icon = sourceEditButton.querySelector( '.citizen-ui-icon' );
-			if ( icon ) {
-				icon.classList.remove( 'mw-ui-icon-wikimedia-wikiText' );
-				icon.classList.add( 'mw-ui-icon-wikimedia-edit' );
-			}
-		}
 	}
 
 	/**
@@ -313,7 +280,6 @@ class StickyHeader {
 	 */
 	init() {
 		this.initFakeButtons();
-		this.updateEditIcon();
 		this.initDropdowns();
 		// Pre-measure at idle: the hidden bar is laid out and measurable,
 		// and the tree-wide recalc of the first variable write happens off

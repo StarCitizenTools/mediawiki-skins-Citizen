@@ -73,6 +73,7 @@ function main( window ) {
 		setupObservers = require( './setupObservers.js' ),
 		deferUntilFrame = require( './deferUntilFrame.js' ),
 		{ createPageTools } = require( './pageTools.js' ),
+		{ forwardClick } = require( './standIns.js' ),
 		popoverCards = require( './popoverCards.js' ),
 		{ createPreferences } = require( './preferences.js' ),
 		{ createCommandPalette } = require( './commandPalette.js' ),
@@ -102,6 +103,10 @@ function main( window ) {
 	}, 2 );
 	dropdown.init( { document, window } );
 	popoverCards.init( { document, window } );
+	document.querySelector( '.citizen-dock' )?.addEventListener(
+		'click',
+		( event ) => forwardClick( /** @type {MouseEvent} */ ( event ), document )
+	);
 	createSiteColumn( { document, window, clientPrefs: clientPrefs() } ).init();
 	createMainMenu( { document, window, mw } ).init();
 	createPageTools( { document, window } ).init();
