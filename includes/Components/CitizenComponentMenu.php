@@ -38,6 +38,7 @@ class CitizenComponentMenu implements CitizenComponent, Countable {
 			'html-items' => '',
 			'html-after-portal' => '',
 			'array-list-items' => null,
+			'array-tree-items' => [],
 		];
 	}
 }

@@ -58,13 +58,13 @@ $wgCitizenShowPageTools = true;
 
 ### `$wgCitizenGlobalToolsPortlet`
 
-Chooses which sidebar menu Citizen moves the "Upload file" link into. Leave it empty and Citizen uses the first menu in [`MediaWiki:Sidebar`](https://www.mediawiki.org/wiki/Manual:Interface/Sidebar) that isn't `SEARCH`, `TOOLBOX` or `LANGUAGES` — Navigation on a stock wiki.
+Chooses which sidebar menu Citizen moves the "Upload file" link into. Leave it empty and Citizen uses the first menu in [`MediaWiki:Sidebar`](https://www.mediawiki.org/wiki/Manual:Interface/Sidebar) that isn't `SEARCH`, `TOOLBOX` or `LANGUAGES` — Navigation on a stock wiki — or the first section of a menu from [`MediaWiki:Citizen-site-column.json`](../features/site-column.md#customize-the-menu).
 
 ```php [LocalSettings.php]
 $wgCitizenGlobalToolsPortlet = '';
 ```
 
-**Values**: A menu name from `MediaWiki:Sidebar`, such as `'navigation'`. A leading `p-` is optional, so `'p-navigation'` works the same way.
+**Values**: A menu name from `MediaWiki:Sidebar`, such as `'navigation'`, or a section from `MediaWiki:Citizen-site-column.json`, by its `id`, else its label's message key or text. A leading `p-` is optional, so `'p-navigation'` works the same way.
 
 The upload link is the one MediaWiki builds, so it only appears for people who are allowed to upload — see [point the upload link somewhere else](../customization/recipes.md#point-the-upload-link-somewhere-else).
 

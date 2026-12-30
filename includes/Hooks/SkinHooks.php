@@ -15,6 +15,7 @@ use MediaWiki\Skin\Skin;
 use MediaWiki\Skins\Citizen\Menu\MenuItemDecorator;
 use MediaWiki\Skins\Citizen\PreviewChannel;
 use MediaWiki\Skins\Citizen\Rest\WebAppManifestHandler;
+use MediaWiki\Skins\Citizen\SkinCitizen;
 use MediaWiki\Skins\Hook\SkinPageReadyConfigHook;
 
 /**
@@ -165,6 +166,10 @@ class SkinHooks implements
 			return;
 		}
 
+		// Before anything that finds a sidebar menu by name
+		if ( $skin instanceof SkinCitizen ) {
+			$skin->placeSiteColumnMenuSections( $sidebar );
+		}
 		self::moveUploadToSiteTools( $skin, $sidebar );
 
 		if ( isset( $sidebar['TOOLBOX'] ) ) {

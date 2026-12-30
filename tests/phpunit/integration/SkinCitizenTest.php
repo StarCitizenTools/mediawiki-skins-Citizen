@@ -14,6 +14,8 @@ use MediaWiki\Skins\Citizen\ResourceLoader\CompatSkinModule;
 use MediaWiki\Skins\Citizen\SkinCitizen;
 use MediaWiki\Title\Title;
 use MediaWikiIntegrationTestCase;
+use Wikimedia\ObjectCache\HashBagOStuff;
+use Wikimedia\ObjectCache\WANObjectCache;
 use Wikimedia\Parsoid\Core\SectionMetadata;
 use Wikimedia\Parsoid\Core\TOCData;
 use Wikimedia\TestingAccessWrapper;
@@ -504,5 +506,48 @@ class SkinCitizenTest extends MediaWikiIntegrationTestCase {
 			'mygadget-notes',
 			array_column( $data['data-page-aside']['array-flow-panels'], 'panel-id' )
 		);
+	}
+
+	public function testSiteColumnMenuSectionsTakeTheSidebarMenusPlaces(): void {
+		// The test runner turns database messages off, as declarePanels() notes
+		$this->overrideConfigValue( MainConfigNames::UseDatabaseMessages, true );
+		$this->editPage( 'MediaWiki:Citizen-site-column.json', json_encode( [ 'menu' => [
+			[ 'id' => 'guides', 'label' => 'Guides', 'items' => [ [ 'label' => 'Example', 'link' => 'Example' ] ] ],
+		] ] ) );
+		$skin = $this->createSkinForRequest( Title::newMainPage() );
+
+		$sidebar = $skin->buildSidebar();
+		$menu = $skin->getTemplateData()['data-main-menu'];
+
+		$this->assertArrayHasKey( 'guides', $sidebar );
+		$this->assertArrayNotHasKey( 'navigation', $sidebar );
+		$this->assertSame( 'p-guides', $menu['data-portlets-first']['id'] );
+		$this->assertSame( [ 'Example' ], array_column( $menu['data-portlets-first']['array-tree-items'], 'text' ) );
+	}
+
+	public function testSiteColumnMenuSectionsFollowThePagePastTheSidebarCache(): void {
+		$this->overrideConfigValues( [
+			MainConfigNames::UseDatabaseMessages => true,
+			MainConfigNames::EnableSidebarCache => true,
+		] );
+		$this->setService( 'MainWANObjectCache', new WANObjectCache( [ 'cache' => new HashBagOStuff() ] ) );
+		$menu = [ [ 'id' => 'guides', 'label' => 'Guides', 'items' => [ [ 'label' => 'A', 'link' => 'A' ] ] ] ];
+		$this->editPage( 'MediaWiki:Citizen-site-column.json', json_encode( [ 'menu' => $menu ] ) );
+		// Caches the sidebar for a language whose cache an edit in the content language leaves alone
+		$this->createSkinForRequest( Title::newMainPage(), [ 'uselang' => 'de' ] )->buildSidebar();
+		$menu[] = [ 'id' => 'community', 'label' => 'Community', 'items' => [ [ 'label' => 'B', 'link' => 'B' ] ] ];
+		$this->editPage( 'MediaWiki:Citizen-site-column.json', json_encode( [ 'menu' => $menu ] ) );
+
+		$sidebar = $this->createSkinForRequest( Title::newMainPage(), [ 'uselang' => 'de' ] )->buildSidebar();
+
+		$this->assertSame( [ 'guides', 'community' ], array_slice( array_keys( $sidebar ), 0, 2 ) );
+	}
+
+	public function testSidebarKeepsItsMenusWithoutASiteColumnMenu(): void {
+		$skin = $this->createSkinForRequest( Title::newMainPage() );
+
+		$sidebar = $skin->buildSidebar();
+
+		$this->assertArrayHasKey( 'navigation', $sidebar );
 	}
 }

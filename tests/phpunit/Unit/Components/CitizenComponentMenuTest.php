@@ -69,7 +69,8 @@ class CitizenComponentMenuTest extends MediaWikiUnitTestCase {
 				'html-before-portal' => 'Some before portal',
 				'html-items' => 'Some items',
 				'html-after-portal' => 'Some after portal',
-				'array-list-items' => [ 'some-item-one', 'some-item-2', 'some-item-3' ]
+				'array-list-items' => [ 'some-item-one', 'some-item-2', 'some-item-3' ],
+				'array-tree-items' => [ 'some-tree-item' ],
 			]
 		];
 	}

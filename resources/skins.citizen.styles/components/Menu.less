@@ -1,3 +1,13 @@
+// A row of a menu: a link, or a group's label
+.mixin-citizen-menu-row() {
+	display: flex;
+	gap: var( --space-sm );
+	align-items: center;
+	min-height: 2.25rem;
+	padding-inline: var( --space-md );
+	font-weight: var( --font-weight-medium );
+}
+
 .citizen-menu {
 	.mixin-citizen-font-styles( 'small' );
 
@@ -42,17 +52,24 @@
 		list-style: none;
 	}
 
+	&__branch-label {
+		color: var( --color-subtle );
+		.mixin-citizen-menu-row();
+	}
+
+	&__branch-list {
+		margin: 0;
+		margin-inline-start: var( --space-md );
+		list-style: none;
+		border-inline-start: var( --border-width-base ) solid var( --border-color-base );
+	}
+
 	.mw-list-item {
 		a {
-			display: flex;
-			gap: var( --space-sm );
-			align-items: center;
-			min-height: 2.25rem;
-			padding-inline: var( --space-md );
-			font-weight: var( --font-weight-medium );
 			color: var( --color-base );
 			transition: var( --transition-hover );
 			transition-property: opacity;
+			.mixin-citizen-menu-row();
 
 			&:hover {
 				background-color: var( --background-color-button-quiet--hover );
