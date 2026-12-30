@@ -29,9 +29,43 @@ Citizen builds its palette in the **OKLCH** color model, which keeps colors perc
 }
 ```
 
-### Surface colors
+### Neutral colors
 
-Surface colors form the depth hierarchy of the UI — lower numbers sit further back.
+Backgrounds and text come from a ramp of 12 neutral colors, `--color-neutral-0` (lightest) to `--color-neutral-1000` (darkest). Citizen, Codex and most extensions share it, so this is the best place to recolor the whole interface, including hover and active states.
+
+If a different tint is all you need, set `--color-neutral-oklch__h` from the table above. To change only the page background in light themes, which is white by default, set `--color-neutral-0`:
+
+```css
+:root {
+    --color-neutral-0: #fffaf0;
+}
+```
+
+For full control, override the whole ramp. The selector leaves out the Black theme, which has its own ramp. If you've [created a theme](#creating-a-theme) that only sets hues, add its class to the `:not()` as well, or it takes on these colors:
+
+```css
+:where( :root:not( .skin-theme-clientpref-black ) ) {
+    --color-neutral-0: #fffaf0;
+    --color-neutral-50: #fbf6ec;
+    --color-neutral-100: #f3ede2;
+    /* …through to --color-neutral-1000 */
+}
+```
+
+Light and dark themes read the same ramp from opposite ends, so keep the steps in order from light to dark:
+
+| Steps | Light theme | Dark theme |
+| :--- | :--- | :--- |
+| `0` | Page background | Not used |
+| `50` – `300` | Backgrounds, from cards to active states | Text |
+| `400` – `500` | Disabled and placeholder text | Secondary and placeholder text |
+| `600` – `1000` | Text | Backgrounds, from active states to the page |
+
+Check the contrast between text and backgrounds after you change the ramp. Borders don't come from it: they use a separate ramp, `--color-gray-50` to `--color-gray-1000`.
+
+### Individual colors
+
+You can also override a single color. This suits small adjustments, because it changes only the parts of the interface that use that exact property. The surface colors, for example, apply to Citizen's own interface and its built-in extension styles, but not to Codex components or anything else that uses Codex's background colors.
 
 | Property | Description |
 | :--- | :--- |
@@ -40,11 +74,6 @@ Surface colors form the depth hierarchy of the UI — lower numbers sit further 
 | `--color-surface-2` | Raised elements within cards. |
 | `--color-surface-3` | Hover states and subtle highlights. |
 | `--color-surface-4` | Active states and strong highlights. |
-
-### Text colors
-
-| Property | Description |
-| :--- | :--- |
 | `--color-base` | Default body text. |
 | `--color-emphasized` | Titles and headings. |
 | `--color-subtle` | Captions and metadata. |
@@ -172,7 +201,7 @@ Add a block to `MediaWiki:Citizen.css` keyed to your theme's value, starting wit
 
 Use the bare `.skin-theme-clientpref-<value>` class (no `:root` prefix) — that is what lets the preferences panel paint a true-color preview of your theme.
 
-Every property you don't override falls through to the default palette's [`light-dark()` pairs](../guide/migrating-to-citizen-4.md#light-and-dark-are-one-declaration-now) — color values that carry a light and a dark side and resolve per `color-scheme`. A dark theme starts from the built-in dark palette, a light theme (`color-scheme: light`) from the light palette, and you sculpt from there. The [hue channels](#primary-color) are the most useful knobs — `--color-primary-oklch__h` alone rebrands the accent, and `--color-neutral-oklch__h` tints the surfaces to match.
+Every property you don't override falls through to the default palette's [`light-dark()` pairs](../guide/migrating-to-citizen-4.md#light-and-dark-are-one-declaration-now) — color values that carry a light and a dark side and resolve per `color-scheme`. A dark theme starts from the built-in dark palette, a light theme (`color-scheme: light`) from the light palette, and you sculpt from there. The [hue channels](#primary-color) are the most useful knobs — `--color-primary-oklch__h` alone rebrands the accent, and `--color-neutral-oklch__h` tints the surfaces to match. For colors a hue can't reach, override the [neutral ramp](#neutral-colors), which is how the built-in Black theme works.
 
 ::: tip
 Make your theme the default for new visitors by adding `"default": "ocean"` to the `skin-theme` block you set up above — alongside `options`, not instead of it, so the theme stays registered in the picker.
