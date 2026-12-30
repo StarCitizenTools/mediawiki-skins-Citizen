@@ -28,6 +28,7 @@
 		"resources/skins.citizen.scripts/pageTools.js",
 		"resources/skins.citizen.scripts/popoverCards.js",
 		"resources/skins.citizen.scripts/standIns.js",
+		"resources/skins.citizen.scripts/toggleState.js",
 		"resources/skins.citizen.scripts/tooltips.js",
 		"resources/skins.citizen.scripts/pageAside.js",
 		"resources/types/**/*.d.ts"

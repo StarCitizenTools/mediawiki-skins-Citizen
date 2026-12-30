@@ -141,6 +141,7 @@ function createToc( container, overrides = {} ) {
 		},
 		document,
 		mw: {
+			msg: ( key ) => key,
 			util: {
 				getTargetFromFragment: vi.fn( () => null ),
 				debounce: ( fn ) => fn
@@ -232,6 +233,19 @@ describe( 'TableOfContents', () => {
 			const toggle = section.querySelector( '.citizen-toc-toggle' );
 			expect( section.classList.contains( 'citizen-toc-list-item--expanded' ) ).toBe( false );
 			expect( toggle.getAttribute( 'aria-expanded' ) ).toBe( 'false' );
+		} );
+
+		it( 'should say in the title of the toggle what a press does', () => {
+			const { container } = renderTocDom();
+			const toc = createToc( container );
+			const toggle = document.querySelector( '#toc-section2 .citizen-toc-toggle' );
+
+			toc.expandSection( 'toc-section2' );
+			const whenExpanded = toggle.title;
+			toc.collapseSections( [ 'toc-section2' ] );
+
+			expect( whenExpanded ).toBe( 'collapsible-collapse' );
+			expect( toggle.title ).toBe( 'collapsible-expand' );
 		} );
 
 		it( 'should not duplicate entries when expanding the same section twice', () => {
@@ -606,6 +620,7 @@ describe( 'TableOfContents', () => {
 			const listItem = document.getElementById( 'toc-section2' );
 
 			const mw = {
+				msg: ( key ) => key,
 				util: {
 					getTargetFromFragment: vi.fn( () => listItem ),
 					debounce: ( fn ) => fn
@@ -634,6 +649,7 @@ describe( 'TableOfContents', () => {
 			const onHashChange = vi.fn();
 
 			const mw = {
+				msg: ( key ) => key,
 				util: {
 					getTargetFromFragment: vi.fn( () => null ),
 					debounce: ( fn ) => fn

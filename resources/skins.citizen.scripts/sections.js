@@ -1,3 +1,5 @@
+const { setToggleState } = require( './toggleState.js' );
+
 const COLLAPSED_CLASS = 'citizen-section--collapsed';
 const HEADING_SELECTOR = '.mw-heading, .citizen-section-heading';
 const HEADING_TAGS = 'h1, h2, h3, h4, h5, h6';
@@ -31,9 +33,10 @@ const boundRoots = new WeakSet();
  * @param {Object} deps
  * @param {Document} deps.document
  * @param {HTMLElement} deps.bodyContent
+ * @param {Object} deps.mw
  * @return {Object}
  */
-function createSections( { document, bodyContent } ) {
+function createSections( { document, bodyContent, mw } ) {
 	let labelCount = 0;
 	/**
 	 * The section wrapper a heading belongs to: a native Parsoid section or
@@ -101,10 +104,9 @@ function createSections( { document, bodyContent } ) {
 		const toggle = document.createElement( 'button' );
 		toggle.type = 'button';
 		toggle.className = TOGGLE_CLASSES;
-		toggle.setAttribute( 'aria-expanded', 'true' );
+		setToggleState( toggle, true, mw );
 		// Naming the control after its section is the disclosure convention:
-		// "Foo, button, collapsed" beats a generic label, and it keeps the
-		// wording out of i18n.
+		// "Foo, button, collapsed" beats a generic label.
 		toggle.setAttribute( 'aria-labelledby', label.id );
 
 		// After the edit links, matching where the styles render it, so reading
@@ -139,7 +141,7 @@ function createSections( { document, bodyContent } ) {
 			if ( child.matches( HEADING_SELECTOR ) ) {
 				const toggle = child.querySelector( `.${ TOGGLE_CLASS }` );
 				if ( toggle ) {
-					toggle.setAttribute( 'aria-expanded', ( !collapsed ).toString() );
+					setToggleState( toggle, !collapsed, mw );
 				}
 				continue;
 			}

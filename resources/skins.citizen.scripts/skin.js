@@ -46,7 +46,7 @@ function initBodyContent(
 		config = require( './config.json' );
 
 	// Collapsable sections
-	createSections( { document, bodyContent } ).init();
+	createSections( { document, bodyContent, mw } ).init();
 	// Overflow element enhancements
 	overflowElements.init( {
 		document, window, mw, IntersectionObserver, ResizeObserver,

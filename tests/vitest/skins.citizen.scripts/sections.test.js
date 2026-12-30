@@ -3,6 +3,8 @@
 
 const { createSections } = require( '../../../resources/skins.citizen.scripts/sections.js' );
 
+const mw = { msg: ( key ) => key };
+
 /**
  * @param {string} innerHTML
  * @return {HTMLElement}
@@ -12,7 +14,7 @@ function createBodyContent( innerHTML ) {
 	const bodyContent = document.createElement( 'div' );
 	bodyContent.innerHTML = innerHTML;
 	document.body.appendChild( bodyContent );
-	createSections( { document, bodyContent } ).init();
+	createSections( { document, bodyContent, mw } ).init();
 	return bodyContent;
 }
 
@@ -322,7 +324,7 @@ describe( 'createSections', () => {
 			bodyContent.innerHTML = WRAPPED;
 			document.body.appendChild( bodyContent );
 
-			createSections( { document, bodyContent } ).init();
+			createSections( { document, bodyContent, mw } ).init();
 
 			expect( bodyContent.querySelector( '.citizen-section-toggle' ) ).toBeNull();
 			expect( document.body.classList.contains( 'citizen-sections-interactive' ) ).toBe( false );
@@ -344,6 +346,17 @@ describe( 'createSections', () => {
 			const toggle = bodyContent.querySelector( '.citizen-section-toggle' );
 
 			expect( toggle.getAttribute( 'aria-labelledby' ) ).toBe( 'Foo' );
+		} );
+
+		it( 'should say in the title what a press does', () => {
+			const bodyContent = createBodyContent( WRAPPED );
+			const toggle = bodyContent.querySelector( '.citizen-section-toggle' );
+			const whenOpen = toggle.title;
+
+			click( toggle );
+
+			expect( whenOpen ).toBe( 'collapsible-collapse' );
+			expect( toggle.title ).toBe( 'collapsible-expand' );
 		} );
 
 		it( 'should place the button after the edit links when markup wraps the heading', () => {
@@ -454,7 +467,7 @@ describe( 'createSections', () => {
 			const bodyContent = createBodyContent( WRAPPED );
 
 			// wikipage.content can fire more than once per page view
-			createSections( { document, bodyContent } ).init();
+			createSections( { document, bodyContent, mw } ).init();
 
 			expect( bodyContent.querySelectorAll( '.citizen-section-toggle' ) ).toHaveLength( 1 );
 		} );
@@ -465,7 +478,7 @@ describe( 'createSections', () => {
 			const toggle = section.querySelector( '.citizen-section-toggle' );
 
 			// A second set of delegated handlers would toggle twice per click
-			createSections( { document, bodyContent } ).init();
+			createSections( { document, bodyContent, mw } ).init();
 			click( toggle );
 
 			expect( section.classList.contains( 'citizen-section--collapsed' ) ).toBe( true );
@@ -477,9 +490,9 @@ describe( 'createSections', () => {
 			const section = bodyContent.querySelector( 'section[data-mw-section-id="1"]' );
 			const toggle = section.querySelector( '.citizen-section-toggle' );
 
-			createSections( { document, bodyContent } ).init();
-			createSections( { document, bodyContent } ).init();
-			createSections( { document, bodyContent } ).init();
+			createSections( { document, bodyContent, mw } ).init();
+			createSections( { document, bodyContent, mw } ).init();
+			createSections( { document, bodyContent, mw } ).init();
 
 			click( toggle );
 			expect( section.classList.contains( 'citizen-section--collapsed' ) ).toBe( true );
@@ -497,7 +510,7 @@ describe( 'createSections', () => {
 				</section>
 			` );
 
-			createSections( { document, bodyContent } ).init();
+			createSections( { document, bodyContent, mw } ).init();
 
 			const later = bodyContent.querySelector( 'section[data-mw-section-id="2"]' );
 			const toggle = later.querySelector( '.citizen-section-toggle' );
