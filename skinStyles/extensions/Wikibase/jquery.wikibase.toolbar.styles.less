@@ -3,23 +3,12 @@
  *
  * SkinStyles for Extension:Wikibase
  * Module: jquery.wikibase.toolbar.styles
- * Version: REL1_35 7bb503b
+ * Version: REL1_47 4a0b9a5
  *
- * Date: 2022-05-11
+ * Date: 2026-12-30
 */
 
-/* jquery.wikibase.toolbarbutton.css */
-.wikibase-toolbarbutton-disabled a:link,
-.wikibase-toolbarbutton-disabled a:hover,
-.wikibase-toolbarbutton-disabled a:active,
-.wikibase-toolbarbutton-disabled a:visited {
-	color: var( --color-subtle );
-}
-
-.wikibase-toolbarbutton.ui-state-disabled.oo-ui-buttonElement > .oo-ui-buttonElement-button > .oo-ui-iconElement-icon {
-	opacity: var( --opacity-icon-base );
-}
-
+/* jquery.wikibase.toolbarbutton.less */
 .wikibase-toolbar-button .wb-icon {
 	opacity: var( --opacity-icon-base );
 }
@@ -30,17 +19,4 @@
 
 .wikibase-toolbar-button.ui-state-disabled a:hover .wb-icon {
 	opacity: var( --opacity-icon-base--disabled );
-}
-
-// Toolbar icons
-.wikibase-toolbar-button {
-	&-edit,
-	&-save,
-	&-remove,
-	&-cancel,
-	&-add {
-		.wb-icon {
-			filter: var( --filter-invert );
-		}
-	}
 }

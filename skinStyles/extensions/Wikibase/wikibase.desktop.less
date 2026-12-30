@@ -1,0 +1,57 @@
+/*
+ * Citizen
+ *
+ * SkinStyles for Extension:Wikibase
+ * Module: wikibase.desktop
+ * Version: REL1_47 4a0b9a5
+ *
+ * Date: 2026-12-30
+*/
+
+/* wikibase.less */
+.wb-entitypage .ui-state-disabled input,
+.wb-entitypage input.ui-state-disabled,
+.wb-entitypage .ui-state-disabled textarea {
+	color: var( --color-subtle );
+	background-color: var( --background-color-disabled-subtle );
+}
+
+.wikibase-statementgrouplistview :target,
+.wikibase-statementgrouplistview .wikibase-statementlistview .wikibase-statementview:target {
+	outline-color: var( --color-progressive );
+}
+
+div .wikibase-snakview-value span.error.wb-format-error,
+.wikibase-snakview-variation-valuesnak-datavaluetypemismatch,
+.wikibase-snakview-variation-valuesnak-nonewvaluefordeletedproperty {
+	color: var( --color-error );
+}
+
+// Wikibase uses the active shade here, on which links are not readable
+.wikibase-statementgrouplistview .wikibase-statementgroupview-property.wb-edit,
+.wikibase-statementgroupview-property.wb-edit + .wikibase-statementlistview > .wikibase-toolbar-wrapper,
+.wikibase-referenceview.wb-edit > .wikibase-referenceview-heading {
+	background-color: var( --background-color-progressive-subtle );
+}
+
+.wikibase-referenceview-tabs li.ui-state-default {
+	background-color: var( --color-surface-3 );
+}
+
+.ui-closeable.wb-error,
+.wikibase-statementgrouplistview .wikibase-statementgroupview-property.wb-error,
+.wikibase-statementgrouplistview .wikibase-statementview.wb-error,
+.wikibase-statementgrouplistview .wikibase-statementview.wb-error .wb-claim,
+.wikibase-referenceview.wb-error,
+.wikibase-referenceview.wb-error > .wikibase-referenceview-heading {
+	background-color: var( --background-color-error-subtle );
+}
+
+.wb-empty,
+.wikibase-snakview-unsupportedsnaktype,
+.wikibase-snakview-variation-valuesnak-unsupporteddatavalue,
+span.wikibase-snakview-variation-somevaluesnak,
+span.wikibase-snakview-variation-novaluesnak,
+.wikibase-statementview-references-heading {
+	color: var( --color-subtle );
+}

@@ -3,32 +3,19 @@
  *
  * SkinStyles for Extension:Wikibase
  * Module: wikibase.client.init
- * Version: REL1_35 7bb503b
+ * Version: REL1_47 4a0b9a5
  *
- * Date: 2022-05-11
+ * Date: 2026-12-30
 */
 
-// Needed for more specificity
-// The original styles have a lot of important overrides in it
-// Better safe than sorry
-.skin-citizen {
-	.wb-langlinks-link > a {
-		&::before {
-			filter: var( --filter-invert );
-		}
+// Upstream has no styles for Citizen here, only for the skins it knows
+.wb-langlinks-link > a {
+	&:link,
+	&:visited {
+		color: var( --color-subtle );
+	}
 
-		&:link,
-		&:visited {
-			color: var( --color-subtle ) !important;
-
-			&::before {
-				// Re-apply greyscale value since we use filter to override the color
-				filter: var( --filter-invert );
-			}
-		}
-
-		&:hover {
-			color: var( --color-progressive ) !important;
-		}
+	&:hover {
+		color: var( --color-progressive );
 	}
 }
