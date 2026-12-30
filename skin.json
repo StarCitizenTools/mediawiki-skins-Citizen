@@ -1084,6 +1084,7 @@
 			"+mediawiki.rcfilters.highlightCircles.seenunseen.styles": "skinStyles/mediawiki/mediawiki.rcfilters.highlightCircles.seenunseen.styles.less",
 			"+mediawiki.rcfilters.filters.ui": "skinStyles/mediawiki/mediawiki.rcfilters.filters.ui.less",
 			"+mediawiki.widgets.DateInputWidget": "skinStyles/mediawiki/mediawiki.widgets.DateInputWidget.less",
+			"+mediawiki.widgets.datetime": "skinStyles/mediawiki/mediawiki.widgets.datetime.less",
 			"+oojs-ui-core.styles": "skinStyles/ooui/oojs-ui-core.less",
 			"+oojs-ui-toolbars": "skinStyles/ooui/oojs-ui-toolbars.less",
 			"+oojs-ui-widgets": "skinStyles/ooui/oojs-ui-widgets.less",

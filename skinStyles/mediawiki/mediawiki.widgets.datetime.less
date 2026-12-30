@@ -1,0 +1,19 @@
+/*
+ * Citizen
+ *
+ * SkinStyles for the date and time picker
+ * Module: mediawiki.widgets.datetime
+ * Version: REL1_47 (aff43037)
+ *
+ * Date: 2026-12-30
+*/
+
+// These days sit on a saturated blue in every theme, but core's text color
+// turns dark in dark themes
+.mw-widgets-datetime-calendarWidget-grid .mw-widgets-datetime-calendarWidget-cell {
+	&.mw-widgets-datetime-calendarWidget-selected .oo-ui-buttonElement-button .oo-ui-labelElement-label,
+	&.oo-ui-widget-enabled .oo-ui-buttonElement-button:hover,
+	&.mw-widgets-datetime-calendarWidget-extra .oo-ui-buttonElement-button:hover .oo-ui-labelElement-label {
+		color: var( --color-inverted-fixed );
+	}
+}
