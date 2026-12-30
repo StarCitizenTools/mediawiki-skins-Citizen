@@ -3,7 +3,7 @@
  *
  * SkinStyles for Extension:TemplateData
  * Module: ext.templateDataGenerator.editTemplatePage
- * Version: REL1_43
+ * Version: REL1_47 b055575
 */
 
 @import '../../../resources/mixins.less';
@@ -16,24 +16,12 @@
 }
 
 .tdg-templateDataParamWidget-param {
-	&-name,
-	&-aliases,
-	&-description {
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-
 	&-name {
 		font-weight: var( --font-weight-semi-bold );
 	}
 
 	&-aliases {
 		.mixin-citizen-font-styles( 'small' );
-	}
-
-	&-description {
-		color: var( --color-subtle );
 	}
 
 	&-alias {
@@ -47,14 +35,6 @@
 			background-color: var( --color-surface-2 );
 		}
 	}
-}
-
-.tdg-templateDataParamWidget-paramList-param-description {
-	color: var( --color-subtle );
-}
-
-.tdg-languageResultWidget-otherMatch {
-	color: var( --color-subtle );
 }
 
 .tdg-languageResultWidget-highlight {
