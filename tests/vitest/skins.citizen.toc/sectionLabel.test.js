@@ -49,9 +49,19 @@ describe( 'sectionLabel', () => {
 
 		expect( label.init() ).toBe( true );
 
-		const button = document.querySelector( '.citizen-dock__toc' );
-		expect( button.querySelector( '.citizen-toc-current' ).getAttribute( 'aria-hidden' ) ).toBe( 'true' );
-		expect( button.querySelector( '.screen-reader-text' ).textContent ).toBe( 'Contents' );
+		expect( control().querySelector( '.screen-reader-text' ).textContent ).toBe( 'Contents' );
+	} );
+
+	it( 'names the control by its label and the section it shows, not one that is leaving', () => {
+		const label = createSectionLabel( { document, window: win() } );
+		label.init();
+		label.update( 'toc-History' );
+
+		label.update( 'toc-Care' );
+
+		const named = lines().filter( ( line ) => !line.closest( '[aria-hidden="true"]' ) );
+		expect( lines() ).toHaveLength( 2 );
+		expect( named.map( ( line ) => line.textContent ) ).toEqual( [ 'Care' ] );
 	} );
 
 	it( 'does nothing on a page with no contents control', () => {
