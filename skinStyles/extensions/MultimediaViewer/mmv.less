@@ -3,7 +3,9 @@
  *
  * SkinStyles for Extension:MultimediaViewer
  * Module: mmv
- * Version: REL1_43
+ * Version: REL1_47 b6dc4e7
+ *
+ * Date: 2026-12-26
 */
 
 @import '../../../resources/variables.less';
@@ -44,20 +46,6 @@
 		transition-timing-function: var( --transition-timing-function-ease );
 		transition-duration: var( --transition-duration-medium );
 		transition-property: min-height, margin, padding, border;
-	}
-
-	&-progress {
-		top: -2px;
-		right: ~'calc( var( --space-md ) * -1 )';
-		left: ~'calc( var( --space-md ) * -1 )';
-		width: auto;
-		height: 2px;
-		background-color: transparent;
-
-		&-percent {
-			height: 2px;
-			background: var( --color-progressive );
-		}
 	}
 
 	&-title-contain {
@@ -145,11 +133,6 @@
 		}
 	}
 
-	&-author::before,
-	&-image-links li::before {
-		background-color: currentcolor !important;
-	}
-
 	&-image-desc {
 		padding: 0;
 		font-size: var( --font-size-small );
@@ -169,39 +152,6 @@
 			// let's disable it.
 			@media ( pointer: coarse ) {
 				pointer-events: none;
-			}
-		}
-
-		&.error {
-			display: grid;
-			place-content: center;
-			background-color: inherit;
-		}
-
-		.error-box {
-			--mmv-error-icon-size: 80px;
-			position: relative;
-			inset: unset;
-			padding: ~'calc( var( --mmv-error-icon-size ) + var( --space-xxl ) )' 0 0 0;
-			margin: var( --space-md ) 4.5rem;
-			line-height: var( --line-height-small );
-			overflow-wrap: break-word;
-			background-size: var( --mmv-error-icon-size );
-
-			.mw-mmv-error {
-				// The overlay is black in every theme, so these take the dark side
-				// of --color-subtle.
-				&-text {
-					font-size: var( --font-size-xxx-large );
-					font-weight: var( --font-weight-semi-bold );
-					color: var( --color-neutral-400 );
-				}
-
-				&-description {
-					margin-top: var( --space-md );
-					font-size: var( --font-size-small );
-					color: var( --color-neutral-400 );
-				}
 			}
 		}
 	}
@@ -240,7 +190,6 @@
 }
 
 .mw-mmv-post-image:not( .mw-mmv-untruncated ) {
-	color: var( --color-base );
 	background-color: transparent;
 	border-color: transparent;
 	-webkit-backdrop-filter: none;
@@ -257,8 +206,6 @@
 		}
 
 		&-stripe-button.mw-mmv-description-page-button {
-			margin: 0;
-
 			&.cdx-button.cdx-button--fake-button--enabled.cdx-button--weight-primary.cdx-button--action-progressive {
 				background-color: transparent;
 				border-color: var( --border-color-interactive );
@@ -271,11 +218,6 @@
 					background-color: var( --background-color-button-quiet--active );
 				}
 			}
-		}
-
-		&-credit,
-		&-image-links {
-			color: var( --color-subtle );
 		}
 
 		&-image-links li.mw-mmv-license-li {
@@ -302,7 +244,6 @@
 
 			&-desc-column {
 				max-width: var( --width-layout );
-				transform: none;
 			}
 
 			&-links-column {
