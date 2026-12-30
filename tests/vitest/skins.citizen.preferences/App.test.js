@@ -176,7 +176,8 @@ const ALL_PREF_CLASSES = [
 	'citizen-feature-custom-width-clientpref-standard',
 	'citizen-feature-image-dimming-clientpref-0',
 	'citizen-feature-autohide-navigation-clientpref-0',
-	'citizen-feature-performance-mode-clientpref-0'
+	'citizen-feature-performance-mode-clientpref-0',
+	'citizen-feature-search-shortcut-clientpref-1'
 ];
 
 beforeAll( async () => {
@@ -233,9 +234,9 @@ describe( 'App', () => {
 			const appearanceGroups = sections[ 0 ].findAll( '.citizen-preferences-group' );
 			expect( appearanceGroups ).toHaveLength( 4 );
 
-			// Behavior section: autohide-navigation, performance-mode
+			// Behavior section: autohide-navigation, performance-mode, search-shortcut
 			const behaviorGroups = sections[ 1 ].findAll( '.citizen-preferences-group' );
-			expect( behaviorGroups ).toHaveLength( 2 );
+			expect( behaviorGroups ).toHaveLength( 3 );
 		} );
 	} );
 
@@ -245,7 +246,7 @@ describe( 'App', () => {
 
 			const groups = wrapper.findAll( '.citizen-preferences-group' );
 
-			expect( groups ).toHaveLength( 6 );
+			expect( groups ).toHaveLength( 7 );
 		} );
 
 		it( 'should hide conditionally invisible groups via v-show', () => {
@@ -266,7 +267,7 @@ describe( 'App', () => {
 
 			const groups = wrapper.findAll( '.citizen-preferences-group' );
 
-			expect( groups ).toHaveLength( 6 );
+			expect( groups ).toHaveLength( 7 );
 		} );
 
 		it( 'should point each switch label at its input', () => {
@@ -311,8 +312,8 @@ describe( 'App', () => {
 			const switches = wrapper.findAllComponents( { name: 'CdxToggleSwitch' } );
 
 			// image-dimming (dark-theme), autohide-navigation (tablet-viewport)
-			// and performance-mode (always) are switch types
-			expect( switches ).toHaveLength( 3 );
+			// plus performance-mode and search-shortcut (always) are switches
+			expect( switches ).toHaveLength( 4 );
 
 			globalThis.matchMedia = savedMatchMedia;
 		} );
@@ -477,6 +478,40 @@ describe( 'App', () => {
 			return wrapper.find( `#${ id }` ).findComponent( { name: 'CdxToggleSwitch' } );
 		}
 
+		it( 'shows the active shortcut on cached pages even if the site default changed', async () => {
+			const config = getTestConfig();
+			config.preferences[ 'citizen-feature-search-shortcut' ].default = '0';
+
+			const wrapper = mountApp( [], config );
+			const toggle = findToggleById(
+				wrapper, 'skin-client-prefs-citizen-feature-search-shortcut'
+			);
+			expect( toggle.props( 'modelValue' ) ).toBe( true );
+
+			toggle.vm.$emit( 'update:modelValue', false );
+			await wrapper.vm.$nextTick();
+
+			expect( toggle.props( 'modelValue' ) ).toBe( false );
+			expect( mw.storage.set ).toHaveBeenCalledWith(
+				'mwclientpreferences', expect.stringContaining( 'citizen-feature-search-shortcut-clientpref-0' )
+			);
+		} );
+
+		it( 'reflects the restored shortcut on a cached page without saving it again', async () => {
+			const wrapper = mountApp( ALL_PREF_CLASSES );
+			const toggle = findToggleById(
+				wrapper, 'skin-client-prefs-citizen-feature-search-shortcut'
+			);
+
+			setClassList( [ 'citizen-feature-search-shortcut-clientpref-0' ] );
+			window.dispatchEvent( new window.PageTransitionEvent( 'pageshow', { persisted: true } ) );
+			await wrapper.vm.$nextTick();
+
+			expect( toggle.props( 'modelValue' ) ).toBe( false );
+			expect( mw.storage.set ).not.toHaveBeenCalled();
+			wrapper.unmount();
+		} );
+
 		it( 'should call clientPrefs.set when a value changes', async () => {
 			const wrapper = mountApp( ALL_PREF_CLASSES );
 
@@ -619,7 +654,7 @@ describe( 'App', () => {
 
 			const groups = wrapper.findAll( '.citizen-preferences-group' );
 
-			expect( groups ).toHaveLength( 7 );
+			expect( groups ).toHaveLength( 8 );
 		} );
 	} );
 
@@ -703,7 +738,7 @@ describe( 'App', () => {
 				wrapper.find( '#skin-client-prefs-skin-theme' ).exists()
 			).toBe( false );
 			// The other appearance prefs still render.
-			expect( wrapper.findAll( '.citizen-preferences-group' ) ).toHaveLength( 5 );
+			expect( wrapper.findAll( '.citizen-preferences-group' ) ).toHaveLength( 6 );
 		} );
 
 		it( 'should hide a section whose preferences are all hidden', () => {

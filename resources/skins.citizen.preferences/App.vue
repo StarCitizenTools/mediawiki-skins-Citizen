@@ -107,7 +107,9 @@
 </template>
 
 <script>
-const { defineComponent, computed, inject, reactive, ref, watch } = require( 'vue' );
+const {
+	defineComponent, computed, inject, reactive, ref, watch, onMounted, onUnmounted
+} = require( 'vue' );
 const { NormalizedPreferencesConfig } = require( './types.js' );
 const { CdxField, CdxSelect, CdxToggleSwitch } = require( '../../codex.js' );
 const RadioGroup = require( './RadioGroup.vue' );
@@ -116,6 +118,7 @@ const ThemePicker = require( './ThemePicker.vue' );
 const useVisibility = require( './useVisibility.js' );
 const { resolveLabel } = require( './configRegistry.js' );
 const clientPrefs = require( './clientPrefs.polyfill.js' )();
+const SEARCH_SHORTCUT = 'citizen-feature-search-shortcut';
 
 /**
  * Capitalize the first letter of a theme value for a display label.
@@ -182,6 +185,12 @@ module.exports = exports = defineComponent( {
 				return;
 			}
 			const storedValue = clientPrefs.get( featureName );
+			// On cached HTML without the new class, search still accepts slash
+			// even if the wiki's default has changed since the page was cached.
+			if ( featureName === SEARCH_SHORTCUT && storedValue === false ) {
+				values[ featureName ] = '1';
+				return;
+			}
 			const allowedValues = new Set(
 				prefConfig.options.map( ( opt ) => opt.value )
 			);
@@ -212,6 +221,16 @@ module.exports = exports = defineComponent( {
 			const { isVisible } = useVisibility( condition, themeValue );
 			visibilities[ featureName ] = isVisible;
 		}
+
+		// Search restores the saved shortcut on back/forward navigation. A panel
+		// mounted before leaving the page still has the previous switch value.
+		const syncShortcut = ( event ) => {
+			if ( event.persisted && config.preferences[ SEARCH_SHORTCUT ] ) {
+				initValue( SEARCH_SHORTCUT, config.preferences[ SEARCH_SHORTCUT ] );
+			}
+		};
+		onMounted( () => window.addEventListener( 'pageshow', syncShortcut ) );
+		onUnmounted( () => window.removeEventListener( 'pageshow', syncShortcut ) );
 
 		// Set the actual theme value now that values are populated.
 		// This must happen synchronously before setup() returns so that

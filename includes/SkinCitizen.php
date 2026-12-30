@@ -52,6 +52,7 @@ class SkinCitizen extends SkinMustache {
 		'citizen-feature-custom-font-size' => 'standard',
 		'citizen-feature-custom-width' => 'standard',
 		'citizen-feature-performance-mode' => '1',
+		'citizen-feature-search-shortcut' => '1',
 		// Whether the site column is docked on wide windows; toggled by its button
 		'citizen-feature-site-column-open' => '0',
 	];

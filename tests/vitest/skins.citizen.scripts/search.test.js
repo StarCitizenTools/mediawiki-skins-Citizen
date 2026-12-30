@@ -27,6 +27,7 @@ function dispatchKeydown( target, opts ) {
 
 afterEach( () => {
 	vi.restoreAllMocks();
+	document.documentElement.classList.remove( 'citizen-feature-search-shortcut-clientpref-0' );
 	document.body.innerHTML = '';
 } );
 
@@ -40,6 +41,39 @@ describe( 'search', () => {
 	} );
 
 	describe( 'initSearch', () => {
+		it( 'keeps the localized tooltip in sync with the shortcut', () => {
+			document.body.innerHTML = '<button id="citizen-search-button" title="Suchen [/]">' +
+				'<span></span><span>Suchen</span></button>';
+			const button = document.getElementById( 'citizen-search-button' );
+			const preferencesChanged = { add: vi.fn() };
+			document.documentElement.classList.add( 'citizen-feature-search-shortcut-clientpref-0' );
+
+			init( { window, document, triggerOpen, preferencesChanged } );
+
+			expect( button.title ).toBe( 'Suchen' );
+
+			document.documentElement.classList.remove( 'citizen-feature-search-shortcut-clientpref-0' );
+			preferencesChanged.add.mock.calls[ 0 ][ 0 ]();
+
+			expect( button.title ).toBe( 'Suchen [/]' );
+		} );
+
+		it( 'restores the shortcut on back navigation even without a search button', () => {
+			const target = new window.EventTarget();
+			target.navigator = window.navigator;
+			target.clientPrefs = vi.fn( () => {
+				document.documentElement.classList.add( 'citizen-feature-search-shortcut-clientpref-0' );
+			} );
+			init( { window: target, document, triggerOpen, preferencesChanged: { add: vi.fn() } } );
+
+			target.dispatchEvent( new window.PageTransitionEvent( 'pageshow', { persisted: true } ) );
+			const slash = dispatchKeydown( target, { key: '/', code: 'Slash' } );
+
+			expect( target.clientPrefs ).toHaveBeenCalledWith( [ 'citizen-feature-search-shortcut' ] );
+			expect( slash.defaultPrevented ).toBe( false );
+			expect( triggerOpen ).not.toHaveBeenCalled();
+		} );
+
 		it( 'no longer requires an mw dependency (eager load is gone)', () => {
 			expect( () => init( { window, document, triggerOpen } ) ).not.toThrow();
 		} );
@@ -52,6 +86,25 @@ describe( 'search', () => {
 			dispatchKeydown( document.body, { key: '/', code: 'Slash' } );
 
 			expect( triggerOpen ).toHaveBeenCalled();
+		} );
+
+		it( 'lets users turn off just the slash shortcut without reloading', () => {
+			init( { window, document, triggerOpen } );
+
+			document.documentElement.classList.add( 'citizen-feature-search-shortcut-clientpref-0' );
+			const slash = dispatchKeydown( document.body, { key: '/', code: 'Slash' } );
+			dispatchKeydown( document.body, { key: '/', code: 'Digit7', shiftKey: true } );
+
+			expect( slash.defaultPrevented ).toBe( false );
+			expect( triggerOpen ).not.toHaveBeenCalled();
+
+			dispatchKeydown( document.body, { key: 'k', code: 'KeyK', ctrlKey: true } );
+			dispatchKeydown( document.body, { key: 'F', code: 'KeyF', altKey: true, shiftKey: true } );
+			expect( triggerOpen ).toHaveBeenCalledTimes( 2 );
+
+			document.documentElement.classList.remove( 'citizen-feature-search-shortcut-clientpref-0' );
+			dispatchKeydown( document.body, { key: '/', code: 'Slash' } );
+			expect( triggerOpen ).toHaveBeenCalledTimes( 3 );
 		} );
 
 		it( 'calls triggerOpen() when / needs Shift, as on German layouts', () => {

@@ -96,6 +96,8 @@
 	"citizen-feature-performance-mode-description": "Reduce animations and visual effects",
 	"citizen-feature-performance-mode-0-label": "Off",
 	"citizen-feature-performance-mode-1-label": "On",
+	"citizen-feature-search-shortcut-name": "Slash shortcut",
+	"citizen-feature-search-shortcut-description": "Press / to open search",
 
 	"citizen-feature-image-dimming-name": "Image dimming",
 	"citizen-feature-image-dimming-description": "Reduce the brightness of images",
