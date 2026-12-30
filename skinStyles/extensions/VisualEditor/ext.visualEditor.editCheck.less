@@ -3,7 +3,7 @@
  *
  * SkinStyles for Extension:VisualEditor
  * Module: ext.visualEditor.editCheck
- * Version: REL1_47
+ * Version: REL1_47 f7dc97d
 */
 
 /* selections.less */
@@ -21,4 +21,12 @@
 	--background-color-progressive-subtle: light-dark( var( --color-primary-50 ), var( --color-primary-900 ) );
 	--background-color-success-subtle: light-dark( var( --color-green-50 ), var( --color-green-900 ) );
 	--background-color-interactive: light-dark( var( --color-neutral-100 ), var( --color-neutral-700 ) );
+}
+
+/* EditCheckSuggestionsTool.less */
+// The count sits inside the icon, which dark themes invert. Invert it back
+// so that the badge keeps the colors set here.
+.oo-ui-tool-name-editCheckSuggestions:not( .oo-ui-tool-active ) > .oo-ui-tool-link > .oo-ui-iconElement-icon::after {
+	color: var( --color-inverted-fixed );
+	filter: var( --filter-invert );
 }

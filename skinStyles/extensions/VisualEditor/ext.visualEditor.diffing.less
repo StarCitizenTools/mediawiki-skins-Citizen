@@ -1,0 +1,43 @@
+/*
+ * Citizen
+ *
+ * SkinStyles for Extension:VisualEditor
+ * Module: ext.visualEditor.diffing
+ * Version: REL1_47 f7dc97d
+*/
+
+/* ve.ui.DiffElement.css */
+.ve-ui-diffElement {
+	&-hasDescriptions &-content {
+		border-right-color: var( --border-color-base );
+	}
+
+	&-attributeChange {
+		color: var( --color-subtle );
+
+		del,
+		del:hover {
+			color: var( --color-content-removed );
+			background-color: var( --background-color-content-removed );
+			box-shadow: 0 0 0 1px var( --background-color-content-removed );
+		}
+
+		ins {
+			color: var( --color-content-added );
+			background-color: var( --background-color-content-added );
+			box-shadow: 0 0 0 1px var( --background-color-content-added );
+		}
+	}
+}
+
+// Upstream blends with darken, which hides light text on a dark theme
+[ data-diff-action='insert' ],
+[ data-diff-action='remove' ],
+[ data-diff-action='change' ],
+[ data-diff-action='change-insert' ],
+[ data-diff-action='change-remove' ],
+[ data-diff-move ] {
+	> * {
+		mix-blend-mode: var( --mix-blend-mode-blend );
+	}
+}

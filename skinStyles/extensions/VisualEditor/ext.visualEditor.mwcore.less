@@ -3,7 +3,7 @@
  *
  * SkinStyles for Extension:VisualEditor
  * Module: ext.visualEditor.mwcore
- * Version: REL1_43
+ * Version: REL1_47 f7dc97d
 */
 
 /* ve.ce.MWIncludesNode.css */
@@ -24,6 +24,16 @@
 /* ve.ui.MWPopupTool.css */
 .ve-ui-mwPopupTool .oo-ui-popupWidget-head {
 	font-weight: var( --font-weight-semi-bold );
+}
+
+.ve-ui-mwNoticesPopupTool-items > div:not( :first-child ) {
+	border-top-color: var( --border-color-base );
+}
+
+/* ve.ui.MWExpandableContentElement.less */
+// Covers the end of the text, so it has to match the dialog behind it
+.ve-ui-expandableContent-container {
+	--background-color-base: var( --color-surface-1 );
 }
 
 /* ve.ui.MWAceEditorWidget.css */

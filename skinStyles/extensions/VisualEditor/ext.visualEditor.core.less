@@ -3,7 +3,7 @@
  *
  * SkinStyles for Extension:VisualEditor
  * Module: ext.visualEditor.core
- * Version: REL1_43
+ * Version: REL1_47 f7dc97d
 */
 
 @import '../../../resources/variables.less';
@@ -13,13 +13,14 @@
 .ve-init-mw-desktopArticleTarget-toolbarPlaceholder,
 .ve-ui-overlay-local,
 .ve-ui-overlay-global,
+.ve-ce-surface-interface,
 .ve-ui-sidebarDialogWindowManager {
 	font-size: 0.875rem;
 }
 
 /* ve.ce.BranchNode.css */
 .ve-ce-branchNode-blockSlug,
-.ve-ce-branchNode-newSlug {
+html body p.ve-ce-branchNode-newSlug {
 	outline: 1px dashed var( --border-color-base );
 	background-color: var( --background-color-button-quiet--hover );
 }
@@ -47,11 +48,27 @@
 	border-color: var( --border-color-base );
 }
 
+/* ve.ce.LanguageAnnotation.css */
+.ve-ce-languageAnnotation {
+	background-color: var( --background-color-neutral );
+	border-bottom-color: var( --border-color-interactive );
+}
+
+/* ve.ce.SelectionManager.css */
+.ve-ce-surface-selections-deactivated-showAsDeactivated .ve-ce-surface-selection-rect {
+	background: var( --color-emphasized );
+}
+
 /* ve.ce.ResizableNode.css */
 .ve-ce-resizableNode-sizeText {
 	background-color: var( --color-surface-2 );
 	border-color: var( --border-color-base );
 	border-radius: var( --border-radius-base );
+
+	&-warning {
+		background-color: var( --background-color-error-subtle );
+		border-color: var( --border-color-error );
+	}
 }
 
 /* ve.ui.ToolbarDialog.css */
@@ -65,6 +82,22 @@
 
 .ve-ui-toolbarDialog-position-side {
 	background: var( --color-surface-1 );
+}
+
+/* ve.ui.SymbolListBookletLayout.css */
+.ve-ui-symbolListPage-symbol {
+	border-color: var( --border-color-base );
+
+	&:active {
+		background-color: var( --background-color-interactive--active );
+	}
+}
+
+/* ve.ui.LanguageContextItem.css, ve.ui.MergeCellsContextItem.css, ve.ui.LanguageSearchWidget.css */
+.ve-ui-languageContextItem .ve-ui-linearContextItem-body,
+.ve-ui-mergeCellsContextItem-dimensions,
+.ve-ui-languageResultWidget-otherMatch {
+	color: var( --color-subtle );
 }
 
 /* ve.ui.CommandHelpDialog.css */
