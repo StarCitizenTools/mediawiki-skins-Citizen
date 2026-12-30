@@ -95,3 +95,9 @@
 		}
 	}
 }
+
+// Popups gives thumbnails this background in its own dark themes, so that
+// transparent images stay legible. It does not know about other dark themes.
+.mwe-popups .mwe-popups-thumbnail {
+	background-color: light-dark( transparent, #c8ccd1 );
+}
