@@ -60,27 +60,36 @@
 		}
 	}
 
-	&__inner {
-		display: flex;
-		flex-grow: 1;
-		flex-direction: var( --header-direction );
-		gap: var( --space-xxs );
-		justify-content: space-between;
-		min-width: 0;
-		overflow-x: auto;
-	}
-
 	&__start,
+	&__extra,
 	&__end {
 		display: flex;
-		flex-shrink: 0; // let _inner handle the overflow
 		flex-direction: var( --header-direction );
 		gap: var( --space-xxs );
 	}
 
 	&__start {
-		align-items: center;
+		flex-shrink: 0;
+	}
+
+	// The buttons a wiki adds get the room that the skin's own leave. One that
+	// does not fit whole wraps to a second line, which is clipped, so none is
+	// shown cut in half. Sized without its content, as the second line would
+	// make the header thicker.
+	&__extra {
+		flex: 1 1 0;
+		flex-wrap: wrap;
 		min-width: 0;
+		min-height: 0;
+		contain: size;
+		overflow: hidden;
+	}
+
+	// Scrolls only where the skin's own buttons do not fit
+	&__end {
+		min-width: 0;
+		min-height: 0;
+		overflow: auto;
 	}
 
 	&__item > button {
