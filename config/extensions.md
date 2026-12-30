@@ -101,7 +101,6 @@ Citizen provides custom styles for many popular extensions via [skinStyles](http
 * [Echo](https://www.mediawiki.org/wiki/Extension:Echo)
 * [FlaggedRevs](https://www.mediawiki.org/wiki/Extension:FlaggedRevs)
 * [FloatingUI](https://www.mediawiki.org/wiki/Extension:FloatingUI)
-* [Graph](https://www.mediawiki.org/wiki/Extension:Graph)
 * [Lingo](https://www.mediawiki.org/wiki/Extension:Lingo)
 * [MediaSearch](https://www.mediawiki.org/wiki/Extension:MediaSearch)
 * [MsUpload](https://www.mediawiki.org/wiki/Extension:MsUpload)
@@ -137,4 +136,3 @@ Citizen provides custom styles for many popular extensions via [skinStyles](http
 * [VisualEditor](https://www.mediawiki.org/wiki/Extension:VisualEditor)
 * [Wikibase](https://www.mediawiki.org/wiki/Extension:Wikibase)
 * [WikiEditor](https://www.mediawiki.org/wiki/Extension:WikiEditor)
-* [WSSearchFront](https://www.mediawiki.org/wiki/Extension:WSSearchFront)
