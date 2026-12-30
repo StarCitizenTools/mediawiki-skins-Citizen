@@ -239,8 +239,6 @@ class WebAppManifestHandlerTest extends MediaWikiUnitTestCase {
 		$httpRequestFactory->expects( $this->once() )
 			->method( 'create' )
 			->willReturnCallback( function () use ( &$clock ): MWHttpRequest {
-				// Over WANObjectCache's MAX_READ_LAG of 7s, past which it cuts
-				// the entry to TTL_LAGGED (30s).
 				$clock += 10;
 				return $this->createLogoRequest( true, self::onePixelPng() );
 			} );
