@@ -93,7 +93,6 @@ Citizen provides custom styles for many popular extensions via [skinStyles](http
 * [CheckUser](https://www.mediawiki.org/wiki/Extension:CheckUser)
 * [Cite](https://www.mediawiki.org/wiki/Extension:Cite)
 * [CiteThisPage](https://www.mediawiki.org/wiki/Extension:CiteThisPage)
-* [CleanChanges](https://www.mediawiki.org/wiki/Extension:CleanChanges)
 * [CodeEditor](https://www.mediawiki.org/wiki/Extension:CodeEditor)
 * [CodeMirror](https://www.mediawiki.org/wiki/Extension:CodeMirror)
 * [CommentStreams](https://www.mediawiki.org/wiki/Extension:CommentStreams)
