@@ -8,6 +8,8 @@
  * Date: 2021-07-29
 */
 
+@import '../../../resources/mixins.less';
+
 .tux-breadcrumb {
 	color: var( --color-subtle );
 }
@@ -62,6 +64,8 @@
 }
 
 .tux-messagetable-header {
+	.mixin-citizen-header-offset-block-start();
+	top: var( --header-offset-block-start );
 	border-bottom-color: var( --border-color-base );
 }
 
