@@ -224,17 +224,45 @@ On phones and tablets, the contents button and the page actions used to be two b
 
 Readers without JavaScript don't get the toolbar. They find the page actions under the page title and the contents above the article.
 
-Gadgets can add their own floating controls to MediaWiki's `p-dock-bottom` menu, which Citizen now supports on every screen size:
+Gadgets can use [`mw.util.addPortletLink()`](https://doc.wikimedia.org/mediawiki-core/REL1_47/js/module-mediawiki.util.html#.addPortletLink) to add their own floating controls to MediaWiki's `p-dock-bottom` menu, which Citizen now supports on every screen size:
 
 ```js
-mw.util.addPortletLink( 'p-dock-bottom', '#feedback', 'Feedback' );
+mw.util.addPortletLink( 'p-dock-bottom', { href: '#feedback', text: 'Feedback' } );
 ```
 
 ## The page menus become popovers
 
 The "More" and languages menus of a page used to be `<details>` elements, and the sticky header had a copy of each. Every button now opens the same menu, which the browser shows as a [popover](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API). Menus in the header, such as the user menu, have not changed.
 
-Update site CSS and gadgets that target them:
+### Add links to a menu
+
+If a gadget adds links to a menu by finding the menu's elements itself, switch it to MediaWiki's [`mw.util.addPortletLink()`](https://doc.wikimedia.org/mediawiki-core/REL1_47/js/module-mediawiki.util.html#.addPortletLink). It finds the menu by its ID, so it works in every skin and keeps working when Citizen's markup changes:
+
+```js
+mw.loader.using( 'mediawiki.util' ).then( () => {
+  mw.util.addPortletLink( 'p-cactions', {
+    href: mw.util.getUrl( 'Special:Example' ),
+    text: 'Example',
+    id: 'ca-example'
+  } );
+} );
+```
+
+| To add a link to… | Use |
+| :--- | :--- |
+| "More", under the page's actions | `p-cactions` |
+| "More", under the page's tools | `p-tb` |
+| The languages menu, on pages that have one | `p-lang` |
+| The page's tabs | `p-views` or `p-associated-pages` |
+| The user menu | `p-personal` |
+
+Add the link once. The sticky header and the dock open the same menu, so it shows there too.
+
+To add a whole new group of links, use [`mw.util.addPortlet()`](https://doc.wikimedia.org/mediawiki-core/REL1_47/js/module-mediawiki.util.html#.addPortlet). Citizen does not style these groups yet.
+
+### Update selectors
+
+Only site CSS, and gadgets that open or close the menus, need the new selectors:
 
 | Before | Now |
 | --- | --- |
@@ -243,7 +271,7 @@ Update site CSS and gadgets that target them:
 | `.citizen-dropdown-details[open] + .citizen-menu__card` | `.citizen-menu__card:popover-open` |
 | `#citizen-sticky-header-more`, `#citizen-sticky-header-languages` | `.citizen-sticky-header [popovertarget]` |
 
-A gadget that adds an item to one of these menus only has to add it once. An open menu is drawn above everything else on the page, whatever its `z-index`.
+An open menu is drawn above everything else on the page, whatever its `z-index`.
 
 ## Share icons from image URLs stop showing
 
