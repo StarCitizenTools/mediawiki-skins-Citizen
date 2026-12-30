@@ -112,6 +112,41 @@ class NavigationMenuTransformerTest extends MediaWikiUnitTestCase {
 		$this->assertSame( 'edit', $links['views']['edit']['icon'] );
 	}
 
+	/**
+	 * @dataProvider provideIconOnlyTabs
+	 */
+	public function testShowsOnlyTheIconOfHistoryAndDiscussion( string $menu, string $key, bool $isIconOnly ): void {
+		$sktemplate = $this->createSkinTemplateMock();
+		$links = [ $menu => [ $key => [ 'text' => 'Tab' ] ] ];
+
+		$this->newTransformer()->transform( $sktemplate, $links );
+
+		$this->assertSame(
+			$isIconOnly,
+			in_array( 'cdx-button--icon-only', $links[$menu][$key]['link-class'], true )
+		);
+	}
+
+	public static function provideIconOnlyTabs(): iterable {
+		yield 'history' => [ 'views', 'history', true ];
+		yield 'edit' => [ 'views', 'edit', false ];
+		yield 'view source' => [ 'views', 'viewsource', false ];
+		yield 'add topic' => [ 'views', 'addsection', false ];
+		yield 'talk page of an article' => [ 'associated-pages', 'talk', true ];
+		yield 'talk page in another namespace' => [ 'associated-pages', 'project_talk', true ];
+		yield 'article' => [ 'associated-pages', 'main', false ];
+		yield 'special page tab' => [ 'associated-pages', '0', false ];
+	}
+
+	public function testHistoryWithoutAnIconKeepsItsLabel(): void {
+		$sktemplate = $this->createSkinTemplateMock();
+		$links = [ 'views' => [ 'history' => [ 'text' => 'History', 'icon' => '' ] ] ];
+
+		$this->newTransformer()->transform( $sktemplate, $links );
+
+		$this->assertNotContains( 'cdx-button--icon-only', $links['views']['history']['link-class'] );
+	}
+
 	public function testTransformSkipsNonCitizenSkins(): void {
 		// A skin that extends SkinCitizen inherits the call but is not Citizen;
 		// decorating its menus would pollute the HTML cached for it.

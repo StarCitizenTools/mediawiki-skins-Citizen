@@ -6,14 +6,15 @@ const
 	VIEWS_ID = 'p-views',
 	ASSOCIATED_ID = 'p-associated-pages',
 	LIST_SELECTOR = '.citizen-menu__content-list',
-	// What MenuItemDecorator::addButtonClassesToMenuItems adds. A list, not a
-	// prefix match, so nothing else can be taken by mistake.
+	// What MenuItemDecorator adds to a tab. A list, not a prefix match, so
+	// nothing else can be taken by mistake.
 	BUTTON_CLASSES = [
 		'citizen-cdx-button--size-large',
 		'cdx-button',
 		'cdx-button--fake-button',
 		'cdx-button--fake-button--enabled',
-		'cdx-button--weight-quiet'
+		'cdx-button--weight-quiet',
+		'cdx-button--icon-only'
 	];
 
 /**
