@@ -4,7 +4,7 @@
 const { createSectionLabel } = require( '../../../resources/skins.citizen.toc/sectionLabel.js' );
 
 const FIXTURE = `
-<nav id="citizen-toc" class="citizen-toc citizen-dropdown citizen-page-aside__panel citizen-page-aside__panel--toc">
+<nav id="citizen-toc" class="citizen-toc citizen-page-aside__panel citizen-page-aside__panel--toc">
 	<div id="citizen-page-aside-toc-heading" class="citizen-page-aside__heading">Contents</div>
 	<div id="mw-panel-toc" popover class="citizen-page-aside__body citizen-toc-card citizen-menu__card">
 		<div class="citizen-menu__card-content">

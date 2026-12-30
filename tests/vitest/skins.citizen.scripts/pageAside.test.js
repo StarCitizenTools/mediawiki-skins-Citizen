@@ -14,7 +14,7 @@ const LASTMOD = `
 	</div>`;
 
 const TOC = `
-	<nav id="citizen-toc" class="citizen-toc citizen-dropdown citizen-page-aside__panel citizen-page-aside__panel--toc" data-order="20" aria-labelledby="citizen-page-aside-toc-heading">
+	<nav id="citizen-toc" class="citizen-toc citizen-page-aside__panel citizen-page-aside__panel--toc" data-order="20" aria-labelledby="citizen-page-aside-toc-heading">
 		<div id="citizen-page-aside-toc-heading" class="citizen-page-aside__heading">Contents</div>
 		<button type="button" class="citizen-toc-button" popovertarget="mw-panel-toc">Contents</button>
 		<div id="mw-panel-toc" class="citizen-page-aside__body citizen-toc-card citizen-menu__card"></div>

@@ -239,7 +239,6 @@ class PageAsideRenderTest extends MediaWikiIntegrationTestCase {
 		$classes = explode( ' ', $nav->getAttribute( 'class' ) );
 		$expected = [
 			'citizen-toc',
-			'citizen-dropdown',
 			'citizen-page-aside__panel',
 			'citizen-page-aside__panel--toc',
 		];

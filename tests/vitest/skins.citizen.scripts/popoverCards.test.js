@@ -6,7 +6,7 @@ const { stubPopovers } = require( '../mocks/popovers.js' );
 
 const FIXTURE = `
 <button id="other-button" popovertarget="card"></button>
-<div class="citizen-dropdown">
+<div>
 	<button id="button" popovertarget="card"><span id="icon"></span></button>
 	<div id="card" class="citizen-menu__card" popover>
 		<a id="link" href="#section"><span>Section</span></a>
