@@ -3,63 +3,21 @@
  *
  * SkinStyles for Extension:FlaggedRevs
  * Module: ext.flaggedRevs.basic
- * Version: REL1_39 130a28f
+ * Version: REL1_47 (67c6cef)
  *
- * Date: 2023-08-03
+ * Date: 2026-12-30
 */
 
-/* default.css */
-div.flaggedrevs_basic,
+/* default.less */
 div.flaggedrevs_notice {
 	font-weight: var( --font-weight-normal );
-	border-color: var( --border-color-base );
-}
-
-div.flaggedrevs_basic {
-	background-color: var( --color-surface-3 );
-}
-
-div.flaggedrevs_notice {
-	background-color: var( --color-surface-2 );
-}
-
-table.flaggedrevs_editnotice,
-table.flaggedrevs_viewnotice {
 	background-color: var( --color-surface-2 );
 	border-color: var( --border-color-base );
-}
-
-div.flaggedrevs_diffnotice,
-div.flaggedrevs_preview {
-	border-color: var( --border-color-base );
-}
-
-div.flaggedrevs_diffnotice {
-	background-color: var( --color-surface-2 );
 }
 
 div.flaggedrevs_preview {
 	color: var( --color-emphasized );
 	background-color: var( --color-surface-3 );
-}
-
-span.flaggedrevs_important {
-	font-weight: var( --font-weight-semi-bold );
-}
-
-div.flaggedrevs_notes {
-	background-color: var( --color-surface-2 );
-	border-color: var( --border-color-base );
-}
-
-div.flaggedrevs_short {
-	font-weight: var( --font-weight-normal );
-	background-color: var( --color-surface-0 );
-	border-color: var( --border-color-base );
-}
-
-div.flaggedrevs_short_details {
-	background-color: var( --color-surface-0 );
 	border-color: var( --border-color-base );
 }
 
@@ -67,23 +25,8 @@ div.flaggedrevs_short_details {
 	font-weight: var( --font-weight-semi-bold );
 }
 
-a.fr-toggle-symbol {
-	font-family: var( --font-family-monospace );
-	font-weight: var( --font-weight-semi-bold );
-}
-
 a.fr-toggle-text {
 	font-weight: var( --font-weight-semi-bold );
-}
-
-span.fr-toggle-arrow {
-	opacity: var( --opacity-icon-base );
-	filter: var( --filter-invert );
-}
-
-span.flaggedrevs-icon {
-	opacity: var( --opacity-icon-base );
-	filter: var( --filter-invert );
 }
 
 .fr-diff-ratings {
@@ -92,18 +35,6 @@ span.flaggedrevs-icon {
 
 .fr-pending-long {
 	background-color: var( --color-surface-3 );
-}
-
-.fr-pending-long2 {
-	background-color: var( --background-color-destructive-subtle );
-}
-
-.fr-pending-long3 {
-	background-color: var( --color-surface-4 );
-}
-
-.fr-unreviewed-unwatched {
-	background-color: var( --background-color-destructive-subtle );
 }
 
 .mw-fr-reviewlink {
@@ -135,8 +66,4 @@ span.flaggedrevs-icon {
 
 .flaggedrevs-unreviewed {
 	background-color: var( --background-color-warning-subtle );
-}
-
-#mw-fr-stablediff {
-	background-color: var( --color-surface-0 );
 }
