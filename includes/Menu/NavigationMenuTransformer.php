@@ -163,10 +163,10 @@ final class NavigationMenuTransformer {
 	 * Icon the module tabs Extension:ManageWiki contributes through
 	 * SpecialPage::getAssociatedNavigationLinks().
 	 *
-	 * Core keys those tabs by ordinal position and gives them no id, so they
-	 * are matched on their target instead. Checking the page first keeps that
-	 * lookup off content pages, which carry an associated-pages menu of their
-	 * own but never these tabs.
+	 * Core builds the keys of those tabs from the page titles ManageWiki
+	 * returns, which can be localized, so they are matched on their target
+	 * instead. Checking the page first keeps that lookup off content pages,
+	 * which carry an associated-pages menu of their own but never these tabs.
 	 */
 	private function mapManageWikiTabIcons( SkinTemplate $skin, array &$links ): void {
 		$title = $skin->getTitle();
