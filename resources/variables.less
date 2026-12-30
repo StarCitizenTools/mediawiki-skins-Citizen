@@ -1,12 +1,11 @@
 /*
  * Citizen
  *
- * All LESS variables used in the skin must be defined here
- * Use CSS variables from tokens.less is preferrable
- * Only import this stylesheet when LESS variables is nessecary
+ * LESS variables for what a CSS variable can't do, such as a breakpoint.
+ * Prefer the CSS variables, and import this file only when you need these.
  *
  * Related files:
- * - Citizen tokens: skins.citizen.styles/tokens.less
+ * - CSS variables: skins.citizen.styles/tokens-citizen.less and skins.citizen.tokens
  * - Override MW skin default variables: mediawiki.less/mediawiki.skin.variables.less
  *
 */
@@ -22,9 +21,6 @@
 // @see https://github.com/wikimedia/mediawiki/blob/master/resources/src/mediawiki.less/mediawiki.skin.defaults.less
 @import 'mediawiki.skin.variables.less';
 
-// Spacing
-@space-unit: 1rem;
-
 // Fonts
 // --font-family-citizen-base-xx are default fonts prioritized by Citizen.
 // --font-family-language-xx are language-specific fonts from language RL module.
@@ -37,58 +33,7 @@
 // Citizen monospace fonts
 @font-family-monospace: var( --font-family-citizen-monospace ), var( --font-family-language-monospace ), 'Menlo', 'Consolas', 'Liberation Mono', 'Fira Code', 'Courier New', monospace;
 
-// Colors
-
-// Syntax highlight colors
-// TODO: Remove the LESS variables and move to light-dark() in v4
-
-// Light
-@color-syntax-red: #a90c2d;
-@color-syntax-orange: #973906;
-@color-syntax-yellow: #7e4f0c;
-@color-syntax-green: #296c1a;
-@color-syntax-cyan: #0c676d;
-@color-syntax-blue: #0d4dca;
-@color-syntax-paleblue: #425f71;
-@color-syntax-purple: #6d24c6;
-@color-syntax-brown: #715440;
-@color-syntax-pink: #8d3077;
-@color-syntax-violet: #485595;
-@color-syntax-gray: #585a66;
-
-// Dark
-@color-syntax-red-dark: #fe95b2;
-@color-syntax-orange-dark: #fab387;
-@color-syntax-yellow-dark: #f9e2af;
-@color-syntax-green-dark: #a6e3a1;
-@color-syntax-cyan-dark: #94e2d5;
-@color-syntax-blue-dark: #8bb6fc;
-@color-syntax-paleblue-dark: #a3d7e1;
-@color-syntax-purple-dark: #cba6f7;
-@color-syntax-brown-dark: #ebc9b3;
-@color-syntax-pink-dark: #f5c2e7;
-@color-syntax-violet-dark: #b4befe;
-@color-syntax-gray-dark: #c0c2ce;
-
-// Box model properties
-// `--*size` variables are used for `*width` & `*height` properties.
-@size-icon:		1.25rem;
-// Not in the header section it is also used outside of header
-@header-size:	3.5rem;
-// 67.5rem at 16px font size
-// We use px because it would be frustrating if max-width changes with font size
-@width-layout:	1080px;
-// TODO: Revise this number, fixed value isn't great but we need it for b
-@width-page-aside: 240px;
-// The site column
-@width-site-column: @width-page-aside;
+// Breakpoints
 // From here up an open site column docks beside the header instead of covering the page.
 // Any narrower and the column squeezes the article and the page aside. Mirrored in siteColumn.js.
 @min-width-breakpoint-site-column-dock: 1400px;
-
-// Paddings
-@padding-page:	16px;
-
-// Transitions
-@transition-hover: var( --transition-duration-base ) var( --transition-timing-function-ease );
-@transition-menu: var( --transition-duration-medium ) var( --transition-timing-function-ease-out );
