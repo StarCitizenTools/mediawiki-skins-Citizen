@@ -13,8 +13,7 @@ figure[ typeof~='mw:File/Frame' ] {
 		display: inline-block;
 		overflow: hidden;
 
-		.mw-file-element,
-		source {
+		.mw-file-element {
 			contain: strict;
 			transition: var( --transition-hover );
 			transition-property: transform;
@@ -22,8 +21,7 @@ figure[ typeof~='mw:File/Frame' ] {
 
 		// Add affordance to replace magnify icon
 		&:hover:not( .lazy ):not( .new ) {
-			.mw-file-element,
-			source {
+			.mw-file-element {
 				transform: var( --transform-image-hover );
 			}
 		}
