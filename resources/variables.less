@@ -1,39 +1,14 @@
-/*
- * Citizen
- *
- * LESS variables for what a CSS variable can't do, such as a breakpoint.
- * Prefer the CSS variables, and import this file only when you need these.
- *
- * Related files:
- * - CSS variables: skins.citizen.styles/tokens-citizen.less and skins.citizen.tokens
- * - Override MW skin default variables: mediawiki.less/mediawiki.skin.variables.less
- *
-*/
+// For what a CSS variable can't do, such as a breakpoint. Prefer the CSS variables
+// in skins.citizen.styles/tokens-citizen.less and skins.citizen.tokens.
 
-// Imports
-
-// MediaWiki mixins
-// @see https://github.com/wikimedia/mediawiki/blob/master/resources/src/mediawiki.less/mediawiki.mixins.less
 @import 'mediawiki.mixins';
-
-// MediaWiki skin variables
-// mediawiki.less/mediawiki.skin.variables.less
-// @see https://github.com/wikimedia/mediawiki/blob/master/resources/src/mediawiki.less/mediawiki.skin.defaults.less
 @import 'mediawiki.skin.variables.less';
 
-// Fonts
-// --font-family-citizen-base-xx are default fonts prioritized by Citizen.
-// --font-family-language-xx are language-specific fonts from language RL module.
-// It is empty by default but populated by Citizen language modules such as the CJK one.
-
-// Citizen sans-serif fonts
+// The language modules, such as the one for CJK, set --font-family-language-*
 @font-family-base: var( --font-family-citizen-base ), var( --font-family-language-base ), system-ui, -apple-system, sans-serif;
-// Citizen serif fonts
 @font-family-serif: var( --font-family-citizen-serif ), var( --font-family-language-serif ), 'Linux Libertine', 'Georgia', 'Times', 'Source Serif Pro', serif;
-// Citizen monospace fonts
 @font-family-monospace: var( --font-family-citizen-monospace ), var( --font-family-language-monospace ), 'Menlo', 'Consolas', 'Liberation Mono', 'Fira Code', 'Courier New', monospace;
 
-// Breakpoints
 // From here up an open site column docks beside the header instead of covering the page.
 // Any narrower and the column squeezes the article and the page aside. Mirrored in siteColumn.js.
 @min-width-breakpoint-site-column-dock: 1400px;

@@ -1,26 +1,14 @@
-/**
- * Black theme — dark-only preset.
- *
- * Reference implementation of the theme contract documented in
- * docs/src/customization/theming.md: declare color-scheme, apply the
- * non-color dark baseline, then override only the tokens that differ
- * from the default theme. Everything not overridden falls through the
- * light-dark() pairs to the default palette.
- */
+// An example of the theme contract in docs/src/customization/theming.md
+
 @import ( reference ) '../dark-overrides.less';
 
 .tokens-theme-black() {
-	// Bare clientpref class so the palette applies on <html> and on a
-	// nested ThemePicker chip.
+	// Bare class, so that it also applies to a theme preview
 	.skin-theme-clientpref-black {
 		color-scheme: dark;
 		.tokens-dark-overrides();
 
-		// Neutral ramp at zero chroma — pure gray, no accent tint. Same
-		// lightness stops as primitives-citizen.less, except the deepest
-		// stop drops to 0% so surface-0 renders pitch black. Hue is
-		// inert at chroma 0. The primary ramp is untouched: the
-		// progressive accent stays tinted on black.
+		// The lightness of primitives-citizen.less without the tint, down to pure black
 		--color-neutral-50: oklch( 98% 0 0 );
 		--color-neutral-100: oklch( 94% 0 0 );
 		--color-neutral-200: oklch( 90% 0 0 );

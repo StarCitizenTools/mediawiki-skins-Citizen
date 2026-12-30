@@ -1,14 +1,9 @@
 /**
- * Citizen color and font tokens — ResourceLoader module entry.
+ * In a layer, so that a wiki's CSS always wins. The base tokens have no
+ * specificity, so that every theme below wins over them.
  *
- * @layer citizen-tokens means user CSS at :root still wins. The base
- * declarations sit in :where( :root ) so they carry no specificity, and
- * every theme rule below overrides them within the layer.
- *
- * Files mirror Codex doc-token categories
- * (https://doc.wikimedia.org/codex/main/design-tokens/overview.html);
- * Citizen-specific extensions (surface ramp, syntax-color palette)
- * live in their own files but logically extend the color category.
+ * The files follow Codex's token categories:
+ * https://doc.wikimedia.org/codex/main/design-tokens/overview.html
  */
 
 @import ( reference ) 'base.less';
@@ -26,8 +21,7 @@
 		.tokens-base();
 	}
 
-	// Built-in theme rules use the bare clientpref class so they apply on
-	// both <html> and a nested preview element (the ThemePicker chip).
+	// Bare classes, so that they also apply to a theme preview
 	.skin-theme-clientpref-day {
 		color-scheme: light;
 	}
@@ -45,7 +39,5 @@
 		}
 	}
 
-	// Shipped themes. Each theme file is self-contained — selector,
-	// color-scheme, and overrides — mirroring the wiki-facing contract.
 	.tokens-theme-black();
 }

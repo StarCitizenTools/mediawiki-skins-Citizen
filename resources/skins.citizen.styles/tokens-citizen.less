@@ -1,10 +1,5 @@
-/**
- * Citizen non-color tokens — layout, spacing, fonts, header
- * positioning, transitions. Color tokens themselves are emitted by
- * skins.citizen.tokens, which SkinHooks loads on every page.
- *
- * TODO: Use CSS relative color syntax when supported in all browsers.
- */
+// Layout, spacing, borders, font families and motion. Colors, font sizes and
+// anything that changes with the theme are in skins.citizen.tokens.
 
 // Spacing for wiki content, scaled to the reading text rather than the root.
 // Emitted at the root too: the consumers are bare element selectors that also
@@ -17,19 +12,14 @@
 }
 
 :root {
-	// Border
 	--border-radius-medium: calc( var( --border-radius-base ) * 2 );
 	--border-radius-large: calc( var( --border-radius-base ) * 3 );
 
-	// Box shadow
 	--box-shadow-border: var( --border-color-base ) 0 0 0 1px;
 
-	// Filter
 	--filter-image-brightness: none; // Revisit on the next LTS (T401654)
 
-	// Font
-	// Customization point — set just the brand font (plus a metric-matched fallback if any).
-	// Generic and OS-level fallbacks (system-ui, sans-serif, etc.) are composed downstream in variables.less.
+	// The generic fallbacks are added in variables.less
 	--font-family-citizen-base: 'Roboto', 'Roboto-fallback';
 	--font-family-citizen-serif: 'Roboto Serif';
 	--font-family-citizen-monospace: 'Roboto Mono';
@@ -37,41 +27,28 @@
 	--font-family-language-serif: '';
 	--font-family-language-monospace: '';
 
-	// Size
-	// TODO: Need to standardize the naming convention
-	// TODO: Perhaps move some of these into a scoped element?
 	--size-icon: 1.25rem;
-	// Height of the bottom toolbar used by page tools and ToC toggle
+	// Page tools and the button that opens the table of contents
 	--toolbar-size: 2.5rem;
 	// Measured sticky header bar height, written by stickyHeader.js. Not
 	// zeroed while the bar is hidden — visibility is gated per consumer by
 	// .mixin-citizen-header-offset-block-start.
 	// stylelint-disable-next-line length-zero-no-unit -- Need the unit for calc() (#1058)
 	--height-sticky-header: 0px;
-	// Width or height of citizen-header, depending on the orientation
+	// Width or height of the header, depending on its position
 	--header-size: 3.5rem;
 	--width-site-column: 240px;
-	// Max-height allowed for header card. Uses dvh, not vh: on mobile vh
-	// resolves to the largest viewport (address bar retracted), so the card
-	// overflows the visible area while the bar is showing. dvh tracks the
-	// currently-visible height.
+	// dvh, because vh ignores the address bar on phones and the card would overflow
 	--header-card-maxheight: calc( 100dvh - var( --header-size ) - var( --space-xs ) * 2 );
-	// Width of the gradient in citizen-overflow
 	--overflow-gradient-size: 2rem;
-	// Width of the body content. In px, or the width would change with the font
-	// size.
+	// In px, or the width would change with the font size
 	--width-layout: 1080px;
-	// Width of the body content when the page should be extended (e.g. special, category pages)
+	// For special pages, categories and other wide pages
 	--width-layout--extended: calc( var( --width-layout ) * 1.5 );
-	// Width of the page aside
 	--width-page-aside: 240px;
-	/// Width of the page
 	--width-page: var( --width-layout );
-	// Side padding used for the page
-	// This is set in px to enforce safe area on a page
 	--padding-page: 16px;
 
-	// Spacing
 	--space-unit: 1rem;
 	--space-xxs: calc( 0.25 * var( --space-unit ) );
 	--space-xs: calc( 0.5 * var( --space-unit ) );
@@ -85,29 +62,21 @@
 	--space-menu-text-inset: calc( var( --space-xs ) + var( --space-sm ) );
 	.mixin-citizen-content-space( var( --space-md ) );
 
-	// Multiples of the heading's own font size. Both heading markups read these,
-	// so they cannot drift apart.
+	// Multiples of the heading's own font size, shared by both heading markups
 	--heading-space-h1-h2: 2;
 	--heading-space-h3-h4: 1.5;
 	--heading-space-h5-h6: 1.25;
-	// Many wikis expect headings to carry a bottom margin.
+	// Many wikis expect headings to have a bottom margin
 	--heading-space-end: 0.25;
 
-	// Transition
 	--transition-timing-function-ease: cubic-bezier( 0.2, 0, 0, 1 );
 	--transition-timing-function-ease-in: cubic-bezier( 0.3, 0, 0.8, 0.15 );
 	--transition-timing-function-ease-out: cubic-bezier( 0.05, 0.7, 0.1, 1 );
 
-	// Transform
-	// Add affordance to thumbnails to replace magnify icon
-	// On hover, enlarge the image to inform the user that a full-size image will be shown (to MMV or file page)
 	--transform-image-hover: scale( 1.1 );
 
-	// Card open animation — closed-state direction tokens.
-	// Each name describes the direction the card visually expands; the trigger
-	// sits on the OPPOSITE side. Consumers pick a direction via the
-	// .mixin-citizen-card-expand mixin or inherit one from the page-level
-	// cascade defined alongside the header-position tokens below.
+	// Named for the direction a card opens in. Read by
+	// .mixin-citizen-card-expand(), which builds the names.
 	--citizen-clip-expand-up: inset( 100% 0 0 0 );
 	--citizen-clip-expand-down: inset( 0 0 100% 0 );
 	--citizen-clip-expand-right: inset( 0 100% 0 0 );
@@ -117,7 +86,6 @@
 	--citizen-translate-expand-right: translateX( calc( var( --space-xs ) * -1 ) );
 	--citizen-translate-expand-left: translateX( var( --space-xs ) );
 
-	// Codex Design Tokens but not included as CSS variables
 	--border-base: var( --border-width-base ) solid var( --border-color-base );
 	--border-subtle: var( --border-width-base ) solid var( --border-color-subtle );
 	--border-width-base: 1px;
@@ -160,17 +128,9 @@
 		--font-weight-normal: 300;
 	}
 
-	// Card open animation — page-level direction cascade.
-	// The default below is overridden by the per-position cascade inside the
-	// header-position media query a few lines down. Header-anchored cards
-	// (header__end menus) inherit these values without local
-	// declarations; cards with a fixed direction call .mixin-citizen-card-expand
-	// in their own scope.
+	// The header position below overrides this for the cards that the header opens
 	.mixin-citizen-card-expand( up );
 
-	// Header position tokens
-	// These drive dynamic layout calc()s; a unitless 0 is type <number>
-	// and silently invalidates <number> + <length> calcs (#1058).
 	/* stylelint-disable length-zero-no-unit -- Need the unit for calc() (#1058) */
 	--header-direction: row;
 	--header-size-inline-start: 0px;
@@ -186,8 +146,7 @@
 	--header-border-inline-start-width: 0px;
 	--header-border-inline-end-width: 0px;
 
-	// Mobile and tablet placement — bottom unless the wiki opts into top
-	// via $wgCitizenHeaderPositionMobile
+	// At the bottom unless $wgCitizenHeaderPositionMobile says top
 	@media ( max-width: @max-width-breakpoint-tablet ) {
 		--header-direction: row;
 		--header-inset-inline-start: 0px;
@@ -262,8 +221,7 @@
 	}
 	/* stylelint-enable length-zero-no-unit */
 
-	// Derived header offset tokens. Deliberately static at the root — the
-	// dynamic states live in .mixin-citizen-header-offset-block-start.
+	// Static here. .mixin-citizen-header-offset-block-start has the dynamic states.
 	--header-offset-block-start: var( --header-size-block-start );
 	--header-offset-block-end: var( --header-size-block-end );
 
@@ -283,7 +241,6 @@
 
 // TODO: Update with implementation on T376559 when it is finalized
 .citizen-animations-ready {
-	// Only apply transition when page is ready for it
 	--transition-hover: var( --transition-duration-base ) var( --transition-timing-function-ease );
 	--transition-menu: var( --transition-duration-medium ) var( --transition-timing-function-ease-out );
 	--transition-duration-base: 100ms;
