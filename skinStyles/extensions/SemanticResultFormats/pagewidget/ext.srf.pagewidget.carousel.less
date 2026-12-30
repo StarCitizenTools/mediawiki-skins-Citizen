@@ -11,23 +11,14 @@
 @import '../dark.less';
 
 .mixin-srf-dark( {
-	.srf-pagewidget-carousel-source {
-		border: var( --border-width-base ) solid var( --border-color-base );
-	}
-
-	.srf-pagewidget-carousel-prev {
-		border: var( --border-width-base ) solid var( --border-color-base );
-	}
-
+	.srf-pagewidget-carousel-source,
+	.srf-pagewidget-carousel-prev,
 	.srf-pagewidget-carousel-next {
-		border: var( --border-width-base ) solid var( --border-color-base );
+		border-color: var( --border-color-base );
 	}
 
 	.srf-pagewidget-carousel-next:hover,
-	.srf-pagewidget-carousel-prev:hover {
-		background-color: var( --color-surface-1 );
-	}
-
+	.srf-pagewidget-carousel-prev:hover,
 	.srf-pagewidget-carousel-disabled {
 		background-color: var( --color-surface-1 );
 	}
