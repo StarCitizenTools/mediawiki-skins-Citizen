@@ -1,10 +1,10 @@
-<nav
+<div
 	id="{{id}}"
 	class="citizen-menu{{#class}} {{.}}{{/class}}"
-	{{! Named with aria-label rather than aria-labelledby pointing at the heading
-		below: the sticky header clones these menus and strips ids from the clone,
-		which would leave the copy with a dangling IDREF. }}
-	{{#label}}aria-label="{{.}}"{{/label}}
+	{{! A group, not a landmark: a card can hold several, and what holds a menu
+		that readers should be able to jump to is the nav around it. Named with
+		aria-label, as pageTools.js copies this without its ids. }}
+	{{#label}}role="group" aria-label="{{.}}"{{/label}}
 	{{{html-tooltip}}}
 	{{{html-userlangattributes}}}
 >
@@ -14,4 +14,4 @@
 	</div>
 	{{/label}}
 	{{>MenuContents}}
-</nav>
+</div>

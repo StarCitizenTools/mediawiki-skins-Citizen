@@ -97,11 +97,13 @@
 						"citizen-search-toggle",
 						"citizen-search-toggle-shortcut",
 						"citizen-usermenu-toggle",
+						"navigation-heading",
 						"randompage",
 						"search",
 						"sitetitle",
 						"toc",
-						"tooltip-p-logo"
+						"tooltip-p-logo",
+						"views"
 					]
 				}
 			]
