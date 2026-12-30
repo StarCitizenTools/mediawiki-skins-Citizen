@@ -45,6 +45,7 @@
 	"citizen-page-info-copyright": "Copyright",
 	"citizen-page-info-credits": "Credits",
 	"citizen-page-info-lastmod": "Last modified",
+	"citizen-page-info-renderedwith": "Parser",
 	"citizen-footer-desc": "Edit this text on [[MediaWiki:Citizen-footer-desc]]",
 	"citizen-footer-tagline": "Edit this text on [[MediaWiki:Citizen-footer-tagline]]",
 	"citizen-action-addsection": "Add topic",

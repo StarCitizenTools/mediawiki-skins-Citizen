@@ -315,6 +315,27 @@ class SkinCitizenTest extends MediaWikiIntegrationTestCase {
 	}
 
 	/**
+	 * Core gives page info items no label, so an item it adds without a matching
+	 * citizen-page-info-* message renders an empty one.
+	 *
+	 * @covers \MediaWiki\Skins\Citizen\SkinCitizen::getTemplateData
+	 * @covers \MediaWiki\Skins\Citizen\Components\CitizenComponentPageFooter
+	 */
+	public function testPageInfoItemsFromCoreHaveLabels(): void {
+		// Extensions can add items of their own, which Citizen has no messages for.
+		$this->clearHook( 'SkinAddFooterLinks' );
+		$this->clearHook( 'SkinTemplateNavigation::Universal' );
+		$skin = $this->createSkinForRequest( Title::newFromText( 'PageInfoLabelsTest' ) );
+		$skin->getOutput()->getMetadata()->setOutputFlag( ParserOutputFlags::USE_PARSOID );
+
+		$items = $skin->getTemplateData()['data-page-footer']['array-items'];
+
+		$labels = array_column( $items, 'label', 'name' );
+		$this->assertArrayHasKey( 'renderedwith', $labels );
+		$this->assertNotContains( '', $labels );
+	}
+
+	/**
 	 * A skin rendering $title for $queryParams, with a last-modified timestamp on the
 	 * output, so Last modified always has content: what the tests below observe is
 	 * whether that flow panel is joined by anything that opens the column.
