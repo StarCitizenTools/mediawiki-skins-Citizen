@@ -3,207 +3,202 @@
  *
  * SkinStyles for Extension:CodeMirror
  * Module: ext.CodeMirror.mode.mediawiki
- * Version: REL1_43
+ * Version: REL1_47 0cadfcd
 */
 
-@import '../../../resources/mixins.less';
-
-.cm-mw {
-	&-matching {
-		background-color: var( --color-syntax-yellow );
+// CodeMirror only sets the dark value for the night and os theme classes
+.cm-mw-theme-default,
+.cm-mw-theme-colorblind {
+	&.cm-editor {
+		--background-color-refs: light-dark( rgba( 223, 242, 235, 0.5 ), rgba( 41, 73, 62, 0.5 ) );
 	}
+}
 
-	&-skipformatting {
-		background-color: var( --color-syntax-cyan );
-	}
-
-	&-doubleUnderscore,
-	&-double-underscore,
-	&-signature,
-	&-hr {
-		.mixin-citizen-css-theme-clientpref-all( color, var( --color-syntax-purple ) );
-		background-color: transparent;
-	}
-
-	&-list,
-	&-indenting,
-	&-redirect {
-		.mixin-citizen-css-theme-clientpref-all( color, var( --color-syntax-cyan ) );
-	}
-
-	&-mnemonic,
-	&-html-entity {
-		.mixin-citizen-css-theme-clientpref-all( color, var( --color-syntax-green ) );
-	}
-
-	&-comment {
-		.mixin-citizen-css-theme-clientpref-all( color, var( --color-syntax-gray ) );
-	}
-
-	&-apostrophes,
-	&-apostrophes-bold,
-	&-apostrophes-italic {
-		.mixin-citizen-css-theme-clientpref-all( color, var( --color-syntax-cyan ) );
-	}
-
-	&-section {
-		// stylelint-disable-next-line selector-no-invalid -- Less selector concatenation
-		&-1,
-		&-2,
-		&-3,
-		&-4,
-		&-5,
-		&-6 {
-			span:not( .cm-mw-section-header ) {
-				.mixin-citizen-css-theme-clientpref-all( color, var( --color-emphasized ) );
-			}
-		}
-	}
-
-	&-section-header {
-		.mixin-citizen-css-theme-clientpref-all( color, var( --color-syntax-cyan ) );
-	}
-
-	&-template,
-	&-templatevariable,
-	&-parserfunction {
-		.mixin-citizen-css-theme-clientpref-all( color, var( --color-emphasized ) );
-
-		&-name {
-			font-weight: var( --font-weight-normal );
-			.mixin-citizen-css-theme-clientpref-all( color, var( --color-syntax-blue ) );
+// As specific as the extension's dark colors, so that one rule covers every theme. The
+// theme class keeps the colorblind and unhighlighted themes as the extension ships them.
+html .cm-mw-theme-default.cm-editor {
+	.cm-mw {
+		&-skipformatting {
+			background-color: var( --color-syntax-cyan );
 		}
 
-		&-delimiter {
-			font-weight: var( --font-weight-normal );
-			.mixin-citizen-css-theme-clientpref-all( color, var( --color-syntax-cyan ) );
-		}
-
-		&-bracket {
-			font-weight: var( --font-weight-normal );
-			.mixin-citizen-css-theme-clientpref-all( color, var( --color-syntax-purple ) );
-		}
-	}
-
-	&-conversion {
-		&-bracket {
-			font-weight: var( --font-weight-normal );
-			.mixin-citizen-css-theme-clientpref-all( color, var( --color-syntax-purple ) );
-		}
-
-		&-delimiter {
-			font-weight: var( --font-weight-normal );
-			.mixin-citizen-css-theme-clientpref-all( color, var( --color-syntax-cyan ) );
-		}
-
-		&-flag,
-		&-lang {
-			font-weight: var( --font-weight-normal );
-			.mixin-citizen-css-theme-clientpref-all( color, var( --color-syntax-blue ) );
-		}
-	}
-
-	&-template {
-		&-name-mnemonic {
-			font-weight: var( --font-weight-normal );
-			.mixin-citizen-css-theme-clientpref-all( color, var( --color-syntax-blue ) );
-		}
-
-		&-argument-name {
-			font-weight: var( --font-weight-normal );
-			.mixin-citizen-css-theme-clientpref-all( color, var( --color-syntax-red ) );
-		}
-	}
-
-	&-exttag,
-	&-htmltag {
-		&-name {
-			font-weight: var( --font-weight-normal );
-			.mixin-citizen-css-theme-clientpref-all( color, var( --color-syntax-red ) );
-		}
-
-		&-bracket {
-			.mixin-citizen-css-theme-clientpref-all( color, var( --color-syntax-cyan ) );
-		}
-
-		&-attribute {
-			.mixin-citizen-css-theme-clientpref-all( color, var( --color-syntax-yellow ) );
-		}
-	}
-
-	&-exttag-attribute-value,
-	&-htmltag-attribute-value,
-	&-table-definition-value,
-	&-image-parameter {
-		font-weight: var( --font-weight-normal );
-		.mixin-citizen-css-theme-clientpref-all( color, var( --color-syntax-green ) );
-	}
-
-	&-link {
-		.mixin-citizen-css-theme-clientpref-all( color, var( --color-progressive ) );
-
-		&-pagename {
-			.mixin-citizen-css-theme-clientpref-all( color, var( --color-progressive ) );
-		}
-
-		&-tosection {
-			.mixin-citizen-css-theme-clientpref-all( color, var( --color-progressive--hover ) );
-		}
-
-		&-text {
-			.mixin-citizen-css-theme-clientpref-all( color, var( --color-syntax-green ) );
-		}
-
-		&-bracket {
-			.mixin-citizen-css-theme-clientpref-all( color, var( --color-progressive ) );
-		}
-
-		&-delimiter {
-			.mixin-citizen-css-theme-clientpref-all( color, var( --color-syntax-cyan ) );
-		}
-
-		&-ground {
+		&-double-underscore,
+		&-signature,
+		&-hr {
+			color: var( --color-syntax-purple );
 			background-color: transparent;
 		}
-	}
 
-	&-extlink,
-	&-free-extlink {
-		.mixin-citizen-css-theme-clientpref-all( color, var( --color-progressive ) );
+		&-list,
+		&-indenting,
+		&-redirect {
+			color: var( --color-syntax-cyan );
+		}
 
-		&-protocol {
+		&-html-entity {
+			color: var( --color-syntax-green );
+		}
+
+		&-comment {
+			color: var( --color-syntax-gray );
+		}
+
+		&-apostrophes {
+			color: var( --color-syntax-cyan );
+		}
+
+		&-section {
+			// stylelint-disable-next-line selector-no-invalid -- Less selector concatenation
+			&-1,
+			&-2,
+			&-3,
+			&-4,
+			&-5,
+			&-6 {
+				span:not( .cm-mw-section-header ) {
+					color: var( --color-emphasized );
+				}
+			}
+		}
+
+		&-section-header {
+			color: var( --color-syntax-cyan );
+		}
+
+		&-template,
+		&-templatevariable,
+		&-parserfunction {
+			color: var( --color-emphasized );
+
+			&-name {
+				font-weight: var( --font-weight-normal );
+				color: var( --color-syntax-blue );
+			}
+
+			&-delimiter {
+				font-weight: var( --font-weight-normal );
+				color: var( --color-syntax-cyan );
+			}
+
+			&-bracket {
+				font-weight: var( --font-weight-normal );
+				color: var( --color-syntax-purple );
+			}
+		}
+
+		&-conversion {
+			&-bracket {
+				font-weight: var( --font-weight-normal );
+				color: var( --color-syntax-purple );
+			}
+
+			&-delimiter {
+				font-weight: var( --font-weight-normal );
+				color: var( --color-syntax-cyan );
+			}
+
+			&-flag,
+			&-lang {
+				font-weight: var( --font-weight-normal );
+				color: var( --color-syntax-blue );
+			}
+		}
+
+		&-template-argument-name {
 			font-weight: var( --font-weight-normal );
-			.mixin-citizen-css-theme-clientpref-all( color, var( --color-syntax-orange ) );
+			color: var( --color-syntax-red );
 		}
 
-		&-text {
-			.mixin-citizen-css-theme-clientpref-all( color, var( --color-syntax-green ) );
+		&-exttag,
+		&-htmltag {
+			&-name {
+				font-weight: var( --font-weight-normal );
+				color: var( --color-syntax-red );
+			}
+
+			&-bracket {
+				color: var( --color-syntax-cyan );
+			}
+
+			&-attribute {
+				color: var( --color-syntax-yellow );
+			}
 		}
 
-		&-bracket {
+		&-exttag-attribute-value,
+		&-htmltag-attribute-value,
+		&-table-definition-value,
+		&-image-parameter {
 			font-weight: var( --font-weight-normal );
-			.mixin-citizen-css-theme-clientpref-all( color, var( --color-progressive ) );
-		}
-	}
-
-	&-table {
-		&-bracket {
-			font-weight: var( --font-weight-normal );
-			.mixin-citizen-css-theme-clientpref-all( color, var( --color-syntax-pink ) );
+			color: var( --color-syntax-green );
 		}
 
-		&-delimiter {
-			font-weight: var( --font-weight-normal );
-			.mixin-citizen-css-theme-clientpref-all( color, var( --color-syntax-cyan ) );
+		&-link {
+			color: var( --color-progressive );
+
+			&-pagename {
+				color: var( --color-progressive );
+			}
+
+			&-tosection {
+				color: var( --color-progressive--hover );
+			}
+
+			&-text {
+				color: var( --color-syntax-green );
+			}
+
+			&-bracket {
+				color: var( --color-progressive );
+			}
+
+			&-delimiter {
+				color: var( --color-syntax-cyan );
+			}
+
+			&-ground {
+				background-color: transparent;
+			}
 		}
 
-		&-definition {
-			.mixin-citizen-css-theme-clientpref-all( color, var( --color-syntax-yellow ) );
+		&-extlink,
+		&-free-extlink {
+			color: var( --color-progressive );
+
+			&-protocol {
+				font-weight: var( --font-weight-normal );
+				color: var( --color-syntax-orange );
+			}
+
+			&-text {
+				color: var( --color-syntax-green );
+			}
+
+			&-bracket {
+				font-weight: var( --font-weight-normal );
+				color: var( --color-progressive );
+			}
 		}
 
-		&-caption {
-			font-weight: var( --font-weight-normal );
-			.mixin-citizen-css-theme-clientpref-all( color, var( --color-emphasized ) );
+		&-table {
+			&-bracket {
+				font-weight: var( --font-weight-normal );
+				color: var( --color-syntax-pink );
+			}
+
+			&-delimiter {
+				font-weight: var( --font-weight-normal );
+				color: var( --color-syntax-cyan );
+			}
+
+			&-definition {
+				color: var( --color-syntax-yellow );
+			}
+
+			&-caption {
+				font-weight: var( --font-weight-normal );
+				color: var( --color-emphasized );
+			}
 		}
 	}
 }

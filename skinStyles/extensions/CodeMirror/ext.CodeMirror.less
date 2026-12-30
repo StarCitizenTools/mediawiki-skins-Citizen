@@ -3,9 +3,7 @@
  *
  * SkinStyles for Extension:CodeMirror
  * Module: ext.CodeMirror
- * Version: REL1_43
- *
- * Date: 2025-01-03
+ * Version: REL1_47 0cadfcd
 */
 
 .cm-editor {
@@ -25,8 +23,60 @@
 	.cm-scroller {
 		font-family: var( --font-family-monospace );
 	}
+}
 
-	.cm-mw-keymap-key > kbd {
-		font-family: var( --font-family-monospace );
+.cdx-dialog.cm-mw-keymap-dialog .cm-mw-keymap-key > kbd {
+	// White in every theme, which rings the keys in the dark ones
+	--box-shadow-color-inverted: var( --color-surface-0 );
+	font-family: var( --font-family-monospace );
+}
+
+// CodeMirror keys its dark colors on the night and os theme classes, so every other dark
+// theme gets the light ones. These repeat both sets with light-dark(), which covers them.
+// The other CodeMirror themes bring their own background, which stays light there.
+.cm-mw-theme-default,
+.cm-mw-theme-colorblind,
+.cm-mw-theme-no-highlight {
+	.cm-matchingBracket {
+		outline-color: light-dark( #999, rgba( 140, 170, 255, 0.9 ) );
+		background-color: light-dark( #eee, rgba( 140, 170, 255, 0.35 ) );
+	}
+
+	.cm-nonmatchingBracket {
+		outline-color: light-dark( #a22, rgba( 255, 110, 110, 1 ) );
+		background-color: light-dark( #fdd, rgba( 255, 110, 110, 0.45 ) );
+	}
+
+	.cm-globals,
+	.cm-globals > * {
+		color: light-dark( #164, #d19a66 );
+	}
+
+	.cm-selectionMatch {
+		background: light-dark( #f6ebeb, rgba( 170, 254, 102, 0.1 ) );
+	}
+
+	.cm-activeLine {
+		background-color: light-dark( rgba( 204, 238, 255, 0.27 ), rgba( 71, 71, 124, 0.2 ) );
+	}
+}
+
+// For the same reason, code in those themes is painted with CodeMirror's light palette.
+// Its token classes are generated, so there is no name to recolor them by. The filter
+// does nothing in light themes.
+html:not( .skin-theme-clientpref-night ):not( .skin-theme-clientpref-os ) .cm-mw-theme-default:not( .cm-mw-mode-mediawiki ) .cm-line {
+	span[ class^='ͼ' ] {
+		filter: var( --filter-invert );
+
+		// Black turns white with the rest of the token
+		&::selection {
+			color: light-dark( var( --color-inverted-primary ), #000 );
+		}
+	}
+
+	// Inverted with the token around it, or colored above
+	span[ class^='ͼ' ] span[ class^='ͼ' ],
+	.cm-globals span[ class^='ͼ' ] {
+		filter: none;
 	}
 }
