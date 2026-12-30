@@ -16,7 +16,6 @@ figure[ typeof~='mw:File/Frame' ] {
 		.mw-file-element,
 		source {
 			contain: strict;
-			filter: var( --filter-image-brightness );
 			transition: var( --transition-hover );
 			transition-property: transform;
 		}
@@ -29,6 +28,12 @@ figure[ typeof~='mw:File/Frame' ] {
 			}
 		}
 	}
+}
+
+// An element has only one filter, so this has to stay less specific than the
+// `.skin-invert-image img` rule in common/features.less.
+:where( figure > .mw-file-description ) .mw-file-element {
+	filter: var( --filter-image-brightness );
 }
 
 figure[ typeof~='mw:File/Thumb' ],
