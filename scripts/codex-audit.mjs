@@ -133,11 +133,10 @@ function parseCitizenPrimitives() {
 
 function parseCitizenSemantics() {
 	// Parse every .less file in the token module directory except the
-	// entry (tokens.less), the primitive files (already handled by
-	// parseCitizenPrimitives) and the font-mode mixins, which hold font
-	// sizes rather than color tokens. Each category file is parsed for
-	// token declarations.
-	const SKIP = new Set( [ 'tokens.less', 'primitives-codex.less', 'primitives-citizen.less', 'font-modes.less' ] );
+	// entry (tokens.less) and the primitive files (already handled by
+	// parseCitizenPrimitives). Each category file is parsed for token
+	// declarations.
+	const SKIP = new Set( [ 'tokens.less', 'primitives-codex.less', 'primitives-citizen.less' ] );
 	const files = readdirSync( CITIZEN_TOKENS_DIR )
 		.filter( name => name.endsWith( '.less' ) && !SKIP.has( name ) )
 		.map( name => join( CITIZEN_TOKENS_DIR, name ) );
