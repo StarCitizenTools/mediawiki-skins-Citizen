@@ -18,6 +18,7 @@ Citizen 4 requires MediaWiki 1.47 or later. Wikis on MediaWiki 1.43–1.46 can s
 - **The main menu becomes the site column** — it can stay open beside the page on wide screens, and its classes are renamed; see [The main menu becomes the site column](#the-main-menu-becomes-the-site-column).
 - **`$wgCitizenEnableDrawerSiteStats` is renamed** to `$wgCitizenEnableSiteColumnStats`; see [Renamed setting and message](#renamed-setting-and-message).
 - **Page controls on phones and tablets move to one toolbar** — the contents button and page actions at the bottom of the screen are now the dock; see [The bottom controls become the dock](#the-bottom-controls-become-the-dock).
+- **The page's "More" and languages menus are popovers** — their buttons are now real buttons, and the sticky header no longer has copies of the menus; see [The page menus become popovers](#the-page-menus-become-popovers).
 - **Menus are no longer `<nav>` elements** — each menu, such as `#p-tb`, is now a `<div>`, so that screen readers list only a few navigation regions. Site CSS that names the tag, like `nav#p-tb`, needs to drop it.
 - **Share icons no longer take image URLs** — use a Codex icon name, an embedded SVG or an uploaded file; see [Share icons from image URLs stop showing](#share-icons-from-image-urls-stop-showing).
 - **The web app manifest moves to the REST API** — `api.php?action=appmanifest` is removed; see [The web app manifest moves](#the-web-app-manifest-moves).
@@ -228,6 +229,21 @@ Gadgets can add their own floating controls to MediaWiki's `p-dock-bottom` menu,
 ```js
 mw.util.addPortletLink( 'p-dock-bottom', '#feedback', 'Feedback' );
 ```
+
+## The page menus become popovers
+
+The "More" and languages menus of a page used to be `<details>` elements, and the sticky header had a copy of each. Every button now opens the same menu, which the browser shows as a [popover](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API). Menus in the header, such as the user menu, have not changed.
+
+Update site CSS and gadgets that target them:
+
+| Before | Now |
+| --- | --- |
+| `.citizen-page-actions .citizen-dropdown-summary` | `.citizen-page-actions [popovertarget]` |
+| `.citizen-page-languages .citizen-dropdown-summary` | `.citizen-languages-button` |
+| `.citizen-dropdown-details[open] + .citizen-menu__card` | `.citizen-menu__card:popover-open` |
+| `#citizen-sticky-header-more`, `#citizen-sticky-header-languages` | `.citizen-sticky-header [popovertarget]` |
+
+A gadget that adds an item to one of these menus only has to add it once. An open menu is drawn above everything else on the page, whatever its `z-index`.
 
 ## Share icons from image URLs stop showing
 

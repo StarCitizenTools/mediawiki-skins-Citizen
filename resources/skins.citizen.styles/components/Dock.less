@@ -121,26 +121,19 @@
 		visibility: visible;
 	}
 
-	// The cards the dock opens. An open popover is in the top layer, so no
-	// ancestor can clip it, move it or paint over it. Its place is stated against
-	// the viewport: above the dock, at the end its button is on.
-	.client-js {
-		.citizen-menu__card[ popover ] {
-			position: fixed;
-			// Longhands: CSSJanus does not mirror `inset`
-			top: auto;
-			right: var( --space-xs );
-			bottom: ~'calc( var( --offset-dock ) + var( --height-dock ) + var( --space-xs ) )';
-			width: 24rem;
-			max-height: 60vh;
-			margin: 0;
-			.mixin-citizen-card-expand( up );
-		}
+	// The cards the dock opens, placed against the viewport: above the dock, at
+	// the end their button is on.
+	.citizen-dropdown .citizen-menu__card[ popover ] {
+		// Longhands: CSSJanus does not mirror `inset`
+		right: var( --space-xs );
+		bottom: ~'calc( var( --offset-dock ) + var( --height-dock ) + var( --space-xs ) )';
+		width: 24rem;
+		.mixin-citizen-card-expand( up );
+	}
 
-		.citizen-toc-card.citizen-menu__card[ popover ] {
-			right: auto;
-			left: var( --space-xs );
-			width: max-content;
-		}
+	.citizen-dropdown .citizen-toc-card[ popover ] {
+		right: auto;
+		left: var( --space-xs );
+		width: max-content;
 	}
 }

@@ -70,10 +70,7 @@ const init = ( { document, window, mw, IntersectionObserver } ) => {
 	const isNarrow = () => ( mobileQuery ? mobileQuery.matches : false );
 
 	// Built on first use rather than up front, because below tablet the bar is
-	// hidden and there is nothing for it to do — and building it is not free:
-	// it clones the page-tools dropdowns and keeps a MutationObserver on each
-	// for the rest of the page's life. A viewport that never crosses the
-	// breakpoint never pays for either.
+	// hidden and there is nothing for it to do.
 	let stickyHeaderInstance = null;
 	const ensureStickyHeader = () => {
 		if ( !isStickyHeaderAllowed || isNarrow() ) {
@@ -83,7 +80,6 @@ const init = ( { document, window, mw, IntersectionObserver } ) => {
 			stickyHeaderInstance = new StickyHeader( {
 				stickyHeaderElement,
 				document,
-				window,
 				requestIdleCallback: mw.requestIdleCallback
 			} );
 			stickyHeaderInstance.init();

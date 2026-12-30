@@ -2,65 +2,54 @@
 /* global document */
 
 const { init } = require( '../../../resources/skins.citizen.scripts/popoverCards.js' );
+const { stubPopovers } = require( '../mocks/popovers.js' );
 
 const FIXTURE = `
+<button id="other-button" popovertarget="card"></button>
 <div class="citizen-dropdown">
-	<button popovertarget="card"><span id="icon"></span></button>
-	<details class="citizen-dropdown-details" open></details>
+	<button id="button" popovertarget="card"><span id="icon"></span></button>
 	<div id="card" class="citizen-menu__card" popover>
 		<a id="link" href="#section"><span>Section</span></a>
 		<p id="text">Text</p>
 	</div>
 </div>
-<main id="outside"></main>
+<main id="outside"><a id="next" href="#next"></a></main>
 <div id="mw-teleport-target"></div>`;
 
 const card = () => document.getElementById( 'card' );
 const overlays = () => document.getElementById( 'mw-teleport-target' );
 
-/**
- * jsdom has no popovers, so give the two elements that become one the parts
- * the script calls.
- */
-const stubPopovers = () => {
-	const open = new WeakSet();
-	const proto = window.HTMLElement.prototype;
-	const matches = window.Element.prototype.matches;
-	proto.showPopover = function () {
-		open.add( this );
-		this.dispatchEvent( new window.Event( 'toggle' ) );
-	};
-	proto.hidePopover = function () {
-		open.delete( this );
-		this.dispatchEvent( new window.Event( 'toggle' ) );
-	};
-	vi.spyOn( window.Element.prototype, 'matches' ).mockImplementation( function ( selector ) {
-		return selector === ':popover-open' ? open.has( this ) : matches.call( this, selector );
-	} );
-};
-
 describe( 'popoverCards', () => {
-	let onBreakpoint;
+	let onBreakpoint, canAnchor, pageListeners, restorePopovers;
+
+	const start = () => init( {
+		document,
+		window: {
+			CSS: { supports: () => canAnchor },
+			innerHeight: 800,
+			getComputedStyle: ( element ) => window.getComputedStyle( element ),
+			addEventListener: ( type, listener ) => {
+				pageListeners[ type ] = listener;
+			},
+			matchMedia: () => ( { matches: false, addEventListener: ( _type, listener ) => {
+				onBreakpoint = listener;
+			} } )
+		}
+	} );
 
 	beforeEach( () => {
 		document.body.innerHTML = FIXTURE;
-		stubPopovers();
-		init( {
-			document,
-			window: {
-				matchMedia: () => ( { addEventListener: ( _type, listener ) => {
-					onBreakpoint = listener;
-				} } )
-			}
-		} );
+		restorePopovers = stubPopovers( window );
+		canAnchor = true;
+		pageListeners = {};
+		start();
 	} );
 
 	afterEach( () => {
 		if ( card().matches( ':popover-open' ) ) {
 			card().hidePopover();
 		}
-		delete window.HTMLElement.prototype.showPopover;
-		delete window.HTMLElement.prototype.hidePopover;
+		restorePopovers();
 		vi.restoreAllMocks();
 	} );
 
@@ -80,13 +69,135 @@ describe( 'popoverCards', () => {
 		expect( card().matches( ':popover-open' ) ).toBe( true );
 	} );
 
-	it( 'closes both ways of opening the card when the layout changes', () => {
+	it( 'closes when the layout changes', () => {
 		card().showPopover();
 
 		onBreakpoint();
 
 		expect( card().matches( ':popover-open' ) ).toBe( false );
-		expect( document.querySelector( 'details' ).open ).toBe( false );
+	} );
+
+	it( 'closes when the page is left', () => {
+		card().showPopover();
+
+		pageListeners.pagehide();
+
+		expect( card().matches( ':popover-open' ) ).toBe( false );
+	} );
+
+	it( 'shows every button that opens it as active while it is open', () => {
+		const active = () => Array.from( document.querySelectorAll( '.cdx-button--is-active' ) ).map( ( button ) => button.id );
+
+		card().showPopover();
+		const whileOpen = active();
+		card().hidePopover();
+
+		expect( whileOpen ).toEqual( [ 'other-button', 'button' ] );
+		expect( active() ).toEqual( [] );
+	} );
+
+	describe( 'when focus moves', () => {
+		const focus = ( id ) => document.getElementById( id )
+			.dispatchEvent( new window.FocusEvent( 'focusin', { bubbles: true } ) );
+
+		beforeEach( () => {
+			card().showPopover();
+		} );
+
+		it( 'closes when it goes to the page', () => {
+			focus( 'next' );
+
+			expect( card().matches( ':popover-open' ) ).toBe( false );
+		} );
+
+		it.each( [ 'link', 'button', 'other-button', 'mw-teleport-target' ] )( 'stays open when it goes to %s', ( id ) => {
+			focus( id );
+
+			expect( card().matches( ':popover-open' ) ).toBe( true );
+		} );
+	} );
+
+	describe( 'placing the card at its button', () => {
+		let buttonBox;
+
+		const placement = () => [ '--citizen-popover-top', '--citizen-popover-end' ]
+			.map( ( name ) => card().style.getPropertyValue( name ) );
+		const open = () => {
+			document.getElementById( 'icon' ).click();
+			card().showPopover();
+		};
+
+		beforeEach( () => {
+			buttonBox = { top: 10, bottom: 40, left: 300, right: 340 };
+			card().style.marginTop = '8px';
+			vi.spyOn( document.getElementById( 'button' ), 'getBoundingClientRect' ).mockImplementation( () => buttonBox );
+			vi.spyOn( document.documentElement, 'clientWidth', 'get' ).mockReturnValue( 1000 );
+			vi.spyOn( card(), 'offsetHeight', 'get' ).mockImplementation(
+				() => card().matches( ':popover-open' ) ? 200 : 0
+			);
+		} );
+
+		it( 'is left to browsers that can anchor it', () => {
+			open();
+
+			expect( placement() ).toEqual( [ '', '' ] );
+		} );
+
+		describe( 'in other browsers', () => {
+			beforeEach( () => {
+				canAnchor = false;
+				start();
+			} );
+
+			it( 'puts it below the button, at its end', () => {
+				open();
+
+				expect( placement() ).toEqual( [ '40px', '660px' ] );
+			} );
+
+			it( 'measures from the left in a right-to-left page', () => {
+				card().style.direction = 'rtl';
+
+				open();
+
+				expect( placement() ).toEqual( [ '40px', '300px' ] );
+			} );
+
+			it( 'puts it above the button when there is no room below', () => {
+				buttonBox = { ...buttonBox, top: 700, bottom: 730 };
+
+				open();
+
+				expect( placement()[ 0 ] ).toBe( '484px' );
+			} );
+
+			it( 'keeps it below when there is no room above either', () => {
+				buttonBox = { ...buttonBox, top: 100, bottom: 790 };
+
+				open();
+
+				expect( placement()[ 0 ] ).toBe( '790px' );
+			} );
+
+			it( 'follows the button while it is open', () => {
+				open();
+				buttonBox = { ...buttonBox, top: -20, bottom: 10 };
+
+				document.dispatchEvent( new window.Event( 'scroll' ) );
+
+				expect( placement()[ 0 ] ).toBe( '10px' );
+			} );
+
+			it( 'does not follow it while it is closed', () => {
+				open();
+				card().hidePopover();
+				buttonBox = { ...buttonBox, top: -20, bottom: 10 };
+
+				document.dispatchEvent( new window.Event( 'scroll' ) );
+
+				expect( placement()[ 0 ] ).toBe( '40px' );
+			} );
+		} );
 	} );
 
 	it( 'holds the overlays of MediaWiki while it is open', () => {

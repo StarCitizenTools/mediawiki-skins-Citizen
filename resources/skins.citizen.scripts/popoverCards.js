@@ -1,13 +1,13 @@
 const
-	{ isEscapeOwnedInside } = require( './dropdown.js' ),
+	{ addKeyhints, isEscapeOwnedInside } = require( './dropdown.js' ),
 	{ MOBILE_QUERY } = require( './stickyHeader.js' ),
 	CARD_SELECTOR = '.citizen-menu__card[popover]',
-	OVERLAYS_ID = 'mw-teleport-target';
+	OVERLAYS_ID = 'mw-teleport-target',
+	BUTTON_ACTIVE_CLASS = 'cdx-button--is-active';
 
 /**
- * A menu card that opens as a popover below desktop. The browser opens and
- * dismisses it, and returns focus; what is left here is what it does not know
- * about the page.
+ * A menu card that opens as a popover. The browser opens and dismisses it, and
+ * returns focus; what is left here is what it does not know about the page.
  */
 class PopoverCard {
 	/**
@@ -19,6 +19,7 @@ class PopoverCard {
 		this.card = card;
 		this.document = document;
 		this.onKeydown = this.onKeydown.bind( this );
+		this.onFocusin = this.onFocusin.bind( this );
 	}
 
 	/**
@@ -35,15 +36,24 @@ class PopoverCard {
 	}
 
 	/**
-	 * Leave the card closed whichever way the page opens it. The two sides of
-	 * the breakpoint open it differently, and one left open by the other could
-	 * not be dismissed.
+	 * @return {Element[]} every button that opens the card
 	 */
-	reset() {
-		this.close();
-		const details = this.card.previousElementSibling;
-		if ( details && details.tagName === 'DETAILS' ) {
-			/** @type {HTMLDetailsElement} */ ( details ).open = false;
+	getButtons() {
+		return Array.from( this.document.querySelectorAll( `[popovertarget="${ this.card.id }"]` ) );
+	}
+
+	/**
+	 * The browser leaves a card open when Tab moves on to the page behind it.
+	 * On the document, as focus is not in the card when it opens.
+	 *
+	 * @param {FocusEvent} event
+	 */
+	onFocusin( event ) {
+		const target = /** @type {Node} */ ( event.target );
+		const isWithin = [ this.card, ...this.getButtons() ]
+			.some( ( element ) => element.contains( target ) );
+		if ( !isWithin ) {
+			this.close();
 		}
 	}
 
@@ -88,12 +98,18 @@ class PopoverCard {
 	}
 
 	onToggle() {
-		if ( this.isOpen() ) {
+		const isOpen = this.isOpen();
+		this.getButtons().forEach( ( button ) => {
+			button.classList.toggle( BUTTON_ACTIVE_CLASS, isOpen );
+		} );
+		if ( isOpen ) {
 			this.hostOverlays();
 			this.document.addEventListener( 'keydown', this.onKeydown, true );
+			this.document.addEventListener( 'focusin', this.onFocusin );
 		} else {
 			this.releaseOverlays();
 			this.document.removeEventListener( 'keydown', this.onKeydown, true );
+			this.document.removeEventListener( 'focusin', this.onFocusin );
 		}
 	}
 
@@ -143,6 +159,53 @@ function dismissOnBackdrop( { cards, document } ) {
 }
 
 /**
+ * Keep an open card at its button in browsers that cannot anchor it there.
+ * Dropdown.less has the rule that both ways share.
+ *
+ * @param {Object} deps
+ * @param {Document} deps.document
+ * @param {any} deps.window
+ */
+function placeAtButton( { document, window } ) {
+	if ( window.CSS.supports( 'position-area', 'bottom' ) ) {
+		return;
+	}
+	/** @type {HTMLButtonElement|null} */
+	let button = null;
+
+	const place = () => {
+		const card = /** @type {HTMLElement|null} */ ( button && button.popoverTargetElement );
+		if ( !button || !card ) {
+			return;
+		}
+		const { top, bottom, left, right } = button.getBoundingClientRect();
+		const { direction, marginTop } = window.getComputedStyle( card );
+		// The card has no height until it is open
+		const height = card.offsetHeight + 2 * parseFloat( marginTop );
+		const isAbove = bottom + height > window.innerHeight && top >= height;
+		const end = direction === 'rtl' ? left : document.documentElement.clientWidth - right;
+		card.style.setProperty( '--citizen-popover-top', `${ isAbove ? top - height : bottom }px` );
+		card.style.setProperty( '--citizen-popover-end', `${ end }px` );
+	};
+	const placeIfOpen = () => {
+		if ( button && button.popoverTargetElement?.matches( ':popover-open' ) ) {
+			place();
+		}
+	};
+
+	document.addEventListener( 'click', ( event ) => {
+		const pressed = /** @type {Element} */ ( event.target ).closest( 'button[popovertarget]' );
+		if ( pressed ) {
+			button = /** @type {HTMLButtonElement} */ ( pressed );
+			place();
+		}
+	}, true );
+	document.addEventListener( 'toggle', placeIfOpen, true );
+	document.addEventListener( 'scroll', placeIfOpen, { capture: true, passive: true } );
+	window.addEventListener( 'resize', placeIfOpen );
+}
+
+/**
  * @param {Object} deps
  * @param {Document} deps.document
  * @param {Window} deps.window
@@ -153,12 +216,18 @@ function init( { document, window } ) {
 			card: /** @type {HTMLElement} */ ( card ),
 			document
 		} ) );
-	cards.forEach( ( card ) => card.init() );
-	dismissOnBackdrop( { cards, document } );
-
-	window.matchMedia( MOBILE_QUERY ).addEventListener( 'change', () => {
-		cards.forEach( ( card ) => card.reset() );
+	cards.forEach( ( card ) => {
+		card.init();
+		addKeyhints( card.card, { document, window } );
 	} );
+	dismissOnBackdrop( { cards, document } );
+	placeAtButton( { document, window } );
+
+	const closeAll = () => cards.forEach( ( card ) => card.close() );
+	// The two sides of the breakpoint open a card from different buttons
+	window.matchMedia( MOBILE_QUERY ).addEventListener( 'change', closeAll );
+	// Or a page restored by the back button comes back with the card open
+	window.addEventListener( 'pagehide', closeAll );
 }
 
 module.exports = { init };

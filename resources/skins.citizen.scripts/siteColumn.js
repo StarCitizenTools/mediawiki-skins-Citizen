@@ -44,8 +44,7 @@ function createSiteColumn( { document, window, clientPrefs } ) {
 			summary,
 			target: list,
 			window,
-			document,
-			isPointerDevice: false
+			document
 		} );
 		dropdown.init();
 	}

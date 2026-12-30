@@ -15,25 +15,6 @@
 		align-items: center;
 	}
 
-	.citizen-menu {
-		// Lined up with the button's end; the margin on its other sides still
-		// parts it from the button
-		&__card {
-			top: 100%;
-			right: 0;
-			max-height: 60vh;
-			margin-right: 0;
-			.mixin-citizen-card-expand( down );
-		}
-	}
-
-	.citizen-dropdown {
-		@media ( min-width: @min-width-breakpoint-desktop ) {
-			// Only attach dropdown menu to the button on desktop mode
-			position: relative;
-		}
-	}
-
 	// Visible page tools styles
 	&__tabs > .mw-portlet {
 		ul {
@@ -72,8 +53,7 @@
 }
 
 // Language counter badge
-.citizen-page-languages .citizen-dropdown-summary,
-.citizen-dock .citizen-dock__languages {
+.citizen-languages-button {
 	position: relative; // So that the badge doesn't take a stroll to the far left
 
 	&::after {
@@ -89,7 +69,7 @@
 	}
 }
 
-.citizen-dock .citizen-dock__languages::after {
+.citizen-dock .citizen-languages-button::after {
 	background: var( --color-surface-1 ); // Blend with the dock
 }
 
@@ -139,7 +119,8 @@
 	}
 
 	.client-js {
-		.citizen-share {
+		.citizen-share,
+		.citizen-page-actions .citizen-dropdown > .cdx-button {
 			display: none;
 		}
 
@@ -151,18 +132,6 @@
 			.citizen-page-actions__tabs {
 				display: none;
 			}
-		}
-	}
-
-	// The cards open in the page, under the whole row of controls
-	.client-nojs .citizen-page-actions {
-		.citizen-dropdown {
-			display: contents;
-		}
-
-		.citizen-menu__card {
-			flex-basis: 100%;
-			order: 1;
 		}
 	}
 }
@@ -182,7 +151,7 @@
 			}
 		}
 
-		.citizen-menu__card {
+		.citizen-menu__card[ popover ] {
 			white-space: nowrap; // Expand the width on narrow screens might overflow the page
 		}
 	}

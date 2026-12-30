@@ -57,18 +57,62 @@ const MODIFIER_GLYPHS = {
 };
 
 /**
+ * Show the access key of each link in a card, to readers with a pointer.
+ *
+ * @param {Element} card
+ * @param {Object} deps
+ * @param {Document} deps.document
+ * @param {any} deps.window
+ */
+function addKeyhints( card, { document, window } ) {
+	if (
+		!window.matchMedia( '(hover: hover) and (pointer: fine)' ).matches ||
+		!window.jQuery ||
+		!window.jQuery.fn.updateTooltipAccessKeys ||
+		!window.jQuery.fn.updateTooltipAccessKeys.getAccessKeyPrefix
+	) {
+		return;
+	}
+
+	const links = card.querySelectorAll( '.mw-list-item > a[accesskey]' );
+	links.forEach( ( link ) => {
+		const accessKey = link.getAttribute( 'accesskey' );
+		if ( !accessKey ) {
+			return;
+		}
+		// Dash-separated modifier names: `ctrl-option-` on a Mac,
+		// `alt-shift-` elsewhere. Split before substituting so each
+		// modifier gets its own cap.
+		const prefix = window.jQuery.fn.updateTooltipAccessKeys.getAccessKeyPrefix();
+		const tokens = prefix.split( '-' ).filter( Boolean ).concat( accessKey );
+		const keys = document.createElement( 'span' );
+		keys.classList.add( 'citizen-keyboard-hint-keys' );
+		// Browsers already expose the access key to assistive technology
+		keys.setAttribute( 'aria-hidden', 'true' );
+		tokens.forEach( ( token ) => {
+			const keyhint = document.createElement( 'kbd' );
+			keyhint.classList.add( 'citizen-keyboard-hint-key' );
+			keyhint.innerText = MODIFIER_GLYPHS[ token ] || token;
+			keys.append( keyhint );
+		} );
+		// Before the label: MediaWiki's watch-ajax.js writes the new label
+		// into the link's last span. KeyboardHint.less shows the hint last.
+		link.prepend( keys );
+	} );
+}
+
+/**
  * Represents a Dropdown menu with enhanced functionality.
  * Handles dismissing the menu when clicking outside,
  * pressing the ESCAPE key, losing focus, or clicking on links.
  */
 class Dropdown {
-	constructor( { details, summary, target, window, document, isPointerDevice } ) {
+	constructor( { details, summary, target, window, document } ) {
 		this.details = details;
 		this.summary = summary;
 		this.target = target;
 		this.window = window;
 		this.document = document;
-		this.isPointerDevice = isPointerDevice;
 		this.dismissOnEscape = this.dismissOnEscape.bind( this );
 		this.dismissIfExternalEventTarget = this.dismissIfExternalEventTarget.bind( this );
 		this.dismissOnLinkClick = this.dismissOnLinkClick.bind( this );
@@ -160,18 +204,6 @@ class Dropdown {
 		this.window.addEventListener( 'keydown', this.dismissOnEscape, true );
 	}
 
-	/**
-	 * Remove all listeners so the instance can be discarded,
-	 * e.g. when a cloned menu is rebuilt.
-	 */
-	destroy() {
-		// Safe when nothing is bound — removeEventListener no-ops
-		// on unknown handlers.
-		this.unbind();
-		this.details.removeEventListener( 'toggle', this.onDetailsToggle );
-		this.window.removeEventListener( 'beforeunload', this.dismissOnBeforeUnload );
-	}
-
 	onDetailsToggle() {
 		// A persistent dropdown never dismisses, so it needs no listeners.
 		if ( this.details.open && !this.details.classList.contains( DROPDOWN_PERSISTENT_CLASS ) ) {
@@ -187,86 +219,13 @@ class Dropdown {
 		}
 	}
 
-	addKeyhint() {
-		if ( !this.isPointerDevice ) {
-			return;
-		}
-		if (
-			!this.window.jQuery ||
-			!this.window.jQuery.fn.updateTooltipAccessKeys ||
-			!this.window.jQuery.fn.updateTooltipAccessKeys.getAccessKeyPrefix
-		) {
-			return;
-		}
-
-		const links = this.target.querySelectorAll( '.mw-list-item > a[accesskey]' );
-		links.forEach( ( link ) => {
-			// Idempotent — a subtree cloned from an initialized menu
-			// already carries hints.
-			if ( link.querySelector( '.citizen-keyboard-hint-key' ) ) {
-				return;
-			}
-
-			const accessKey = link.getAttribute( 'accesskey' );
-			if ( !accessKey ) {
-				return;
-			}
-			// Dash-separated modifier names: `ctrl-option-` on a Mac,
-			// `alt-shift-` elsewhere. Split before substituting so each
-			// modifier gets its own cap.
-			const prefix = this.window.jQuery.fn.updateTooltipAccessKeys.getAccessKeyPrefix();
-			const tokens = prefix.split( '-' ).filter( Boolean ).concat( accessKey );
-			const keys = this.document.createElement( 'span' );
-			keys.classList.add( 'citizen-keyboard-hint-keys' );
-			// Browsers already expose the access key to assistive technology
-			keys.setAttribute( 'aria-hidden', 'true' );
-			tokens.forEach( ( token ) => {
-				const keyhint = this.document.createElement( 'kbd' );
-				keyhint.classList.add( 'citizen-keyboard-hint-key' );
-				keyhint.innerText = MODIFIER_GLYPHS[ token ] || token;
-				keys.append( keyhint );
-			} );
-			// Before the label: MediaWiki's watch-ajax.js writes the new label
-			// into the link's last span. KeyboardHint.less shows the hint last.
-			link.prepend( keys );
-		} );
-	}
-
 	init() {
 		this.details.addEventListener( 'toggle', this.onDetailsToggle );
 		// T295085: Close all dropdown menus when page is unloaded to prevent them
 		// from being open when navigating back to a page.
 		this.window.addEventListener( 'beforeunload', this.dismissOnBeforeUnload );
-		this.addKeyhint();
+		addKeyhints( this.target, this );
 	}
-}
-
-/**
- * Enhance a single dropdown container.
- *
- * @param {Element} container
- * @param {Object} deps
- * @param {Window} deps.window
- * @param {Document} deps.document
- * @param {boolean} deps.isPointerDevice
- * @return {Dropdown|null} the initialized dropdown, or null when the
- *  container is missing its details, summary, or card
- */
-function initDropdown( container, { window, document, isPointerDevice } ) {
-	const
-		details = container.querySelector( DROPDOWN_DETAILS_SELECTOR ),
-		summary = container.querySelector( DROPDOWN_SUMMARY_SELECTOR ),
-		target = container.querySelector( DROPDOWN_TARGET_SELECTOR );
-
-	if ( !( details && summary && target ) ) {
-		return null;
-	}
-
-	const dropdown = new Dropdown( {
-		details, summary, target, window, document, isPointerDevice
-	} );
-	dropdown.init();
-	return dropdown;
 }
 
 /**
@@ -275,19 +234,24 @@ function initDropdown( container, { window, document, isPointerDevice } ) {
  * @param {Window} params.window
  */
 function init( { document, window } ) {
-	const isPointerDevice = window.matchMedia( '(hover: hover) and (pointer: fine)' ).matches;
-
 	document.querySelectorAll( DROPDOWN_CONTAINER_SELECTOR ).forEach( ( container ) => {
-		initDropdown( container, { window, document, isPointerDevice } );
+		const
+			details = container.querySelector( DROPDOWN_DETAILS_SELECTOR ),
+			summary = container.querySelector( DROPDOWN_SUMMARY_SELECTOR ),
+			target = container.querySelector( DROPDOWN_TARGET_SELECTOR );
+
+		if ( details && summary && target ) {
+			new Dropdown( { details, summary, target, window, document } ).init();
+		}
 	} );
 }
 
 module.exports = {
 	init,
-	initDropdown,
 	Dropdown,
 	DROPDOWN_PERSISTENT_CLASS,
 	DROPDOWN_LAYER_CLASS,
 	isInOpenCombobox,
-	isEscapeOwnedInside
+	isEscapeOwnedInside,
+	addKeyhints
 };

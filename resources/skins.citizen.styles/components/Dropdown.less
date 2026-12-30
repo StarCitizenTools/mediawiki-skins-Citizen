@@ -153,53 +153,55 @@
 	color: inherit;
 }
 
-// Where the details element opens the card, the card is not a popover
+.citizen-dropdown .citizen-menu__card[ popover ] {
+	// In the top layer, so no ancestor can clip it, move it or paint over it
+	position: fixed;
+	max-height: 60vh;
+	margin: 0;
+	transition-property: clip-path, transform, content-visibility, display, overlay;
+
+	&:popover-open {
+		.mixin-citizen-card-open();
+	}
+}
+
 @media ( min-width: @min-width-breakpoint-desktop ) {
-	.citizen-dropdown .citizen-menu__card:where( [ popover ] ) {
-		display: block;
+	// Under the button that opened it, lined up with its end. Where a browser
+	// cannot anchor the card, popoverCards.js puts it there; without the script
+	// it opens in the corner.
+	.citizen-dropdown .citizen-menu__card[ popover ] {
+		top: var( --citizen-popover-top, 0 );
+		right: var( --citizen-popover-end, 0 );
+		margin-block: var( --space-xs );
+		position-area: bottom span-left;
+		position-try-fallbacks: flip-block;
+		.mixin-citizen-card-expand( down );
+	}
+}
+
+// Not nested in the rule above: Less hoists the block and drops its selector,
+// which leaves the transition nothing to start from
+@starting-style {
+	.citizen-dropdown .citizen-menu__card[ popover ]:popover-open {
+		clip-path: var( --citizen-clip-closed );
+		transform: var( --citizen-translate-closed );
+	}
+
+	.citizen-dropdown .citizen-menu__card[ popover ]:popover-open .citizen-menu__card-content {
+		opacity: 0;
 	}
 }
 
 @media ( max-width: @max-width-breakpoint-tablet ) {
 	// HACK: Disable page from scolling when a dropdown menu is opened
-	body:has( .citizen-dropdown-details[ open ] + .citizen-menu__card:not( [ popover ] ) ),
+	body:has( .citizen-dropdown-details[ open ] + .citizen-menu__card ),
 	body:has( .citizen-menu__card:popover-open ) {
 		overflow: hidden;
 	}
 
-	.client-js {
-		// The dock opens these, see Dock.less
-		.citizen-dropdown-details:has( + .citizen-menu__card[ popover ] ) {
-			display: none;
-		}
-
-		.citizen-menu__card[ popover ] {
-			transition-property: clip-path, transform, content-visibility, display, overlay;
-
-			&:popover-open {
-				.mixin-citizen-card-open();
-			}
-		}
-	}
-
-	// Without script these open in the page, with no layer over it to dismiss
-	.client-nojs .citizen-dropdown-details:has( + .citizen-menu__card[ popover ] ) {
-		&::before {
-			content: none;
-		}
-
-		&[ open ] + .citizen-menu__card {
-			position: static;
-			display: block;
-			max-width: none;
-			margin: var( --space-xs ) 0 0;
-			box-shadow: none;
-		}
-	}
-
 	// The backdrop is a layer of the page rather than the popover's own, which
 	// would also dim what belongs above it, like MediaWiki's notifications
-	.client-js body::after {
+	body::after {
 		position: fixed;
 		inset: 0;
 		z-index: @z-index-off-canvas-backdrop;
@@ -214,25 +216,22 @@
 		transition-behavior: allow-discrete;
 	}
 
-	.client-js body:has( .citizen-menu__card:popover-open )::after {
+	body:has( .citizen-menu__card:popover-open )::after {
 		display: block;
-		// A press here closes the card and does nothing else, see popoverCards.js
-		pointer-events: auto;
 		opacity: 1;
 		transition-timing-function: var( --transition-timing-function-ease-out );
 		transition-duration: var( --transition-duration-medium );
 	}
 
-	// Not nested in the rules above: Less hoists the block and drops their
-	// selector, which leaves the transition nothing to start from
-	@starting-style {
-		.client-js .citizen-menu__card[ popover ]:popover-open {
-			clip-path: var( --citizen-clip-closed );
-			transform: var( --citizen-translate-closed );
-		}
+	// A press here closes the card and does nothing else, see popoverCards.js.
+	// Without the script it has to reach the button that closes the card: Safari
+	// on iOS before 18.3 has no other way to.
+	.client-js body:has( .citizen-menu__card:popover-open )::after {
+		pointer-events: auto;
+	}
 
-		.client-js .citizen-menu__card[ popover ]:popover-open .citizen-menu__card-content,
-		.client-js body:has( .citizen-menu__card:popover-open )::after {
+	@starting-style {
+		body:has( .citizen-menu__card:popover-open )::after {
 			opacity: 0;
 		}
 	}
@@ -247,6 +246,9 @@
 	padding: 0;
 	margin: 0;
 	overflow: visible;
+	// Not the card's, which it is in
+	white-space: normal;
+	.user-select( text );
 	background: none;
 	border: 0;
 }

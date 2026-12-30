@@ -210,6 +210,11 @@
 	}
 }
 
+// Only for readers without script. The dock has the button for the rest.
+.citizen-toc-button {
+	display: none;
+}
+
 @media ( max-width: ( @max-width-breakpoint-tablet ) ) {
 	.citizen-toc {
 		> .citizen-page-aside__heading {
@@ -223,19 +228,15 @@
 
 	// Without script the outline stays in the page, before the article
 	.client-nojs {
-		.citizen-toc .citizen-dropdown-summary {
+		.citizen-toc-button {
 			.mixin-citizen-floating-control();
 			gap: var( --space-xs );
 			width: max-content;
 			padding-inline: var( --space-sm );
+			font: inherit;
+			color: var( --color-base );
+			cursor: pointer;
 			box-shadow: none;
-
-			> span:not( .citizen-ui-icon ) {
-				position: static;
-				width: auto;
-				height: auto;
-				clip-path: none;
-			}
 		}
 	}
 }
@@ -268,11 +269,6 @@
 			// replaces that floor, so without this the row alone absorbs the overflow.
 			flex-shrink: 0;
 			order: -1;
-		}
-
-		// Hide button in desktop viewport
-		.citizen-dropdown-summary {
-			display: none;
 		}
 	}
 }
