@@ -52,5 +52,8 @@
 		// so they win over the mixin-emitted plain knob values.
 		--color-primary-oklch__h: var( --citizen-preview-color-primary-oklch__h, @color-primary-oklch__h-default );
 		--color-neutral-oklch__h: var( --citizen-preview-color-neutral-oklch__h, var( --color-primary-oklch__h ) );
+		// The other ramp steps can't be bridged: their measured values have
+		// the baseline hue baked in, which would override a theme's own hue.
+		--color-neutral-0: var( --citizen-preview-color-neutral-0, var( --color-white ) );
 	}
 }

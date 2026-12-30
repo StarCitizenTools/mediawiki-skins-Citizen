@@ -182,7 +182,11 @@ module.exports = exports = defineComponent( {
 	// os / Auto — adaptive: a static light/dark split (a live media query
 	// can't be shown in a static swatch).
 	&--adaptive {
-		.mixin-themecircle-split( to top right; var( --color-neutral-1000 ); var( --color-white ) );
+		.mixin-themecircle-split(
+			to top right;
+			var( --color-neutral-1000 );
+			var( --color-neutral-0 )
+		);
 	}
 
 	.cdx-radio:hover & {
