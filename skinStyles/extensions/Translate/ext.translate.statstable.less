@@ -3,9 +3,9 @@
  *
  * SkinStyles for Extension:Translate
  * Module: ext.translate.statstable
- * Version: MLEB 2021.07
+ * Version: MLEB 2026.09
  *
- * Date: 2021-07-29
+ * Date: 2026-12-30
 */
 
 .statstable {
@@ -25,8 +25,14 @@
 			border-left-color: var( --border-color-base );
 		}
 
-		> td:nth-child( 6 )[ data-sort-value='0.00000' ] {
-			color: var( --color-subtle );
+		// These cells have a fixed light background, which the filter turns dark along with the text
+		> td.skin-invert {
+			color: var( --color-base-fixed );
+		}
+
+		// Translate's row hover filter replaces the one that turns the cell dark
+		&:hover > td.skin-invert {
+			filter: var( --filter-invert );
 		}
 	}
 }
