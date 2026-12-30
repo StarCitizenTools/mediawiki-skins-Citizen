@@ -19,11 +19,6 @@ figure[ typeof~='mw:File/Frame' ] {
 			filter: var( --filter-image-brightness );
 			transition: var( --transition-hover );
 			transition-property: transform;
-
-			// Prevent constraining image width in tables
-			table & {
-				max-width: none;
-			}
 		}
 
 		// Add affordance to replace magnify icon
@@ -73,11 +68,18 @@ figure[ typeof~='mw:File/Frame' ] {
 	}
 }
 
+// Only block images, as inline images have no `figure`. In a table, a
+// percentage width would let the column collapse the image to nothing.
 body.skin--responsive .mw-parser-output {
+	figure img.mw-file-element {
+		max-width: 100%;
+		height: auto;
+	}
+
+	table figure,
 	.noresize figure,
 	figure.noresize {
-		img.mw-file-element,
-		source {
+		img.mw-file-element {
 			max-width: none;
 		}
 	}
