@@ -17,8 +17,10 @@
 import { ref } from "vue";
 import { withBase } from "vitepress";
 
-const { code } = defineProps<{
+const { code, value } = defineProps<{
 		code: string;
+		/** What the button copies, when that isn't the code shown. */
+		value?: string;
 	}>(),
 	copied = ref(false),
 	copyIcon = withBase("/img/copy.svg"),
@@ -31,7 +33,7 @@ async function copy() {
 		if (!clipboard) {
 			throw new Error("Clipboard API not supported");
 		}
-		await clipboard.writeText(code);
+		await clipboard.writeText(value ?? code);
 		copied.value = true;
 		setTimeout(() => {
 			copied.value = false;
@@ -69,14 +71,13 @@ async function copy() {
 		background-color 0.25s;
 	padding: 4px; /* Reduced icon size relative to button */
 	transform: translateY(-50%);
-	opacity: 0;
-	pointer-events: none;
 }
 
-.copy-code:hover .copy-btn,
-.copy-code:focus-within .copy-btn {
-	opacity: 1;
-	pointer-events: auto;
+@media (hover: hover) {
+	.copy-code:not(:hover, :focus-within) .copy-btn {
+		opacity: 0;
+		pointer-events: none;
+	}
 }
 
 .copy-btn:hover {

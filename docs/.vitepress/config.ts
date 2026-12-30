@@ -1,5 +1,6 @@
 import { defineConfig } from "vitepress";
 import { routex } from "@itznotabug/routex";
+import { Features } from "lightningcss";
 import { groupIconMdPlugin, groupIconVitePlugin } from "vitepress-plugin-group-icons";
 import llmstxt, { copyOrDownloadAsMarkdownButtons } from "vitepress-plugin-llms";
 import { tabsMarkdownPlugin } from "vitepress-plugin-tabs";
@@ -164,6 +165,10 @@ export default defineConfig({
 						link: "/reference/classes",
 					},
 					{
+						text: "Colors",
+						link: "/reference/colors",
+					},
+					{
 						text: "Hooks",
 						link: "/reference/hooks",
 					},
@@ -251,6 +256,10 @@ export default defineConfig({
 		},
 	},
 	vite: {
+		css: {
+			/* The replacement for older browsers can't show light and dark swatches side by side. */
+			lightningcss: { exclude: Features.LightDark },
+		},
 		plugins: [
 			preferencesReferencePlugin(),
 			changelogIndexPlugin(),
