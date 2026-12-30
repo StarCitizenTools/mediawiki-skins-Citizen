@@ -56,12 +56,10 @@ class MenuItemDecoratorTest extends MediaWikiUnitTestCase {
 	}
 
 	public function testMapIconsToMenuItemsByHrefMatchesOnTheLinkTarget(): void {
-		// The shape core gives tabs from getAssociatedNavigationLinks(): an
-		// ordinal key, and no id to match on.
 		$links = [
 			'associated-pages' => [
-				'special-specialAssociatedNavigationLinks-link-0' => [ 'href' => '/wiki/Special:Foo/core' ],
-				'special-specialAssociatedNavigationLinks-link-1' => [ 'href' => '/wiki/Special:Foo/other' ],
+				'special-specialAssociatedNavigationLinks-link-Foo-core' => [ 'href' => '/wiki/Special:Foo/core' ],
+				'special-specialAssociatedNavigationLinks-link-Foo-other' => [ 'href' => '/wiki/Special:Foo/other' ],
 			],
 		];
 
@@ -71,11 +69,11 @@ class MenuItemDecoratorTest extends MediaWikiUnitTestCase {
 
 		$this->assertSame(
 			'configure',
-			$links['associated-pages']['special-specialAssociatedNavigationLinks-link-0']['icon']
+			$links['associated-pages']['special-specialAssociatedNavigationLinks-link-Foo-core']['icon']
 		);
 		$this->assertArrayNotHasKey(
 			'icon',
-			$links['associated-pages']['special-specialAssociatedNavigationLinks-link-1']
+			$links['associated-pages']['special-specialAssociatedNavigationLinks-link-Foo-other']
 		);
 	}
 

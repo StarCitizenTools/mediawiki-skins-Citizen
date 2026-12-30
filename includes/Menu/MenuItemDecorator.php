@@ -27,9 +27,7 @@ final class MenuItemDecorator {
 	/**
 	 * Set the icon parameter of the menu item based on a mapping of link targets
 	 *
-	 * For menu items whose key carries no meaning — tabs contributed through
-	 * SpecialPage::getAssociatedNavigationLinks() are keyed by ordinal position
-	 * — the href is the only field identifying where the item leads.
+	 * For menu items whose key does not reliably say where they lead.
 	 */
 	public static function mapIconsToMenuItemsByHref( array &$links, string $menu, array $map ): void {
 		foreach ( $links[$menu] ?? [] as $key => $item ) {

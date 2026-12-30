@@ -252,15 +252,13 @@ class NavigationMenuTransformerTest extends MediaWikiUnitTestCase {
 	}
 
 	public function testAssociatedPagesMenuIconsManageWikiTabsByTarget(): void {
-		// Core keys these tabs by their position in the list ManageWiki returns
-		// and gives them no id, so the target is all there is to match on.
 		$sktemplate = $this->createSkinTemplateOnSpecialPage( 'ManageWiki' );
 		$links = [
 			'associated-pages' => [
-				'special-specialAssociatedNavigationLinks-link-0' => [
+				'special-specialAssociatedNavigationLinks-link-ManageWiki-core' => [
 					'href' => '/wiki/Special:ManageWiki/core',
 				],
-				'special-specialAssociatedNavigationLinks-link-3' => [
+				'special-specialAssociatedNavigationLinks-link-ManageWiki-permissions' => [
 					'href' => '/wiki/Special:ManageWiki/permissions',
 				],
 			],
@@ -270,21 +268,21 @@ class NavigationMenuTransformerTest extends MediaWikiUnitTestCase {
 
 		$this->assertSame(
 			'configure',
-			$links['associated-pages']['special-specialAssociatedNavigationLinks-link-0']['icon']
+			$links['associated-pages']['special-specialAssociatedNavigationLinks-link-ManageWiki-core']['icon']
 		);
 		$this->assertSame(
 			'userRights',
-			$links['associated-pages']['special-specialAssociatedNavigationLinks-link-3']['icon']
+			$links['associated-pages']['special-specialAssociatedNavigationLinks-link-ManageWiki-permissions']['icon']
 		);
 	}
 
 	public function testAssociatedPagesMenuLeavesTabsAloneAwayFromManageWiki(): void {
-		// Watchlist, Contributions and AbuseFilter reuse the same ordinal keys,
-		// so the icons are gated on the page being viewed.
+		// Other special pages have tabs in this menu too, so the icons are
+		// gated on the page being viewed.
 		$sktemplate = $this->createSkinTemplateOnSpecialPage( 'Watchlist' );
 		$links = [
 			'associated-pages' => [
-				'special-specialAssociatedNavigationLinks-link-0' => [
+				'special-specialAssociatedNavigationLinks-link-ManageWiki-core' => [
 					'href' => '/wiki/Special:ManageWiki/core',
 				],
 			],
@@ -294,7 +292,7 @@ class NavigationMenuTransformerTest extends MediaWikiUnitTestCase {
 
 		$this->assertArrayNotHasKey(
 			'icon',
-			$links['associated-pages']['special-specialAssociatedNavigationLinks-link-0']
+			$links['associated-pages']['special-specialAssociatedNavigationLinks-link-ManageWiki-core']
 		);
 	}
 
