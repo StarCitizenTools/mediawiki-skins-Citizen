@@ -88,7 +88,6 @@ Citizen provides custom styles for many popular extensions via [skinStyles](http
 * [ArticleFeedbackv5](https://www.mediawiki.org/wiki/Extension:ArticleFeedbackv5)
 * [Capiunto](https://www.mediawiki.org/wiki/Extension:Capiunto)
 * [Cargo](https://www.mediawiki.org/wiki/Extension:Cargo)
-* [CategoryTree](https://www.mediawiki.org/wiki/Extension:CategoryTree)
 * [CentralNotice](https://www.mediawiki.org/wiki/Extension:CentralNotice)
 * [CheckUser](https://www.mediawiki.org/wiki/Extension:CheckUser)
 * [Cite](https://www.mediawiki.org/wiki/Extension:Cite)
