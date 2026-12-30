@@ -36,6 +36,7 @@ A beautiful, usable, and responsive MediaWiki skin
 ## Reference
 
 - [Classes](/reference/classes.md): The classes Citizen provides for formatting content and adding interactivity
+- [Colors](/reference/colors.md): The color variables to use in templates and site CSS, with their light and dark values
 - [Hooks](/reference/hooks.md): JavaScript hooks provided by Citizen for extensions and gadgets
 
 ## Community

@@ -65,15 +65,12 @@ Check the contrast between text and backgrounds after you change the ramp. Borde
 
 ### Individual colors
 
-You can also override a single color. This suits small adjustments, because it changes only the parts of the interface that use that exact property. The surface colors, for example, apply to Citizen's own interface and its built-in extension styles, but not to Codex components or anything else that uses Codex's background colors.
+You can also override a single color. This suits small adjustments to text, because it changes only the parts of the interface that use that exact property. For backgrounds, change the [neutral colors](#neutral-colors) instead: Citizen, Codex and extensions use different properties for them, so overriding one leaves the others behind.
+
+These are the ones most wikis change, and [Colors](/reference/colors) lists the rest:
 
 | Property | Description |
 | :--- | :--- |
-| `--color-surface-0` | Page background. |
-| `--color-surface-1` | Cards, modals, and dropdowns. |
-| `--color-surface-2` | Raised elements within cards. |
-| `--color-surface-3` | Hover states and subtle highlights. |
-| `--color-surface-4` | Active states and strong highlights. |
 | `--color-base` | Default body text. |
 | `--color-emphasized` | Titles and headings. |
 | `--color-subtle` | Captions and metadata. |
