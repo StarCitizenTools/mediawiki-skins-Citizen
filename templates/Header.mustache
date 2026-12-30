@@ -4,14 +4,15 @@
 }}
 <header class="mw-header citizen-header">
 	{{>Header__logo}}
-	{{#data-search-box}}{{>Search}}{{/data-search-box}}
-	{{>SiteColumn}}
-	<div class="citizen-header__inner">
-		<div class="citizen-header__start"></div>
-		<div class="citizen-header__end">
-			{{>Preferences}}
-			{{#data-notifications}}{{>Notifications}}{{/data-notifications}}
-			{{>UserMenu}}
-		</div>
+	<div class="citizen-header__start">
+		{{#data-search-box}}{{>Search}}{{/data-search-box}}
+		{{>SiteColumn}}
+	</div>
+	{{! Left empty for the wiki's own buttons, which its site script adds }}
+	<div class="citizen-header__extra"></div>
+	<div class="citizen-header__end">
+		{{>Preferences}}
+		{{#data-notifications}}{{>Notifications}}{{/data-notifications}}
+		{{>UserMenu}}
 	</div>
 </header>
