@@ -14,7 +14,8 @@
 	// Undo the browser's own popover box
 	inset: auto;
 	width: auto;
-	min-width: 18rem;
+	// Not past the window's edge, which it would be on a phone with a large font
+	min-width: ~'min( 18rem, 100vw - var( --space-xs ) * 2 )';
 	max-width: 80vw;
 	height: auto;
 	max-height: 60vh;
