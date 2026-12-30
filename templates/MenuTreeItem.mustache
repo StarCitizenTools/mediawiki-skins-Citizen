@@ -1,6 +1,6 @@
 {{!
 	An item from MediaWiki:Citizen-site-column.json. A branch draws its label,
-	then its own page as the first entry of its children.
+	then its panel: its own page as the first entry of its children.
 	string|false item-id
 	string text
 	string|false icon-class Classes that give a branch's label its icon; a link carries its own
@@ -12,9 +12,11 @@
 }}{{#data-link}}{{>Link}}{{/data-link}}{{!
 }}{{#is-branch}}{{!
 	}}<span class="citizen-menu__branch-label{{#icon-class}} {{.}}{{/icon-class}}">{{text}}</span>{{!
-	}}<ul class="citizen-menu__branch-list">{{!
-		}}{{#data-overview}}<li class="mw-list-item citizen-menu__overview">{{>Link}}</li>{{/data-overview}}{{!
-		}}{{#array-items}}{{>MenuTreeItem}}{{/array-items}}{{!
-	}}</ul>{{!
+	}}<div class="citizen-menu__panel">{{!
+		}}<ul class="citizen-menu__branch-list">{{!
+			}}{{#data-overview}}<li class="mw-list-item citizen-menu__overview">{{>Link}}</li>{{/data-overview}}{{!
+			}}{{#array-items}}{{>MenuTreeItem}}{{/array-items}}{{!
+		}}</ul>{{!
+	}}</div>{{!
 }}{{/is-branch}}{{!
 }}</li>

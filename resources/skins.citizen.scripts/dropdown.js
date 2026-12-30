@@ -8,7 +8,25 @@ const
 	DROPDOWN_SUMMARY_SELECTOR = '.citizen-dropdown-summary',
 	DROPDOWN_TARGET_SELECTOR = '.citizen-menu__card',
 	// Set by siteColumn.js on the docked site column, which closes only from its own button
-	DROPDOWN_PERSISTENT_CLASS = 'citizen-dropdown-details--persistent';
+	DROPDOWN_PERSISTENT_CLASS = 'citizen-dropdown-details--persistent',
+	// On an open layer inside a card that closes on Escape itself, such as a main menu panel
+	DROPDOWN_LAYER_CLASS = 'citizen-dropdown-layer',
+	ESCAPE_OWNER_SELECTOR = `details[open], .${ DROPDOWN_LAYER_CLASS }`;
+
+/**
+ * Whether Escape belongs to an expanded combobox the target is in.
+ * `role="combobox"` is what marks a control that owns Escape: the table of
+ * contents and notification toggles carry aria-expanded without handling
+ * any key.
+ *
+ * @param {EventTarget|null} target
+ * @return {boolean}
+ */
+function isInOpenCombobox( target ) {
+	const element = /** @type {Element|null} */ ( target );
+	return !!element && typeof element.closest === 'function' &&
+		!!element.closest( '[role="combobox"][aria-expanded="true"]' );
+}
 
 // `alt` is deliberately absent: MediaWiki names both `alt` and `option`, and
 // they are different keys, so ⌥ would advertise a key Windows and Linux lack.
@@ -50,12 +68,10 @@ class Dropdown {
 	 *
 	 * Must stay bound on capture: a nested control stops Escape on keydown, and
 	 * by keyup has already collapsed, so the expanded state this reads is only
-	 * available before it runs. `role="combobox"` is what marks a control that
-	 * owns Escape — the table of contents and notification toggles carry
-	 * aria-expanded without handling any key. A disclosure open inside the
-	 * card owns it too, so that one press closes one layer. That is checked in
-	 * the card rather than from focus: Safari leaves focus on the body after a
-	 * click on a summary.
+	 * available before it runs. An expanded combobox owns Escape, and so does
+	 * a disclosure or other layer open inside the card, so that one press
+	 * closes one layer. That is checked in the card rather than from focus:
+	 * Safari leaves focus on the body after a click on a summary.
 	 *
 	 * @param {KeyboardEvent} event
 	 */
@@ -63,10 +79,9 @@ class Dropdown {
 		if ( event.key !== 'Escape' ) {
 			return;
 		}
-		const target = /** @type {Element|null} */ ( event.target );
-		const comboboxOpen = !!target && typeof target.closest === 'function' &&
-			!!target.closest( '[role="combobox"][aria-expanded="true"]' );
-		if ( comboboxOpen || this.target.querySelector( 'details[open]' ) ) {
+		if ( isInOpenCombobox( event.target ) ||
+			this.target.querySelector( ESCAPE_OWNER_SELECTOR )
+		) {
 			return;
 		}
 		this.dismiss();
@@ -239,5 +254,7 @@ module.exports = {
 	init,
 	initDropdown,
 	Dropdown,
-	DROPDOWN_PERSISTENT_CLASS
+	DROPDOWN_PERSISTENT_CLASS,
+	DROPDOWN_LAYER_CLASS,
+	isInOpenCombobox
 };

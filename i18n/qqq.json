@@ -20,6 +20,8 @@
 	"citizen.css": "{{optional}}\n{{related/css}}",
 	"citizen.js": "{{optional}}\n{{related/js}}",
 	"citizen-site-column-toggle": "Tooltip and accessible label of the button that opens and closes the site column, the column that holds the main menu.",
+	"citizen-site-column-menu-back": "Accessible name of the button at the top of a main menu panel that returns to the level the panel replaced. Its visible text is only the name.\n\nParameters:\n* $1 - the name of that level: the group's own label, or {{msg-mw|citizen-site-column-menu-main}}",
+	"citizen-site-column-menu-main": "Name of the main menu's top level, shown on the button that returns to it from a panel that replaced it.\n\nSee also:\n* {{msg-mw|citizen-site-column-menu-back}}",
 	"citizen-site-column-menu-overview": "Label of the first link in a group of the main menu, which leads to the page of the item that holds the group. Used when the menu comes from <code>MediaWiki:Citizen-site-column.json</code>.",
 	"citizen-usermenu-toggle": "Tooltip of personal menu toggle",
 	"citizen-preferences-toggle": "Tooltip of preferences menu toggle",

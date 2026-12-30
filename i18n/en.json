@@ -11,6 +11,8 @@
 	"citizen.css": "/* All CSS here will be loaded for users of the Citizen skin */",
 	"citizen.js": "/* All JavaScript here will be loaded for users of the Citizen skin */",
 	"citizen-site-column-toggle": "Toggle menu",
+	"citizen-site-column-menu-back": "Back to $1",
+	"citizen-site-column-menu-main": "Main menu",
 	"citizen-site-column-menu-overview": "Overview",
 	"citizen-usermenu-toggle": "Toggle personal menu",
 	"citizen-preferences-toggle": "Toggle preferences menu",
