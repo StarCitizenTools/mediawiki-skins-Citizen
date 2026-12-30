@@ -218,7 +218,7 @@ function dismissOnPress( { cards, document } ) {
 
 /**
  * Keep an open card at its button in browsers that cannot anchor it there.
- * Dropdown.less has the rule that both ways share.
+ * Dropdown.less and Sitestats.less have the rules that both ways share.
  *
  * @param {Object} deps
  * @param {Document} deps.document

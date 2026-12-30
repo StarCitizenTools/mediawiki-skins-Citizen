@@ -76,8 +76,10 @@
 }
 
 // The header's cards, placed against the viewport: beside the header, at the
-// end their buttons are on
-.citizen-header__end .citizen-menu__card[ popover ] {
+// end their buttons are on. The site column is one of them on phones only: wider,
+// the rules in SiteColumn.less outrank these, so its selector MUST stay one class.
+.citizen-header__end .citizen-menu__card[ popover ],
+.citizen-site-column__card {
 	// Longhands: CSSJanus does not mirror `inset`
 	right: ~'calc( var( --header-size-inline-end ) + var( --space-xs ) )';
 	bottom: var( --offset-dock );
