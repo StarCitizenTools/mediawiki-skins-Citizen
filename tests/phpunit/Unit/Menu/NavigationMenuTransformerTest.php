@@ -68,17 +68,27 @@ class NavigationMenuTransformerTest extends MediaWikiUnitTestCase {
 		$sktemplate = $this->createSkinTemplateMock();
 		$links = [
 			'views' => [
-				'view' => [ 'id' => 'ca-view' ],
-				'edit' => [ 'id' => 'ca-edit', 'class' => '' ],
-				'history' => [ 'id' => 'ca-history' ],
+				'formedit' => [ 'id' => 'ca-formedit' ],
 			],
 		];
 
 		$this->newTransformer()->transform( $sktemplate, $links );
 
-		$this->assertSame( 'eye', $links['views']['view']['icon'] );
-		$this->assertSame( 'edit', $links['views']['edit']['icon'] );
-		$this->assertSame( 'history', $links['views']['history']['icon'] );
+		$this->assertSame( 'tableAddRowBefore', $links['views']['formedit']['icon'] );
+	}
+
+	public function testViewsMenuDrawsTheIconsAlreadySet(): void {
+		$sktemplate = $this->createSkinTemplateMock();
+		$links = [
+			'views' => [
+				'edit' => [ 'id' => 'ca-edit', 'class' => '', 'icon' => 'wikiText' ],
+			],
+		];
+
+		$this->newTransformer()->transform( $sktemplate, $links );
+
+		$this->assertSame( 'wikiText', $links['views']['edit']['icon'] );
+		$this->assertStringContainsString( 'mw-ui-icon-wikiText', $links['views']['edit']['link-html'] );
 	}
 
 	public function testViewsMenuMergesVeAndSourceEdit(): void {
@@ -92,10 +102,6 @@ class NavigationMenuTransformerTest extends MediaWikiUnitTestCase {
 
 		$this->newTransformer()->transform( $sktemplate, $links );
 
-		// When both exist, source edit should use wikiText icon
-		$this->assertSame( 'wikiText', $links['views']['edit']['icon'] );
-		$this->assertSame( 'edit', $links['views']['ve-edit']['icon'] );
-		// Both should have the merged CSS class
 		$this->assertStringContainsString( 'citizen-ve-edit-merged', $links['views']['ve-edit']['class'] );
 		$this->assertStringContainsString( 'citizen-ve-edit-merged', $links['views']['edit']['class'] );
 	}
@@ -110,8 +116,7 @@ class NavigationMenuTransformerTest extends MediaWikiUnitTestCase {
 
 		$this->newTransformer()->transform( $sktemplate, $links );
 
-		// Without VE, source edit should keep the edit icon
-		$this->assertSame( 'edit', $links['views']['edit']['icon'] );
+		$this->assertStringNotContainsString( 'citizen-ve-edit-merged', $links['views']['edit']['class'] );
 	}
 
 	/**
@@ -119,7 +124,7 @@ class NavigationMenuTransformerTest extends MediaWikiUnitTestCase {
 	 */
 	public function testShowsOnlyTheIconOfHistoryAndDiscussion( string $menu, string $key, bool $isIconOnly ): void {
 		$sktemplate = $this->createSkinTemplateMock();
-		$links = [ $menu => [ $key => [ 'text' => 'Tab' ] ] ];
+		$links = [ $menu => [ $key => [ 'text' => 'Tab', 'icon' => 'article' ] ] ];
 
 		$this->newTransformer()->transform( $sktemplate, $links );
 
@@ -178,13 +183,13 @@ class NavigationMenuTransformerTest extends MediaWikiUnitTestCase {
 		$sktemplate = $this->createSkinTemplateMock( 'vector' );
 		$links = [
 			'views' => [
-				'edit' => [ 'id' => 'ca-edit', 'class' => '' ],
+				'formedit' => [ 'id' => 'ca-formedit' ],
 			],
 		];
 
 		$data = $this->newTransformer()->transform( $sktemplate, $links );
 
-		$this->assertArrayNotHasKey( 'icon', $links['views']['edit'] );
+		$this->assertArrayNotHasKey( 'icon', $links['views']['formedit'] );
 		$this->assertNull( $data );
 	}
 
@@ -192,17 +197,15 @@ class NavigationMenuTransformerTest extends MediaWikiUnitTestCase {
 		$sktemplate = $this->createSkinTemplateMock();
 		$links = [
 			'actions' => [
-				'delete' => [ 'id' => 'ca-delete' ],
-				'move' => [ 'id' => 'ca-move' ],
-				'protect' => [ 'id' => 'ca-protect' ],
+				'purge' => [ 'id' => 'ca-purge' ],
+				'dt-page-subscribe' => [ 'id' => 'ca-dt-page-subscribe' ],
 			],
 		];
 
 		$this->newTransformer()->transform( $sktemplate, $links );
 
-		$this->assertSame( 'trash', $links['actions']['delete']['icon'] );
-		$this->assertSame( 'move', $links['actions']['move']['icon'] );
-		$this->assertSame( 'lock', $links['actions']['protect']['icon'] );
+		$this->assertSame( 'reload', $links['actions']['purge']['icon'] );
+		$this->assertSame( 'bell', $links['actions']['dt-page-subscribe']['icon'] );
 	}
 
 	public function testAssociatedPagesMenuMapsTalkPageIcons(): void {

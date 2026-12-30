@@ -242,8 +242,6 @@ class SkinHooks implements
 		}
 
 		$iconMap = [
-			// TODO: Remove when T405413 is resolved
-			'n-specialpages' => 'specialPages',
 			// Only reachable once upload moves into the sidebar upstream (T417298);
 			// until then the toolbox copy is decorated in moveUploadToSiteTools()
 			't-upload' => 'upload',

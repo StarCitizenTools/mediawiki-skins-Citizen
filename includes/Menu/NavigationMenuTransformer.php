@@ -99,12 +99,7 @@ final class NavigationMenuTransformer {
 	 * Update actions menu items
 	 */
 	private function updateActionsMenu( array &$links ): void {
-		// Most icons are not mapped yet in the actions menu
 		$iconMap = [
-			'delete' => 'trash',
-			'move' => 'move',
-			'protect' => 'lock',
-			'unprotect' => 'unLock',
 			// Extension:Purge
 			// Extension:SemanticMediaWiki
 			'purge' => 'reload',
@@ -327,18 +322,8 @@ final class NavigationMenuTransformer {
 	 * Update views menu items
 	 */
 	private function updateViewsMenu( SkinTemplate $skin, array &$links ): void {
-		// Most icons are not mapped yet in the views menu
 		$iconMap = [
-			'view' => 'eye',
-			// View source button only appears when the user do not have permission
-			'viewsource' => 'editLock',
-			'history' => 'history',
-			'edit' => 'edit',
 			'view-foreign' => 'linkExternal',
-			// Extension:VisualEditor
-			've-edit' => 'edit',
-			// Extension:DiscussionTools
-			'addsection' => 'speechBubbleAdd',
 			// Extension:Page Forms
 			'formedit' => 'tableAddRowBefore'
 		];
@@ -348,8 +333,6 @@ final class NavigationMenuTransformer {
 			// Add a class so that we can make a merged button through CSS
 			MenuItemDecorator::appendClassToItem( $links['views']['ve-edit']['class'], [ 'citizen-ve-edit-merged' ] );
 			MenuItemDecorator::appendClassToItem( $links['views']['edit']['class'], [ 'citizen-ve-edit-merged' ] );
-			// Use wikiText icon instead of edit icon for source edit
-			$iconMap['edit'] = 'wikiText';
 		}
 
 		MenuItemDecorator::mapIconsToMenuItems( $links, 'views', $iconMap );
