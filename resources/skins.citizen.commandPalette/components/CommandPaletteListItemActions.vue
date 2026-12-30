@@ -4,21 +4,23 @@
 		class="citizen-command-palette-list-item__actions"
 		:class="{ 'citizen-command-palette-list-item__actions--visible': highlighted }"
 	>
-		<component
-			:is="action.url ? 'a' : 'cdx-button'"
-			v-for="action in actions"
-			:key="action.id"
-			:ref="( el ) => setButtonRef( el, action.id )"
-			class="citizen-command-palette-list-item__action"
-			v-bind="getButtonAttributes( action )"
-			@click="handleActionClick( action, $event )"
-		>
-			<cdx-icon
-				:icon="action.icon"
-				size="small"
-				class="citizen-command-palette-list-item__action__icon"
-			></cdx-icon>
-		</component>
+		<div class="citizen-command-palette-list-item__actions-inner">
+			<component
+				:is="action.url ? 'a' : 'cdx-button'"
+				v-for="action in actions"
+				:key="action.id"
+				:ref="( el ) => setButtonRef( el, action.id )"
+				class="citizen-command-palette-list-item__action"
+				v-bind="getButtonAttributes( action )"
+				@click="handleActionClick( action, $event )"
+			>
+				<cdx-icon
+					:icon="action.icon"
+					size="small"
+					class="citizen-command-palette-list-item__action__icon"
+				></cdx-icon>
+			</component>
+		</div>
 	</div>
 </template>
 
@@ -154,29 +156,52 @@ module.exports = exports = defineComponent( {
 
 <style lang="less">
 .citizen-command-palette-list-item {
+	// Animating the track from 0fr to 1fr opens the space for the buttons at the
+	// same pace as they appear, so the metadata and the buttons slide together.
+	// While it opens, the buttons extend past the row's edge, where the row clips
+	// them.
 	&__actions {
-		display: flex;
+		display: grid;
 		flex-shrink: 0;
-		gap: var( --space-xxs );
-		align-items: center;
-		max-width: 0;
-		padding-inline: 0;
-		overflow: hidden;
+		grid-template-columns: 0fr;
 		pointer-events: none;
 		opacity: 0;
-		transform: translateX( 16px );
-		transition-timing-function: var( --transition-timing-function-ease-in );
+		transition-timing-function: var( --transition-timing-function-ease-out );
 		transition-duration: var( --transition-duration-base );
-		transition-property: opacity, transform;
+		// The row's highlight goes at once, so buttons that faded out would be
+		// left behind as a ghost. Only the space they took up animates away.
+		transition-property: none;
+
+		@media ( prefers-reduced-motion: no-preference ) {
+			transition-property: grid-template-columns, margin-inline-start;
+		}
 
 		&--visible {
-			max-width: none;
-			padding-inline: var( --space-xs ) var( --citizen-command-palette-side-padding );
-			overflow: visible;
+			grid-template-columns: 1fr;
+			// Pulls the buttons over the content's end padding, so they sit as
+			// close to the metadata as they do to each other.
+			margin-inline-start: calc( var( --space-xxs ) - var( --citizen-command-palette-side-padding ) );
 			pointer-events: auto;
 			opacity: 1;
-			transform: none;
-			transition-timing-function: var( --transition-timing-function-ease-out );
+			transition-property: opacity;
+
+			@media ( prefers-reduced-motion: no-preference ) {
+				transition-property: opacity, grid-template-columns, margin-inline-start;
+			}
+		}
+	}
+
+	&__actions-inner {
+		display: flex;
+		gap: var( --space-xxs );
+		align-items: center;
+		min-width: 0;
+
+		// Padding on the box itself would keep the track from closing fully.
+		&::after {
+			flex-shrink: 0;
+			width: calc( var( --citizen-command-palette-side-padding ) - var( --space-xxs ) );
+			content: '';
 		}
 	}
 

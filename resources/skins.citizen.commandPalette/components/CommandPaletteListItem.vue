@@ -223,6 +223,9 @@ module.exports = exports = defineComponent( {
 	position: relative;
 	display: flex;
 	align-items: stretch;
+	// Hidden actions extend past the row's edge, which would otherwise make the
+	// results list scroll sideways.
+	overflow-x: clip;
 	outline: 0;
 	list-style: none;
 

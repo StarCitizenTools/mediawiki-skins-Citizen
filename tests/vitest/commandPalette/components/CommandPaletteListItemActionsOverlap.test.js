@@ -79,7 +79,7 @@ describe( 'CommandPaletteListItem action overlap', () => {
 		expect( actionStyles ).not.toMatch( /position:\s*absolute/ );
 		expect( itemStyles ).toMatch( /\.citizen-command-palette-list-item\s*\{[^}]*display:\s*flex/ );
 		expect( contentStyles ).toMatch( /&__content\s*\{[^}]*flex:\s*1/ );
-		expect( actionStyles ).toMatch( /&--visible\s*\{[^}]*max-width:\s*none/ );
+		expect( actionStyles ).toMatch( /&--visible\s*\{[^}]*grid-template-columns:\s*1fr/ );
 	} );
 
 	it( 'still shows the edit count and both user actions on a highlighted row', () => {
