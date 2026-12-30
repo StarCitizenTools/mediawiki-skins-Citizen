@@ -42,16 +42,16 @@ The Citizen 3 pattern, which still works:
 
 ```css
 :root {
-    --color-surface-0: #fffaf0;
+    --color-link: #7a3e00;
 }
 
 :root.skin-theme-clientpref-night {
-    --color-surface-0: #16130e;
+    --color-link: #ffb77a;
 }
 
 @media ( prefers-color-scheme: dark ) {
     :root.skin-theme-clientpref-os {
-        --color-surface-0: #16130e;
+        --color-link: #ffb77a;
     }
 }
 ```
@@ -60,7 +60,7 @@ The recommended Citizen 4 form — one declaration covers all three modes:
 
 ```css
 :root {
-    --color-surface-0: light-dark( #fffaf0, #16130e );
+    --color-link: light-dark( #7a3e00, #ffb77a );
 }
 ```
 
@@ -70,7 +70,8 @@ The `light-dark()` form is also simpler, and it lets custom themes build on the 
 
 | If you overrode… | To migrate |
 | :--- | :--- |
-| A surface, text, border, or background token | Nothing — the names are unchanged. |
+| A text, border, or background token | Nothing — the names are unchanged. |
+| A surface token | The names are unchanged, but surface colors no longer carry over to Codex's background colors, which Codex components and some extensions use. To recolor those too, override the [neutral colors](../customization/theming.md#neutral-colors) instead. |
 | A color's channel to retune it (e.g. `--color-base-oklch__l`) | Set the color token itself (e.g. `--color-base`). |
 | An HSL color fallback (`…-hsl__*`) | Nothing — Citizen 4 drops the HSL fallback, but modern browsers already used the OKLCH colors in Citizen 3. |
 | A `--delta-lightness-*` state or surface delta | Set the affected token directly (e.g. `--color-surface-1--hover`). |
