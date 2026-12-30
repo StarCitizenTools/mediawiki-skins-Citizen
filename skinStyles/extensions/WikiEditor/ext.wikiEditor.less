@@ -3,7 +3,7 @@
  *
  * SkinStyles for Extension:WikiEditor
  * Module: ext.wikiEditor
- * Version: REL1_43
+ * Version: REL1_47 81ce606
 */
 
 @import '../../../resources/mixins.less';
@@ -130,10 +130,6 @@
 				.option {
 					color: var( --color-emphasized );
 
-					&:hover {
-						background-color: var( --background-color-progressive-subtle );
-					}
-
 					&[ rel='heading-2' ] {
 						.mixin-citizen-font-styles( 'heading-2' );
 					}
@@ -182,6 +178,11 @@
 				&:active {
 					background-color: var( --background-color-button-quiet--active );
 				}
+			}
+
+			// Marks the character the arrow keys are on
+			.wikiEditor-character-highlighted {
+				background-color: var( --background-color-progressive-subtle--hover );
 			}
 		}
 	}
