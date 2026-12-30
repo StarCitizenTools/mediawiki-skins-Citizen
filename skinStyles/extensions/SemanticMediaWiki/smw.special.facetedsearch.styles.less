@@ -1,0 +1,124 @@
+/*
+ * Citizen
+ *
+ * SkinStyles for Extension:SemanticMediaWiki
+ * Module: smw.special.facetedsearch.styles
+ * Version: 7.5.2 (ca488b2)
+ *
+ * Date: 2026-12-30
+*/
+
+/* smw/special/smw.special.facetedsearch.css */
+.smw-factedsearch-search-form,
+.smw-factedsearch-intro,
+.smw-factedsearch-extra-search,
+.factedsearch-search,
+.smw-factedsearch-content-search {
+	background: var( --color-surface-1 );
+}
+
+.smw-factedsearch-result-options {
+	background: var( --color-surface-1 );
+	border-bottom-color: var( --border-color-base );
+}
+
+/**
+ * Inputs
+ */
+.search-input,
+.smw-factedsearch-profile,
+.filter-item-input input,
+.filter-items-input input,
+.condition-field {
+	color: var( --color-base );
+	background-color: var( --color-surface-0 );
+	border-color: var( --border-color-base );
+}
+
+.search-input:focus {
+	border-color: var( --color-progressive );
+	box-shadow: inset 0 0 0 1px var( --color-progressive );
+}
+
+.smw-factedsearch-profile:disabled {
+	background: var( --color-surface-2 );
+}
+
+.label-field {
+	background: var( --color-surface-2 );
+	border-color: var( --border-color-base );
+}
+
+.dropdown-menu {
+	background-color: var( --color-surface-1 );
+	border-color: var( --border-color-base );
+}
+
+/**
+ * Filters
+ */
+.button-link {
+	color: var( --color-progressive );
+}
+
+.filter-card {
+	background-color: var( --color-surface-1 );
+	border-bottom-color: var( --border-color-base );
+}
+
+.filter-card.category-filter {
+	background-color: var( --color-surface-2 );
+}
+
+.filter-card.value-filter {
+	background-color: var( --background-color-progressive-subtle );
+}
+
+.filter-card .filter-uncheck-all a,
+.filter-card .filter-uncheck-all button,
+.filter-card-title:hover,
+.filter-cards div.mw-collapsible:not( .mw-made-collapsible ),
+.filter-cards div.mw-collapsed:not( .mw-made-collapsible ),
+.filter-cards .mw-collapsible-toggle a {
+	color: var( --color-subtle );
+}
+
+.filter-card .filter-uncheck-all a:hover,
+.filter-card .filter-uncheck-all button:hover,
+.filter-cards .mw-collapsible-toggle a:hover {
+	color: var( --color-base );
+}
+
+.light-theme .filter-card {
+	border-right-color: var( --border-color-base );
+}
+
+.light-theme .smw-factedsearch-result-options {
+	background-color: var( --color-surface-0 );
+}
+
+.category-filter .tree .linked-items li,
+.property-filter .tree .linked-items li {
+	border-left-color: var( --border-color-base );
+}
+
+.category-filter .tree .linked-items li div::before,
+.property-filter .tree .linked-items li div::before {
+	border-bottom-color: var( --border-color-base );
+	border-left-color: var( --border-color-base );
+}
+
+/**
+ * Results
+ */
+.smw-factedsearch-debug pre {
+	color: var( --color-base );
+	background-color: var( --color-surface-1 );
+	border-bottom-color: var( --border-color-base );
+}
+
+.smwtable-clean.broadtable thead th,
+.dataTable thead th {
+	background-color: var( --color-surface-0 );
+	border-bottom-color: var( --border-color-base );
+}
