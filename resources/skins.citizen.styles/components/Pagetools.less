@@ -23,18 +23,40 @@
 			align-items: center;
 		}
 
+		// As Codex's quiet buttons, but styled from here, so that a tab from a gadget
+		// looks the same and one moved into the "More" menu is a plain row there
 		li > a {
 			gap: 0;
-			padding-right: var( --space-sm );
-			padding-left: var( --space-sm );
-			// Codex sizes its own buttons; these take theirs from the menu.
-			font-size: inherit;
+			justify-content: center;
+			color: var( --color-neutral );
+			white-space: nowrap;
+			border: var( --border-width-base ) solid transparent;
 			border-radius: var( --border-radius-medium );
 
+			&:hover {
+				background-color: var( --background-color-interactive-subtle--hover );
+			}
+
+			&:active {
+				background-color: var( --background-color-interactive-subtle--active );
+			}
+
+			&:focus-visible {
+				outline: @outline-base--focus;
+				border-color: var( --border-color-progressive--focus );
+				box-shadow: @box-shadow-inset-small var( --color-progressive );
+			}
+
 			// As large as the icon-only buttons beside the tabs, not a menu row
-			&.cdx-button--icon-only {
+			&.citizen-page-actions__icon-tab {
+				min-width: 40px;
 				min-height: 40px;
 				padding: 0;
+
+				> .citizen-ui-icon + span {
+					.mixin-citizen-screen-reader-only;
+					.user-select( none );
+				}
 			}
 
 			// Collapse a label only where a glyph replaces it: getAssociated-
@@ -46,6 +68,27 @@
 			> .citizen-ui-icon + span {
 				font-size: 0;
 			}
+		}
+	}
+
+	// As Codex's primary buttons
+	&__tabs #ca-ve-edit > a,
+	&__tabs #ca-edit > a {
+		color: var( --color-inverted-fixed );
+		background-color: var( --background-color-progressive );
+
+		&:hover {
+			background-color: var( --background-color-progressive--hover );
+			border-color: transparent;
+		}
+
+		&:active {
+			background-color: var( --background-color-progressive--active );
+		}
+
+		&:focus-visible {
+			border-color: var( --border-color-progressive--focus );
+			box-shadow: @box-shadow-inset-small var( --color-progressive ), @box-shadow-inset-medium var( --box-shadow-color-inverted );
 		}
 	}
 

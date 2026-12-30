@@ -179,7 +179,7 @@ describe( 'useVisibility', () => {
 
 			mountWithVisibility( 'tablet-viewport', themeValue );
 
-			expect( globalThis.matchMedia ).toHaveBeenCalledWith( '(max-width: 1119px)' );
+			expect( globalThis.matchMedia ).toHaveBeenCalledWith( '(max-width: 1119.98px)' );
 			expect( mockQuery.addEventListener ).toHaveBeenCalledWith( 'change', expect.any( Function ) );
 		} );
 	} );

@@ -1,11 +1,9 @@
 const { computed, onMounted, onUnmounted, ref, watch } = require( 'vue' );
 
 /**
- * Tablet breakpoint from Codex design tokens.
- *
- * @see @max-width-breakpoint-tablet = calc( 1120px - 1px )
+ * Kept in step with @max-width-breakpoint-tablet
  */
-const TABLET_BREAKPOINT = 1119;
+const TABLET_BREAKPOINT = 1119.98;
 
 /**
  * Composable that determines whether a preference group should be visible

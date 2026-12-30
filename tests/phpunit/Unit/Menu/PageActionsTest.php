@@ -28,7 +28,6 @@ class PageActionsTest extends MediaWikiUnitTestCase {
 				'icon' => "icon-of-$id",
 				'array-attributes' => [
 					[ 'key' => 'href', 'value' => "/$id" ],
-					[ 'key' => 'class', 'value' => 'cdx-button' ],
 				],
 			] ],
 		];
@@ -45,7 +44,6 @@ class PageActionsTest extends MediaWikiUnitTestCase {
 			'icon' => 'icon-of-ca-history',
 			'text' => 'Text of ca-history',
 			'href' => '/ca-history',
-			'class' => 'cdx-button',
 			'is-selected' => false,
 		] ], $history );
 	}

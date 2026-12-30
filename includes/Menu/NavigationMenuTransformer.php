@@ -9,8 +9,8 @@ use MediaWiki\SpecialPage\SpecialPageFactory;
 
 /**
  * Applies Citizen's decoration to the navigation menus MediaWiki builds
- * for a page: icons, Codex button classes, and the menu reshuffling the
- * skin's header and user menu expect.
+ * for a page: icons, and the menu reshuffling the skin's header and user
+ * menu expect.
  *
  * This is not a hook handler. MediaWiki has no hook that fires late
  * enough to see every other extension's SkinTemplateNavigation changes
@@ -145,13 +145,22 @@ final class NavigationMenuTransformer {
 		MenuItemDecorator::mapIconsToMenuItems( $links, 'associated-pages', $iconMap );
 		$this->mapManageWikiTabIcons( $skin, $links );
 		MenuItemDecorator::addIconsToMenuItems( $links, 'associated-pages' );
-		MenuItemDecorator::addButtonClassesToMenuItems( $links, 'associated-pages' );
 
 		foreach ( $links['associated-pages'] as $key => &$item ) {
 			$keyStr = (string)$key;
 			if ( $keyStr === 'talk' || str_ends_with( $keyStr, '_talk' ) ) {
-				MenuItemDecorator::hideLabelBehindIcon( $item );
+				$this->hideLabelBehindIcon( $item );
 			}
+		}
+	}
+
+	/**
+	 * Have a page tab show only its icon while it is in the bar. An item without
+	 * an icon keeps its label, as it would be blank otherwise.
+	 */
+	private function hideLabelBehindIcon( array &$item ): void {
+		if ( $item['icon'] ?? '' ) {
+			MenuItemDecorator::appendClassToItem( $item['link-class'], [ 'citizen-page-actions__icon-tab' ] );
 		}
 	}
 
@@ -345,14 +354,6 @@ final class NavigationMenuTransformer {
 
 		MenuItemDecorator::mapIconsToMenuItems( $links, 'views', $iconMap );
 		MenuItemDecorator::addIconsToMenuItems( $links, 'views' );
-		MenuItemDecorator::addButtonClassesToMenuItems( $links, 'views' );
-
-		// Make edit buttons progressive primary instead of quiet
-		foreach ( [ 'edit', 've-edit' ] as $key ) {
-			if ( isset( $links['views'][$key] ) ) {
-				MenuItemDecorator::setProgressiveAction( $links['views'][$key]['link-class'] );
-			}
-		}
 
 		// Core selects the view tab on diffs and old revisions too, where it leads
 		// to the latest revision. Menu.less hides selected tabs without this class.
@@ -365,7 +366,7 @@ final class NavigationMenuTransformer {
 		}
 
 		if ( isset( $links['views']['history'] ) ) {
-			MenuItemDecorator::hideLabelBehindIcon( $links['views']['history'] );
+			$this->hideLabelBehindIcon( $links['views']['history'] );
 		}
 	}
 }

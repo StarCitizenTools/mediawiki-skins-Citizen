@@ -125,7 +125,7 @@ class NavigationMenuTransformerTest extends MediaWikiUnitTestCase {
 
 		$this->assertSame(
 			$isIconOnly,
-			in_array( 'cdx-button--icon-only', $links[$menu][$key]['link-class'], true )
+			in_array( 'citizen-page-actions__icon-tab', $links[$menu][$key]['link-class'] ?? [], true )
 		);
 	}
 
@@ -169,7 +169,7 @@ class NavigationMenuTransformerTest extends MediaWikiUnitTestCase {
 
 		$this->newTransformer()->transform( $sktemplate, $links );
 
-		$this->assertNotContains( 'cdx-button--icon-only', $links['views']['history']['link-class'] );
+		$this->assertArrayNotHasKey( 'link-class', $links['views']['history'] );
 	}
 
 	public function testTransformSkipsNonCitizenSkins(): void {
@@ -429,60 +429,6 @@ class NavigationMenuTransformerTest extends MediaWikiUnitTestCase {
 
 		$this->assertArrayNotHasKey( NavigationMenuTransformer::ACCOUNT_MENU, $links );
 		$this->assertSame( [ 'mytalk', 'logout' ], array_keys( $links['user-menu'] ) );
-	}
-
-	public function testViewsMenuAddsCdxButtonClasses(): void {
-		$sktemplate = $this->createSkinTemplateMock();
-		$links = [
-			'views' => [
-				'view' => [ 'id' => 'ca-view' ],
-				'history' => [ 'id' => 'ca-history' ],
-			],
-		];
-
-		$this->newTransformer()->transform( $sktemplate, $links );
-
-		$expectedClasses = [
-			'citizen-cdx-button--size-large',
-			'cdx-button',
-			'cdx-button--fake-button',
-			'cdx-button--fake-button--enabled',
-			'cdx-button--weight-quiet',
-		];
-		foreach ( $expectedClasses as $class ) {
-			$this->assertContains( $class, $links['views']['view']['link-class'] );
-			$this->assertContains( $class, $links['views']['history']['link-class'] );
-		}
-	}
-
-	public function testViewsMenuPromotesEditButtonsToProgressive(): void {
-		$sktemplate = $this->createSkinTemplateMock();
-		$links = [
-			'views' => [
-				'edit' => [ 'id' => 'ca-edit', 'class' => '' ],
-			],
-		];
-
-		$this->newTransformer()->transform( $sktemplate, $links );
-
-		$linkClass = $links['views']['edit']['link-class'];
-		$this->assertContains( 'cdx-button--weight-primary', $linkClass );
-		$this->assertContains( 'cdx-button--action-progressive', $linkClass );
-		$this->assertNotContains( 'cdx-button--weight-quiet', $linkClass );
-	}
-
-	public function testAssociatedPagesMenuAddsCdxButtonClasses(): void {
-		$sktemplate = $this->createSkinTemplateMock();
-		$links = [
-			'associated-pages' => [
-				'main' => [ 'id' => 'ca-nstab-main' ],
-			],
-		];
-
-		$this->newTransformer()->transform( $sktemplate, $links );
-
-		$this->assertContains( 'cdx-button', $links['associated-pages']['main']['link-class'] );
-		$this->assertContains( 'citizen-cdx-button--size-large', $links['associated-pages']['main']['link-class'] );
 	}
 
 	public function testNotificationsMenuReturnsMergedDataAndDropsPortlet(): void {

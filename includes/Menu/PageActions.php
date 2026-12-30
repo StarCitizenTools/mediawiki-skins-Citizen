@@ -15,7 +15,7 @@ namespace MediaWiki\Skins\Citizen\Menu;
  * - id: id of the original
  * - target: selector of the control that a click is passed on to
  * - icon, text
- * - href, class: the original link's own, empty for a button
+ * - href: the original link's own, empty for a button
  * - is-selected: whether the original is the tab the reader is on
  */
 class PageActions {
@@ -64,7 +64,6 @@ class PageActions {
 				'icon' => 'share',
 				'text' => $this->pageTools['msg-citizen-share'],
 				'href' => '',
-				'class' => '',
 				'is-selected' => false,
 			] ] : [];
 		}
@@ -114,7 +113,6 @@ class PageActions {
 			'icon' => $link['icon'] ?? '',
 			'text' => $link['text'] ?? '',
 			'href' => $attributes['href'] ?? '',
-			'class' => $attributes['class'] ?? '',
 			'is-selected' => in_array( 'selected', explode( ' ', $tab['class'] ?? '' ), true ),
 		];
 	}
