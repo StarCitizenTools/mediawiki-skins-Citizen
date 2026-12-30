@@ -69,7 +69,7 @@ class CitizenComponentMainMenu implements CitizenComponent {
 				),
 			] + $portlet;
 		}
-		return ( new CitizenComponentMenu( $portlet ) )->getTemplateData();
+		return $portlet;
 	}
 
 	/**

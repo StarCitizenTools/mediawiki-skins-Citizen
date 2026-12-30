@@ -108,18 +108,14 @@ class CitizenComponentUserInfo implements CitizenComponent {
 			}
 
 			$title = UserGroupMembership::getGroupPage( $group );
-			$link = $title
-				? new CitizenComponentLink( $title->getLinkURL(), $text )
-				: null;
-
-			$listItem = new CitizenComponentMenuListItem(
-				$link,
-				'citizen-userInfo-usergroup',
-				sprintf( 'group-%s-member', $group ),
-				$link ? '' : $text
-			);
-
-			$listItems[] = $listItem->getTemplateData();
+			$listItems[] = [
+				'item-id' => "group-$group-member",
+				'array-links' => $title ? [
+					'text' => $text,
+					'array-attributes' => [ [ 'key' => 'href', 'value' => $title->getLinkURL() ] ],
+				] : null,
+				'text' => $title ? '' : $text,
+			];
 		}
 
 		return [
@@ -143,14 +139,10 @@ class CitizenComponentUserInfo implements CitizenComponent {
 			$htmlItems = $this->replaceUsernameWithRealName( $htmlItems, $username, $realname );
 		}
 
-		$menu = new CitizenComponentMenu( [
+		return [
 			'id' => 'citizen-user-menu-userpage',
-			'class' => null,
-			'label' => null,
-			'html-items' => $htmlItems
-		] );
-
-		return $menu->getTemplateData();
+			'html-items' => $htmlItems,
+		];
 	}
 
 	/**

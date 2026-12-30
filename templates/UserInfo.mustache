@@ -7,7 +7,9 @@
 		{{#text}}<div>{{.}}</div>{{/text}}
 		{{#data-user-groups}}
 			<ul class="citizen-userInfo-usergroups">
-					{{#array-list-items}}{{>MenuListItem}}{{/array-list-items}}
+				{{#array-list-items}}
+				<li id="{{item-id}}" class="citizen-userInfo-usergroup">{{#array-links}}{{>Link}}{{/array-links}}{{text}}</li>
+				{{/array-list-items}}
 			</ul>
 		{{/data-user-groups}}
 	</div>
