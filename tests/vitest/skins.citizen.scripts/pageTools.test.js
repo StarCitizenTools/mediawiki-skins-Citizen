@@ -4,7 +4,7 @@
 const { createPageTools } = require( '../../../resources/skins.citizen.scripts/pageTools.js' );
 
 const TABS = `
-	<nav id="p-views" class="citizen-menu mw-portlet mw-portlet-views" aria-label="Views">
+	<div id="p-views" class="citizen-menu mw-portlet mw-portlet-views" role="group" aria-label="Views">
 		<div class="citizen-menu__heading">Views</div>
 		<div class="citizen-menu__content">
 			<ul class="citizen-menu__content-list">
@@ -13,21 +13,21 @@ const TABS = `
 				<li id="ca-history" class="mw-list-item"><a href="#" class="citizen-cdx-button--size-large cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet">View history</a></li>
 			</ul>
 		</div>
-	</nav>
-	<nav id="p-associated-pages" class="citizen-menu mw-portlet" aria-label="Associated">
+	</div>
+	<div id="p-associated-pages" class="citizen-menu mw-portlet" role="group" aria-label="Associated">
 		<div class="citizen-menu__content">
 			<ul class="citizen-menu__content-list">
 				<li id="ca-talk" class="mw-list-item"><a href="#" class="new citizen-cdx-button--size-large cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet">Discussion</a></li>
 			</ul>
 		</div>
-	</nav>
+	</div>
 `;
 
 const MORE = `
 	<div id="citizen-page-more-dropdown">
 		<div id="citizen-page-actions-more__card" class="citizen-menu__card">
 			<div class="citizen-menu__card-content">
-				<nav id="p-cactions"><ul class="citizen-menu__content-list"><li id="ca-move"></li></ul></nav>
+				<div id="p-cactions"><ul class="citizen-menu__content-list"><li id="ca-move"></li></ul></div>
 			</div>
 		</div>
 	</div>`;
@@ -108,8 +108,9 @@ describe( 'pageTools', () => {
 
 		tools.init();
 
-		const shell = document.getElementById( 'ca-view' ).closest( 'nav' );
+		const shell = document.getElementById( 'ca-view' ).closest( '.citizen-menu' );
 		expect( shell.id ).toBe( '' );
+		expect( shell.getAttribute( 'role' ) ).toBe( 'group' );
 		expect( shell.getAttribute( 'aria-label' ) ).toBe( 'Views' );
 		expect( shell.querySelector( '.citizen-menu__heading' ).textContent.trim() ).toBe( 'Views' );
 		expect( document.querySelectorAll( '#p-views' ) ).toHaveLength( 1 );
@@ -143,7 +144,7 @@ describe( 'pageTools', () => {
 
 		tools.init();
 
-		expect( card().querySelector( 'nav:not( #p-cactions ):not( #p-associated-pages )' ) ).toBeNull();
+		expect( card().querySelector( '.mw-portlet-views' ) ).toBeNull();
 	} );
 
 	it( 'sends a tab added after the split into the card, not the bar', async () => {

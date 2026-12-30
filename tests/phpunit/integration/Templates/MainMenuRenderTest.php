@@ -97,12 +97,22 @@ class MainMenuRenderTest extends MediaWikiIntegrationTestCase {
 	public function testSectionTakesItsLabelAndDropsTheEmptyMarker(): void {
 		$xpath = $this->render();
 
-		$nav = $xpath->query( '//nav[@id="p-guides"]' )->item( 0 );
+		$menu = $xpath->query( '//div[@id="p-guides"]' )->item( 0 );
 
-		$heading = $xpath->query( './div[@class="citizen-menu__heading"]', $nav )->item( 0 );
+		$heading = $xpath->query( './div[@class="citizen-menu__heading"]', $menu )->item( 0 );
 		$this->assertSame( 'Guides', trim( $heading->textContent ) );
-		$this->assertSame( 'Guides', $nav->getAttribute( 'aria-label' ) );
-		$this->assertStringNotContainsString( 'emptyPortlet', $nav->getAttribute( 'class' ) );
+		$this->assertSame( 'group', $menu->getAttribute( 'role' ) );
+		$this->assertSame( 'Guides', $menu->getAttribute( 'aria-label' ) );
+		$this->assertStringNotContainsString( 'emptyPortlet', $menu->getAttribute( 'class' ) );
+	}
+
+	public function testMenuIsOneLandmarkHoweverManySectionsItHas(): void {
+		$xpath = $this->render();
+
+		$landmarks = $xpath->query( '//nav' );
+
+		$this->assertSame( 1, $landmarks->length );
+		$this->assertSame( 'citizen-main-menu', $landmarks->item( 0 )->getAttribute( 'id' ) );
 	}
 
 	public function testBranchListsItsOwnPageFirstThenItsChildren(): void {
@@ -177,7 +187,7 @@ class MainMenuRenderTest extends MediaWikiIntegrationTestCase {
 	public function testNestedItemsNeverTakeTheirParentsId(): void {
 		$xpath = $this->render();
 
-		$ids = $xpath->query( '//nav[@id="p-guides"]//li[@id]' );
+		$ids = $xpath->query( '//div[@id="p-guides"]//li[@id]' );
 
 		$this->assertSame( [ 'n-items', 't-upload' ], array_map(
 			static fn ( $li ) => $li->getAttribute( 'id' ),
@@ -188,7 +198,7 @@ class MainMenuRenderTest extends MediaWikiIntegrationTestCase {
 	public function testItemsHooksAddedFollowTheSectionsItems(): void {
 		$xpath = $this->render();
 
-		$top = $xpath->query( '//nav[@id="p-guides"]//ul[@class="citizen-menu__content-list"]/li' );
+		$top = $xpath->query( '//div[@id="p-guides"]//ul[@class="citizen-menu__content-list"]/li' );
 
 		$this->assertSame( 3, $top->length );
 		$this->assertSame( 't-upload', $top->item( 2 )->getAttribute( 'id' ) );
@@ -206,20 +216,21 @@ class MainMenuRenderTest extends MediaWikiIntegrationTestCase {
 	public function testSectionWithoutALabelHasNoHeading(): void {
 		$xpath = $this->render();
 
-		$nav = $xpath->query( '//nav[@id="p-citizen-site-column-section-1"]' )->item( 0 );
+		$menu = $xpath->query( '//div[@id="p-citizen-site-column-section-1"]' )->item( 0 );
 
-		$this->assertFalse( $nav->hasAttribute( 'aria-label' ) );
-		$this->assertSame( 0, $xpath->query( './div[@class="citizen-menu__heading"]', $nav )->length );
-		$this->assertSame( 1, $xpath->query( './/a[@href="https://discord.example/"]', $nav )->length );
+		$this->assertFalse( $menu->hasAttribute( 'aria-label' ) );
+		$this->assertFalse( $menu->hasAttribute( 'role' ) );
+		$this->assertSame( 0, $xpath->query( './div[@class="citizen-menu__heading"]', $menu )->length );
+		$this->assertSame( 1, $xpath->query( './/a[@href="https://discord.example/"]', $menu )->length );
 	}
 
 	public function testOtherSidebarMenusAreDrawnAsBefore(): void {
 		$xpath = $this->render();
 
-		$nav = $xpath->query( '//nav[@id="p-extension"]' )->item( 0 );
+		$menu = $xpath->query( '//div[@id="p-extension"]' )->item( 0 );
 
-		$heading = $xpath->query( './div[@class="citizen-menu__heading"]', $nav )->item( 0 );
+		$heading = $xpath->query( './div[@class="citizen-menu__heading"]', $menu )->item( 0 );
 		$this->assertSame( 'extension', trim( $heading->textContent ) );
-		$this->assertSame( 1, $xpath->query( './/li[@id="n-extension"]', $nav )->length );
+		$this->assertSame( 1, $xpath->query( './/li[@id="n-extension"]', $menu )->length );
 	}
 }

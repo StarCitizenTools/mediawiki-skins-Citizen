@@ -109,12 +109,8 @@ class PageTools {
 	 * @return {Element}
 	 */
 	buildShell( portlet ) {
-		const shell = this.document.createElement( 'nav' );
-		shell.className = portlet.className;
-		const label = portlet.getAttribute( 'aria-label' );
-		if ( label ) {
-			shell.setAttribute( 'aria-label', label );
-		}
+		const shell = /** @type {Element} */ ( portlet.cloneNode( false ) );
+		shell.removeAttribute( 'id' );
 		const heading = portlet.querySelector( '.citizen-menu__heading' );
 		if ( heading ) {
 			shell.appendChild( heading.cloneNode( true ) );
