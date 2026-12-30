@@ -16,8 +16,10 @@
 		color: var( --color-subtle );
 	}
 
-	// Sits on the plot area, which the script paints light in every theme
-	.jqplot-point-label {
+	// Sit on the plot area or its slices, which keep their light-theme
+	// colors in every theme
+	.jqplot-point-label,
+	.jqplot-data-label {
 		color: #666;
 	}
 
@@ -52,14 +54,6 @@
 	.jqplot-canvasOverlay-tooltip {
 		background: @dark-bg-30;
 		border: var( --border-width-base ) solid @dark-bg-20;
-	}
-
-	div.jqplot-bubble-label {
-		color: var( --color-base );
-	}
-
-	div.jqplot-bubble-label.jqplot-bubble-label-highlight {
-		background: var( --color-surface-3 );
 	}
 
 	div.jqplot-noData-container {
