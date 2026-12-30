@@ -12,6 +12,11 @@
 	// primitives directly.
 	--outline-color-progressive--focus: light-dark( var( --color-primary-700 ), var( --color-primary-500 ) );
 
+	// Exposes the active color-scheme to style queries, which can't read
+	// color-scheme itself: #000 when dark, #fff when light. Only works as a
+	// registered color (tokens.less), which resolves light-dark().
+	--citizen-color-scheme: light-dark( #fff, #000 );
+
 	// Codex — mix-blend-mode
 	--mix-blend-mode-base: normal;
 	--mix-blend-mode-blend: multiply;

@@ -30,6 +30,12 @@
 @import ( reference ) 'dark-overrides.less';
 @import ( reference ) 'themes/black.less';
 
+@property --citizen-color-scheme {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: #fff;
+}
+
 @layer citizen-tokens {
 	.tokens-primitives-codex();
 	.tokens-primitives-citizen();

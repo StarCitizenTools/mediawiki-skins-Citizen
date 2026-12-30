@@ -92,6 +92,7 @@ To add a new skill, create `.agents/skills/<name>/SKILL.md` with frontmatter (`n
 
 - CSS custom properties (from `tokens-citizen.less`) preferred over LESS variables
 - Only import `variables.less` or `mixins.less` when LESS-specific features are needed
+- `resources/mediawiki.less/mediawiki.mixins.less` extends core's `.darkmode-override()` to Black and wiki-defined dark themes, for core and extension styles too. Don't repeat an upstream `.darkmode-override()` rule in `skinStyles/`. Upstream styles that name `skin-theme-clientpref-night` themselves still miss those themes
 
 ### Codex
 
