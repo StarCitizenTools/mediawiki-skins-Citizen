@@ -74,6 +74,7 @@ function main( window ) {
 		{ createPageTools } = require( './pageTools.js' ),
 		{ forwardClick } = require( './standIns.js' ),
 		popoverCards = require( './popoverCards.js' ),
+		portlets = require( './portlets.js' ),
 		{ createTooltips } = require( './tooltips.js' ),
 		{ createPreferences } = require( './preferences.js' ),
 		{ createCommandPalette } = require( './commandPalette.js' ),
@@ -101,6 +102,7 @@ function main( window ) {
 	deferUntilFrame( () => {
 		setupObservers.init( { document, window, mw, IntersectionObserver } );
 	}, 2 );
+	portlets.init( { document, mw } );
 	// Before the site column, which takes popovertarget off its button on wide windows
 	popoverCards.init( { document, window } );
 	createTooltips( { document, window } ).init();
