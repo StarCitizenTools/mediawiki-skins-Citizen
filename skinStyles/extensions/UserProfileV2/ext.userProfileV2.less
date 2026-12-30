@@ -3,9 +3,9 @@
  *
  * SkinStyles for UserProfileV2
  * Module: ext.userProfileV2
- * Version: main 4dddf5fe
+ * Version: main (4adea98)
  *
- * Date: 2026-03-13
+ * Date: 2026-12-30
 */
 
 /* ext.userProfileV2.less */
@@ -31,7 +31,8 @@
 	font-size: var( --font-size-medium );
 }
 
-.external-link.tooltip:hover::after {
+.external-link.tooltip:hover::after,
+.external-link.tooltip:focus-visible::after {
 	/* Offset to close the gap with link element */
 	margin-top: -5px;
 	font-size: var( --font-size-medium );
@@ -41,6 +42,13 @@
 	border-radius: var( --border-radius-base );
 }
 
+.profile-avatar-edit-button {
+	background: var( --color-surface-2 );
+}
+
+// The default avatar is black line art on a transparent background
+.profile-avatar-image[ src$='/default.png' ],
+#current-avatar img[ src$='/default.png' ],
 .profile-externalLinks svg,
 .profile-avatar-edit-action svg {
 	filter: var( --filter-invert );
