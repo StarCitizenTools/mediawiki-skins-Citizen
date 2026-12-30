@@ -3,7 +3,7 @@
  *
  * SkinStyles for Extension:CodeEditor
  * Module: ext.codeEditor.ace
- * Version: REL1_43
+ * Version: REL1_47 fddf6b4
  */
 
 .skin-citizen {
@@ -250,6 +250,11 @@
 
 			&:active {
 				background-color: var( --background-color-button-quiet--active );
+			}
+
+			// A dark cross drawn as a background image, which Ace swaps for a white one on hover
+			&_close:not( :hover ) {
+				filter: var( --filter-invert );
 			}
 		}
 	}
