@@ -912,6 +912,8 @@
 			"+ext.discussionTools.ReplyWidget": "skinStyles/extensions/DiscussionTools/ext.discussionTools.ReplyWidget.less",
 			"+ext.dismissableSiteNotice.styles": "skinStyles/extensions/DismissableSiteNotice/ext.dismissableSiteNotice.less",
 			"+ext.echo.special": "skinStyles/extensions/Echo/ext.echo.special.less",
+			"+ext.echo.styles.special": "skinStyles/extensions/Echo/ext.echo.styles.special.less",
+			"+ext.echo.ui": "skinStyles/extensions/Echo/ext.echo.ui.less",
 			"+ext.floatingUI": "skinStyles/extensions/FloatingUI/ext.floatingUI.less",
 			"+ext.flow.mediawiki.ui.form": "skinStyles/extensions/Flow/ext.flow.mediawiki.ui.form.less",
 			"+ext.flow.styles.base": "skinStyles/extensions/Flow/ext.flow.styles.base.less",
