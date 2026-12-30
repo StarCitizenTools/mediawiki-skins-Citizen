@@ -686,7 +686,7 @@ description: >-
 
 # Command palette
 
-The command palette is a keyboard-driven launcher for the wiki. Press `/` to see all available entries, or just start typing to search.
+The command palette is a keyboard-driven launcher for the wiki. Open it with / or Ctrl+K (⌘K on macOS), then just start typing to search. With the input empty and no mode active, type / to list up to ten modes and commands, or ? to browse them all.
 
 ## How it works
 
@@ -699,7 +699,7 @@ The palette has two kinds of entries:
 
 | Trigger | Alias | Type | Description |
 | :--- | :--- | :--- | :--- |
-| `/` | - | - | Show all available modes and commands. |
+| `/` | - | - | List up to ten modes and commands. |
 | `/ns:` | `:` | Mode | Browse and select a namespace. |
 | `/action:` | `>` | Mode | Search for actions and special pages. |
 | `/user:` | `@` | Mode | Search for a user. |
@@ -2622,13 +2622,13 @@ You can create buttons or links that trigger the search popup using the `.citize
 To create a simple search button:
 
 ```html
-<div class="citizen-search-trigger">Click me to open search</div>
+<div class="citizen-search-trigger" role="button" tabindex="0">Click me to open search</div>
 ```
 
 To prefill the search query (for example, to search only templates):
 
 ```html
-<div class="citizen-search-trigger" data-citizen-search-prefill="Template:">Click me to search templates</div>
+<div class="citizen-search-trigger" data-citizen-search-prefill="Template:" role="button" tabindex="0">Click me to search templates</div>
 ```
 
 ---
