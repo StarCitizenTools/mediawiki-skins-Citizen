@@ -205,7 +205,6 @@ class SkinCitizen extends SkinMustache {
 	 */
 	public function getTemplateData(): array {
 		$parentData = parent::getTemplateData();
-		self::normalizeFooterPortlets( $parentData );
 
 		$config = $this->getConfig();
 		$localizer = $this->getContext();
@@ -243,13 +242,7 @@ class SkinCitizen extends SkinMustache {
 		}
 
 		$components = [
-			'data-footer' => new CitizenComponentFooter(
-				$localizer,
-				[
-					'data-footer-places' => $parentData['data-portlets']['data-footer-places'] ?? [],
-					'data-footer-icons' => $parentData['data-portlets']['data-footer-icons'] ?? [],
-				]
-			),
+			'data-footer' => new CitizenComponentFooter( $localizer ),
 			'data-main-menu' => new CitizenComponentMainMenu(
 				$sidebar,
 				$localizer,
@@ -567,55 +560,6 @@ class SkinCitizen extends SkinMustache {
 			if ( $config->get( $configKey ) === true ) {
 				$options['styles'][] = $module;
 			}
-		}
-	}
-
-	/**
-	 * Normalize a footer menu data array to the canonical Citizen shape that
-	 * Footer.mustache consumes.
-	 *
-	 * Portlet output (SkinComponentMenu via getPortletData) carries the
-	 * portlet's own id and 'class' and never sets 'className'; the template
-	 * wants the footer's DOM id and a 'className' instead.
-	 *
-	 * @param array $data Source menu data (must include 'array-items' to be usable)
-	 * @param bool $isIcons True for footer-icons (toggles 'noprint' className)
-	 * @param string $id Canonical DOM id (e.g. 'footer-places')
-	 * @return array Canonical Citizen footer menu shape
-	 */
-	private static function normalizeFooterMenu( array $data, bool $isIcons, string $id ): array {
-		return [
-			'id' => $id,
-			'className' => $isIcons ? 'noprint' : null,
-			'array-items' => $data['array-items'] ?? [],
-		];
-	}
-
-	/**
-	 * Normalize $parentData['data-portlets']['data-footer-{places,info,icons}']
-	 * for Citizen's footer templates. Citizen declares the footer menus in its
-	 * skin options, so core fills these portlets and skips the separate
-	 * data-footer component. An empty menu becomes [] so Mustache skips its
-	 * <nav>.
-	 *
-	 * @param array &$parentData The full parent template data array
-	 */
-	private static function normalizeFooterPortlets( array &$parentData ): void {
-		if ( !isset( $parentData['data-portlets'] ) || !is_array( $parentData['data-portlets'] ) ) {
-			$parentData['data-portlets'] = [];
-		}
-
-		$menus = [
-			[ 'data-footer-places', false, 'footer-places' ],
-			[ 'data-footer-info', false, 'footer-info' ],
-			[ 'data-footer-icons', true, 'footer-icons' ],
-		];
-
-		foreach ( $menus as [ $portletKey, $isIcons, $id ] ) {
-			$portlet = $parentData['data-portlets'][ $portletKey ] ?? null;
-			$parentData['data-portlets'][ $portletKey ] = empty( $portlet['array-items'] )
-				? []
-				: self::normalizeFooterMenu( $portlet, $isIcons, $id );
 		}
 	}
 

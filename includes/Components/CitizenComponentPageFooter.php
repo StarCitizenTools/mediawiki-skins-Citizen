@@ -8,9 +8,6 @@ use MediaWiki\Language\MessageLocalizer;
 
 /**
  * CitizenComponentPageFooter component
- *
- * Consumes $parentData['data-portlets']['data-footer-info'], normalized
- * by SkinCitizen::normalizeFooterPortlets().
  */
 class CitizenComponentPageFooter implements CitizenComponent {
 
