@@ -1,0 +1,26 @@
+.citizen-tooltip {
+	inset: auto;
+	max-width: 16rem;
+	padding: var( --space-xxs ) var( --space-xs );
+	margin: var( --space-xs );
+	position-area: block-end;
+	position-anchor: --citizen-tooltip;
+	position-try-fallbacks: flip-block;
+	.mixin-citizen-font-styles( 'small' );
+	color: var( --color-emphasized );
+	overflow-wrap: break-word;
+	pointer-events: none;
+	// Same surface as the menu cards
+	background-color: var( --color-surface-1 );
+	border: var( --border-base );
+	border-radius: var( --border-radius-medium );
+	box-shadow: var( --box-shadow-medium );
+
+	.citizen-keyboard-hint-key {
+		margin-inline-start: var( --space-xs );
+
+		&:empty {
+			display: none;
+		}
+	}
+}
