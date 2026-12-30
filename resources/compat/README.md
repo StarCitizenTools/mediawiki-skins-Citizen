@@ -43,15 +43,14 @@ first.
   - write the full ancestor selector chain flat instead of lifting a nested
     block;
   - re-open `@layer citizen-tokens` **only** for rules moved out of
-    `skins.citizen.tokens` — an unlayered copy of
-    one silently beats operator CSS while looking unchanged. Everything else
+    `skins.citizen.tokens` or `tokens-citizen.less` — an unlayered copy of one
+    silently beats operator CSS while looking unchanged. Everything else
     stays unlayered, root-scoped custom properties included:
     `common/features.less` (`--width-layout`, `--backdrop-filter-frosted-glass`,
     `--opacity-glass`, `--filter-image-brightness`, gated on
-    `citizen-feature-*-clientpref-*` root classes), `common/print.less` and
-    `tokens-citizen.less` are unlayered by design, and wrapping one of them in
-    the layer makes the slice lose to the base declaration and ship completely
-    inert;
+    `citizen-feature-*-clientpref-*` root classes) and `common/print.less` are
+    unlayered by design, and wrapping one of them in the layer makes the slice
+    lose to the base declaration and ship completely inert;
   - check nothing later in `skin.less` used to override the rule — slices win
     cascade ties.
 - **Gating** (needed only when a change *reuses* a class; renames and removals
@@ -79,16 +78,16 @@ first.
     `*=` or `^=`.
 - `CompatSliceCompileTest` compiles every slice here in `composer phpunit`, and
   fails on a missing import, an unresolvable `url()` (including one an imported
-  mixin emitted) or a *token-module-owned* custom property on a `:root`/`html`
-  selector outside `@layer citizen-tokens`. Ownership is derived at run time:
-  what the token module declares inside the layer, minus what
-  `skins.citizen.styles` declares root-scoped outside it. Nothing static catches
-  the reverse mistake — a rule needlessly wrapped in the layer, which renders as
-  no change at all on the frozen page — and `npm run lint:styles` does **not**
-  resolve LESS imports. That test also compiles the real `skins.citizen.styles`
-  module, which imports core's Codex design tokens, so a compile failure there can
-  be an upstream token removal on a newer MediaWiki rather than a slice defect —
-  check the variable against the target branch before debugging your slice.
+  mixin emitted) or a layered token on a `:root`/`html` selector outside
+  `@layer citizen-tokens`. The layered tokens are derived at run time: what the
+  skin declares inside the layer, minus what it declares root-scoped outside it.
+  Nothing static catches the reverse mistake — a rule needlessly wrapped in the
+  layer, which renders as no change at all on the frozen page — and `npm run
+  lint:styles` does **not** resolve LESS imports. That test also compiles the
+  real `skins.citizen.styles` module, which imports core's Codex design tokens,
+  so a compile failure there can be an upstream token removal on a newer
+  MediaWiki rather than a slice defect — check the variable against the target
+  branch before debugging your slice.
 - Styles are the only wired delivery: a `<version>.js` DOM patch would also need
   splicing into the `skins.citizen.scripts` package, which is not implemented
   yet, so changes that need JS to bridge them are purge-required for now.

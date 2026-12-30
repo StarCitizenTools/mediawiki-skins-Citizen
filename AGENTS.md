@@ -221,11 +221,11 @@ For every cache-breaking change, in the **same commit**:
      put any generation gate at the front of that reconstructed chain. An
      orphaned inner block without `&` is valid CSS that applies everywhere; with
      `&` it resolves against an empty parent and silently loses its gate.
-   - **Re-open `@layer citizen-tokens` — for token-module rules only.** The
-     layer belongs to rules whose home is `skins.citizen.tokens`, and only
-     those. Unlayered rules beat layered
-     ones, so an unwrapped copy of one starts overriding operator CSS in
-     `MediaWiki:Citizen.css` — and it renders *identically* to the layered
+   - **Re-open `@layer citizen-tokens` — for token rules only.** The layer
+     belongs to rules from `skins.citizen.tokens` and `tokens-citizen.less`
+     (`skin.less` adds it around the import), and only those. Unlayered rules
+     beat layered ones, so an unwrapped copy of one starts overriding operator
+     CSS in `MediaWiki:Citizen.css` — and it renders *identically* to the layered
      original on every wiki that has no such override, so eyeballing cannot find
      it.
 
@@ -235,17 +235,16 @@ For every cache-breaking change, in the **same commit**:
      `--backdrop-filter-frosted-glass`, `--opacity-glass`,
      `--filter-image-brightness`, each gated on a server-rendered
      `citizen-feature-*-clientpref-*` root class — the textbook cache-breaking
-     shape), `common/print.less` and `tokens-citizen.less`. Wrapping one of
-     those in `@layer citizen-tokens` makes the slice copy **lose to the
-     unlayered base declaration and stop applying at all**: it compiles, it
-     lints, and it ships completely inert — the exact failure the slice existed
-     to prevent. When in doubt, keep the slice at the layering its source had.
+     shape) and `common/print.less`. Wrapping one of those in `@layer
+     citizen-tokens` makes the slice copy **lose to the unlayered base
+     declaration and stop applying at all**: it compiles, it lints, and it ships
+     completely inert — the exact failure the slice existed to prevent. When in
+     doubt, keep the slice at the layering its source had.
 
-     `CompatSliceCompileTest` derives the owned set at run time — everything the
-     token module declares inside `@layer citizen-tokens`, minus everything
-     `skins.citizen.styles` declares root-scoped outside it — and fails only a
-     slice that declares an *owned* property on a `:root`/`html` selector
-     outside the layer.
+     `CompatSliceCompileTest` derives the layered tokens at run time —
+     everything the skin declares inside `@layer citizen-tokens`, minus
+     everything it declares root-scoped outside it — and fails only a slice that
+     declares one of them on a `:root`/`html` selector outside the layer.
    - **Check what used to override it.** Slices win cascade ties. If anything
      later in `skin.less`'s import order restates the same property for an
      equally specific selector (e.g. `common/links.less` layers a Citizen link
@@ -258,8 +257,8 @@ For every cache-breaking change, in the **same commit**:
    **Coverage:** `composer phpunit` compiles every slice
    (`CompatSliceCompileTest`) and catches missing imports, unresolvable `url()`
    — including one emitted by an imported mixin, reported as a missing local
-   file ref under `resources/compat/` — and a *token-module-owned* custom
-   property left on a `:root`/`html` selector outside `@layer citizen-tokens`.
+   file ref under `resources/compat/` — and a layered token left on a
+   `:root`/`html` selector outside `@layer citizen-tokens`.
    It deliberately does **not** flag a root-scoped property that
    `skins.citizen.styles` also declares unlayered (layering that would break
    it), and it cannot see a token rule moved onto a non-root selector, nor a
@@ -433,7 +432,7 @@ For every cache-breaking change, in the **same commit**:
    — `:root { --<moved-token>: #f0f; }` for a moved token, otherwise the same
    property on an equally specific selector — reload the frozen page, and
    confirm the site CSS still wins. (`CompatSliceCompileTest` already fails a
-   token-module rule that lost `@layer citizen-tokens`; this step covers the
+   token rule that lost `@layer citizen-tokens`; this step covers the
    ties it cannot see.) Revert the test CSS afterwards.
 8. Remove the flag from `LocalSettings.php` and delete `frozen-old.html`.
 
