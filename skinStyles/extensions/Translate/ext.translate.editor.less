@@ -3,9 +3,9 @@
  *
  * SkinStyles for Extension:Translate
  * Module: ext.translate.editor
- * Version: MLEB 2021.07
+ * Version: MLEB 2026.09
  *
- * Date: 2021-07-29
+ * Date: 2026-12-30
 */
 
 /* ext.translate.editor */
@@ -16,7 +16,6 @@
 
 .tux-message-editor .editcolumn {
 	background-color: var( --color-surface-1 );
-	border-right-color: var( --border-color-base );
 }
 
 .tux-message-editor textarea {
@@ -27,29 +26,8 @@
 	border-color: var( --border-color-base );
 }
 
-.tux-editor-editsummary-block input:disabled {
-	background-color: var( --color-surface-3 );
-}
-
-.grid .tux-message-editor .messagekey {
-	color: var( --color-base );
-}
-
-.tux-message-editor .messagekey .caret {
-	border-top-color: var( --color-base );
-}
-
-.tux-message-editor .shortcutinfo {
-	color: var( --color-subtle );
-}
-
 .grid .tux-message-editor .infocolumn-block {
 	background: var( --color-surface-2 );
-}
-
-.tux-message-editor__caret::before,
-.tux-message-editor__caret::after {
-	border-right-color: var( --border-color-base );
 }
 
 .tux-message-editor__caret::after {
@@ -60,23 +38,9 @@
 	border-bottom-color: var( --border-color-base );
 }
 
-.message-desc-control .read-more {
-	color: var( --color-progressive );
-}
-
 .tm-suggestion,
 .in-other-language {
-	background-color: var( --color-surface-2 );
-	border-color: var( --border-color-base );
 	border-left-color: var( --color-progressive );
-}
-
-.in-other-language .language {
-	color: var( --color-subtle );
-}
-
-.tux-notice {
-	background-color: var( --background-color-warning-subtle );
 }
 
 .tux-highlight {
@@ -87,32 +51,8 @@
 	background-color: var( --background-color-warning-subtle );
 }
 
-.tux-notice-message.error,
-.tux-notice-message.translation-saving {
-	color: var( --color-destructive );
-	background-color: var( --background-color-destructive-subtle );
-}
-
-.tux-notice-message .show-diff-link {
-	color: var( --color-progressive );
-}
-
-.editarea .tux-more-notices::before {
-	border-right-color: var( --background-color-warning-subtle );
-	border-bottom-color: var( --background-color-warning-subtle );
-}
-
 .editarea .tux-more-notices.tux-has-errors {
 	background-color: var( --background-color-destructive-subtle );
-}
-
-.editarea .tux-more-notices.tux-has-errors::before {
-	border-right-color: var( --background-color-destructive-subtle );
-	border-bottom-color: var( --background-color-destructive-subtle );
-}
-
-.tux-editor-request-right {
-	color: var( --color-subtle );
 }
 
 // Added custom hover states and cursor
@@ -131,26 +71,8 @@
 	}
 }
 
-.tux-editor-insert-buttons .tux-editor-paste-original-button {
-	background: var( --color-surface-2 ) left center no-repeat;
-}
-
-.infocolumn .loading {
-	color: var( --color-subtle );
-}
-
-.tux-message-tools-menu li a {
-	color: var( --color-subtle );
-}
-
 .tux-message-tools-menu li a:hover {
-	color: var( --color-base );
-	cursor: pointer;
 	background-color: var( --background-color-button-quiet--hover );
-}
-
-.tux-message-tools-menu li.selected {
-	color: var( --color-base );
 }
 
 .shortcut-popup {
@@ -182,14 +104,6 @@
 	border-bottom-color: var( --border-color-base );
 }
 
-.tux-messagelist .tux-message-pagemode .tux-pagemode-source {
-	color: var( --color-subtle );
-}
-
-.tux-messagelist .tux-message-pagemode .tux-pagemode-translation {
-	color: var( --color-base );
-}
-
 /* ext.translate.proofread */
 .ext-translate-container .tux-messagelist .tux-message-proofread {
 	background: var( --color-surface-2 );
@@ -214,27 +128,11 @@
 	border-bottom-color: var( --border-color-base );
 }
 
-.tux-messagelist .tux-message-proofread .tux-proofread-source {
-	color: var( --color-subtle );
-}
-
-.tux-messagelist .tux-message-proofread .tux-proofread-translation {
-	color: var( --color-base );
-}
-
 .ext-translate-container .tux-messagelist .tux-message-proofread.own-translation,
 .ext-translate-container .tux-messagelist .tux-message-proofread.own-translation:hover {
 	background: var( --color-surface-2--hover );
 }
 
-.translated-by-self {
-	color: var( --color-subtle );
-}
-
 .tux-proofread-edit-label {
-	color: var( --color-subtle );
-}
-
-.tux-proofread-count {
 	color: var( --color-subtle );
 }
