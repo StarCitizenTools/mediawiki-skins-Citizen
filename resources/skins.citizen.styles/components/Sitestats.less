@@ -52,6 +52,18 @@
 		border-radius: var( --border-radius-medium );
 		box-shadow: var( --box-shadow-large );
 		.mixin-citizen-frosted-glass;
+
+		// The column is a card here, as tall as its menu, so the list is placed
+		// at its button, by popoverCards.js where a browser cannot anchor it. It
+		// goes over the menu where there is no room below.
+		@media ( max-width: @max-width-breakpoint-mobile ) {
+			inset: var( --citizen-popover-top, 0 ) ~'calc( var( --space-xs ) * 2 )' auto;
+			justify-self: stretch; // Anchored, it would only be as wide as its content
+			width: auto;
+			margin: var( --space-xxs ) 0;
+			position-area: bottom span-all;
+			position-try-fallbacks: flip-block;
+		}
 	}
 
 	// Each row reads as a phrase, the count then its label, like the button

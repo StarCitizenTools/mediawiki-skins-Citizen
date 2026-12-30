@@ -375,6 +375,21 @@ describe( 'createMainMenu', () => {
 			expect( document.querySelector( '.citizen-main-menu--behind, .citizen-menu--behind' ) ).toBeNull();
 			expect( document.activeElement ).toBe( button( 'Items' ) );
 		} );
+
+		it( 'tells the styles how tall the whole menu was until it is back', () => {
+			setup( { matches: false } );
+			const height = () => column().style.getPropertyValue( '--citizen-main-menu-height' );
+			vi.spyOn( column(), 'offsetHeight', 'get' ).mockImplementation( () => openNames().length > 0 ? 200 : 500 );
+
+			button( 'Items' ).click();
+			button( 'Weapons' ).click();
+			const heightInside = height();
+			press( 'Escape' );
+			press( 'Escape' );
+
+			expect( heightInside ).toBe( '500px' );
+			expect( height() ).toBe( '' );
+		} );
 	} );
 
 	describe( 'groups inside a panel in place', () => {

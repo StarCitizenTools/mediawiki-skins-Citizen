@@ -42,6 +42,8 @@ const SECTION_BEHIND_CLASS = 'citizen-menu--behind';
 // On the menu while it slides in from the side the reader moves toward
 const SLIDE_FORWARD_CLASS = 'citizen-main-menu--slide-forward';
 const SLIDE_BACK_CLASS = 'citizen-main-menu--slide-back';
+// On the card, how tall the whole menu made it, while a panel takes the menu's place
+const HEIGHT_PROPERTY = '--citizen-main-menu-height';
 
 /**
  * @typedef {{ x: number, y: number }} Point
@@ -119,6 +121,13 @@ function createMainMenu( { document, window, mw } ) {
 	function parentOf( branch ) {
 		const parent = /** @type {HTMLElement} */ ( branch.parentElement ).closest( `.${ BRANCH_CLASS }` );
 		return /** @type {HTMLElement|null} */ ( parent );
+	}
+
+	/**
+	 * @return {HTMLElement} The card that holds the menu
+	 */
+	function cardOf() {
+		return /** @type {HTMLElement} */ ( menu.closest( '.citizen-menu__card' ) || menu );
 	}
 
 	/**
@@ -220,7 +229,7 @@ function createMainMenu( { document, window, mw } ) {
 		} );
 		const viewport = document.documentElement;
 		/** @type {{ left: number, right: number }} */
-		let beside = ( menu.closest( '.citizen-menu__card' ) || menu ).getBoundingClientRect();
+		let beside = cardOf().getBoundingClientRect();
 		let isPast = beside.left <= viewport.clientWidth - beside.right;
 		// How far the panel holding the next level's button moves down
 		let shift = 0;
@@ -304,6 +313,7 @@ function createMainMenu( { document, window, mw } ) {
 			isHoverOpened = false;
 			cancelHoverClose();
 			unbindWhileOpen();
+			cardOf().style.removeProperty( HEIGHT_PROPERTY );
 		}
 		syncLayer();
 		return branch;
@@ -342,6 +352,11 @@ function createMainMenu( { document, window, mw } ) {
 			isFlyout = canFlyout() && pointerType !== 'touch';
 			isHoverOpened = isFlyout && isHover;
 			bindWhileOpen();
+			if ( !isFlyout ) {
+				// Or on phones the card, as tall as its content, would jump
+				const card = cardOf();
+				card.style.setProperty( HEIGHT_PROPERTY, `${ card.offsetHeight }px` );
+			}
 		}
 		path.push( branch );
 		branch.classList.add( OPEN_CLASS );
@@ -415,7 +430,7 @@ function createMainMenu( { document, window, mw } ) {
 			return;
 		}
 		// The browser closes what is open over them
-		if ( hasOpenPopover( menu.closest( '.citizen-menu__card' ) || menu ) ) {
+		if ( hasOpenPopover( cardOf() ) ) {
 			return;
 		}
 		const branch = path[ path.length - 1 ];
