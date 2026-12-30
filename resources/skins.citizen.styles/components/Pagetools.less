@@ -16,21 +16,18 @@
 	}
 
 	.citizen-menu {
+		// Lined up with the button's end; the margin on its other sides still
+		// parts it from the button
 		&__card {
-			right: ~'calc( var( --space-xs ) * -1 )'; // counteract margin
-			display: grid;
-			gap: var( --space-xs );
+			right: 0;
 			max-height: 60vh;
+			margin-right: 0;
 			// Mobile toolbar sits at the bottom; card expands upward.
 			.mixin-citizen-card-expand( up );
 
 			@media ( min-width: @min-width-breakpoint-desktop ) {
 				top: 100%;
 				.mixin-citizen-card-expand( down );
-			}
-
-			&-content {
-				padding-block: var( --space-xs );
 			}
 		}
 	}

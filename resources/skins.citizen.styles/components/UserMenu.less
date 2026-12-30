@@ -10,8 +10,10 @@
 #pt-login,
 #pt-login-private,
 #pt-logout {
+	// Less its border, so the label stays on the menu's text line
 	a {
-		margin: var( --space-xs );
+		padding-inline: ~'calc( var( --space-sm ) - var( --border-width-base ) )';
+		margin-top: var( --space-xs );
 		border: var( --border-width-base ) solid var( --border-color-base );
 		border-radius: var( --border-radius-medium );
 	}
