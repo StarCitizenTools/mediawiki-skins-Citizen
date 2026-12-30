@@ -95,6 +95,9 @@ em {
 .citizen-body {
 	font-size: var( --font-size-medium );
 	line-height: var( --line-height-content );
+	// Not `anywhere`, nor the `word-break: break-word` core has on headings:
+	// both let a narrow table column split ordinary words.
+	overflow-wrap: break-word;
 
 	// CJK languages need increased line-height for readability
 	&:lang( ja ),
