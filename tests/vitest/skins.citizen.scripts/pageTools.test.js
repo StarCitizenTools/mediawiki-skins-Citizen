@@ -10,14 +10,14 @@ const TABS = `
 			<ul class="citizen-menu__content-list">
 				<li id="ca-view" class="mw-list-item"><a href="/wiki/Foo" class="citizen-cdx-button--size-large cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet">Read</a></li>
 				<li id="ca-ve-edit" class="mw-list-item"><a href="#" class="cdx-button cdx-button--weight-quiet">Edit</a></li>
-				<li id="ca-history" class="mw-list-item"><a href="#" class="citizen-cdx-button--size-large cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet">View history</a></li>
+				<li id="ca-history" class="mw-list-item"><a href="#" class="citizen-cdx-button--size-large cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only">View history</a></li>
 			</ul>
 		</div>
 	</div>
 	<div id="p-associated-pages" class="citizen-menu mw-portlet" role="group" aria-label="Associated">
 		<div class="citizen-menu__content">
 			<ul class="citizen-menu__content-list">
-				<li id="ca-talk" class="mw-list-item"><a href="#" class="new citizen-cdx-button--size-large cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet">Discussion</a></li>
+				<li id="ca-talk" class="mw-list-item"><a href="#" class="new citizen-cdx-button--size-large cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only">Discussion</a></li>
 			</ul>
 		</div>
 	</div>
@@ -217,13 +217,13 @@ describe( 'pageTools', () => {
 				observe() {}
 			} }
 		} );
-		const original = document.querySelector( '#ca-view > a' ).className;
+		const original = document.querySelector( '#ca-history > a' ).className;
 		tools.init();
 
 		query.matches = false;
 		tools.sync();
 
-		expect( document.querySelector( '#ca-view > a' ).className ).toBe( original );
+		expect( document.querySelector( '#ca-history > a' ).className ).toBe( original );
 		expect( document.querySelector( '#ca-talk > a' ).className ).toMatch( /^new / );
 	} );
 

@@ -101,6 +101,16 @@ final class MenuItemDecorator {
 	}
 
 	/**
+	 * Make the button of a menu item icon-only. An item without an icon keeps
+	 * its label, as it would be blank otherwise.
+	 */
+	public static function hideLabelBehindIcon( array &$item ): void {
+		if ( $item['icon'] ?? '' ) {
+			self::appendClassToItem( $item['link-class'], [ 'cdx-button--icon-only' ] );
+		}
+	}
+
+	/**
 	 * Adds class to a property
 	 * Based on Vector
 	 */

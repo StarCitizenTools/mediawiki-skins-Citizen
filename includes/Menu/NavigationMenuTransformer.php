@@ -146,6 +146,13 @@ final class NavigationMenuTransformer {
 		$this->mapManageWikiTabIcons( $skin, $links );
 		MenuItemDecorator::addIconsToMenuItems( $links, 'associated-pages' );
 		MenuItemDecorator::addButtonClassesToMenuItems( $links, 'associated-pages' );
+
+		foreach ( $links['associated-pages'] as $key => &$item ) {
+			$keyStr = (string)$key;
+			if ( $keyStr === 'talk' || str_ends_with( $keyStr, '_talk' ) ) {
+				MenuItemDecorator::hideLabelBehindIcon( $item );
+			}
+		}
 	}
 
 	/**
@@ -345,6 +352,10 @@ final class NavigationMenuTransformer {
 			if ( isset( $links['views'][$key] ) ) {
 				MenuItemDecorator::setProgressiveAction( $links['views'][$key]['link-class'] );
 			}
+		}
+
+		if ( isset( $links['views']['history'] ) ) {
+			MenuItemDecorator::hideLabelBehindIcon( $links['views']['history'] );
 		}
 	}
 }

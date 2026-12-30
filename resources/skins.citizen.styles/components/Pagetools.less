@@ -20,6 +20,7 @@
 		ul {
 			display: flex;
 			gap: var( --space-xxs );
+			align-items: center;
 		}
 
 		li > a {
@@ -29,6 +30,12 @@
 			// Codex sizes its own buttons; these take theirs from the menu.
 			font-size: inherit;
 			border-radius: var( --border-radius-medium );
+
+			// As large as the icon-only buttons beside the tabs, not a menu row
+			&.cdx-button--icon-only {
+				min-height: 40px;
+				padding: 0;
+			}
 
 			// Collapse a label only where a glyph replaces it: getAssociated-
 			// NavigationLinks() tabs carry only text/href/class, so no icon map
