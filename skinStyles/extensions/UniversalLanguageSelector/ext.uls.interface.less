@@ -3,25 +3,15 @@
  *
  * SkinStyles for Extension:UniversalLanguageSelector
  * Module: ext.uls.interface
- * Version: MLEB 2021.12
+ * Version: MLEB 2026.09
  *
- * Date: 2022-05-17
+ * Date: 2026-12-30
 */
 
 #uls-settings-block {
 	background-color: var( --color-surface-2 );
-	border-top-color: var( --border-color-base );
 
-	> button {
-		color: var( --color-subtle );
-
-		&:hover {
-			color: var( --color-base );
-		}
-
-		&.display-settings-block,
-		&.input-settings-block {
-			filter: var( --filter-invert );
-		}
+	> .uls-language-settings-button {
+		filter: var( --filter-invert );
 	}
 }
