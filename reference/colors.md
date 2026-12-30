@@ -145,6 +145,8 @@ The tokens above get their colors from these. A palette color doesn't switch bet
 }
 ```
 
+### Main colors
+
 * **Neutral** is for backgrounds and text. [Change it](/customization/theming#neutral-colors) to recolor the whole interface. The Black theme has its own set.
 * **Primary** is the accent. Its hue is [the easiest thing to change](/customization/theming#primary-color) on your wiki.
 * **Gray** is for borders.
@@ -163,6 +165,55 @@ The tokens above get their colors from these. A palette color doesn't switch bet
 | `--color-neutral-800` | `--color-primary-800` | `--color-gray-800` |
 | `--color-neutral-900` | `--color-primary-900` | `--color-gray-900` |
 | `--color-neutral-1000` | `--color-primary-1000` | `--color-gray-1000` |
+
+### Status colors
+
+| Red | Yellow | Green |
+| :--- | :--- | :--- |
+| `--color-red-50` | `--color-yellow-50` | `--color-green-50` |
+| `--color-red-100` | `--color-yellow-100` | `--color-green-100` |
+| `--color-red-200` | `--color-yellow-200` | `--color-green-200` |
+| `--color-red-300` | `--color-yellow-300` | `--color-green-300` |
+| `--color-red-400` | `--color-yellow-400` | `--color-green-400` |
+| `--color-red-500` | `--color-yellow-500` | `--color-green-500` |
+| `--color-red-600` | `--color-yellow-600` | `--color-green-600` |
+| `--color-red-700` | `--color-yellow-700` | `--color-green-700` |
+| `--color-red-800` | `--color-yellow-800` | `--color-green-800` |
+| `--color-red-900` | `--color-yellow-900` | `--color-green-900` |
+| `--color-red-950` | `--color-yellow-950` | `--color-green-950` |
+| `--color-red-1000` | `--color-yellow-1000` | `--color-green-1000` |
+
+### Other colors
+
+Blue stays the same when your wiki changes its accent. For the accent, use primary.
+
+| Orange | Lime | Blue |
+| :--- | :--- | :--- |
+| `--color-orange-50` | `--color-lime-50` | `--color-blue-50` |
+| `--color-orange-100` | `--color-lime-100` | `--color-blue-100` |
+| `--color-orange-200` | `--color-lime-200` | `--color-blue-200` |
+| `--color-orange-300` | `--color-lime-300` | `--color-blue-300` |
+| `--color-orange-400` | `--color-lime-400` | `--color-blue-400` |
+| `--color-orange-500` | `--color-lime-500` | `--color-blue-500` |
+| `--color-orange-600` | `--color-lime-600` | `--color-blue-600` |
+| `--color-orange-700` | `--color-lime-700` | `--color-blue-700` |
+| `--color-orange-800` | `--color-lime-800` | `--color-blue-800` |
+| `--color-orange-900` | `--color-lime-900` | `--color-blue-900` |
+| `--color-orange-1000` | `--color-lime-1000` | `--color-blue-1000` |
+
+| Purple | Pink | Maroon |
+| :--- | :--- | :--- |
+| `--color-purple-50` | `--color-pink-50` | `--color-maroon-50` |
+| `--color-purple-100` | `--color-pink-100` | `--color-maroon-100` |
+| `--color-purple-200` | `--color-pink-200` | `--color-maroon-200` |
+| `--color-purple-300` | `--color-pink-300` | `--color-maroon-300` |
+| `--color-purple-400` | `--color-pink-400` | `--color-maroon-400` |
+| `--color-purple-500` | `--color-pink-500` | `--color-maroon-500` |
+| `--color-purple-600` | `--color-pink-600` | `--color-maroon-600` |
+| `--color-purple-700` | `--color-pink-700` | `--color-maroon-700` |
+| `--color-purple-800` | `--color-pink-800` | `--color-maroon-800` |
+| `--color-purple-900` | `--color-pink-900` | `--color-maroon-900` |
+| `--color-purple-1000` | `--color-pink-1000` | `--color-maroon-1000` |
 
 ## Codex tokens
 
