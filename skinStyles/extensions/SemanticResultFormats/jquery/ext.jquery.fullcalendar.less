@@ -16,18 +16,6 @@
 	}
 }
 
-.fc-highlight {
-	background: var( --background-color-progressive-subtle );
-}
-
-.fc-bgevent {
-	background: var( --color-success );
-}
-
-.fc-nonbusiness {
-	background: var( --color-surface-2 );
-}
-
 .fc-state-default {
 	color: var( --color-base );
 	text-shadow: none;
@@ -38,15 +26,13 @@
 }
 
 .fc-state-hover,
-.fc-state-down,
-.fc-state-active,
 .fc-state-disabled {
-	background-color: var( --color-surface-2 );
+	background-color: var( --color-surface-1--hover );
 }
 
 .fc-state-down,
 .fc-state-active {
-	background-color: var( --color-surface-3 );
+	background-color: var( --color-surface-1--active );
 }
 
 // The extension gives every event a fixed background color, and the skin's
@@ -58,64 +44,4 @@ a.fc-event:any-link:hover {
 
 .fc-event .fc-bg {
 	background: var( --color-surface-0 );
-}
-
-.fc-h-event.fc-selected .fc-resizer {
-	background: var( --color-surface-0 );
-}
-
-.fc-now-indicator {
-	border: 0 solid var( --color-destructive );
-}
-
-.fc-unthemed th,
-.fc-unthemed td,
-.fc-unthemed thead,
-.fc-unthemed tbody,
-.fc-unthemed .fc-divider,
-.fc-unthemed .fc-row,
-.fc-unthemed .fc-content,
-.fc-unthemed .fc-popover,
-.fc-unthemed .fc-list-view,
-.fc-unthemed .fc-list-heading td {
-	border-color: var( --border-color-base );
-}
-
-.fc-unthemed .fc-popover {
-	background-color: var( --color-surface-0 );
-}
-
-.fc-unthemed .fc-divider,
-.fc-unthemed .fc-popover .fc-header,
-.fc-unthemed .fc-list-heading td {
-	background: var( --color-surface-2 );
-}
-
-.fc-unthemed .fc-popover .fc-header .fc-close {
-	color: var( --color-subtle );
-}
-
-.fc-unthemed td.fc-today {
-	background: light-dark( #fcf8e3, var( --color-surface-3 ) );
-}
-
-.fc-unthemed .fc-disabled-day {
-	background: var( --color-surface-2 );
-}
-
-.fc-unthemed .fc-list-item:hover td {
-	background-color: var( --color-surface-1 );
-}
-
-.fc-basic-view .fc-day-top .fc-week-number {
-	color: var( --color-subtle );
-	background-color: var( --color-surface-2 );
-}
-
-.fc-time-grid-event.fc-selected .fc-resizer {
-	background: var( --color-surface-0 );
-}
-
-.fc-unthemed .fc-list-empty {
-	background-color: var( --color-surface-2 );
 }
