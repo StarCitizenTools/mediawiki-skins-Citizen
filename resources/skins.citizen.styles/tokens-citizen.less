@@ -41,7 +41,7 @@
 	// Size
 	// TODO: Need to standardize the naming convention
 	// TODO: Perhaps move some of these into a scoped element?
-	--size-icon: @size-icon;
+	--size-icon: 1.25rem;
 	// Height of the bottom toolbar used by page tools and ToC toggle
 	--toolbar-size: 2.5rem;
 	// Measured sticky header bar height, written by stickyHeader.js. Not
@@ -50,8 +50,8 @@
 	// stylelint-disable-next-line length-zero-no-unit -- Need the unit for calc() (#1058)
 	--height-sticky-header: 0px;
 	// Width or height of citizen-header, depending on the orientation
-	--header-size: @header-size;
-	--width-site-column: @width-site-column;
+	--header-size: 3.5rem;
+	--width-site-column: 240px;
 	// Max-height allowed for header card. Uses dvh, not vh: on mobile vh
 	// resolves to the largest viewport (address bar retracted), so the card
 	// overflows the visible area while the bar is showing. dvh tracks the
@@ -59,20 +59,21 @@
 	--header-card-maxheight: calc( 100dvh - var( --header-size ) - var( --space-xs ) * 2 );
 	// Width of the gradient in citizen-overflow
 	--overflow-gradient-size: 2rem;
-	// Width of the body content
-	--width-layout: @width-layout;
+	// Width of the body content. In px, or the width would change with the font
+	// size.
+	--width-layout: 1080px;
 	// Width of the body content when the page should be extended (e.g. special, category pages)
 	--width-layout--extended: calc( var( --width-layout ) * 1.5 );
 	// Width of the page aside
-	--width-page-aside: @width-page-aside;
+	--width-page-aside: 240px;
 	/// Width of the page
 	--width-page: var( --width-layout );
 	// Side padding used for the page
 	// This is set in px to enforce safe area on a page
-	--padding-page: @padding-page;
+	--padding-page: 16px;
 
 	// Spacing
-	--space-unit: @space-unit;
+	--space-unit: 1rem;
 	--space-xxs: calc( 0.25 * var( --space-unit ) );
 	--space-xs: calc( 0.5 * var( --space-unit ) );
 	--space-sm: calc( 0.75 * var( --space-unit ) );
@@ -145,11 +146,11 @@
 	--letter-spacing-overline: normal;
 
 	@media ( min-width: @min-width-breakpoint-tablet ) {
-		--padding-page: calc( @padding-page * 1.5 );
+		--padding-page: 24px;
 	}
 
 	@media ( min-width: @min-width-breakpoint-desktop ) {
-		--padding-page: calc( @padding-page * 2 );
+		--padding-page: 32px;
 	}
 
 	@media ( prefers-contrast: more ) {
@@ -284,8 +285,8 @@
 // TODO: Update with implementation on T376559 when it is finalized
 .citizen-animations-ready {
 	// Only apply transition when page is ready for it
-	--transition-hover: @transition-hover;
-	--transition-menu: @transition-menu;
+	--transition-hover: var( --transition-duration-base ) var( --transition-timing-function-ease );
+	--transition-menu: var( --transition-duration-medium ) var( --transition-timing-function-ease-out );
 	--transition-duration-base: 100ms;
 	--transition-duration-medium: 250ms;
 }

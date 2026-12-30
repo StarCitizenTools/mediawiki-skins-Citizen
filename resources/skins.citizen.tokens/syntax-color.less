@@ -1,23 +1,22 @@
 /**
  * Citizen syntax-color palette — color-category extension
  *
- * Per-language syntax highlights. LESS-source @variables embedded
- * inside light-dark() resolve to literal hex at compile time, then
- * the browser picks one at use time.
+ * Shared by the syntax highlighters, such as SyntaxHighlight and
+ * CodeMirror.
  */
 .tokens-syntax-color-decls() {
-	--color-syntax-red: light-dark( @color-syntax-red, @color-syntax-red-dark );
-	--color-syntax-orange: light-dark( @color-syntax-orange, @color-syntax-orange-dark );
-	--color-syntax-yellow: light-dark( @color-syntax-yellow, @color-syntax-yellow-dark );
-	--color-syntax-green: light-dark( @color-syntax-green, @color-syntax-green-dark );
-	--color-syntax-cyan: light-dark( @color-syntax-cyan, @color-syntax-cyan-dark );
-	--color-syntax-blue: light-dark( @color-syntax-blue, @color-syntax-blue-dark );
-	--color-syntax-paleblue: light-dark( @color-syntax-paleblue, @color-syntax-paleblue-dark );
-	--color-syntax-purple: light-dark( @color-syntax-purple, @color-syntax-purple-dark );
-	--color-syntax-brown: light-dark( @color-syntax-brown, @color-syntax-brown-dark );
-	--color-syntax-pink: light-dark( @color-syntax-pink, @color-syntax-pink-dark );
-	--color-syntax-violet: light-dark( @color-syntax-violet, @color-syntax-violet-dark );
-	--color-syntax-gray: light-dark( @color-syntax-gray, @color-syntax-gray-dark );
+	--color-syntax-red: light-dark( #a90c2d, #fe95b2 );
+	--color-syntax-orange: light-dark( #973906, #fab387 );
+	--color-syntax-yellow: light-dark( #7e4f0c, #f9e2af );
+	--color-syntax-green: light-dark( #296c1a, #a6e3a1 );
+	--color-syntax-cyan: light-dark( #0c676d, #94e2d5 );
+	--color-syntax-blue: light-dark( #0d4dca, #8bb6fc );
+	--color-syntax-paleblue: light-dark( #425f71, #a3d7e1 );
+	--color-syntax-purple: light-dark( #6d24c6, #cba6f7 );
+	--color-syntax-brown: light-dark( #715440, #ebc9b3 );
+	--color-syntax-pink: light-dark( #8d3077, #f5c2e7 );
+	--color-syntax-violet: light-dark( #485595, #b4befe );
+	--color-syntax-gray: light-dark( #585a66, #c0c2ce );
 }
 
 .tokens-syntax-color() {
