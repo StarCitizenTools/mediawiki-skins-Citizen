@@ -247,6 +247,7 @@
 				"resources/skins.citizen.scripts/triggerNativeShare.js",
 				"resources/skins.citizen.scripts/speculationRules.js",
 				"resources/skins.citizen.scripts/stickyHeader.js",
+				"resources/skins.citizen.scripts/tooltips.js",
 				"resources/skins.citizen.scripts/vueBatch.js",
 				"resources/skins.citizen.preferences/clientPrefs.polyfill.js"
 			],

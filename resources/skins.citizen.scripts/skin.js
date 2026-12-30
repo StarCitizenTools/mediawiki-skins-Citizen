@@ -74,6 +74,7 @@ function main( window ) {
 		{ createPageTools } = require( './pageTools.js' ),
 		{ forwardClick } = require( './standIns.js' ),
 		popoverCards = require( './popoverCards.js' ),
+		{ createTooltips } = require( './tooltips.js' ),
 		{ createPreferences } = require( './preferences.js' ),
 		{ createCommandPalette } = require( './commandPalette.js' ),
 		{ createContentEnhancements } = require( './contentEnhancements.js' );
@@ -101,6 +102,7 @@ function main( window ) {
 		setupObservers.init( { document, window, mw, IntersectionObserver } );
 	}, 2 );
 	popoverCards.init( { document, window } );
+	createTooltips( { document, window } ).init();
 	document.querySelector( '.citizen-dock' )?.addEventListener(
 		'click',
 		( event ) => forwardClick( /** @type {MouseEvent} */ ( event ), document )
