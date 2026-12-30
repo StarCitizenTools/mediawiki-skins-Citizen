@@ -8,6 +8,8 @@
  * Date: 2026-12-30
  */
 
+@import 'mediawiki.mixins.less';
+
 // This circle is white in every theme, so its check has to stay black
 .mw-rcfilters-ui-highlightColorPickerWidget .mw-rcfilters-ui-highlightColorPickerWidget-buttonSelect .mw-rcfilters-ui-highlightColorPickerWidget-buttonSelect-color-none.oo-ui-buttonElement-frameless > .oo-ui-buttonElement-button > .oo-ui-iconElement-icon.oo-ui-icon-check {
 	filter: none;
@@ -15,4 +17,48 @@
 
 .mw-rcfilters-ui-changesListWrapperWidget .mw-rcfilters-ui-changesListWrapperWidget-enhanced-grey td:not( :nth-child( -n+2 ) ) {
 	background-color: var( --background-color-neutral );
+}
+
+// Core darkens most mixes of highlight colors to plain black. Blend the dark
+// values that core gives the single colors instead. The reset stops a row from
+// inheriting the colors of the group it is in.
+[ class*='mw-rcfilters-highlight-color-' ] {
+	--citizen-highlight-c1: none;
+	--citizen-highlight-c2: none;
+	--citizen-highlight-c3: none;
+	--citizen-highlight-c4: none;
+	--citizen-highlight-c5: none;
+}
+
+.mw-rcfilters-highlight-color-c1 {
+	--citizen-highlight-c1: linear-gradient( #0f1f3d 0 0 );
+}
+
+.mw-rcfilters-highlight-color-c2 {
+	--citizen-highlight-c2: linear-gradient( #0d2822 0 0 );
+}
+
+.mw-rcfilters-highlight-color-c3 {
+	--citizen-highlight-c3: linear-gradient( #5c4500 0 0 );
+}
+
+.mw-rcfilters-highlight-color-c4 {
+	--citizen-highlight-c4: linear-gradient( #571d00 0 0 );
+}
+
+.mw-rcfilters-highlight-color-c5 {
+	--citizen-highlight-c5: linear-gradient( #430d0d 0 0 );
+}
+
+.mw-rcfilters-ui-changesListWrapperWidget {
+	li[ class*='mw-rcfilters-highlight-color-' ],
+	[ class*='mw-rcfilters-highlight-color-' ] tr:first-child,
+	tr[ class*='mw-rcfilters-highlight-color-' ].mw-rcfilters-ui-highlights-enhanced-toplevel:not( .mw-rcfilters-ui-changesListWrapperWidget-enhanced-grey ) td:not( :nth-child( -n+2 ) ),
+	tr[ class*='mw-rcfilters-highlight-color-' ].mw-rcfilters-ui-highlights-enhanced-nested:not( .mw-rcfilters-ui-changesListWrapperWidget-enhanced-grey ) td:not( :nth-child( -n+4 ) ) {
+		// stylelint-disable-next-line wikimedia/no-darkmode-override
+		.darkmode-override( {
+			background-image: var( --citizen-highlight-c1 ), var( --citizen-highlight-c2 ), var( --citizen-highlight-c3 ), var( --citizen-highlight-c4 ), var( --citizen-highlight-c5 );
+			background-blend-mode: lighten;
+		} );
+	}
 }
