@@ -410,19 +410,20 @@ class SkinCitizen extends SkinMustache {
 	 * @return array [ $sidebar, $pageToolsMenu ]
 	 */
 	private function extractPageToolsFromSidebar( array $sidebar ): array {
-		$restPortlets = $sidebar[ 'array-portlets-rest' ] ?? [];
+		// Core keeps the first menu apart from the rest, and the toolbox can be either
+		$portlets = [ $sidebar['data-portlets-first'], ...$sidebar['array-portlets-rest'] ];
 		$pageToolsMenu = [];
 		$toolboxMenuIndex = array_search(
 			CitizenComponentPageTools::TOOLBOX_ID,
-			array_column(
-				$restPortlets,
-				'id'
-			)
+			array_column( $portlets, 'id' )
 		);
 
 		if ( $toolboxMenuIndex !== false ) {
-			$pageToolsMenu = array_splice( $restPortlets, $toolboxMenuIndex, 1 );
-			$sidebar['array-portlets-rest'] = $restPortlets;
+			$pageToolsMenu = array_splice( $portlets, $toolboxMenuIndex, 1 );
+			$sidebar = [
+				'data-portlets-first' => array_shift( $portlets ),
+				'array-portlets-rest' => $portlets,
+			];
 		}
 
 		return [ $sidebar, $pageToolsMenu ];
