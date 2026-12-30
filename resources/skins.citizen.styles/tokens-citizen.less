@@ -19,10 +19,10 @@
 
 	--filter-image-brightness: none; // Revisit on the next LTS (T401654)
 
-	// The generic fallbacks are added in variables.less
 	--font-family-citizen-base: 'Roboto', 'Roboto-fallback';
 	--font-family-citizen-serif: 'Roboto Serif';
 	--font-family-citizen-monospace: 'Roboto Mono';
+	// Set by the language modules, such as the one for CJK
 	--font-family-language-base: '';
 	--font-family-language-serif: '';
 	--font-family-language-monospace: '';
@@ -98,9 +98,9 @@
 	// @see https://www.joshwcomeau.com/shadow-palette
 	--box-shadow-medium: 0 0.5px 0.6px var( --box-shadow-color-alpha-base ), 0 1.6px 1.8px -0.8px var( --box-shadow-color-alpha-base ), 0 4px 4.5px -1.7px var( --box-shadow-color-alpha-base ), 0 9.8px 11px -2.5px var( --box-shadow-color-alpha-base );
 	--box-shadow-large: 0 0.5px 0.6px var( --box-shadow-color-alpha-base ), 0 2.8px 3.1px -0.4px var( --box-shadow-color-alpha-base ), 0 5.3px 6px -0.7px var( --box-shadow-color-alpha-base ), 0 8.7px 9.8px -1.1px var( --box-shadow-color-alpha-base ), 0 13.9px 15.6px -1.4px var( --box-shadow-color-alpha-base ), 0 21.8px 24.5px -1.8px var( --box-shadow-color-alpha-base );
-	--font-family-base: @font-family-base;
-	--font-family-serif: @font-family-serif;
-	--font-family-monospace: @font-family-monospace;
+	--font-family-base: var( --font-family-citizen-base ), var( --font-family-language-base ), system-ui, -apple-system, sans-serif;
+	--font-family-serif: var( --font-family-citizen-serif ), var( --font-family-language-serif ), 'Linux Libertine', 'Georgia', 'Times', 'Source Serif Pro', serif;
+	--font-family-monospace: var( --font-family-citizen-monospace ), var( --font-family-language-monospace ), 'Menlo', 'Consolas', 'Liberation Mono', 'Fira Code', 'Courier New', monospace;
 	--font-weight-normal: 400;
 	--font-weight-medium: calc( var( --font-weight-normal ) + 100 );
 	--font-weight-semi-bold: calc( var( --font-weight-normal ) + 200 );

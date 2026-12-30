@@ -13,7 +13,6 @@
 	color: var( --color-emphasized );
 	background-color: var( --color-surface-2 );
 	border-color: var( --border-color-base );
-	border-radius: var( --border-radius-base );
 
 	&:not( :disabled ) {
 		&:visited {
@@ -194,17 +193,5 @@
 	&.mw-ui-big {
 		// Smaller font size since MW UI assume a 14px base font size
 		font-size: 1.125em;
-	}
-
-	& > * {
-		&:first-child {
-			border-top-left-radius: var( --border-radius-base );
-			border-bottom-left-radius: var( --border-radius-base );
-		}
-
-		&:last-child {
-			border-top-right-radius: var( --border-radius-base );
-			border-bottom-right-radius: var( --border-radius-base );
-		}
 	}
 }
