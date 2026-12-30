@@ -7,6 +7,9 @@ const {
 } = require( '../../../resources/skins.citizen.scripts/dropdown.js' );
 
 describe( 'Dropdown', () => {
+	const POPOVER_HTML = '<div class="cdx-popover__backdrop">' +
+		'<div class="cdx-popover"><button>Close</button></div></div>';
+
 	let details;
 	let summary;
 	let target;
@@ -44,6 +47,7 @@ describe( 'Dropdown', () => {
 		};
 		doc = {
 			activeElement: null,
+			querySelector: vi.fn().mockReturnValue( null ),
 			createElement: vi.fn().mockReturnValue( {
 				classList: { add: vi.fn() },
 				innerText: ''
@@ -221,6 +225,23 @@ describe( 'Dropdown', () => {
 			expect( details.open ).toBe( true );
 		} );
 
+
+		it( 'should leave Escape to an open Codex popover', () => {
+			const dropdown = create();
+			dropdown.init();
+			details.open = true;
+			const toggleHandler = details.addEventListener.mock.calls
+				.find( ( call ) => call[ 0 ] === 'toggle' )[ 1 ];
+			toggleHandler();
+			const page = new JSDOM( POPOVER_HTML ).window.document;
+			doc.querySelector.mockImplementation( ( selector ) => page.querySelector( selector ) );
+
+			const keydownHandler = win.addEventListener.mock.calls
+				.find( ( call ) => call[ 0 ] === 'keydown' )[ 1 ];
+			keydownHandler( { key: 'Escape', target: null } );
+
+			expect( details.open ).toBe( true );
+		} );
 
 		it( 'should not dismiss on other keys', () => {
 			const dropdown = create();
