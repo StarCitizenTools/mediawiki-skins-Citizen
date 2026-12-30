@@ -46,11 +46,11 @@ You can create buttons or links that trigger the search popup using the `.citize
 To create a simple search button:
 
 ```html
-<div class="citizen-search-trigger">Click me to open search</div>
+<div class="citizen-search-trigger" role="button" tabindex="0">Click me to open search</div>
 ```
 
 To prefill the search query (for example, to search only templates):
 
 ```html
-<div class="citizen-search-trigger" data-citizen-search-prefill="Template:">Click me to search templates</div>
+<div class="citizen-search-trigger" data-citizen-search-prefill="Template:" role="button" tabindex="0">Click me to search templates</div>
 ```

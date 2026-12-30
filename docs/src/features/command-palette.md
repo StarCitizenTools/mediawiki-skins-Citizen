@@ -5,7 +5,7 @@ description: A keyboard-driven palette for jumping to pages, running actions, an
 
 # Command palette
 
-The command palette is a keyboard-driven launcher for the wiki. Press `/` to see all available entries, or just start typing to search.
+The command palette is a keyboard-driven launcher for the wiki. Open it with <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>⌘K</kbd> on macOS), then just start typing to search. With the input empty and no mode active, type <kbd>/</kbd> to list up to ten modes and commands, or <kbd>?</kbd> to browse them all.
 
 ## How it works
 
@@ -18,7 +18,7 @@ The palette has two kinds of entries:
 
 | Trigger | Alias | Type | Description |
 | :--- | :--- | :--- | :--- |
-| `/` | - | - | Show all available modes and commands. |
+| `/` | - | - | List up to ten modes and commands. |
 | `/ns:` | `:` | Mode | Browse and select a namespace. |
 | `/action:` | `>` | Mode | Search for actions and special pages. |
 | `/user:` | `@` | Mode | Search for a user. |
