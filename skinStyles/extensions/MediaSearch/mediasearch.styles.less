@@ -3,9 +3,9 @@
  *
  * SkinStyles for Extension:MediaSearch
  * Module: mediasearch.styles
- * Version: REL1_39 (e0aa7bb)
+ * Version: REL1_47 1ceeb1e
  *
- * Date: 2022-12-09
+ * Date: 2026-12-25
 */
 
 @import '../../../resources/variables.less';
@@ -40,46 +40,8 @@
 
 /* AutocompleteSearchInput.less */
 .sd-input {
-	&__icon {
-		opacity: var( --opacity-icon-base );
-	}
-
-	&__indicator {
-		color: var( --color-subtle );
-	}
-
 	&__input {
-		color: var( --color-emphasized );
-		background-color: transparent;
-		border-color: var( --border-color-interactive );
 		border-radius: var( --border-radius-base );
-
-		&::placeholder {
-			color: var( --color-subtle );
-		}
-
-		&:hover {
-			background-color: var( --color-surface-0 );
-			border-color: var( --color-progressive--hover );
-		}
-
-		&:focus {
-			background-color: var( --color-surface-0 );
-			border-color: var( --color-progressive );
-			box-shadow: inset 0 0 0 1px var( --color-progressive );
-		}
-	}
-
-	&--pending .sd-input__input {
-		background-color: var( --color-surface-2 );
-		background-image: linear-gradient( 135deg, var( --color-surface-1 ) 25%, rgba( 255, 255, 255, 0 ) 25%, rgba( 255, 255, 255, 0 ) 50%, var( --color-surface-1 ) 50%, var( --color-surface-1 ) 75%, rgba( 255, 255, 255, 0 ) 75%, rgba( 255, 255, 255, 0 ) );
-	}
-}
-
-/* CopyTextLayout.less */
-.sd-copy-text-layout {
-	&__text {
-		border-right-color: var( --border-color-base );
 	}
 }
 
@@ -113,70 +75,10 @@
 	}
 }
 
-/* Message.less */
-.sd-message {
-	font-weight: var( --font-weight-semi-bold );
-	color: var( --color-emphasized );
-
-	&--error {
-		color: var( --color-destructive );
-	}
-
-	&--success {
-		color: var( --color-success );
-	}
-
-	// Sync with message box styles
-	&--block {
-		font-weight: var( --font-weight-normal );
-		color: var( --color-emphasized );
-		border-radius: var( --border-radius-base );
-
-		&.sd-message--notice {
-			background-color: var( --color-surface-2 );
-			border-color: var( --color-surface-2 );
-		}
-
-		&.sd-message--error {
-			background-color: var( --background-color-destructive-subtle );
-			border-color: var( --background-color-destructive-subtle );
-		}
-
-		&.sd-message--warning {
-			background-color: var( --background-color-warning-subtle );
-			border-color: var( --background-color-warning-subtle );
-		}
-
-		&.sd-message--success {
-			background-color: var( --background-color-success-subtle );
-			border-color: var( --background-color-success-subtle );
-		}
-	}
-
-	// Cancel out default Citizen margin
-	&__content p {
-		margin: 0;
-	}
-}
-
 /* Select.less */
 .sd-select {
-	&__handle {
-		color: var( --color-base );
-	}
-
 	&__content {
-		font-family: var( --font-family-base ); // Browser overrides button font
-		color: var( --color-emphasized );
-		// Show background when hovered
-		background-color: transparent;
-		border-color: var( --border-color-interactive );
-
 		&:hover {
-			color: var( --color-emphasized );
-			background-color: var( --color-surface-1 );
-			border-color: var( --color-progressive--hover );
-
 			.sd-select__handle {
 				color: var( --color-base );
 			}
@@ -184,13 +86,6 @@
 
 		&:focus {
 			background-color: var( --color-surface-1 );
-			border-color: var( --color-progressive );
-			box-shadow: inset 0 0 0 1px var( --color-progressive );
-		}
-
-		&:active {
-			color: var( --color-emphasized );
-			border-color: var( --border-color-interactive );
 		}
 	}
 
@@ -198,31 +93,14 @@
 		.sd-select__content {
 			background-color: var( --color-surface-1 );
 		}
-
-		.sd-select__handle {
-			color: var( --color-base );
-		}
 	}
 
+	// Active filters are disabled when JavaScript is not available. MediaSearch's
+	// own disabled colours are reset by its styles for the filter bar.
 	&--disabled {
 		.sd-select__content {
-			color: var( --color-subtle );
 			background-color: var( --color-surface-4 );
 			border-color: var( --color-surface-4 );
-
-			&:hover {
-				.sd-select__handle {
-					color: var( --color-subtle );
-				}
-			}
-
-			&:focus {
-				border-color: var( --color-surface-4 );
-			}
-		}
-
-		.sd-select__handle {
-			color: var( --color-subtle );
 		}
 	}
 }
@@ -238,81 +116,11 @@
 		color: var( --color-emphasized );
 
 		&--active {
-			color: var( --color-emphasized );
 			background-color: var( --background-color-button-quiet--hover );
 		}
 
 		&--selected {
 			background-color: var( --background-color-progressive-subtle );
-		}
-
-		&--active.sd-select-menu__list-item--selected {
-			color: var( --color-progressive );
-		}
-	}
-}
-
-/* Tabs.less */
-.sd-tabs {
-	&__header {
-		// Use border instead of box-shadow to align with Citizen and Codex
-		border-bottom: var( --border-width-base ) solid var( --border-color-base );
-		box-shadow: none;
-
-		&--gradient {
-			&::after {
-				// TODO: Should really make this into a LESS variable or mixin since it is useful
-				background-image: linear-gradient( to right, rgba( 255, 255, 255, 0 ) 85%, var( --color-surface-0 ) 100% );
-			}
-		}
-	}
-
-	&__tabs-list {
-		// Should show a scroll bar on pointer device so user can scroll the tabs
-		@media ( hover: hover ) {
-			scrollbar-width: thin;
-
-			&::-webkit-scrollbar {
-				display: block;
-				-webkit-appearance: initial;
-			}
-		}
-
-		&__item {
-			font-weight: var( --font-weight-medium );
-			color: var( --color-emphasized );
-
-			&--current {
-				color: var( --color-progressive );
-				box-shadow: inset 0 -2px var( --color-progressive );
-			}
-
-			&:hover {
-				color: var( --color-progressive--hover );
-				box-shadow: inset 0 -2px var( --color-progressive--hover );
-			}
-
-			&:active {
-				color: var( --color-progressive--active );
-				box-shadow: inset 0 -2px var( --color-progressive--active );
-			}
-
-			&--disabled {
-				color: var( --color-subtle );
-
-				&--current,
-				&:hover,
-				&:active {
-					color: var( --color-subtle );
-				}
-			}
-		}
-
-		&:focus {
-			.sd-tabs__tabs-list__item--current {
-				border-radius: var( --border-radius-base );
-				box-shadow: inset 0 0 0 2px var( --color-progressive );
-			}
 		}
 	}
 }
@@ -348,7 +156,6 @@
 /* VideoResult.less */
 .sdms-video-result {
 	overflow: hidden; // Hide transition overflow
-	color: var( --color-progressive );
 	border-color: transparent;
 	border-radius: var( --border-radius-base );
 
@@ -400,10 +207,6 @@
 		background-color: var( --color-surface-2 );
 		border-radius: var( --border-radius-base );
 	}
-
-	&__mime {
-		color: var( --color-subtle );
-	}
 }
 
 /* AudioResult.less */
@@ -431,10 +234,6 @@
 		background-color: var( --color-surface-2 );
 		border-radius: var( --border-radius-base );
 	}
-
-	&__mime {
-		color: var( --color-subtle );
-	}
 }
 
 /* PageResult.less */
@@ -443,28 +242,16 @@
 	font-size: var( --font-size-small );
 	border-bottom: 0;
 
-	p {
-		font-size: var( --font-size-small );
-		color: var( --color-subtle );
-	}
-
 	// Sync with duration styles
 	&__namespace {
 		padding: var( --space-xxs ) var( --space-xs );
-		font-size: var( --font-size-small );
 		font-weight: var( --font-weight-medium );
-		color: var( --color-base );
-		background-color: var( --color-surface-2 );
 		border-radius: var( --border-radius-base );
 	}
 }
 
 /* OtherResult.less */
 .sdms-other-result {
-	&__meta {
-		color: var( --color-subtle );
-	}
-
 	&__extension {
 		font-weight: var( --font-weight-semi-bold );
 	}
@@ -526,13 +313,10 @@
 
 	&__cta {
 		font-weight: var( --font-weight-medium );
-		color: var( --color-progressive );
 		background-color: var( --color-surface-2 );
-		border-color: var( --border-color-base );
 		border-radius: var( --border-radius-base );
 
 		&:hover {
-			color: var( --color-progressive--hover );
 			background-color: var( --color-surface-2--hover );
 			border-color: var( --color-progressive--hover );
 		}
@@ -551,21 +335,6 @@
 
 	&__button {
 		background-color: var( --color-surface-1 );
-
-		.sd-icon {
-			color: var( --color-base );
-		}
-
-		&:hover,
-		&:focus {
-			.sd-icon {
-				color: var( --color-emphasized );
-			}
-		}
-
-		&:focus {
-			border-color: var( --color-progressive );
-		}
 	}
 }
 
@@ -610,7 +379,6 @@
 
 	.sd-select {
 		&__content {
-			color: var( --color-emphasized );
 			border-radius: var( --border-radius-base );
 
 			@media screen and ( min-width: @min-width-breakpoint-tablet ) {
@@ -619,12 +387,6 @@
 
 			&:hover {
 				background-color: var( --background-color-button-quiet--hover );
-				border-color: transparent;
-			}
-
-			&:focus {
-				border-color: var( --color-progressive );
-				box-shadow: inset 0 0 0 1px var( --color-progressive );
 			}
 
 			&:active {
@@ -636,44 +398,12 @@
 		&.sdms-search-filter--selected {
 			.sd-select__content {
 				font-weight: var( --font-weight-semi-bold );
-				color: var( --color-progressive );
-
-				.sd-select__handle {
-					color: var( --color-progressive );
-				}
 			}
 		}
 	}
 
-	&__namespace {
-		border-radius: var( --border-radius-base );
-
-		@media screen and ( min-width: @min-width-breakpoint-tablet ) {
-			font-size: var( --font-size-small );
-		}
-
-		&--selected {
-			font-weight: var( --font-weight-semi-bold );
-			color: var( --color-progressive );
-
-			&:hover {
-				color: var( --color-progressive );
-			}
-		}
-
-		&:hover {
-			background-color: var( --background-color-button-quiet--hover );
-		}
-
-		&:focus {
-			border-color: var( --color-progressive );
-			box-shadow: inset 0 0 0 1px var( --color-progressive );
-		}
-
-		&:active {
-			background-color: var( --color-surface-1 );
-			border-color: var( --border-color-interactive );
-		}
+	&__namespace--selected {
+		font-weight: var( --font-weight-semi-bold );
 	}
 
 	.sdms-search-results-count {
@@ -688,13 +418,6 @@
 				font-size: var( --font-size-small );
 			}
 		}
-	}
-}
-
-.sdms-search-filters-wrapper--gradient {
-	&::after {
-		// TODO: Should really make this into a LESS variable or mixin since it is useful
-		background-image: linear-gradient( to right, rgba( 255, 255, 255, 0 ) 85%, var( --color-surface-0 ) 100% );
 	}
 }
 
