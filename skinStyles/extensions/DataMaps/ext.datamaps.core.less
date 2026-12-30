@@ -3,9 +3,9 @@
  *
  * SkinStyles for Extension:DataMaps
  * Module: ext.datamaps.core
- * Version: 0.17.7 9c448d3
+ * Version: REL1_47 cd3e1be
  *
- * Date: 2024-07-11
+ * Date: 2026-12-30
  */
 
 @import '../../../resources/mixins.less';
@@ -31,7 +31,7 @@
 .ext-datamaps-container-legend {
 	.ext-datamaps-legend-badge {
 		font-size: var( --font-size-x-small );
-		background: var( --color-subtle );
+		background: var( --color-surface-3 );
 		.mixin-citizen-font-styles( 'overline' );
 	}
 }
@@ -43,6 +43,7 @@ p.ext-datamaps-filters-after-text {
 /* InteractionRejection.less */
 .leaflet-interactionWarning-pane {
 	font-size: var( --font-size-x-large );
+	color: var( --color-inverted-fixed );
 	background: var( --background-color-backdrop-dark );
 }
 
@@ -134,7 +135,9 @@ p.ext-datamaps-filters-after-text {
 		background: var( --color-surface-2 );
 	}
 
-	.ext-datamaps-control > button > span {
+	// Icons that a gadget adds by OOUI name. The map's own icons are Codex
+	// icons, which take their size and color from the button.
+	.ext-datamaps-control > button > span[ class*='oo-ui-icon-' ] {
 		width: 32px;
 		height: 32px;
 		filter: var( --filter-invert );
