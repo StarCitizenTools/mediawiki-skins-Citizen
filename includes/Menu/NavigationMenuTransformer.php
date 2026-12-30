@@ -263,28 +263,14 @@ final class NavigationMenuTransformer {
 	 * Update user menu
 	 */
 	private function updateUserMenu( SkinTemplate $skin, array &$links ): void {
-		$user = $skin->getUser();
-		$isRegistered = $user->isRegistered();
-		$isTemp = $user->isTemp();
+		// The user info block already says that the reader is not logged in
+		unset( $links['user-menu']['anonuserpage'] );
 
-		if ( $isTemp ) {
-			// Remove temporary user page text and the temp username link from
-			// user menu — both are already shown in the user info header
-			unset( $links['user-menu']['tmpuserpage'] );
-			unset( $links['user-menu']['userpage'] );
-
-			// The exit session link ends the menu
-			if ( isset( $links['user-menu']['logout'] ) ) {
-				$logout = $links['user-menu']['logout'];
-				unset( $links['user-menu']['logout'] );
-				$links['user-menu']['logout'] = $logout;
-			}
-		} elseif ( $isRegistered ) {
-			// Remove user page link from user menu and recreate it in user info
-			unset( $links['user-menu']['userpage'] );
-		} else {
-			// Remove anon user page text from user menu and recreate it in user info
-			unset( $links['user-menu']['anonuserpage'] );
+		// The exit session link of a temporary account ends the menu
+		if ( $skin->getUser()->isTemp() && isset( $links['user-menu']['logout'] ) ) {
+			$logout = $links['user-menu']['logout'];
+			unset( $links['user-menu']['logout'] );
+			$links['user-menu']['logout'] = $logout;
 		}
 
 		MenuItemDecorator::addIconsToMenuItems( $links, 'user-menu' );
