@@ -35,6 +35,13 @@ final class NavigationMenuTransformer {
 	 */
 	private const NOTIFICATIONS_PLACEHOLDER_ROWS = 5;
 
+	/**
+	 * The menu that takes the links to log in and to create an account out of
+	 * the user menu. The user info block draws them as buttons, under the
+	 * notice that the reader is not logged in.
+	 */
+	public const ACCOUNT_MENU = 'citizen-user-account';
+
 	public function __construct(
 		private readonly SpecialPageFactory $specialPageFactory
 	) {
@@ -255,15 +262,12 @@ final class NavigationMenuTransformer {
 			unset( $links['user-menu']['tmpuserpage'] );
 			unset( $links['user-menu']['userpage'] );
 
-			// Move account links to appear right before the exit session link
-			$tail = [];
-			foreach ( [ 'createaccount', 'login', 'logout' ] as $key ) {
-				if ( isset( $links['user-menu'][$key] ) ) {
-					$tail[$key] = $links['user-menu'][$key];
-					unset( $links['user-menu'][$key] );
-				}
+			// The exit session link ends the menu
+			if ( isset( $links['user-menu']['logout'] ) ) {
+				$logout = $links['user-menu']['logout'];
+				unset( $links['user-menu']['logout'] );
+				$links['user-menu']['logout'] = $logout;
 			}
-			$links['user-menu'] += $tail;
 		} elseif ( $isRegistered ) {
 			// Remove user page link from user menu and recreate it in user info
 			unset( $links['user-menu']['userpage'] );
@@ -273,6 +277,27 @@ final class NavigationMenuTransformer {
 		}
 
 		MenuItemDecorator::addIconsToMenuItems( $links, 'user-menu' );
+		$this->moveAccountLinks( $skin, $links );
+	}
+
+	/**
+	 * Move the links to log in and to create an account into ACCOUNT_MENU,
+	 * logging in first. Core gives only the user menu its personal tools
+	 * format, so they take it here, which keeps their pt- ids, tooltips and
+	 * access keys.
+	 */
+	private function moveAccountLinks( SkinTemplate $skin, array &$links ): void {
+		$account = [];
+		foreach ( [ 'login', 'login-private', 'createaccount' ] as $key ) {
+			if ( isset( $links['user-menu'][$key] ) ) {
+				$account[$key] = $links['user-menu'][$key];
+				unset( $links['user-menu'][$key] );
+			}
+		}
+
+		if ( $account ) {
+			$links[self::ACCOUNT_MENU] = $skin->getPersonalToolsForMakeListItem( $account, true );
+		}
 	}
 
 	/**

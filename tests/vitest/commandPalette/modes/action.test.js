@@ -178,6 +178,27 @@ describe( 'action mode', () => {
 			expect( results[ 0 ].metadata ).toBeUndefined();
 		} );
 
+		it( 'should list the account links from the user info', async () => {
+			const accountList = makePortlet( 'citizen-user-account', undefined, [
+				{ liId: 'pt-login', href: '/wiki/Special:UserLogin', label: 'Log in' }
+			] );
+			documentRef.getElementById = vi.fn( ( id ) => ( id === 'citizen-user-account' ? accountList : null ) );
+			mode = createActionCommand( documentRef, [] );
+
+			const results = await mode.getResults( '' );
+
+			expect( results ).toEqual(
+				expect.arrayContaining( [
+					expect.objectContaining( {
+						type: 'menu-item',
+						id: 'pt-login-command-palette-item',
+						label: 'Log in',
+						searchName: 'login'
+					} )
+				] )
+			);
+		} );
+
 		it( 'should deduplicate menu items by URL', async () => {
 			const portlet = makePortlet( 'p-views', 'Views', [
 				{ liId: 'ca-edit', href: '/wiki/edit', label: 'Edit' },
@@ -255,7 +276,7 @@ describe( 'action mode', () => {
 			await mode.getResults( '' );
 			await mode.getResults( '' );
 
-			expect( getElementById ).toHaveBeenCalledTimes( 5 );
+			expect( getElementById ).toHaveBeenCalledTimes( 6 );
 		} );
 	} );
 

@@ -269,4 +269,50 @@ class CitizenComponentUserInfoTest extends MediaWikiUnitTestCase {
 
 		$this->assertSame( 'citizen-user-info-text-anon-temp', $data['text']->text() );
 	}
+
+	/**
+	 * @covers ::getTemplateData
+	 */
+	public function testAccountLinksArePassedThrough(): void {
+		$user = $this->createMock( User::class );
+		$user->method( 'isRegistered' )->willReturn( false );
+		$htmlAccountItems = '<li id="pt-login" class="mw-list-item"><a href="/wiki/Special:UserLogin">Log in</a></li>';
+
+		$component = new CitizenComponentUserInfo(
+			$this->createMock( UserGroupManager::class ),
+			$this->createMock( Language::class ),
+			$this->createKeyEchoLocalizer(),
+			$user,
+			$this->createMockRegistrationLookup(),
+			$this->createMockTempUserConfig( false ),
+			[],
+			$htmlAccountItems
+		);
+
+		$data = $component->getTemplateData();
+
+		$this->assertSame( $htmlAccountItems, $data['html-account-items'] );
+	}
+
+	/**
+	 * @covers ::getTemplateData
+	 */
+	public function testNoAccountLinksLeavesTheListOut(): void {
+		$user = $this->createMock( User::class );
+		$user->method( 'isRegistered' )->willReturn( false );
+
+		$component = new CitizenComponentUserInfo(
+			$this->createMock( UserGroupManager::class ),
+			$this->createMock( Language::class ),
+			$this->createKeyEchoLocalizer(),
+			$user,
+			$this->createMockRegistrationLookup(),
+			$this->createMockTempUserConfig( false ),
+			[]
+		);
+
+		$data = $component->getTemplateData();
+
+		$this->assertArrayNotHasKey( 'html-account-items', $data );
+	}
 }

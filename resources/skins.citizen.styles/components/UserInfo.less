@@ -1,6 +1,5 @@
 .citizen-userInfo {
-	padding: var( --space-sm ) var( --space-sm ) var( --space-md );
-	border-bottom: var( --border-subtle );
+	padding: var( --space-sm ) var( --space-menu-text-inset ) var( --space-md );
 	.mixin-citizen-font-styles( 'small' );
 
 	&-title {
@@ -52,11 +51,11 @@
 		// name claims a row of its own and leaves the rest empty — whereas
 		// inline content reflows to fill each line.
 		//
-		// Capped at the dropdown's own min-width less this panel's padding, so
-		// an account in many groups wraps instead of stretching the card: the
-		// menu is sized by its content, and without this an eight-group account
-		// widens the whole thing by 200px.
-		max-width: ~'calc( 16rem - var( --space-md ) * 2 )';
+		// Capped at the dropdown's own min-width less its border and this
+		// panel's padding, so an account in many groups wraps instead of
+		// stretching the card: the menu is sized by its content, and without
+		// this an eight-group account widens the whole thing by 200px.
+		max-width: ~'calc( 18rem - var( --border-width-base ) * 2 - var( --space-menu-text-inset ) * 2 )';
 		margin: 0;
 		color: var( --color-subtle );
 		list-style: none;
@@ -94,6 +93,49 @@
 		}
 	}
 
+	// Logging in and creating an account answer the notice above them.
+	// Stacked: side by side, the two outgrow the card in most languages.
+	&-account {
+		display: flex;
+		flex-direction: column;
+		gap: var( --space-xs );
+		margin: var( --space-md ) 0 0;
+		list-style: none;
+
+		li {
+			margin: 0;
+		}
+
+		a {
+			display: flex;
+			gap: var( --space-xs );
+			align-items: center;
+			justify-content: center;
+			min-height: 2.25rem;
+			padding-inline: var( --space-sm );
+			font-weight: var( --font-weight-medium );
+			color: var( --color-base );
+			text-align: center;
+			text-decoration: none;
+			border: var( --border-width-base ) solid var( --border-color-base );
+			border-radius: var( --border-radius-medium );
+			transition: var( --transition-hover );
+			transition-property: background-color;
+
+			&:hover {
+				background-color: var( --background-color-button-quiet--hover );
+			}
+
+			&:active {
+				background-color: var( --background-color-button-quiet--active );
+			}
+		}
+
+		.citizen-keyboard-hint-keys {
+			display: none;
+		}
+	}
+
 	&-stats {
 		display: flex;
 		flex-wrap: wrap;
@@ -117,6 +159,12 @@
 			}
 		}
 	}
+}
+
+#pt-login a,
+#pt-login-private a {
+	border-color: transparent;
+	.mixin-citizen-button-progressive;
 }
 
 #pt-userpage-2 > a {

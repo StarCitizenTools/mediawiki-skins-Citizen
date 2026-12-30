@@ -4,33 +4,21 @@
 			.mixin-citizen-screen-reader-only;
 		}
 	}
-}
 
-#pt-createaccount,
-#pt-login,
-#pt-login-private,
-#pt-logout {
-	// Less its border, so the label stays on the menu's text line
-	a {
-		padding-inline: ~'calc( var( --space-sm ) - var( --border-width-base ) )';
-		margin-top: var( --space-xs );
-		border: var( --border-width-base ) solid var( --border-color-base );
-		border-radius: var( --border-radius-medium );
-	}
+	// Its menus, apart from the user info above them, which spans the card.
+	// The divider between the two goes with the menus, which a reader who may
+	// only log in does not have.
+	&__menus {
+		border-top: var( --border-subtle );
+		.mixin-citizen-menu-container();
 
-	.citizen-keyboard-hint-keys {
-		display: none;
+		&:not( :has( > .citizen-menu:not( .emptyPortlet ) ) ) {
+			display: none;
+		}
 	}
 }
 
-#pt-login {
-	a {
-		.mixin-citizen-button-progressive;
-	}
-}
-
-#pt-logout {
-	a {
-		.mixin-citizen-button-destructive;
-	}
+// Ends the session
+#pt-logout a {
+	color: var( --color-destructive );
 }
