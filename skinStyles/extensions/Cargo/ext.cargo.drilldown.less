@@ -3,7 +3,120 @@
  *
  * SkinStyles for Extension:Cargo
  * Module: ext.cargo.drilldown
- * Version: REL1_39 b4c6314
+ * Version: 3.9.8 94f4b02
  *
- * Date: 2023-01-03
+ * Date: 2026-12-30
 */
+
+// Cargo hard-codes a light palette here, which puts Citizen's light text and
+// links on white boxes in the dark themes.
+
+div#drilldown-tables-wrapper {
+	background: transparent;
+}
+
+ul#drilldown-tables {
+	border-color: var( --border-color-base );
+
+	li.tableName {
+		background: var( --color-surface-2 );
+		border-top-color: var( --border-color-base );
+	}
+
+	li.selected {
+		background: var( --color-surface-0 );
+
+		a {
+			color: var( --color-emphasized );
+		}
+	}
+}
+
+div.drilldown-filters-wrapper {
+	color: var( --color-subtle );
+	background-color: var( --color-surface-1 );
+	border-color: var( --border-color-base );
+}
+
+// CargoDrilldown.js gives each parent table a pale inline background, so
+// everything inside keeps the light theme's colors.
+.drilldown-parent-filters-wrapper,
+span.drilldown-parent-tables-value {
+	--filter-invert: none;
+	color: var( --color-base );
+	color-scheme: light;
+	border-color: var( --border-color-base );
+}
+
+span.drilldown-or {
+	color: var( --color-subtle );
+}
+
+legend {
+	background: var( --color-surface-0 );
+	border-color: var( --border-color-base );
+}
+
+#drilldown-header,
+.drilldown-values-toggle,
+#tableTabsHeader,
+#formatTabsHeader {
+	img {
+		filter: var( --filter-invert );
+	}
+}
+
+@media screen and ( min-width: 550px ) {
+	.drilldown-tabs {
+		background: none;
+
+		// Replaces fade.png and break.png, which are drawn for a white page
+		li {
+			background: linear-gradient( transparent, var( --border-color-base ) ) no-repeat right / 1px 100%;
+		}
+
+		li.selected a {
+			color: var( --color-emphasized );
+			background-color: var( --color-surface-0 );
+		}
+
+		a,
+		a:active {
+			color: var( --color-progressive );
+		}
+	}
+
+	div#drilldown-format-tabs-wrapper,
+	#drilldown-tables-tabs-wrapper {
+		border-bottom-color: var( --border-color-base );
+	}
+}
+
+@media screen and ( max-width: 549px ) {
+	// Cargo makes room for Vector's fixed header
+	.mw-body {
+		margin-top: 0;
+	}
+
+	#header {
+		// CargoDrilldown.js moves the page title and the menu button in here. The
+		// page grid has no area for it, so this adds a row before the content.
+		grid-row-end: 1;
+		background: var( --color-surface-0 );
+		border-color: transparent;
+		border-bottom-color: var( --border-color-base );
+	}
+
+	#drilldown-tables-tabs-wrapper {
+		background-color: var( --color-surface-1 );
+
+		li,
+		li:last-child {
+			border-color: var( --border-color-base );
+		}
+
+		li.selected {
+			background-color: var( --color-surface-2 );
+		}
+	}
+}
