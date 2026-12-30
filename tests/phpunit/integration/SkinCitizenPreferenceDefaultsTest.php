@@ -33,7 +33,6 @@ class SkinCitizenPreferenceDefaultsTest extends MediaWikiIntegrationTestCase {
 		return new SkinCitizen(
 			$this->getServiceContainer()->getUserFactory(),
 			$this->getServiceContainer()->getGenderCache(),
-			$this->getServiceContainer()->getUserIdentityLookup(),
 			$this->getServiceContainer()->getLanguageConverterFactory(),
 			$this->getServiceContainer()->getLanguageNameUtils(),
 			$this->getServiceContainer()->getPermissionManager(),
