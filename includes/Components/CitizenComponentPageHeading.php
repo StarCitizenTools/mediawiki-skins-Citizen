@@ -17,7 +17,6 @@ use MediaWiki\User\User;
 use MediaWiki\User\UserFactory;
 use MediaWiki\User\UserIdentityLookup;
 use MediaWiki\Utils\MWTimestamp;
-use Wikimedia\IPUtils;
 
 /**
  * CitizenComponentPageHeading component
@@ -40,19 +39,11 @@ class CitizenComponentPageHeading implements CitizenComponent {
 	}
 
 	/**
-	 * Return new User object based on username or IP address.
-	 * Based on MinervaNeue
-	 *
-	 * @return User|null
+	 * Return the registered user the page is about. Null for an IP address,
+	 * which has no account to describe.
 	 */
 	private function buildPageUserObject(): ?User {
-		$titleText = $this->title->getText();
-
-		if ( IPUtils::isIPAddress( $titleText ) ) {
-			return $this->userFactory->newFromName( $titleText );
-		}
-
-		$userIdentity = $this->userIdentityLookup->getUserIdentityByName( $titleText );
+		$userIdentity = $this->userIdentityLookup->getUserIdentityByName( $this->title->getText() );
 		if ( $userIdentity && $userIdentity->isRegistered() ) {
 			return $this->userFactory->newFromId( $userIdentity->getId() );
 		}
