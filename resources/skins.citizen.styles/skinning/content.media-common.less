@@ -12,11 +12,6 @@ figure[ typeof~='mw:File' ],
 figure[ typeof~='mw:File/Frameless' ],
 figure[ typeof~='mw:File/Thumb' ],
 figure[ typeof~='mw:File/Frame' ] {
-	&.mw-halign-none {
-		float: none;
-		clear: none;
-	}
-
 	&.mw-halign-center {
 		margin-inline: auto;
 		text-align: center;
@@ -126,6 +121,12 @@ figure[ typeof~='mw:File/Frame' ] {
 			.mixin-citizen-float-declarations( left );
 			/* @noflip */
 			margin-left: 0;
+		}
+
+		&.mw-halign-none {
+			float: none;
+			clear: none;
+			margin-inline: 0 auto;
 		}
 
 		&.mw-halign-center {
