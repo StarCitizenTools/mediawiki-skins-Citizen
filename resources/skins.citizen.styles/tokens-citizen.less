@@ -38,8 +38,6 @@
 	// Width or height of the header, depending on its position
 	--header-size: 3.5rem;
 	--width-site-column: 240px;
-	// dvh, because vh ignores the address bar on phones and the card would overflow
-	--header-card-maxheight: calc( 100dvh - var( --header-size ) - var( --space-xs ) * 2 );
 	--overflow-gradient-size: 2rem;
 	// In px, or the width would change with the font size
 	--width-layout: 1080px;
@@ -176,7 +174,6 @@
 				--header-direction: column;
 				--header-inset-block-start: 0px;
 				--header-inset-block-end: 0px;
-				--header-card-maxheight: calc( 100dvh - var( --space-xs ) * 2 );
 			}
 
 			&-top,
@@ -230,6 +227,11 @@
 	// Escaped, or Less runs max() itself and leaves nothing of it
 	--offset-dock: ~'calc( var( --header-size-block-end ) + max( env( safe-area-inset-bottom ), var( --space-xs ) ) )';
 	--height-dock: calc( var( --toolbar-size ) + var( --border-width-base ) * 2 );
+
+	// What the header, the dock's offset and the device's cutout leave for a card that
+	// the header opens. dvh, because vh ignores the address bar on phones and the card
+	// would overflow
+	--header-card-maxheight: ~'calc( 100dvh - var( --header-size-block-start ) - var( --offset-dock ) - max( env( safe-area-inset-top ), var( --space-xs ) ) )';
 }
 
 .citizen-body {
