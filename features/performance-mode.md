@@ -49,7 +49,7 @@ The shortest path is to reference the same CSS custom properties Citizen uses fo
 
 | Property | Default | Performance mode |
 | :--- | :--- | :--- |
-| `--backdrop-filter-frosted-glass` | `blur( 16px ) saturate( 140% )` | `none` |
+| `--backdrop-filter-frosted-glass` | `blur( 8px ) saturate( 140% )` | `none` |
 | `--opacity-glass` | `0.9` (light theme), `0.8` (dark theme) | `1` |
 
 For example, this frosted card loses the blur and becomes fully opaque under performance mode — with no extra code:
