@@ -218,13 +218,17 @@ class Dropdown {
 			const tokens = prefix.split( '-' ).filter( Boolean ).concat( accessKey );
 			const keys = this.document.createElement( 'span' );
 			keys.classList.add( 'citizen-keyboard-hint-keys' );
+			// Browsers already expose the access key to assistive technology
+			keys.setAttribute( 'aria-hidden', 'true' );
 			tokens.forEach( ( token ) => {
 				const keyhint = this.document.createElement( 'kbd' );
 				keyhint.classList.add( 'citizen-keyboard-hint-key' );
 				keyhint.innerText = MODIFIER_GLYPHS[ token ] || token;
 				keys.append( keyhint );
 			} );
-			link.append( keys );
+			// Before the label: MediaWiki's watch-ajax.js writes the new label
+			// into the link's last span. KeyboardHint.less shows the hint last.
+			link.prepend( keys );
 		} );
 	}
 

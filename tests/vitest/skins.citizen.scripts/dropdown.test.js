@@ -596,13 +596,13 @@ describe( 'Dropdown', () => {
 		it( 'should create one kbd element per modifier and the access key', () => {
 			const link = {
 				getAttribute: vi.fn().mockReturnValue( 'e' ),
-				append: vi.fn(),
+				prepend: vi.fn(),
 				querySelector: vi.fn().mockReturnValue( null )
 			};
 			target.querySelectorAll.mockReturnValue( [ link ] );
 			const made = [];
 			doc.createElement.mockImplementation( ( tag ) => {
-				const el = { tag, classList: { add: vi.fn() }, innerText: '', append: vi.fn() };
+				const el = { tag, classList: { add: vi.fn() }, setAttribute: vi.fn(), innerText: '', append: vi.fn() };
 				made.push( el );
 				return el;
 			} );
@@ -615,13 +615,33 @@ describe( 'Dropdown', () => {
 			expect( wrapper.classList.add ).toHaveBeenCalledWith( 'citizen-keyboard-hint-keys' );
 			expect( keys.map( ( el ) => el.innerText ) ).toEqual( [ '⌃', 'e' ] );
 			expect( keys[ 0 ].classList.add ).toHaveBeenCalledWith( 'citizen-keyboard-hint-key' );
-			expect( link.append ).toHaveBeenCalledWith( wrapper );
+			expect( link.prepend ).toHaveBeenCalledWith( wrapper );
+		} );
+
+		it( 'should leave the label as the last span, where MediaWiki updates it', () => {
+			const { document } = new JSDOM( `
+				<ul id="menu">
+					<li class="mw-list-item" id="ca-watch">
+						<a href="#" accesskey="w"><span class="citizen-ui-icon"></span><span>Watch</span></a>
+					</li>
+				</ul>` ).window;
+			const link = document.querySelector( '#ca-watch > a' );
+			const dropdown = create( { target: document.getElementById( 'menu' ), document } );
+			dropdown.init();
+
+			// As updateWatchLinkAttributes() in MediaWiki's watch-ajax.js does
+			link.lastElementChild.textContent = 'Unwatch';
+
+			expect( link.textContent.trim() ).toBe( 'Unwatch' );
+			expect( link.querySelector( '.citizen-ui-icon' ) ).not.toBeNull();
+			expect( link.querySelectorAll( '.citizen-keyboard-hint-key' ) ).toHaveLength( 2 );
+			expect( link.querySelector( '.citizen-keyboard-hint-keys' ).getAttribute( 'aria-hidden' ) ).toBe( 'true' );
 		} );
 
 		it( 'should not render a hint for a link with an empty accesskey', () => {
 			const link = {
 				getAttribute: vi.fn().mockReturnValue( '' ),
-				append: vi.fn(),
+				prepend: vi.fn(),
 				querySelector: vi.fn().mockReturnValue( null )
 			};
 			target.querySelectorAll.mockReturnValue( [ link ] );
@@ -629,13 +649,13 @@ describe( 'Dropdown', () => {
 			const dropdown = create();
 			dropdown.init();
 
-			expect( link.append ).not.toHaveBeenCalled();
+			expect( link.prepend ).not.toHaveBeenCalled();
 		} );
 
 		it( 'should not add a second hint to a link that already has one', () => {
 			const link = {
 				getAttribute: vi.fn().mockReturnValue( 'e' ),
-				append: vi.fn(),
+				prepend: vi.fn(),
 				querySelector: vi.fn().mockReturnValue( {} )
 			};
 			target.querySelectorAll.mockReturnValue( [ link ] );
@@ -643,7 +663,7 @@ describe( 'Dropdown', () => {
 			const dropdown = create();
 			dropdown.init();
 
-			expect( link.append ).not.toHaveBeenCalled();
+			expect( link.prepend ).not.toHaveBeenCalled();
 		} );
 	} );
 } );
