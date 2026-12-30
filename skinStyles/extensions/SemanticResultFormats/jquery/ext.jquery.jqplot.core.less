@@ -1,13 +1,24 @@
 /*
- * Citizen - SRF jQplot Core
- * https://starcitizen.tools
+ * Citizen
+ *
+ * SkinStyles for Extension:SemanticResultFormats
+ * Module: ext.jquery.jqplot.core
+ * Version: master (eb9e0d7)
+ *
+ * Date: 2026-12-30
 */
 
 @import '../../../../resources/variables.less';
+@import '../dark.less';
 
-.skin-theme-clientpref-night {
+.mixin-srf-dark( {
 	.jqplot-target {
 		color: var( --color-subtle );
+	}
+
+	// Sits on the plot area, which the script paints light in every theme
+	.jqplot-point-label {
+		color: #666;
 	}
 
 	.jqplot-meterGauge-tick {
@@ -54,4 +65,4 @@
 	div.jqplot-noData-container {
 		background-color: @dark-bg-10;
 	}
-}
+} );

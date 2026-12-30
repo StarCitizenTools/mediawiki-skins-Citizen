@@ -1,11 +1,17 @@
 /*
- * Citizen - SRF Gallery Carousel
- * https://starcitizen.tools
+ * Citizen
+ *
+ * SkinStyles for Extension:SemanticResultFormats
+ * Module: ext.srf.gallery.carousel
+ * Version: master (eb9e0d7)
+ *
+ * Date: 2026-12-30
 */
 
 @import '../../../../resources/variables.less';
+@import '../dark.less';
 
-.skin-theme-clientpref-night {
+.mixin-srf-dark( {
 	.jcarousel-skin-smw .jcarousel-container {
 		background: var( --color-surface-0 );
 	}
@@ -52,4 +58,4 @@
 		border-color: @dark-bg-30;
 		box-shadow: inset 0 0 1px rgba( 0, 0, 0, 0.1 );
 	}
-}
+} );

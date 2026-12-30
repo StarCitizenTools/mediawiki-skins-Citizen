@@ -1,11 +1,17 @@
 /*
- * Citizen - SRF Filtered Base
- * https://starcitizen.tools
+ * Citizen
+ *
+ * SkinStyles for Extension:SemanticResultFormats
+ * Module: ext.srf.filtered
+ * Version: master (eb9e0d7)
+ *
+ * Date: 2026-12-30
 */
 
 @import '../../../../resources/variables.less';
+@import '../dark.less';
 
-.skin-theme-clientpref-night {
+.mixin-srf-dark( {
 	.filtered {
 		.filtered-filters {
 			border: var( --border-width-base ) solid @dark-bg-50;
@@ -51,4 +57,4 @@
 			}
 		}
 	}
-}
+} );

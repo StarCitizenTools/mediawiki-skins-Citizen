@@ -1,11 +1,17 @@
 /*
- * Citizen - SRF Filtered Number Filter
- * https://starcitizen.tools
+ * Citizen
+ *
+ * SkinStyles for Extension:SemanticResultFormats
+ * Module: ext.srf.filtered.number-filter
+ * Version: master (eb9e0d7)
+ *
+ * Date: 2026-12-30
 */
 
 @import '../../../../resources/variables.less';
+@import '../dark.less';
 
-.skin-theme-clientpref-night {
+.mixin-srf-dark( {
 	.filtered-filters .filtered-number {
 		border: var( --border-width-base ) solid @dark-bg-50;
 
@@ -67,4 +73,4 @@
 			}
 		}
 	}
-}
+} );

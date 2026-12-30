@@ -1,11 +1,17 @@
 /*
- * Citizen - SRF Pagewidget Carousel
- * https://starcitizen.tools
+ * Citizen
+ *
+ * SkinStyles for Extension:SemanticResultFormats
+ * Module: ext.srf.pagewidget.carousel
+ * Version: master (eb9e0d7)
+ *
+ * Date: 2026-12-30
 */
 
 @import '../../../../resources/variables.less';
+@import '../dark.less';
 
-.skin-theme-clientpref-night {
+.mixin-srf-dark( {
 	.srf-pagewidget-carousel-source {
 		border: var( --border-width-base ) solid @dark-bg-20;
 	}
@@ -26,4 +32,4 @@
 	.srf-pagewidget-carousel-disabled {
 		background-color: @dark-bg-10;
 	}
-}
+} );
