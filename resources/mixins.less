@@ -1,8 +1,3 @@
-/*
- * Citizen - Mixins
- * https://starcitizen.tools
- */
-
 @import 'variables.less';
 
 // stylelint-disable-next-line selector-no-invalid -- Less mixin definition, not a CSS selector
@@ -131,7 +126,6 @@
 	clip-path: inset( 50% );
 }
 
-// Button Styles
 .mixin-citizen-button-progressive() {
 	color: var( --color-inverted-primary ) !important;
 	background-color: var( --background-color-progressive );
@@ -234,13 +228,11 @@
 
 	& when ( @type = 'body' ) {
 		font-size: var( --font-size-medium );
-		// font-weight: var( --font-weight-normal ); - No need to specify
 		line-height: var( --line-height-medium );
 	}
 
 	& when ( @type = 'small' ) {
 		font-size: var( --font-size-small );
-		// font-weight: var( --font-weight-normal ); - No need to specify
 		line-height: var( --line-height-small );
 	}
 

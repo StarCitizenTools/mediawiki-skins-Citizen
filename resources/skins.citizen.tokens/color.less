@@ -1,15 +1,8 @@
-/**
- * color tokens (text & icon)
- * https://doc.wikimedia.org/codex/main/design-tokens/color.html#color
- */
 .tokens-color() {
-	// Body text. Citizen deviation: dark-mode body text dimmer than
-	// Codex spec (gray-100/-50, ~94%/98% L) for a softer reading feel.
-	// Light mode aligns with Codex.
+	// Dimmer than Codex in dark themes, for a softer read
 	--color-base: light-dark( var( --color-neutral-900 ), var( --color-neutral-300 ) );
 	--color-base--hover: light-dark( var( --color-neutral-700 ), var( --color-neutral-200 ) );
-	// Deprecated by Codex in favour of --color-subtle; declared for extension
-	// styles that still read it.
+	// Deprecated by Codex, but some extensions still read it
 	--color-base--subtle: light-dark( var( --color-neutral-600 ), var( --color-neutral-400 ) );
 	--color-base-fixed: var( --color-gray-900 );
 	--color-emphasized: light-dark( var( --color-neutral-1000 ), var( --color-neutral-50 ) );
@@ -21,19 +14,15 @@
 	--color-notice: light-dark( var( --color-neutral-700 ), var( --color-neutral-400 ) );
 	--color-inverted: light-dark( var( --color-neutral-0 ), var( --color-neutral-1000 ) );
 	--color-inverted-fixed: var( --color-white );
-	// Citizen extension — used as foreground on filled progressive
-	// surfaces (where Codex would otherwise use --color-inverted).
+	// Citizen's own, for text on a filled progressive background
 	--color-inverted-primary: var( --color-white );
 
-	// Progressive accent
 	--color-progressive: light-dark( var( --color-primary-700 ), var( --color-primary-400 ) );
 	--color-progressive--hover: light-dark( var( --color-primary-800 ), var( --color-primary-300 ) );
 	--color-progressive--active: light-dark( var( --color-primary-900 ), var( --color-primary-200 ) );
-	// color-*--focus is theme-invariant per Codex; the bg-/border-
-	// versions ARE theme-variant.
+	// Unlike the focus background and border, the same in every theme
 	--color-progressive--focus: var( --color-primary-700 );
 
-	// Destructive / state text
 	--color-destructive: light-dark( var( --color-red-700 ), var( --color-red-400 ) );
 	--color-destructive--hover: light-dark( var( --color-red-800 ), var( --color-red-300 ) );
 	--color-destructive--active: light-dark( var( --color-red-900 ), var( --color-red-200 ) );
@@ -44,9 +33,7 @@
 	--color-warning: light-dark( var( --color-yellow-700 ), var( --color-yellow-400 ) );
 	--color-success: light-dark( var( --color-green-700 ), var( --color-green-400 ) );
 
-	// Visited / diff — Citizen routes through the progressive accent
-	// and MW diff convention (green added, red removed) instead of
-	// Codex's purple/maroon and -999 highlight stops.
+	// Visited links look like other links, where Codex has purple and maroon
 	--color-visited: var( --color-progressive );
 	--color-visited--hover: var( --color-progressive--hover );
 	--color-visited--active: var( --color-progressive--active );
@@ -56,7 +43,6 @@
 	--color-content-added: var( --color-success );
 	--color-content-removed: var( --color-destructive );
 
-	// Link / red-link aliases
 	--color-link: var( --color-progressive );
 	--color-link--hover: var( --color-progressive--hover );
 	--color-link--active: var( --color-progressive--active );
@@ -72,15 +58,12 @@
 	--color-link-red--visited--hover: var( --color-destructive--visited--hover );
 	--color-link-red--visited--active: var( --color-destructive--visited--active );
 
-	// Icon
 	--color-icon-progressive: light-dark( var( --color-primary-700 ), var( --color-primary-500 ) );
 	--color-icon-error: var( --color-red-500 );
 	--color-icon-warning: var( --color-yellow-500 );
 	--color-icon-success: var( --color-green-500 );
 	--color-icon-notice: var( --color-neutral-500 );
 
-	// Color options — Codex's palette of user-selectable hues, e.g. for
-	// color-coded labels. Codex mapping: 700 on light, 400 on dark.
 	--color-option-red: light-dark( var( --color-red-700 ), var( --color-red-400 ) );
 	--color-option-orange: light-dark( var( --color-orange-700 ), var( --color-orange-400 ) );
 	--color-option-yellow: light-dark( var( --color-yellow-700 ), var( --color-yellow-400 ) );

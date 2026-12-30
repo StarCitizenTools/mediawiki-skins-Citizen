@@ -1,17 +1,9 @@
 /**
- * Theme-preview token scope.
+ * A CSS variable resolves its var() where it is declared, so tokens declared on
+ * the root keep the page's colors inside a preview. Declaring them again here
+ * makes them follow the preview's theme class.
  *
- * A CSS custom property substitutes its var() references where it is
- * DECLARED, so tokens derived at :root inherit into descendants
- * pre-baked with :root's primitives — a nested preview element that
- * overrides primitives via its theme class cannot change them. This
- * scope re-emits the full base token layer so any element wearing
- * `citizen-theme-preview` re-derives every token locally; its theme
- * class (0,1,0) then beats this :where() scope (0,0,0) exactly like
- * theme classes beat the base tokens on :root.
- *
- * Must stay inside @layer citizen-tokens: unlayered declarations would
- * beat the layered theme classes and invert the cascade.
+ * Keep this in the layer, or it would win over the theme classes.
  */
 
 @import ( reference ) '../skins.citizen.tokens/base.less';
@@ -20,12 +12,8 @@
 	:where( .citizen-theme-preview ) {
 		.tokens-base();
 
-		// Identity-knob bridge: an admin's :root rebrand can't inherit
-		// past this scope's local defaults, so these knobs accept a
-		// measured baseline (measured by themePreviewBaseline.js,
-		// published by ThemePicker.vue on the picker root) and fall
-		// back to the defaults above. Declared after .tokens-base() so
-		// they win over its plain knob values.
+		// Pass on what a wiki sets on the root. themePreviewBaseline.js measures
+		// it without the active theme, and ThemePicker.vue publishes it.
 		--color-primary-oklch__h: var( --citizen-preview-color-primary-oklch__h, @color-primary-oklch__h-default );
 		--color-neutral-oklch__h: var( --citizen-preview-color-neutral-oklch__h, var( --color-primary-oklch__h ) );
 		// The other ramp steps can't be bridged: their measured values have

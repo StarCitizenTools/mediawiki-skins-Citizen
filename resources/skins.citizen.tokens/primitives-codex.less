@@ -1,22 +1,13 @@
 /**
- * Codex primitive color palette
- *
- * Theme-invariant. Covers every ramp/stop in any Codex version Citizen
- * targets (1.14.0 → 2.5.1); ships the latest (v2.5.1) value when stops
- * drift across versions. Citizen-tuned deviations are commented inline
- * and tracked in scripts/codex-deviations.json.
- *
- * Codex itself doesn't emit primitives as CSS variables — these names
- * (`--color-gray-100` etc.) are Citizen-introduced.
- *
- * Source: https://github.com/wikimedia/design-codex/blob/v2.5.1/packages/codex-design-tokens/src/themes/wikimedia-ui.json
+ * Codex's color palette. Codex doesn't expose these as CSS variables, so the
+ * names are Citizen's. Where a value differs from Codex, the reason is in
+ * scripts/codex-deviations.json.
  */
+
 .tokens-primitives-codex() {
-	// ----- Achromatic -----
 	--color-white: #fff;
 	--color-black: #000;
 
-	// ----- Gray -----
 	--color-gray-50: #f8f9fa;
 	--color-gray-100: #eaecf0;
 	--color-gray-200: #dadde3;
@@ -29,17 +20,9 @@
 	--color-gray-900: #202122;
 	--color-gray-1000: #101418;
 
-	// Chromatic -1000 stops are retuned to ~16% L (vs Codex ~26%)
-	// to sit ~5% L above Citizen's deeper neutral-1000 canvas,
-	// matching the visual weight of bg-neutral-subtle.
-	//
-	// -950 stops (red, yellow, green) are Citizen extensions for
-	// the soft state-border tier in dark mode. ~25% L with reduced
-	// chroma — sits ~14% L above the canvas with low saturation,
-	// reading at the same visual weight as a chrome border. Codex
-	// itself doesn't have -950 stops.
+	// The -1000 stops are darker than Codex's, to suit Citizen's darker page.
+	// The -950 stops are Citizen's own, for soft state borders in dark themes.
 
-	// ----- Red (constant H=10, magenta-leaning) -----
 	--color-red-50: oklch( 95% 0.015 10 );
 	--color-red-100: oklch( 92% 0.03 10 );
 	--color-red-200: oklch( 88% 0.052 10 );
@@ -53,7 +36,6 @@
 	--color-red-950: oklch( 25% 0.075 10 );
 	--color-red-1000: oklch( 16% 0.05 10 );
 
-	// ----- Orange -----
 	--color-orange-50: #ffead4;
 	--color-orange-100: #ffdcb8;
 	--color-orange-200: #ffc894;
@@ -66,7 +48,7 @@
 	--color-orange-900: #572c19;
 	--color-orange-1000: oklch( 16% 0.043 42 );
 
-	// ----- Yellow (intentional drift: H=95 → H=46) -----
+	// The hue shifts from 95 to 46 on purpose
 	--color-yellow-50: oklch( 96% 0.021 95 );
 	--color-yellow-100: oklch( 92% 0.058 92 );
 	--color-yellow-200: oklch( 87% 0.115 88 );
@@ -80,7 +62,6 @@
 	--color-yellow-950: oklch( 25% 0.06 46 );
 	--color-yellow-1000: oklch( 16% 0.032 46 );
 
-	// ----- Lime -----
 	--color-lime-50: #e3f2e4;
 	--color-lime-100: #d1e9d2;
 	--color-lime-200: #b9debc;
@@ -93,7 +74,6 @@
 	--color-lime-900: #183f20;
 	--color-lime-1000: oklch( 16% 0.041 148 );
 
-	// ----- Green (constant H=165, cooler/blue-leaning) -----
 	--color-green-50: oklch( 95% 0.021 165 );
 	--color-green-100: oklch( 91% 0.051 165 );
 	--color-green-200: oklch( 86% 0.089 165 );
@@ -107,8 +87,6 @@
 	--color-green-950: oklch( 25% 0.05 165 );
 	--color-green-1000: oklch( 16% 0.03 165 );
 
-	// ----- Blue -----
-	// blue-700 is the canonical Wikimedia accent (#36c).
 	--color-blue-50: #e8eeff;
 	--color-blue-100: #d9e2ff;
 	--color-blue-200: #b6d4fb;
@@ -121,7 +99,6 @@
 	--color-blue-900: #233566;
 	--color-blue-1000: oklch( 16% 0.052 271 );
 
-	// ----- Purple -----
 	--color-purple-50: #f0ecf6;
 	--color-purple-100: #e6e0f0;
 	--color-purple-200: #d9d0e9;
@@ -134,7 +111,6 @@
 	--color-purple-900: #353262;
 	--color-purple-1000: oklch( 16% 0.05 288 );
 
-	// ----- Pink -----
 	--color-pink-50: #f5ebf2;
 	--color-pink-100: #eedeea;
 	--color-pink-200: #e6cede;
@@ -147,7 +123,6 @@
 	--color-pink-900: #4e2c40;
 	--color-pink-1000: oklch( 16% 0.034 347 );
 
-	// ----- Maroon -----
 	--color-maroon-50: #f6ebeb;
 	--color-maroon-100: #f0dedd;
 	--color-maroon-200: #e8cecd;

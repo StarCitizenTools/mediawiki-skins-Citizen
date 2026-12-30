@@ -1,15 +1,6 @@
-/**
- * Codex categories that don't have a dedicated doc-token page or are
- * small enough that they don't warrant their own file — outline,
- * mix-blend-mode, accent-color, filter (Codex defines invert tokens
- * but no /design-tokens/filter.html page).
- */
-
 .tokens-misc() {
-	// Codex — outline (https://doc.wikimedia.org/codex/main/design-tokens/outline.html)
-	// Inlined as a light-dark() pair (rather than aliased to
-	// --border-color-progressive--focus) so the audit reads the
-	// primitives directly.
+	// Spelled out rather than an alias of --border-color-progressive--focus, so
+	// that scripts/codex-audit.mjs can compare it with Codex
 	--outline-color-progressive--focus: light-dark( var( --color-primary-700 ), var( --color-primary-500 ) );
 
 	// Exposes the active color-scheme to style queries, which can't read
@@ -17,18 +8,13 @@
 	// registered color (tokens.less), which resolves light-dark().
 	--citizen-color-scheme: light-dark( #fff, #000 );
 
-	// Codex — mix-blend-mode
+	// Dark themes change --mix-blend-mode-blend and --filter-invert in
+	// dark-overrides.less
 	--mix-blend-mode-base: normal;
 	--mix-blend-mode-blend: multiply;
 
-	// Codex — accent-color
 	--accent-color-base: var( --color-progressive );
 
-	// Codex — filter (no dedicated doc page; tokens live in
-	// application.json). Citizen-extended with --filter-invert
-	// for image dimming and --backdrop-filter-* for frosted glass.
-	// --filter-invert is theme-variant; dark override in
-	// dark-overrides.less.
 	--filter-invert-icon: 0;
 	--filter-invert-primary-button-icon: 1;
 	--filter-invert: none;
