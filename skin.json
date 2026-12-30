@@ -886,7 +886,6 @@
 			"+ext.cargo.pagevalues": "skinStyles/extensions/Cargo/ext.cargo.pagevalues.less",
 			"+ext.cargo.cargotables": "skinStyles/extensions/Cargo/ext.cargo.cargotables.less",
 			"+ext.cargo.calendar": "skinStyles/extensions/Cargo/ext.cargo.calendar.less",
-			"+ext.cargo.gantt": "skinStyles/extensions/Cargo/ext.cargo.gantt.less",
 			"+ext.cargo.zip": "skinStyles/extensions/Cargo/ext.cargo.zip.less",
 			"+ext.cargo.bpmn": "skinStyles/extensions/Cargo/ext.cargo.bpmn.less",
 			"+ext.cargo.timeline": "skinStyles/extensions/Cargo/ext.cargo.timeline.less",
