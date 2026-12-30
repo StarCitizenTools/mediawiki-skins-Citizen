@@ -247,6 +247,7 @@
 				"resources/skins.citizen.scripts/triggerNativeShare.js",
 				"resources/skins.citizen.scripts/speculationRules.js",
 				"resources/skins.citizen.scripts/stickyHeader.js",
+				"resources/skins.citizen.scripts/toggleState.js",
 				"resources/skins.citizen.scripts/tooltips.js",
 				"resources/skins.citizen.scripts/vueBatch.js",
 				"resources/skins.citizen.preferences/clientPrefs.polyfill.js"
@@ -257,7 +258,9 @@
 				"citizen-share-copied",
 				"citizen-site-column-menu-back",
 				"citizen-site-column-menu-main",
-				"citizen-user-regdate-anniversary"
+				"citizen-user-regdate-anniversary",
+				"collapsible-collapse",
+				"collapsible-expand"
 			],
 			"dependencies": [
 				"mediawiki.storage",
@@ -288,7 +291,12 @@
 					"file": "templates/TableOfContents__line.mustache",
 					"type": "text"
 				},
-				"resources/skins.citizen.scripts/deferUntilFrame.js"
+				"resources/skins.citizen.scripts/deferUntilFrame.js",
+				"resources/skins.citizen.scripts/toggleState.js"
+			],
+			"messages": [
+				"collapsible-collapse",
+				"collapsible-expand"
 			],
 			"dependencies": [
 				"mediawiki.api",

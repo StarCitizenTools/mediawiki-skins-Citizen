@@ -11,6 +11,7 @@ const templateTocLine = require( /** @type {string} */ ( './templates/TableOfCon
  */
 const tableOfContentsConfig = require( /** @type {string} */ ( './tableOfContentsConfig.json' ) );
 const deferUntilFrame = require( '../skins.citizen.scripts/deferUntilFrame.js' );
+const { setToggleState } = require( '../skins.citizen.scripts/toggleState.js' );
 const { getTableOfContentsSectionsData } = require( './tableOfContentsSections.js' );
 
 const SECTION_ID_PREFIX = 'toc-';
@@ -509,7 +510,7 @@ class TableOfContents {
 		const toggle = topSection.querySelector( `.${ TOGGLE_CLASS }` );
 
 		if ( topSection && toggle && !this.expandedSections.includes( topSection ) ) {
-			toggle.setAttribute( 'aria-expanded', 'true' );
+			setToggleState( toggle, true, this.mw );
 			topSection.classList.add( EXPANDED_SECTION_CLASS );
 			this.expandedSections.push( topSection );
 		}
@@ -552,7 +553,7 @@ class TableOfContents {
 			const isSelected = sectionIdsToCollapse.includes( section.id );
 			const toggle = isSelected ? section.getElementsByClassName( TOGGLE_CLASS ) : undefined;
 			if ( isSelected && toggle && toggle.length > 0 ) {
-				toggle[ 0 ].setAttribute( 'aria-expanded', 'false' );
+				setToggleState( toggle[ 0 ], false, this.mw );
 				section.classList.remove( EXPANDED_SECTION_CLASS );
 				return false;
 			}
@@ -577,7 +578,7 @@ class TableOfContents {
 	}
 
 	/**
-	 * Set aria-expanded attribute for all toggle buttons.
+	 * Set the state of all toggle buttons.
 	 */
 	initializeExpandedStatus() {
 		const parentSections = this.props.container.querySelectorAll( `.${ TOP_SECTION_CLASS }` );
@@ -585,7 +586,7 @@ class TableOfContents {
 			const expanded = section.classList.contains( EXPANDED_SECTION_CLASS );
 			const toggle = section.querySelector( `.${ TOGGLE_CLASS }` );
 			if ( toggle ) {
-				toggle.setAttribute( 'aria-expanded', expanded.toString() );
+				setToggleState( toggle, expanded, this.mw );
 			}
 		} );
 	}
