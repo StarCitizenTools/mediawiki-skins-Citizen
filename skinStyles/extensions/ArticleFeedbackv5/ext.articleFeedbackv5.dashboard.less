@@ -1,3 +1,13 @@
+/*
+ * Citizen
+ *
+ * SkinStyles for Extension:ArticleFeedbackv5
+ * Module: ext.articleFeedbackv5.dashboard
+ * Version: REL1_47 (28c10ff)
+ *
+ * Date: 2026-12-30
+*/
+
 @import '../../../resources/mixins.less';
 
 .articleFeedbackv5-feedback .articleFeedbackv5-feature-marker,
@@ -43,7 +53,13 @@
 }
 
 #articleFeedbackv5-showing-count-wrap,
-#articleFeedbackv5-special-watchlist-showing-wrap {
+#articleFeedbackv5-percent-found-wrap,
+#articleFeedbackv5-special-watchlist-showing-wrap,
+.articleFeedbackv5-comment-details,
+.articleFeedbackv5-activity-item,
+.articleFeedbackv5-activity-item .articleFeedbackv5-activity-item-action span,
+.articleFeedbackv5-post-screen .articleFeedbackv5-mask-text-wrapper,
+p.articleFeedbackv5-form-own-feedback {
 	color: var( --color-subtle );
 }
 
@@ -72,14 +88,102 @@
 
 		p {
 			margin-top: unset;
+
+			&.articleFeedbackv5-form-toolbox-label {
+				color: var( --color-subtle );
+			}
 		}
 	}
 }
 
-.articleFeedbackv5-feedback-tools a.articleFeedbackv5-note-link {
-	padding: var( --space-xs );
-	background: var( --color-surface-4 );
-	border: var( --border-subtle );
+/* The post that a link points to */
+.articleFeedbackv5-feedback.articleFeedbackv5-feedback-highlighted {
+	background-color: var( --background-color-progressive-subtle );
+
+	.articleFeedbackv5-comment-details-date {
+		color: var( --color-emphasized );
+	}
+}
+
+.articleFeedbackv5-feedback-tools {
+	a.articleFeedbackv5-note-link {
+		padding: var( --space-xs );
+		background: var( --color-surface-1 );
+		border: var( --border-subtle );
+	}
+
+	span.articleFeedbackv5-note-added,
+	p.articleFeedbackv5-activity-short-status,
+	li a.articleFeedbackv5-request-link.inactive,
+	li a.articleFeedbackv5-decline-link.inactive {
+		color: var( --color-subtle );
+	}
+}
+
+/* Covers the posts that are hidden from readers */
+.articleFeedbackv5-feedback-hide .articleFeedbackv5-post-screen,
+.articleFeedbackv5-feedback-oversight .articleFeedbackv5-post-screen {
+	background-color: var( --color-surface-2 );
+}
+
+#articleFeedbackv5-footer,
+.articleFeedbackv5-activity-more,
+.articleFeedbackv5-activity-count,
+.articleFeedbackv5-flyover-header {
+	background-color: var( --color-surface-2 );
+}
+
+/* Notice that feedback is turned off for the page */
+#articlefeedbackv5-disabled {
+	background-color: var( --background-color-warning-subtle );
+}
+
+/* Popups for adding a note and for the activity log */
+.tipsy-inner {
+	color: var( --color-base );
+	background-color: var( --color-surface-1 );
+	border-color: var( --border-color-base );
+	box-shadow: var( --box-shadow-large );
+}
+
+.tipsy-e .tipsy-arrow,
+.tipsy-w .tipsy-arrow {
+	filter: var( --filter-invert );
+}
+
+.articleFeedbackv5-activity-item .articleFeedbackv5-activity-item-action {
+	&.articleFeedbackv5-activity-item-action-positive {
+		color: var( --color-success );
+	}
+
+	&.articleFeedbackv5-activity-item-action-negative {
+		color: var( --color-destructive );
+	}
+}
+
+/* Page of a single post */
+.articleFeedbackv5-feedback-permalink {
+	border-top-color: var( --border-color-base );
+}
+
+#articleFeedbackv5-feedback-permalink-info {
+	border-bottom-color: var( --border-color-base );
+
+	h4 span,
+	span.articlefeedbackv5-permalink-last-action,
+	.articleFeedbackv5-feedback-permalink-meta p span,
+	.articleFeedbackv5-feedback-permalink-status {
+		color: var( --color-subtle );
+	}
+
+	.articleFeedbackv5-feedback-permalink-status strong {
+		color: var( --color-emphasized );
+	}
+
+	p.articleFeedbackv5-feedback-permalink-activity-status,
+	.articleFeedbackv5-activity-item:nth-child( odd ) {
+		background-color: var( --color-surface-1 );
+	}
 }
 
 #articleFeedbackv5-sort-filter-controls {

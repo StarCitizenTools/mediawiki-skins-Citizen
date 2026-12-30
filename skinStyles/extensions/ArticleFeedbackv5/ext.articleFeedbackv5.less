@@ -1,3 +1,13 @@
+/*
+ * Citizen
+ *
+ * SkinStyles for Extension:ArticleFeedbackv5
+ * Module: ext.articleFeedbackv5
+ * Version: REL1_47 (28c10ff)
+ *
+ * Date: 2026-12-30
+*/
+
 @import 'mediawiki.skin.variables.less';
 @import '../../../resources/mixins.less';
 
@@ -104,6 +114,17 @@
 		&-tooltip-trigger-wrap {
 			// Opinionated: The help tooltip doesn't add much value especially for third party wikis
 			display: none;
+		}
+
+		&-error {
+			// Covers the form while it loads and when it fails
+			background-color: var( --color-surface-1 );
+			border-color: var( --border-color-base );
+		}
+
+		&-confirmation-text {
+			background-color: var( --color-surface-2 );
+			border-color: var( --border-color-base );
 		}
 
 		&-top-error {
