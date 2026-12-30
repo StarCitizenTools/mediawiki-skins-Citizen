@@ -3,20 +3,23 @@
  *
  * SkinStyles for Extension:UniversalLanguageSelector
  * Module: ext.uls.compactlinks
- * Version: MLEB 2021.12
+ * Version: MLEB 2026.09
  *
- * Date: 2022-05-17
+ * Date: 2026-12-30
 */
 
 @import 'ext.uls.mixins.less';
 
-.mw-interlanguage-selector.selector-open {
-	background-color: var( --color-surface-4 );
-}
+#p-lang .mw-interlanguage-selector {
+	.invert-background-icon( 16px );
 
-#p-lang .mw-interlanguage-selector,
-#p-lang .mw-interlanguage-selector:active {
-	filter: var( --filter-invert );
+	&:active {
+		background-size: 0 0;
+	}
+
+	&.selector-open {
+		background-color: var( --color-surface-4 );
+	}
 }
 
 .interlanguage-uls-menu {

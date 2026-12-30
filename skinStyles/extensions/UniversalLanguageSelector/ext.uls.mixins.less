@@ -3,9 +3,9 @@
  *
  * SkinStyles for Extension:UniversalLanguageSelector
  * Module: N/A
- * Version: MLEB 2021.07
+ * Version: MLEB 2026.09
  *
- * Date: 2021-07-29
+ * Date: 2026-12-30
 */
 
 .caret() {
@@ -31,5 +31,24 @@
 			/* @noflip */
 			border-right-color: var( --color-surface-1 );
 		}
+	}
+}
+
+// Inverts an icon that ULS draws as the background of an element with text, leaving the text alone.
+// The pseudo-element paints the icon in the same place, so the element's own copy is sized to nothing.
+.invert-background-icon(@size: auto) {
+	position: relative;
+	background-size: 0 0;
+
+	&::before {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		content: '';
+		background-image: inherit;
+		background-repeat: no-repeat;
+		background-position: inherit;
+		background-size: @size;
+		filter: var( --filter-invert );
 	}
 }

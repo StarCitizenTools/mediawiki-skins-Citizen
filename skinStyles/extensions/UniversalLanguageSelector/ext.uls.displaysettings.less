@@ -3,33 +3,31 @@
  *
  * SkinStyles for Extension:UniversalLanguageSelector
  * Module: ext.uls.displaysettings
- * Version: MLEB 2021.12
+ * Version: MLEB 2026.09
  *
- * Date: 2022-05-17
+ * Date: 2026-12-30
 */
+
+@import 'ext.uls.mixins.less';
 
 /* ext.uls.inputsettings.less */
 .uls-ime-menu-settings-item {
-	color: var( --color-base );
 	background-color: var( --color-surface-2 );
 	border-top-color: var( --border-color-base );
 	border-radius: 0 0 var( --border-radius-medium ) var( --border-radius-medium );
 }
 
-.uls-ime-disable-link,
+.uls-ime-disable-link {
+	.invert-background-icon( auto 16px );
+}
+
 .uls-ime-more-settings-link,
 .ime-checked .ime-perime-help {
 	filter: var( --filter-invert );
 }
 
 .uls-ime-menu-settings-item > a:hover {
-	color: var( --color-emphasized );
 	background-color: var( --color-surface-2 );
-}
-
-.uls-input-settings-disable-info,
-.uls-input-settings-no-inputmethods {
-	color: var( --color-subtle );
 }
 
 .down + .uls-input-settings-caret {
@@ -40,12 +38,8 @@
 	background: var( --color-surface-2 );
 }
 
-.uls-ime-notification-bubble .link {
-	color: var( --color-progressive );
-}
-
 /* ext.uls.displaysettings.less */
-.ext-uls-sub-panel {
+.uls-sub-panel {
 	border-top-color: var( --border-color-base );
 }
 
@@ -56,12 +50,4 @@
 	&:first-child {
 		border-top-color: var( --border-color-base );
 	}
-}
-
-.uls-font-label {
-	color: var( --color-subtle );
-}
-
-.uls-font-label strong {
-	color: var( --color-base );
 }

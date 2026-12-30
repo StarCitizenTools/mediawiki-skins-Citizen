@@ -3,9 +3,9 @@
  *
  * SkinStyles for Extension:UniversalLanguageSelector
  * Module: jquery.uls
- * Version: MLEB 2021.12
+ * Version: MLEB 2026.09
  *
- * Date: 2022-05-17
+ * Date: 2026-12-30
 */
 
 /* jquery.uls.css */
@@ -13,6 +13,11 @@
 	background-color: var( --color-surface-1 );
 	border: 0;
 	box-shadow: var( --box-shadow-large );
+
+	// ULS adds this class to its menus, which would invert the colors set here
+	&.skin-invert {
+		filter: none;
+	}
 }
 
 .uls-search {
@@ -52,11 +57,9 @@
 	border-radius: var( --border-radius-base );
 }
 
-.uls-language-block > ul > li:hover {
-	background-color: var( --background-color-progressive-subtle );
-}
-
-.uls-language-block > ul > li:active {
+.uls-language-block > ul > li:hover,
+.uls-language-block > ul > li:active,
+.uls-language-option--highlighted {
 	background-color: var( --background-color-progressive-subtle );
 }
 

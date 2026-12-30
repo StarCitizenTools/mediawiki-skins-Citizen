@@ -3,13 +3,26 @@
  *
  * SkinStyles for Extension:UniversalLanguageSelector
  * Module: jquery.ime
- * Version: MLEB 2021.12
+ * Version: MLEB 2026.09
  *
- * Date: 2022-05-17
+ * Date: 2026-12-30
 */
 
+@import 'ext.uls.mixins.less';
+
 .imeselector {
-	filter: var( --filter-invert );
+	.invert-background-icon();
+	position: absolute;
+	background-color: var( --color-surface-1 );
+
+	&:hover {
+		background-color: var( --color-surface-1 );
+	}
+
+	// ULS adds this class, which would invert the colors set here
+	&.skin-invert {
+		filter: none;
+	}
 }
 
 .imeselector a,
@@ -18,7 +31,7 @@
 }
 
 .ime-setting-caret {
-	border-top-color: var( --border-color-base );
+	border-top-color: var( --color-subtle );
 }
 
 span.ime-disable-shortcut {
@@ -56,7 +69,7 @@ span.ime-disable-shortcut {
 }
 
 .imeselector-menu .ime-checked {
-	filter: var( --filter-invert );
+	.invert-background-icon();
 }
 
 .imeselector-menu .ime-help-link {
