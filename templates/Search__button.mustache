@@ -1,12 +1,16 @@
 {{!
+	Opens the search form without script. The command palette takes the button
+	over and removes the form, see commandPalette.js.
+
 	string msg-citizen-search-toggle-shortcut shortcut key message
 	string msg-citizen-search-toggle tooltip message for search toggle
 }}
-<summary
-	id="citizen-search-summary"
-	class="citizen-dropdown-summary citizen-cdx-button--size-large cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--icon-only cdx-button--weight-quiet"
-	title="{{msg-citizen-search-toggle}} {{msg-citizen-search-toggle-shortcut}}"
-	aria-details="citizen-search__card">
+<button
+	type="button"
+	id="citizen-search-button"
+	class="citizen-cdx-button--size-large cdx-button cdx-button--weight-quiet cdx-button--icon-only"
+	popovertarget="citizen-search__card"
+	title="{{msg-citizen-search-toggle}} {{msg-citizen-search-toggle-shortcut}}">
 	<span class="citizen-ui-icon mw-ui-icon-wikimedia-search"></span>
 	<span>{{msg-citizen-search-toggle}}</span>
-</summary>
+</button>

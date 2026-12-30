@@ -63,36 +63,6 @@
 	--citizen-translate-closed: ~'var( --citizen-translate-expand-@{direction} )';
 }
 
-// Popups from the header's end
-.mixin-citizen-header-card() {
-	right: 0;
-	bottom: 100%;
-	left: 0;
-	max-height: var( --header-card-maxheight );
-
-	// Cards flip below the header when it sits at the top edge on
-	// mobile/tablet. citizen-header-position-mobile-top stays in the
-	// markup at desktop widths too, but is inert there — desktop
-	// positioning is driven by the separate citizen-header-position-*
-	// class (Dropdown.less), so scope this to mobile only.
-	@media ( max-width: @max-width-breakpoint-tablet ) {
-		.citizen-header-position-mobile-top & {
-			top: 100%;
-			bottom: unset;
-		}
-	}
-
-	@media ( min-width: @min-width-breakpoint-tablet ) {
-		left: unset;
-	}
-
-	@media ( min-width: @min-width-breakpoint-desktop ) {
-		right: unset;
-		bottom: 0;
-		left: 100%;
-	}
-}
-
 // Dynamic states of --header-offset-block-start, applied per consumer:
 // flipping an inherited custom property at the root or body recalcs the
 // whole document on every toggle. The default state inherits the root token.

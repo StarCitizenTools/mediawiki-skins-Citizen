@@ -15,9 +15,8 @@
 // set serves both the pre-mount and the fetching states.
 
 // Widen the shared dropdown card for notification content. Below the tablet
-// breakpoint the shared header-card mixin stretches end-anchored cards edge to
-// edge with `left: 0; right: 0`, and an explicit width would defeat that
-// over-constrained stretch — so only pin the width once the card floats free.
+// breakpoint the rule for the header's cards in Dropdown.less stretches them
+// from edge to edge, which a width would defeat.
 #citizen-notifications-dropdown__card {
 	@media ( min-width: @min-width-breakpoint-tablet ) {
 		width: 24rem;

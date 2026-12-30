@@ -5,8 +5,8 @@ const { usingWithVue } = require( './vueBatch.js' );
 /**
  * Trigger orchestrator for the notifications dropdown.
  *
- * The bell is a Citizen header dropdown (`<details>` + `.citizen-menu__card`),
- * so the shared dropdown CSS/JS own open/close, positioning, and dismissal.
+ * The bell opens a menu card as a popover, so the browser and the shared card
+ * CSS/JS own open/close, positioning, and dismissal.
  * This module only handles the lazy Vue panel inside the card: intent prefetch
  * on hover, a mount as soon as the module is ready so the panel's first fetch
  * is in flight before the click lands, `mw.loader.using` on first open when
@@ -27,14 +27,15 @@ const { usingWithVue } = require( './vueBatch.js' );
  */
 function createNotifications( { document, mw } ) {
 	function init() {
-		const details = document.getElementById( 'citizen-notifications-details' );
-		if ( !details ) {
+		const card = document.getElementById( 'citizen-notifications-dropdown__card' );
+		if ( !card ) {
 			return;
 		}
-
-		const summary = details.querySelector( 'summary' );
+		const button = /** @type {HTMLElement|null} */ (
+			document.querySelector( '[popovertarget="citizen-notifications-dropdown__card"]' )
+		);
 		const contentEl = document.getElementById( 'citizen-notifications-content' );
-		if ( !summary || !contentEl ) {
+		if ( !button || !contentEl ) {
 			return;
 		}
 
@@ -64,7 +65,7 @@ function createNotifications( { document, mw } ) {
 		 * @param {{ alert: number, message: number, total: number }} counts
 		 */
 		function updateBadge( counts ) {
-			summary.dataset.counterText = String( counts.total );
+			button.dataset.counterText = String( counts.total );
 		}
 
 		/**
@@ -76,7 +77,7 @@ function createNotifications( { document, mw } ) {
 		 * @return {number|null}
 		 */
 		function serverCount() {
-			const raw = summary.dataset.counterText;
+			const raw = button.dataset.counterText;
 			if ( raw === undefined || raw === '' ) {
 				return null;
 			}
@@ -129,7 +130,7 @@ function createNotifications( { document, mw } ) {
 		// data already in flight. Touch mounts synchronously: the tap follows
 		// touchstart too closely for an idle callback to win, and the mount is
 		// cheap enough to run inline.
-		cancelPrefetch = bindIntentPrefetch( summary, MODULE, mw, {
+		cancelPrefetch = bindIntentPrefetch( button, MODULE, mw, {
 			vue: true,
 			onReady: ( req, eventType ) => {
 				const mount = () => {
@@ -196,8 +197,8 @@ function createNotifications( { document, mw } ) {
 			);
 		}
 
-		details.addEventListener( 'toggle', () => {
-			if ( details.open ) {
+		card.addEventListener( 'toggle', () => {
+			if ( card.matches( ':popover-open' ) ) {
 				load();
 			}
 		} );

@@ -2,17 +2,16 @@
 
 const { createNotifications } = require( '../../../resources/skins.citizen.scripts/notifications.js' );
 const mw = require( '../mocks/mw.js' );
+const { stubPopovers } = require( '../mocks/popovers.js' );
 globalThis.mw = mw;
 
-// Mirrors Notifications.mustache: a dropdown with a summary trigger and a card
+// Mirrors Notifications.mustache: a button and the card it opens,
 // whose content holds the placeholder frame (header, rows, footer) and the
 // hidden error block.
 const FIXTURE = `
 <div class="citizen-dropdown">
-	<details id="citizen-notifications-details" class="citizen-dropdown-details">
-		<summary class="citizen-dropdown-summary citizen-notifications-button" data-counter-text="1">Notifications</summary>
-	</details>
-	<div id="citizen-notifications-dropdown__card" class="citizen-menu__card">
+	<button class="citizen-notifications-button" popovertarget="citizen-notifications-dropdown__card" data-counter-text="1">Notifications</button>
+	<div id="citizen-notifications-dropdown__card" class="citizen-menu__card" popover>
 		<div class="citizen-menu__card-content">
 			<div id="citizen-notifications-content" class="citizen-notifications">
 				<div class="citizen-notifications__placeholder">
@@ -41,21 +40,20 @@ let mockMarkSeen;
 let mockInitApp;
 let resolveLoad;
 let rejectLoad;
+let restorePopovers;
 
 function tick() {
 	return new Promise( ( r ) => setTimeout( r, 0 ) );
 }
 
+const card = () => document.getElementById( 'citizen-notifications-dropdown__card' );
+
 /**
- * Set the details open state and wait for jsdom to fire the `toggle` event
- * (it dispatches asynchronously on `.open` change), which the orchestrator
- * listens for. Awaiting one tick lets that handler run.
- *
  * @param {boolean} open
  * @return {Promise<void>}
  */
 function setOpen( open ) {
-	document.getElementById( 'citizen-notifications-details' ).open = open;
+	card()[ open ? 'showPopover' : 'hidePopover' ]();
 	return tick();
 }
 
@@ -65,7 +63,7 @@ function setOpen( open ) {
  * @param {string} type
  */
 function intent( type ) {
-	document.querySelector( '.citizen-dropdown-summary' )
+	document.querySelector( '.citizen-notifications-button' )
 		.dispatchEvent( new Event( type ) );
 }
 
@@ -81,6 +79,7 @@ function footerLinks() {
 }
 
 beforeEach( () => {
+	restorePopovers = stubPopovers( window );
 	document.body.innerHTML = FIXTURE;
 	mw.loader.load.mockClear();
 	mw.loader.using.mockReset();
@@ -99,6 +98,7 @@ beforeEach( () => {
 } );
 
 afterEach( () => {
+	restorePopovers();
 	document.body.innerHTML = '';
 } );
 
@@ -125,7 +125,7 @@ describe( 'notifications trigger', () => {
 
 		expect( mw.loader.using ).toHaveBeenCalledWith( 'skins.citizen.notifications' );
 		expect( mockInitApp ).toHaveBeenCalledTimes( 1 );
-		expect( document.getElementById( 'citizen-notifications-details' ).open ).toBe( false );
+		expect( card().matches( ':popover-open' ) ).toBe( false );
 	} );
 
 	it( 'defers a pointer-intent mount to idle', async () => {
@@ -244,7 +244,7 @@ describe( 'notifications trigger', () => {
 
 	it( 'reports an unknown count as null rather than guessing', async () => {
 		// Markup cached before the counter attribute existed.
-		document.querySelector( '.citizen-dropdown-summary' )
+		document.querySelector( '.citizen-notifications-button' )
 			.removeAttribute( 'data-counter-text' );
 		setup();
 
@@ -278,13 +278,13 @@ describe( 'notifications trigger', () => {
 		await tick();
 
 		const onCountsChange = mockInitApp.mock.calls[ 0 ][ 1 ].onCountsChange;
-		const summary = document.querySelector( '.citizen-dropdown-summary' );
+		const button = document.querySelector( '.citizen-notifications-button' );
 
 		onCountsChange( { alert: 1, message: 0, total: 1 } );
-		expect( summary.dataset.counterText ).toBe( '1' );
+		expect( button.dataset.counterText ).toBe( '1' );
 
 		onCountsChange( { alert: 0, message: 0, total: 0 } );
-		expect( summary.dataset.counterText ).toBe( '0' );
+		expect( button.dataset.counterText ).toBe( '0' );
 	} );
 
 	it( 'shows the error block (with retry) when the module fails to load', async () => {

@@ -1,7 +1,8 @@
 @position-offset-y-desktop: 3rem; // Sync with search button position
 
+// The form is for readers without script. commandPalette.js removes it.
 .citizen-search {
-	.citizen-menu__card {
+	.citizen-menu__card[ popover ] {
 		--size-icon: 1rem;
 		top: 0;
 		right: 0;
@@ -9,27 +10,18 @@
 		width: 56rem; // Match command palette width
 		max-width: ~'calc(100vw - var( --padding-page ) )';
 		max-height: var( --header-card-maxheight );
+		margin-block: var( --space-xs );
 		margin-inline: auto;
 		// Search bar at the top; card drops down.
 		.mixin-citizen-card-expand( down );
 
+		@media ( max-width: @max-width-breakpoint-tablet ) {
+			width: auto;
+		}
+
 		@media ( min-width: @min-width-breakpoint-desktop ) {
 			top: @position-offset-y-desktop;
 			max-height: ~'calc( 100vh - ( var( --space-xs ) + @{position-offset-y-desktop} ) * 2 )';
-		}
-	}
-
-	&.citizen-dropdown .citizen-menu__card {
-		content-visibility: visible; // So that JS can find the DOM element for the keyboard shortcut
-	}
-
-	.citizen-dropdown-details {
-		+ .citizen-menu__card {
-			position: fixed;
-		}
-
-		&[ open ] + .citizen-menu__card > .citizen-search__form {
-			transition: none; // Do not animate typeahead since it looks weird
 		}
 	}
 
@@ -55,13 +47,6 @@
 		@supports (-webkit-touch-callout: none) {
 			font-size: 1rem;
 		}
-
-		// Loading indicator for searchbox
-		// See common/progressbar.less
-		&.citizen-loading::after {
-			position: absolute;
-			bottom: 0;
-		}
 	}
 }
 
@@ -75,28 +60,10 @@
 
 	&:focus {
 		outline: 0;
-		// The search suggestion pop-up indicates for focus state
-		// border-color: var( --color-progressive );
-		// box-shadow: inset 0 0 0 1px var( --color-progressive );
 	}
 
 	// Remove browser native clear all button in search field
 	&::-webkit-search-cancel-button {
 		-webkit-appearance: none;
-	}
-}
-
-@media ( max-width: @max-width-breakpoint-tablet ) {
-	.citizen-search {
-		.citizen-menu__card {
-			width: auto;
-		}
-
-		// Remove searchbox open animation on mobile
-		// But keep suggestion animation
-		// So user can get to search instantly
-		> .citizen-dropdown[ open ] > .citizen-menu__card {
-			transition: none;
-		}
 	}
 }

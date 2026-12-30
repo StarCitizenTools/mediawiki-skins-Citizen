@@ -2,16 +2,15 @@
 	string msg-citizen-usermenu-toggle The label used by the user menu button.
 }}
 <div class="citizen-userMenu citizen-header__item citizen-dropdown">
-	<details class="citizen-dropdown-details">
-		<summary
-			class="citizen-dropdown-summary citizen-cdx-button--size-large cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only"
-			title="{{msg-citizen-usermenu-toggle}}"
-			aria-details="citizen-userMenu__card">
-			<span class="citizen-ui-icon mw-ui-icon-wikimedia-userAvatar"></span>
-			<span>{{msg-citizen-usermenu-toggle}}</span>
-		</summary>
-	</details>
-	<div id="citizen-userMenu__card" class="citizen-menu__card">
+	<button
+		type="button"
+		class="citizen-cdx-button--size-large cdx-button cdx-button--weight-quiet cdx-button--icon-only"
+		popovertarget="citizen-userMenu__card"
+		title="{{msg-citizen-usermenu-toggle}}">
+		<span class="citizen-ui-icon mw-ui-icon-wikimedia-userAvatar"></span>
+		<span>{{msg-citizen-usermenu-toggle}}</span>
+	</button>
+	<div id="citizen-userMenu__card" popover class="citizen-menu__card">
 		<div class="citizen-menu__card-content">
 			{{#data-user-info}}{{>UserInfo}}{{/data-user-info}}
 			<div class="citizen-userMenu__menus">

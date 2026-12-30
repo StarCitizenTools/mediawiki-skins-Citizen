@@ -70,36 +70,6 @@
 		}
 	}
 
-	.citizen-header__end & .citizen-menu__card {
-		.mixin-citizen-header-card();
-
-		@media ( min-width: @min-width-breakpoint-desktop ) {
-			.citizen-header-position-left & {
-				right: unset;
-				left: 100%;
-			}
-
-			.citizen-header-position-right & {
-				right: 100%;
-				left: unset;
-			}
-
-			.citizen-header-position-top & {
-				top: 100%;
-				right: 0;
-				bottom: unset;
-				left: unset;
-			}
-
-			.citizen-header-position-bottom & {
-				top: unset;
-				right: 0;
-				bottom: 100%;
-				left: unset;
-			}
-		}
-	}
-
 	@media ( max-width: @max-width-breakpoint-tablet ) {
 		.citizen-menu__card {
 			max-width: ~'calc( 100vw - var( --space-xs ) * 2 )';
@@ -153,7 +123,8 @@
 	color: inherit;
 }
 
-.citizen-dropdown .citizen-menu__card[ popover ] {
+// For every card. Lighter than the rules that place one, wherever those are
+.citizen-menu__card[ popover ] {
 	// In the top layer, so no ancestor can clip it, move it or paint over it
 	position: fixed;
 	max-height: 60vh;
@@ -165,11 +136,46 @@
 	}
 }
 
+// The header's cards, placed against the viewport: beside the header, at the
+// end their buttons are on
+.citizen-header__end .citizen-menu__card[ popover ] {
+	// Longhands: CSSJanus does not mirror `inset`
+	right: ~'calc( var( --header-size-inline-end ) + var( --space-xs ) )';
+	bottom: var( --offset-dock );
+	left: var( --space-xs );
+	max-height: var( --header-card-maxheight );
+
+	@media ( max-width: @max-width-breakpoint-tablet ) {
+		.citizen-header-position-mobile-top & {
+			top: ~'calc( var( --header-size-block-start ) + max( env( safe-area-inset-top ), var( --space-xs ) ) )';
+			bottom: auto;
+		}
+	}
+
+	@media ( min-width: @min-width-breakpoint-tablet ) {
+		left: auto;
+		// Long text wraps at the card's min-width instead of widening it
+		width: min-content;
+	}
+
+	@media ( min-width: @min-width-breakpoint-desktop ) {
+		.citizen-header-position-left & {
+			right: auto;
+			left: ~'calc( var( --header-size-inline-start ) + var( --space-xs ) )';
+		}
+
+		.citizen-header-position-top & {
+			top: ~'calc( var( --header-size-block-start ) + var( --space-xs ) )';
+			bottom: auto;
+		}
+	}
+}
+
 @media ( min-width: @min-width-breakpoint-desktop ) {
-	// Under the button that opened it, lined up with its end. Where a browser
-	// cannot anchor the card, popoverCards.js puts it there; without the script
-	// it opens in the corner.
-	.citizen-dropdown .citizen-menu__card[ popover ] {
+	// In the page, a card opens under its button, lined up with the button's end.
+	// Where a browser cannot anchor the card, popoverCards.js puts it there;
+	// without the script it opens in the corner.
+	.citizen-page-container .citizen-menu__card[ popover ] {
 		top: var( --citizen-popover-top, 0 );
 		right: var( --citizen-popover-end, 0 );
 		margin-block: var( --space-xs );
@@ -179,7 +185,7 @@
 	}
 }
 
-// Not nested in the rule above: Less hoists the block and drops its selector,
+// Not nested in the rule for the card: Less hoists the block and drops its selector,
 // which leaves the transition nothing to start from
 @starting-style {
 	.citizen-dropdown .citizen-menu__card[ popover ]:popover-open {
@@ -228,6 +234,12 @@
 	// on iOS before 18.3 has no other way to.
 	.client-js body:has( .citizen-menu__card:popover-open )::after {
 		pointer-events: auto;
+	}
+
+	// Above the backdrop while one of its own menus is open, so that one press
+	// on another of its buttons switches to that menu
+	.citizen-header:has( .citizen-menu__card:popover-open ) {
+		z-index: @z-index-off-canvas;
 	}
 
 	@starting-style {

@@ -123,7 +123,7 @@
 
 	// The cards the dock opens, placed against the viewport: above the dock, at
 	// the end their button is on.
-	.citizen-dropdown .citizen-menu__card[ popover ] {
+	.citizen-page-container .citizen-menu__card[ popover ] {
 		// Longhands: CSSJanus does not mirror `inset`
 		right: var( --space-xs );
 		bottom: ~'calc( var( --offset-dock ) + var( --height-dock ) + var( --space-xs ) )';
@@ -131,7 +131,7 @@
 		.mixin-citizen-card-expand( up );
 	}
 
-	.citizen-dropdown .citizen-toc-card[ popover ] {
+	.citizen-page-container .citizen-toc-card[ popover ] {
 		right: auto;
 		left: var( --space-xs );
 		width: max-content;

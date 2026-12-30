@@ -1,10 +1,6 @@
 // @vitest-environment jsdom
 /* global document, window, KeyboardEvent */
 
-function buildSearchDom() {
-	document.body.innerHTML = '<details id="citizen-search-details"></details>';
-}
-
 /**
  * A stand-in for `window` that reports macOS. Only `navigator` and
  * `addEventListener` are read by the module under test, and the listener still
@@ -45,15 +41,12 @@ describe( 'search', () => {
 
 	describe( 'initSearch', () => {
 		it( 'no longer requires an mw dependency (eager load is gone)', () => {
-			buildSearchDom();
-
 			expect( () => init( { window, document, triggerOpen } ) ).not.toThrow();
 		} );
 	} );
 
 	describe( 'keyboard shortcuts', () => {
 		it( 'calls triggerOpen() when / is pressed outside a form field', () => {
-			buildSearchDom();
 			init( { window, document, triggerOpen } );
 
 			dispatchKeydown( document.body, { key: '/', code: 'Slash' } );
@@ -62,7 +55,6 @@ describe( 'search', () => {
 		} );
 
 		it( 'calls triggerOpen() when / needs Shift, as on German layouts', () => {
-			buildSearchDom();
 			init( { window, document, triggerOpen } );
 
 			dispatchKeydown( document.body, { key: '/', code: 'Digit7', shiftKey: true } );
@@ -71,7 +63,6 @@ describe( 'search', () => {
 		} );
 
 		it( 'calls triggerOpen() from the numpad, which types the same character', () => {
-			buildSearchDom();
 			init( { window, document, triggerOpen } );
 
 			// Deliberate: the shortcut is the "/" character, not a position, so
@@ -82,7 +73,6 @@ describe( 'search', () => {
 		} );
 
 		it( 'ignores the US slash position when it types another character (T1731)', () => {
-			buildSearchDom();
 			init( { window, document, triggerOpen } );
 
 			// Nordic layouts put "-" where US QWERTY has "/".
@@ -94,7 +84,6 @@ describe( 'search', () => {
 		} );
 
 		it( 'ignores Ctrl+/ and Command+/ so the chord stays free', () => {
-			buildSearchDom();
 			init( { window, document, triggerOpen } );
 
 			dispatchKeydown( document.body, { key: '/', code: 'Slash', ctrlKey: true } );
@@ -104,7 +93,6 @@ describe( 'search', () => {
 		} );
 
 		it( 'calls triggerOpen() for a / typed with AltGr', () => {
-			buildSearchDom();
 			init( { window, document, triggerOpen } );
 
 			// Windows reports AltGr as Ctrl+Alt.
@@ -114,7 +102,6 @@ describe( 'search', () => {
 		} );
 
 		it( 'calls triggerOpen() on Ctrl+K and calls preventDefault', () => {
-			buildSearchDom();
 			init( { window, document, triggerOpen } );
 
 			const event = new KeyboardEvent( 'keydown', {
@@ -133,7 +120,6 @@ describe( 'search', () => {
 		} );
 
 		it( 'matches Ctrl+K by the letter typed, not the key position', () => {
-			buildSearchDom();
 			init( { window, document, triggerOpen } );
 
 			// Dvorak types "k" from the US QWERTY "v" position...
@@ -148,7 +134,6 @@ describe( 'search', () => {
 		} );
 
 		it( 'falls back to the key position on non-Latin layouts', () => {
-			buildSearchDom();
 			init( { window, document, triggerOpen } );
 
 			// Cyrillic keycaps carry a Latin legend following the US positions.
@@ -158,7 +143,6 @@ describe( 'search', () => {
 		} );
 
 		it( 'ignores Ctrl+Shift+K, which browsers bind to devtools', () => {
-			buildSearchDom();
 			init( { window, document, triggerOpen } );
 
 			dispatchKeydown( document.body, { key: 'K', code: 'KeyK', ctrlKey: true, shiftKey: true } );
@@ -167,7 +151,6 @@ describe( 'search', () => {
 		} );
 
 		it( 'calls triggerOpen() on Alt+Shift+F', () => {
-			buildSearchDom();
 			init( { window, document, triggerOpen } );
 
 			dispatchKeydown( document.body, { key: 'F', code: 'KeyF', altKey: true, shiftKey: true } );
@@ -176,7 +159,6 @@ describe( 'search', () => {
 		} );
 
 		it( 'calls triggerOpen() on Command+K', () => {
-			buildSearchDom();
 			init( { window: macWindow(), document, triggerOpen } );
 
 			dispatchKeydown( document.body, { key: 'k', code: 'KeyK', metaKey: true } );
@@ -185,7 +167,6 @@ describe( 'search', () => {
 		} );
 
 		it( 'falls back to the key position when Alt rewrites the character', () => {
-			buildSearchDom();
 			init( { window: macWindow(), document, triggerOpen } );
 
 			// macOS types Option+Shift+F as "Ï", so no Latin letter is left
@@ -196,7 +177,6 @@ describe( 'search', () => {
 		} );
 
 		it( 'calls triggerOpen() on Ctrl+Option+F, the macOS access key chord', () => {
-			buildSearchDom();
 			init( { window: macWindow(), document, triggerOpen } );
 
 			dispatchKeydown( document.body, { key: 'ƒ', code: 'KeyF', altKey: true, ctrlKey: true } );
@@ -205,7 +185,6 @@ describe( 'search', () => {
 		} );
 
 		it( 'ignores Ctrl+Alt+F off macOS, where it is an AltGr character', () => {
-			buildSearchDom();
 			init( { window, document, triggerOpen } );
 
 			dispatchKeydown( document.body, { key: 'f', code: 'KeyF', altKey: true, ctrlKey: true } );
@@ -214,7 +193,6 @@ describe( 'search', () => {
 		} );
 
 		it( 'ignores Alt+Shift+F once Ctrl or Command joins the chord', () => {
-			buildSearchDom();
 			init( { window, document, triggerOpen } );
 
 			dispatchKeydown( document.body, {
@@ -228,7 +206,6 @@ describe( 'search', () => {
 		} );
 
 		it( 'ignores shortcuts when target is a form field', () => {
-			buildSearchDom();
 			init( { window, document, triggerOpen } );
 
 			const textInput = document.createElement( 'input' );
@@ -254,7 +231,6 @@ describe( 'search', () => {
 		} );
 
 		it( 'fires shortcuts when target is a checkbox or button', () => {
-			buildSearchDom();
 			init( { window, document, triggerOpen } );
 
 			const checkbox = document.createElement( 'input' );
@@ -277,7 +253,6 @@ describe( 'search', () => {
 	describe( 'auxiliary search triggers', () => {
 		it( 'calls triggerOpen with prefill text from data attribute', () => {
 			document.body.innerHTML =
-				'<details id="citizen-search-details"></details>' +
 				'<a class="citizen-search-trigger" data-citizen-search-prefill="hello">go</a>';
 
 			init( { window, document, triggerOpen } );
@@ -289,7 +264,6 @@ describe( 'search', () => {
 
 		it( 'calls triggerOpen with null when no prefill', () => {
 			document.body.innerHTML =
-				'<details id="citizen-search-details"></details>' +
 				'<a class="citizen-search-trigger">go</a>';
 
 			init( { window, document, triggerOpen } );
@@ -301,7 +275,6 @@ describe( 'search', () => {
 
 		it( 'reads prefill from the trigger when a descendant is clicked', () => {
 			document.body.innerHTML =
-				'<details id="citizen-search-details"></details>' +
 				'<div class="citizen-search-trigger" data-citizen-search-prefill="Ship:">' +
 					'<div class="hangar-searchbar">Search ships <i></i></div>' +
 				'</div>';
@@ -319,7 +292,6 @@ describe( 'search', () => {
 			[ 'Space', { key: ' ', code: 'Space' } ]
 		] )( 'opens with prefill text when %s is pressed on the trigger', ( _name, keys ) => {
 			document.body.innerHTML =
-				'<details id="citizen-search-details"></details>' +
 				'<div class="citizen-search-trigger" tabindex="0" data-citizen-search-prefill="hello">go</div>';
 			init( { window, document, triggerOpen } );
 
@@ -331,7 +303,6 @@ describe( 'search', () => {
 
 		it( 'ignores other keys pressed on the trigger', () => {
 			document.body.innerHTML =
-				'<details id="citizen-search-details"></details>' +
 				'<div class="citizen-search-trigger" tabindex="0">go</div>';
 			init( { window, document, triggerOpen } );
 
@@ -346,7 +317,6 @@ describe( 'search', () => {
 			[ 'Space', { key: ' ', code: 'Space' } ]
 		] )( 'leaves %s to a field inside the trigger', ( _name, keys ) => {
 			document.body.innerHTML =
-				'<details id="citizen-search-details"></details>' +
 				'<div class="citizen-search-trigger">' +
 					'<input type="search">' +
 				'</div>';

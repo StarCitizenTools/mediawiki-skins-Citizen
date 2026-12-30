@@ -2,11 +2,12 @@
 
 const mw = require( '../mocks/mw.js' );
 const { createCommandPalette } = require( '../../../resources/skins.citizen.scripts/commandPalette.js' );
+const { stubPopovers } = require( '../mocks/popovers.js' );
 
 const FIXTURE = `
-<details id="citizen-search-details">
-	<summary id="citizen-search-summary">Search</summary>
-</details>
+<button id="citizen-search-button" popovertarget="citizen-search__card">Search</button>
+<div id="citizen-search__card" class="citizen-menu__card" popover></div>
+<div id="menu" class="citizen-menu__card" popover></div>
 `;
 
 describe( 'createCommandPalette', () => {
@@ -16,8 +17,14 @@ describe( 'createCommandPalette', () => {
 	let mockFocus;
 	let mockClose;
 	let mockInitApp;
+	let restorePopovers;
+
+	const searchButton = () => document.getElementById( 'citizen-search-button' );
+	const isShownOpen = () => searchButton().getAttribute( 'aria-expanded' ) === 'true' &&
+		searchButton().classList.contains( 'cdx-button--is-active' );
 
 	beforeEach( () => {
+		restorePopovers = stubPopovers( window );
 		document.body.innerHTML = FIXTURE;
 		mw.loader.load.mockClear();
 		mw.loader.using.mockReset();
@@ -44,19 +51,19 @@ describe( 'createCommandPalette', () => {
 	} );
 
 	afterEach( () => {
+		restorePopovers();
 		vi.useRealTimers();
 		document.body.innerHTML = '';
 	} );
 
-	it( 'triggerOpen from idle calls mw.loader.using and sets details.open', () => {
+	it( 'triggerOpen from idle calls mw.loader.using and shows the button as open', () => {
 		const cp = createCommandPalette( { document, mw } );
 		cp.init();
 
 		cp.triggerOpen();
 
-		const details = document.getElementById( 'citizen-search-details' );
 		expect( mw.loader.using ).toHaveBeenCalledWith( 'skins.citizen.commandPalette' );
-		expect( details.open ).toBe( true );
+		expect( isShownOpen() ).toBe( true );
 	} );
 
 	it( 'on resolve, creates an overlay, mounts the palette, and opens it', async () => {
@@ -88,7 +95,7 @@ describe( 'createCommandPalette', () => {
 		expect( mockOpen ).toHaveBeenCalledWith( 'hello world' );
 	} );
 
-	it( 'on reject, surfaces an mw.notify toast and resets details.open', async () => {
+	it( 'on reject, surfaces an mw.notify toast and shows the button as closed', async () => {
 		const cp = createCommandPalette( { document, mw } );
 		cp.init();
 		cp.triggerOpen();
@@ -96,8 +103,7 @@ describe( 'createCommandPalette', () => {
 		rejectLoad( new Error( 'load failed' ) );
 		await new Promise( ( r ) => setTimeout( r, 0 ) );
 
-		const details = document.getElementById( 'citizen-search-details' );
-		expect( details.open ).toBe( false );
+		expect( isShownOpen() ).toBe( false );
 		expect( mw.notify ).toHaveBeenCalledWith(
 			expect.any( String ),
 			expect.objectContaining( { type: 'error' } )
@@ -118,22 +124,21 @@ describe( 'createCommandPalette', () => {
 		);
 	} );
 
-	it( 'on close from inside Vue, resets details.open without snapping the wrapper to display:none', async () => {
+	it( 'on close from inside Vue, shows the button as closed without snapping the wrapper to display:none', async () => {
 		const cp = createCommandPalette( { document, mw } );
 		cp.init();
 		cp.triggerOpen();
 		resolveLoad();
 		await new Promise( ( r ) => setTimeout( r, 0 ) );
 
-		const details = document.getElementById( 'citizen-search-details' );
-		expect( details.open ).toBe( true );
+		expect( isShownOpen() ).toBe( true );
 
 		// Simulate Vue's close path firing the onClose callback.
 		const onCloseArg = mockInitApp.mock.calls[ 0 ][ 1 ].onClose;
 		onCloseArg();
 
 		const overlay = document.getElementById( 'citizen-command-palette-overlay' );
-		expect( details.open ).toBe( false );
+		expect( isShownOpen() ).toBe( false );
 		// Wrapper stays unhidden so Vue's <Transition> leave animation
 		// can play to completion before the inner DOM is removed by v-if.
 		expect( overlay.hidden ).toBe( false );
@@ -194,7 +199,7 @@ describe( 'createCommandPalette', () => {
 
 		mockInitApp.mock.calls[ 0 ][ 1 ].onClose();
 
-		expect( document.activeElement.id ).toBe( 'citizen-search-summary' );
+		expect( document.activeElement.id ).toBe( 'citizen-search-button' );
 	} );
 
 	it( 'cp.close() from mounted state delegates to paletteApp.close', async () => {
@@ -214,11 +219,10 @@ describe( 'createCommandPalette', () => {
 		cp.init();
 		cp.triggerOpen();
 
-		const details = document.getElementById( 'citizen-search-details' );
-		expect( details.open ).toBe( true );
+		expect( isShownOpen() ).toBe( true );
 
 		document.dispatchEvent( new KeyboardEvent( 'keydown', { key: 'Escape' } ) );
-		expect( details.open ).toBe( false );
+		expect( isShownOpen() ).toBe( false );
 
 		// Bundle keeps loading; on resolve the palette mounts but does
 		// not auto-open. Subsequent triggerOpen reuses the mounted instance.
@@ -247,12 +251,12 @@ describe( 'createCommandPalette', () => {
 		expect( mw.notify ).not.toHaveBeenCalled();
 	} );
 
-	it( 'hover on summary starts the module load via intent prefetch', () => {
+	it( 'hover on the button starts the module load via intent prefetch', () => {
 		const cp = createCommandPalette( { document, mw } );
 		cp.init();
 
-		const summary = document.getElementById( 'citizen-search-summary' );
-		summary.dispatchEvent( new Event( 'pointerenter' ) );
+		const button = searchButton();
+		button.dispatchEvent( new Event( 'pointerenter' ) );
 
 		expect( mw.loader.using ).toHaveBeenCalledWith( 'skins.citizen.commandPalette' );
 	} );
@@ -261,28 +265,28 @@ describe( 'createCommandPalette', () => {
 		const cp = createCommandPalette( { document, mw } );
 		cp.init();
 
-		const summary = document.getElementById( 'citizen-search-summary' );
-		summary.dispatchEvent( new Event( 'pointerenter' ) );
+		const button = searchButton();
+		button.dispatchEvent( new Event( 'pointerenter' ) );
 		resolveLoad();
 		await new Promise( ( r ) => setTimeout( r, 0 ) );
 
 		// Shared mock runs the idle callback immediately.
 		expect( mockInitApp ).toHaveBeenCalled();
 		expect( mockOpen ).not.toHaveBeenCalled();
-		expect( document.getElementById( 'citizen-search-details' ).open ).toBe( false );
+		expect( isShownOpen() ).toBe( false );
 	} );
 
 	it( 'click after an idle mount opens without another loader round-trip', async () => {
 		const cp = createCommandPalette( { document, mw } );
 		cp.init();
 
-		const summary = document.getElementById( 'citizen-search-summary' );
-		summary.dispatchEvent( new Event( 'pointerenter' ) );
+		const button = searchButton();
+		button.dispatchEvent( new Event( 'pointerenter' ) );
 		resolveLoad();
 		await new Promise( ( r ) => setTimeout( r, 0 ) );
 		mw.loader.using.mockClear();
 
-		summary.dispatchEvent( new MouseEvent( 'click', { bubbles: true, cancelable: true } ) );
+		button.dispatchEvent( new MouseEvent( 'click', { bubbles: true, cancelable: true } ) );
 
 		expect( mw.loader.using ).not.toHaveBeenCalled();
 		expect( mockOpen ).toHaveBeenCalledWith( null );
@@ -292,8 +296,8 @@ describe( 'createCommandPalette', () => {
 		const cp = createCommandPalette( { document, mw } );
 		cp.init();
 
-		const summary = document.getElementById( 'citizen-search-summary' );
-		summary.dispatchEvent( new Event( 'touchstart' ) );
+		const button = searchButton();
+		button.dispatchEvent( new Event( 'touchstart' ) );
 		resolveLoad();
 		await new Promise( ( r ) => setTimeout( r, 0 ) );
 
@@ -307,13 +311,13 @@ describe( 'createCommandPalette', () => {
 
 		// Open via click with no prior hover — the intent listeners are
 		// still armed when the mount completes.
-		const summary = document.getElementById( 'citizen-search-summary' );
-		summary.dispatchEvent( new MouseEvent( 'click', { bubbles: true, cancelable: true } ) );
+		const button = searchButton();
+		button.dispatchEvent( new MouseEvent( 'click', { bubbles: true, cancelable: true } ) );
 		resolveLoad();
 		await new Promise( ( r ) => setTimeout( r, 0 ) );
 		mw.loader.using.mockClear();
 
-		summary.dispatchEvent( new Event( 'pointerenter' ) );
+		button.dispatchEvent( new Event( 'pointerenter' ) );
 
 		expect( mw.loader.using ).not.toHaveBeenCalled();
 	} );
@@ -326,13 +330,13 @@ describe( 'createCommandPalette', () => {
 		const cp = createCommandPalette( { document, mw } );
 		cp.init();
 
-		const summary = document.getElementById( 'citizen-search-summary' );
-		summary.dispatchEvent( new Event( 'pointerenter' ) );
+		const button = searchButton();
+		button.dispatchEvent( new Event( 'pointerenter' ) );
 		resolveLoad();
 		await new Promise( ( r ) => setTimeout( r, 0 ) );
 
 		// Idle callback captured but not yet run — the user clicks first.
-		summary.dispatchEvent( new MouseEvent( 'click', { bubbles: true, cancelable: true } ) );
+		button.dispatchEvent( new MouseEvent( 'click', { bubbles: true, cancelable: true } ) );
 		await new Promise( ( r ) => setTimeout( r, 0 ) );
 		expect( mockOpen ).toHaveBeenCalledWith( null );
 
@@ -342,17 +346,30 @@ describe( 'createCommandPalette', () => {
 		expect( mockOpen ).toHaveBeenCalledTimes( 1 );
 	} );
 
-	it( 'click on summary fires triggerOpen and preventDefaults the details toggle', () => {
+	it( 'opens from a click on the button', () => {
+		createCommandPalette( { document, mw } ).init();
+
+		searchButton().click();
+
+		expect( mw.loader.using ).toHaveBeenCalledWith( 'skins.citizen.commandPalette' );
+	} );
+
+	it( 'takes the place of the search form', () => {
+		createCommandPalette( { document, mw } ).init();
+
+		expect( document.getElementById( 'citizen-search__card' ) ).toBeNull();
+		expect( searchButton().hasAttribute( 'popovertarget' ) ).toBe( false );
+		expect( isShownOpen() ).toBe( false );
+	} );
+
+	it( 'closes an open menu when it opens', () => {
 		const cp = createCommandPalette( { document, mw } );
 		cp.init();
+		const menu = document.getElementById( 'menu' );
+		menu.showPopover();
 
-		const summary = document.getElementById( 'citizen-search-summary' );
-		const event = new MouseEvent( 'click', { bubbles: true, cancelable: true } );
-		const preventDefaultSpy = vi.spyOn( event, 'preventDefault' );
+		cp.triggerOpen();
 
-		summary.dispatchEvent( event );
-
-		expect( preventDefaultSpy ).toHaveBeenCalled();
-		expect( mw.loader.using ).toHaveBeenCalledWith( 'skins.citizen.commandPalette' );
+		expect( menu.matches( ':popover-open' ) ).toBe( false );
 	} );
 } );

@@ -14,6 +14,8 @@ function stubPopovers( window ) {
 		if ( open.has( popover ) === isOpen ) {
 			return;
 		}
+		const newState = isOpen ? 'open' : 'closed';
+		popover.dispatchEvent( Object.assign( new window.Event( 'beforetoggle' ), { newState } ) );
 		open[ isOpen ? 'add' : 'delete' ]( popover );
 		popover.dispatchEvent( new window.Event( 'toggle' ) );
 	};

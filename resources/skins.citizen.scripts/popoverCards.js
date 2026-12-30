@@ -43,16 +43,22 @@ class PopoverCard {
 	}
 
 	/**
+	 * @param {Node} node
+	 * @return {boolean} whether the node is in the card or in a button that opens it
+	 */
+	owns( node ) {
+		return this.card.contains( node ) ||
+			this.getButtons().some( ( button ) => button.contains( node ) );
+	}
+
+	/**
 	 * The browser leaves a card open when Tab moves on to the page behind it.
 	 * On the document, as focus is not in the card when it opens.
 	 *
 	 * @param {FocusEvent} event
 	 */
 	onFocusin( event ) {
-		const target = /** @type {Node} */ ( event.target );
-		const isWithin = [ this.card, ...this.getButtons() ]
-			.some( ( element ) => element.contains( target ) );
-		if ( !isWithin ) {
+		if ( !this.owns( /** @type {Node} */ ( event.target ) ) ) {
 			this.close();
 		}
 	}
@@ -107,7 +113,6 @@ class PopoverCard {
 			this.document.addEventListener( 'keydown', this.onKeydown, true );
 			this.document.addEventListener( 'focusin', this.onFocusin );
 		} else {
-			this.releaseOverlays();
 			this.document.removeEventListener( 'keydown', this.onKeydown, true );
 			this.document.removeEventListener( 'focusin', this.onFocusin );
 		}
@@ -115,6 +120,13 @@ class PopoverCard {
 
 	init() {
 		this.card.addEventListener( 'toggle', () => this.onToggle() );
+		// Before the card closes rather than after: the command palette opens in
+		// the overlays, and would lose focus if they moved once it is open
+		this.card.addEventListener( 'beforetoggle', ( event ) => {
+			if ( /** @type {ToggleEvent} */ ( event ).newState === 'closed' ) {
+				this.releaseOverlays();
+			}
+		} );
 		this.card.addEventListener( 'click', ( event ) => {
 			if ( /** @type {Element} */ ( event.target ).closest( 'a' ) ) {
 				this.close();
@@ -124,28 +136,36 @@ class PopoverCard {
 }
 
 /**
- * A press on the backdrop closes the open card and does nothing else. The
- * browser closes it on release, before the click, which would then go to
- * whatever the backdrop covered: a link, or the card's own button, which
- * would open it again. Safari on iOS before 18.3 does not close it at all.
+ * Close the open card on a press outside it. Browsers do this too, except
+ * Safari on iOS before 18.3.
+ *
+ * A press on the backdrop does nothing else. The card closes on release, before
+ * the click, which would then go to whatever the backdrop covered: a link, or
+ * the card's own button, which would open it again.
  *
  * @param {Object} deps
  * @param {PopoverCard[]} deps.cards
  * @param {Document} deps.document
  */
-function dismissOnBackdrop( { cards, document } ) {
+function dismissOnPress( { cards, document } ) {
+	/** @type {PopoverCard|undefined} */
+	let pressedOutside;
 	let isBackdropPress = false;
 
 	document.addEventListener( 'pointerdown', ( event ) => {
+		const target = /** @type {Node} */ ( event.target );
+		pressedOutside = cards.find( ( card ) => card.isOpen() && !card.owns( target ) );
 		// The backdrop is a pseudo-element of the body
-		isBackdropPress = event.target === document.body && cards.some( ( card ) => card.isOpen() );
+		isBackdropPress = !!pressedOutside && target === document.body;
 	}, true );
 	document.addEventListener( 'pointercancel', () => {
+		pressedOutside = undefined;
 		isBackdropPress = false;
 	}, true );
 	document.addEventListener( 'pointerup', () => {
-		if ( isBackdropPress ) {
-			cards.forEach( ( card ) => card.close() );
+		if ( pressedOutside ) {
+			pressedOutside.close();
+			pressedOutside = undefined;
 		}
 	}, true );
 	document.addEventListener( 'click', ( event ) => {
@@ -220,14 +240,25 @@ function init( { document, window } ) {
 		card.init();
 		addKeyhints( card.card, { document, window } );
 	} );
-	dismissOnBackdrop( { cards, document } );
+	dismissOnPress( { cards, document } );
 	placeAtButton( { document, window } );
 
-	const closeAll = () => cards.forEach( ( card ) => card.close() );
+	const closeAll = () => closeCards( document );
 	// The two sides of the breakpoint open a card from different buttons
 	window.matchMedia( MOBILE_QUERY ).addEventListener( 'change', closeAll );
 	// Or a page restored by the back button comes back with the card open
 	window.addEventListener( 'pagehide', closeAll );
 }
 
-module.exports = { init };
+/**
+ * Close whichever card is open.
+ *
+ * @param {Document} document
+ */
+function closeCards( document ) {
+	document.querySelectorAll( CARD_SELECTOR ).forEach( ( card ) => {
+		/** @type {HTMLElement} */ ( card ).hidePopover();
+	} );
+}
+
+module.exports = { init, closeCards };
