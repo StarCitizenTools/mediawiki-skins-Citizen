@@ -5,10 +5,11 @@
 	string text
 	string|false icon-class Classes that give a branch's label its icon; a link carries its own
 	boolean is-branch
+	boolean holds-current-page Whether a branch holds a link to the page being viewed
 	object|false data-link The item's link, for an item without children
 	object|false data-overview The branch's own page
 	array array-items Its children, each drawn with this template
-}}<li{{#item-id}} id="{{.}}"{{/item-id}} class="mw-list-item{{#is-branch}} citizen-menu__branch{{/is-branch}}">{{!
+}}<li{{#item-id}} id="{{.}}"{{/item-id}} class="mw-list-item{{#is-branch}} citizen-menu__branch{{/is-branch}}{{#holds-current-page}} citizen-menu__branch--current{{/holds-current-page}}">{{!
 }}{{#data-link}}{{>Link}}{{/data-link}}{{!
 }}{{#is-branch}}{{!
 	}}<span class="citizen-menu__branch-label{{#icon-class}} {{.}}{{/icon-class}}">{{text}}</span>{{!

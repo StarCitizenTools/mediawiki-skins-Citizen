@@ -525,6 +525,29 @@ class SkinCitizenTest extends MediaWikiIntegrationTestCase {
 		$this->assertSame( [ 'Example' ], array_column( $menu['data-portlets-first']['array-tree-items'], 'text' ) );
 	}
 
+	public function testSiteColumnMenuMarksThePageBeingViewed(): void {
+		$this->overrideConfigValue( MainConfigNames::UseDatabaseMessages, true );
+		$this->editPage( 'MediaWiki:Citizen-site-column.json', json_encode( [ 'menu' => [
+			[ 'label' => 'Guides', 'items' => [
+				[ 'label' => 'Here', 'link' => 'Menu current page' ],
+				[ 'label' => 'There', 'link' => 'Elsewhere' ],
+			] ],
+		] ] ) );
+		$skin = $this->createSkinForRequest( Title::newFromText( 'Menu current page' ) );
+
+		$items = $skin->getTemplateData()['data-main-menu']['data-portlets-first']['array-tree-items'];
+
+		$current = array_map(
+			static fn ( array $item ): bool => in_array(
+				[ 'key' => 'aria-current', 'value' => 'page' ],
+				$item['data-link']['array-attributes'],
+				true
+			),
+			$items
+		);
+		$this->assertSame( [ true, false ], $current );
+	}
+
 	public function testSiteColumnMenuSectionsFollowThePagePastTheSidebarCache(): void {
 		$this->overrideConfigValues( [
 			MainConfigNames::UseDatabaseMessages => true,

@@ -44,6 +44,7 @@ class MainMenuRenderTest extends MediaWikiIntegrationTestCase {
 			'id' => null,
 			'label' => $label,
 			'link' => $href === null ? null : [ 'href' => $href ],
+			'page' => $href !== null && str_starts_with( $href, '/wiki/' ) ? substr( $href, 6 ) : null,
 			'icon' => null,
 			'items' => $children,
 		];
@@ -53,7 +54,7 @@ class MainMenuRenderTest extends MediaWikiIntegrationTestCase {
 		return [ 'icon' => [ 'class' => "citizen-menu__icon--$name", 'icon' => $name, 'file' => null ] ];
 	}
 
-	private function render(): DOMXPath {
+	private function render( string $currentPage = '' ): DOMXPath {
 		$sections = [
 			'guides' => [ 'label' => 'Guides', 'items' => [
 				self::item( 'Items', '/wiki/Items', [
@@ -83,7 +84,7 @@ class MainMenuRenderTest extends MediaWikiIntegrationTestCase {
 		$parser->enableRecursivePartials( true );
 		$html = $parser->processTemplate(
 			'MainMenu',
-			( new CitizenComponentMainMenu( $sidebar, $context, $sections ) )->getTemplateData()
+			( new CitizenComponentMainMenu( $sidebar, $context, $sections, $currentPage ) )->getTemplateData()
 		);
 
 		$doc = new DOMDocument();
@@ -139,6 +140,38 @@ class MainMenuRenderTest extends MediaWikiIntegrationTestCase {
 		$this->assertFalse( $overview->hasAttribute( 'class' ) );
 		$this->assertSame( 'citizen-menu__icon citizen-menu__icon--armor', $armor->getAttribute( 'class' ) );
 		$this->assertFalse( $rifles->hasAttribute( 'class' ) );
+	}
+
+	public static function provideCurrentPages(): iterable {
+		yield 'a link in a nested branch' => [ 'Rifles', [ '/wiki/Rifles' ], [ 'Items', 'Weapons' ] ];
+		yield 'a branch\'s own page' => [ 'Items', [ '/wiki/Items' ], [ 'Items' ] ];
+		yield 'a page the menu does not link' => [ 'Elsewhere', [], [] ];
+	}
+
+	/**
+	 * @dataProvider provideCurrentPages
+	 */
+	public function testMarksTheCurrentPageAndEachBranchHoldingIt(
+		string $currentPage,
+		array $expectedLinks,
+		array $expectedBranches
+	): void {
+		$xpath = $this->render( $currentPage );
+
+		$links = $xpath->query( '//a[@aria-current="page"]' );
+		$branches = $xpath->query(
+			'//li[contains(@class, "citizen-menu__branch--current")]' .
+				'/span[contains(@class, "citizen-menu__branch-label")]'
+		);
+
+		$this->assertSame( $expectedLinks, array_map(
+			static fn ( $link ) => $link->getAttribute( 'href' ),
+			iterator_to_array( $links )
+		) );
+		$this->assertSame( $expectedBranches, array_map(
+			static fn ( $label ) => $label->textContent,
+			iterator_to_array( $branches )
+		) );
 	}
 
 	public function testNestedItemsNeverTakeTheirParentsId(): void {
