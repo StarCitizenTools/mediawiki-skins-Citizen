@@ -4,119 +4,119 @@
 		"lang": "zh",
 		"generator": "MediaWiki 1.43.11",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
-		"consecutiveFailures": 0
+		"checkedAt": "2026-12-30T06:08:19.435Z",
+		"consecutiveFailures": 1
 	},
 	"https://coasterpedia.net": {
-		"articles": 27420,
+		"articles": 28667,
 		"lang": "en",
-		"generator": "MediaWiki 1.46.2",
+		"generator": "MediaWiki 1.47.2",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://capoeirawiki.org": {
-		"articles": 523,
+		"articles": 524,
 		"lang": "en",
-		"generator": "MediaWiki 1.46.2",
+		"generator": "MediaWiki 1.47.1",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://starcitizen.tools": {
-		"articles": 14378,
+		"articles": 14963,
 		"lang": "en",
-		"generator": "MediaWiki 1.46.2",
+		"generator": "MediaWiki 1.47.2",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://dustloop.com": {
-		"articles": 5709,
+		"articles": 5737,
 		"lang": "en",
 		"generator": "MediaWiki 1.45.4",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://dragdown.wiki": {
-		"articles": 2543,
+		"articles": 2929,
 		"lang": "en",
-		"generator": "MediaWiki 1.46.2",
+		"generator": "MediaWiki 1.47.1",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://wiki.avakot.org": {
-		"articles": 1403,
+		"articles": 1466,
 		"lang": "en",
-		"generator": "MediaWiki 1.46.2",
+		"generator": "MediaWiki 1.47.1",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://stellasora.miraheze.org": {
-		"articles": 1343,
+		"articles": 1428,
 		"lang": "en",
-		"generator": "MediaWiki 1.46.2",
+		"generator": "MediaWiki 1.47.1",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://doorsgame.wiki": {
-		"articles": 572,
+		"articles": 594,
 		"lang": "en",
-		"generator": "MediaWiki 1.46.2",
+		"generator": "MediaWiki 1.47.1",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://obby.wiki": {
-		"articles": 764,
+		"articles": 842,
 		"lang": "en",
-		"generator": "MediaWiki 1.46.2",
+		"generator": "MediaWiki 1.46.6",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://tagging.wiki": {
-		"articles": 1014,
+		"articles": 1021,
 		"lang": "en",
-		"generator": "MediaWiki 1.46.2",
+		"generator": "MediaWiki 1.47.1",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://wordles.miraheze.org": {
-		"articles": 824,
+		"articles": 825,
 		"lang": "en",
-		"generator": "MediaWiki 1.46.2",
+		"generator": "MediaWiki 1.47.1",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://sorrywereclosed.wiki": {
-		"articles": 96,
+		"articles": 141,
 		"lang": "en",
-		"generator": "MediaWiki 1.46.0",
+		"generator": "MediaWiki 1.47.0",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://sr.conecorp.cc": {
 		"articles": 44,
 		"lang": "en",
-		"generator": "MediaWiki 1.46.2",
+		"generator": "MediaWiki 1.47.1",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://industrialist.miraheze.org": {
-		"articles": 694,
+		"articles": 724,
 		"lang": "en",
-		"generator": "MediaWiki 1.46.2",
+		"generator": "MediaWiki 1.47.1",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://www.prismparty.net": {
@@ -124,23 +124,23 @@
 		"lang": "en",
 		"generator": "MediaWiki 1.39.8",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://outlaster.miraheze.org": {
 		"articles": 98,
 		"lang": "en",
-		"generator": "MediaWiki 1.46.2",
+		"generator": "MediaWiki 1.47.1",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://dsp-wiki.com": {
-		"articles": 341,
+		"articles": 287,
 		"lang": "en",
-		"generator": "MediaWiki 1.43.11",
+		"generator": "MediaWiki 1.47.2",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://pzwiki.net": {
@@ -148,39 +148,39 @@
 		"lang": "en",
 		"generator": "MediaWiki 1.43.9",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
-		"consecutiveFailures": 8
+		"checkedAt": "2026-12-30T06:08:19.435Z",
+		"consecutiveFailures": 9
 	},
 	"https://battlecats.miraheze.org": {
-		"articles": 8897,
+		"articles": 8979,
 		"lang": "en",
-		"generator": "MediaWiki 1.46.2",
+		"generator": "MediaWiki 1.47.1",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://www.sekaipedia.org": {
-		"articles": 17664,
+		"articles": 18015,
 		"lang": "en",
-		"generator": "MediaWiki 1.46.2",
+		"generator": "MediaWiki 1.47.1",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://www.gamebrew.org": {
-		"articles": 12834,
+		"articles": 13113,
 		"lang": "en-gb",
-		"generator": "MediaWiki 1.43.10",
+		"generator": "MediaWiki 1.43.15",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://www.thefinals.wiki": {
-		"articles": 679,
+		"articles": 681,
 		"lang": "en",
 		"generator": "MediaWiki 1.46.0",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://en.scpslgame.com": {
@@ -188,103 +188,111 @@
 		"lang": "en",
 		"generator": "MediaWiki 1.46.2",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
-		"consecutiveFailures": 2
+		"checkedAt": "2026-12-30T06:08:19.435Z",
+		"consecutiveFailures": 3
+	},
+	"https://codwiki.net": {
+		"articles": 257,
+		"lang": "en",
+		"generator": "MediaWiki 1.46.0",
+		"defaultSkin": "citizen",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
+		"consecutiveFailures": 0
 	},
 	"https://tolkiengateway.net": {
-		"checkedAt": "2026-11-17T06:32:41.467Z",
-		"consecutiveFailures": 2,
+		"checkedAt": "2026-12-30T06:08:19.435Z",
+		"consecutiveFailures": 3,
 		"articles": 13644,
 		"lang": "en",
 		"generator": "MediaWiki 1.41.1",
 		"defaultSkin": "citizen"
 	},
 	"https://en.battlestarwiki.org": {
-		"articles": 6206,
+		"articles": 6233,
 		"lang": "en",
 		"generator": "MediaWiki 1.45.1",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://voca.wiki": {
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0,
-		"articles": 14424,
+		"articles": 14989,
 		"lang": "zh",
 		"generator": "MediaWiki 1.45.4",
 		"defaultSkin": "citizen"
 	},
 	"https://otomad.wiki": {
-		"articles": 968,
+		"articles": 973,
 		"lang": "zh",
-		"generator": "MediaWiki 1.43.11",
+		"generator": "MediaWiki 1.43.14",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://xyy.miraheze.org": {
-		"articles": 3256,
+		"articles": 3261,
 		"lang": "en",
-		"generator": "MediaWiki 1.46.2",
+		"generator": "MediaWiki 1.47.1",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://wiki.backroomszh.org": {
-		"articles": 655,
+		"articles": 685,
 		"lang": "zh",
-		"generator": "MediaWiki 1.46.2",
+		"generator": "MediaWiki 1.47.1",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://lophocmatngu.wiki": {
-		"articles": 187,
+		"articles": 191,
 		"lang": "vi",
-		"generator": "MediaWiki 1.46.2",
+		"generator": "MediaWiki 1.47.1",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://utaite.wiki": {
-		"articles": 3652,
+		"articles": 3690,
 		"lang": "en",
-		"generator": "MediaWiki 1.46.2",
+		"generator": "MediaWiki 1.47.1",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://changpop.wiki": {
-		"articles": 949,
+		"articles": 1019,
 		"lang": "ko",
-		"generator": "MediaWiki 1.46.2",
+		"generator": "MediaWiki 1.47.1",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://wiki.scpzh.org": {
-		"articles": 764,
+		"articles": 773,
 		"lang": "zh",
-		"generator": "MediaWiki 1.46.2",
+		"generator": "MediaWiki 1.47.1",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://realtimefandub.miraheze.org": {
-		"articles": 775,
+		"articles": 776,
 		"lang": "en",
-		"generator": "MediaWiki 1.46.2",
+		"generator": "MediaWiki 1.47.1",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://theapplewiki.com": {
-		"articles": 6774,
+		"articles": 6860,
 		"lang": "en",
-		"generator": "MediaWiki 1.46.2",
+		"generator": "MediaWiki 1.46.5",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://wiki.fosscell.org": {
@@ -292,27 +300,27 @@
 		"lang": "en",
 		"generator": "MediaWiki 1.45.6",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://mintwiki.org": {
-		"articles": 120,
+		"articles": 125,
 		"lang": "en",
-		"generator": "MediaWiki 1.46.2",
+		"generator": "MediaWiki 1.47.1",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
+		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
 	"https://chaotic-ground.github.io/wikven/citizen/index.html": {
-		"checkedAt": "2026-11-17T06:32:41.467Z",
-		"consecutiveFailures": 11
+		"checkedAt": "2026-12-30T06:08:19.435Z",
+		"consecutiveFailures": 12
 	},
 	"https://foss.wiki": {
-		"articles": 371,
+		"articles": 377,
 		"lang": "en",
-		"generator": "MediaWiki 1.46.2",
+		"generator": "MediaWiki 1.47.2",
 		"defaultSkin": "citizen",
-		"checkedAt": "2026-11-17T06:32:41.467Z",
-		"consecutiveFailures": 1
+		"checkedAt": "2026-12-30T06:08:19.435Z",
+		"consecutiveFailures": 0
 	}
 }
