@@ -156,14 +156,17 @@ module.exports = exports = defineComponent( {
 .citizen-command-palette-list-item {
 	&__content {
 		display: flex;
+		flex: 1;
 		column-gap: var( --space-sm );
 		align-items: center;
+		min-width: 0;
 		padding: var( --space-sm ) var( --citizen-command-palette-side-padding );
 		text-decoration: none;
 
 		// Reset button styles
 		button& {
-			width: 100%;
+			width: auto;
+			max-width: 100%;
 			font: inherit;
 			color: inherit;
 			text-align: inherit;

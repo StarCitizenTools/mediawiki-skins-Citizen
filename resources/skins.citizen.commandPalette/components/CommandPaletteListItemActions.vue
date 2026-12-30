@@ -155,16 +155,14 @@ module.exports = exports = defineComponent( {
 <style lang="less">
 .citizen-command-palette-list-item {
 	&__actions {
-		position: absolute;
-		inset-inline-end: var( --citizen-command-palette-side-padding );
-		top: 0;
 		display: flex;
+		flex-shrink: 0;
 		gap: var( --space-xxs );
 		align-items: center;
-		height: 100%;
-		padding-left: var( --space-xl );
+		max-width: 0;
+		padding-inline: 0;
+		overflow: hidden;
 		pointer-events: none;
-		background-image: linear-gradient( to right, transparent 0%, transparent 30%, var( --actions-fade-color, inherit ) 70% );
 		opacity: 0;
 		transform: translateX( 16px );
 		transition-timing-function: var( --transition-timing-function-ease-in );
@@ -172,6 +170,9 @@ module.exports = exports = defineComponent( {
 		transition-property: opacity, transform;
 
 		&--visible {
+			max-width: none;
+			padding-inline: var( --space-xs ) var( --citizen-command-palette-side-padding );
+			overflow: visible;
 			pointer-events: auto;
 			opacity: 1;
 			transform: none;

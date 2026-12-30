@@ -221,18 +221,18 @@ module.exports = exports = defineComponent( {
 <style lang="less">
 .citizen-command-palette-list-item {
 	position: relative;
+	display: flex;
+	align-items: stretch;
 	outline: 0;
 	list-style: none;
 
 	&--highlighted {
 		cursor: pointer;
 		background-color: var( --background-color-interactive-subtle--hover );
-		--actions-fade-color: var( --background-color-interactive-subtle--hover );
 	}
 
 	&--active {
 		background-color: var( --background-color-interactive-subtle--active );
-		--actions-fade-color: var( --background-color-interactive-subtle--active );
 	}
 }
 </style>
