@@ -79,6 +79,15 @@ function getDefaultConfig() {
 				descriptionMsg: 'citizen-feature-performance-mode-description',
 				visibilityCondition: 'always'
 			},
+			'citizen-feature-search-shortcut': {
+				section: 'behavior',
+				options: [ '0', '1' ],
+				type: 'switch',
+				default: '1',
+				labelMsg: 'citizen-feature-search-shortcut-name',
+				descriptionMsg: 'citizen-feature-search-shortcut-description',
+				visibilityCondition: 'always'
+			},
 			// The site column's menu button sets this, so the panel leaves it out;
 			// it is here so that a wiki can give it a default.
 			'citizen-feature-site-column-open': {

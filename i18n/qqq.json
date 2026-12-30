@@ -99,6 +99,8 @@
 	"citizen-feature-performance-mode-description": "Description for performance mode preference.",
 	"citizen-feature-performance-mode-0-label": "Label for turning off performance mode",
 	"citizen-feature-performance-mode-1-label": "Label for turning on performance mode",
+	"citizen-feature-search-shortcut-name": "Label for the switch that lets readers use the slash key (/) to open the command palette. Other shortcuts, such as Ctrl+K, are not affected by it.",
+	"citizen-feature-search-shortcut-description": "Description for the slash shortcut preference. Keep the literal / in the text.",
 	"citizen-feature-image-dimming-name": "Label for image dimming in dark theme.",
 	"citizen-feature-image-dimming-description": "Description for image dimming preference.",
 	"citizen-feature-image-dimming-0-label": "Label for turning off image dimming",

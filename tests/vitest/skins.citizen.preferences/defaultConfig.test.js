@@ -21,17 +21,18 @@ describe( 'defaultConfig', () => {
 		expect( config.sections.behavior ).toHaveProperty( 'labelMsg' );
 	} );
 
-	it( 'should return all 7 built-in preferences', () => {
+	it( 'should return all 8 built-in preferences', () => {
 		const config = getDefaultConfig();
 		const keys = Object.keys( config.preferences );
 
-		expect( keys ).toHaveLength( 7 );
+		expect( keys ).toHaveLength( 8 );
 		expect( keys ).toContain( 'skin-theme' );
 		expect( keys ).toContain( 'citizen-feature-custom-font-size' );
 		expect( keys ).toContain( 'citizen-feature-custom-width' );
 		expect( keys ).toContain( 'citizen-feature-image-dimming' );
 		expect( keys ).toContain( 'citizen-feature-autohide-navigation' );
 		expect( keys ).toContain( 'citizen-feature-performance-mode' );
+		expect( keys ).toContain( 'citizen-feature-search-shortcut' );
 		expect( keys ).toContain( 'citizen-feature-site-column-open' );
 	} );
 
@@ -62,6 +63,8 @@ describe( 'defaultConfig', () => {
 		expect( config.preferences[ 'citizen-feature-autohide-navigation' ].section )
 			.toBe( 'behavior' );
 		expect( config.preferences[ 'citizen-feature-performance-mode' ].section )
+			.toBe( 'behavior' );
+		expect( config.preferences[ 'citizen-feature-search-shortcut' ].section )
 			.toBe( 'behavior' );
 	} );
 

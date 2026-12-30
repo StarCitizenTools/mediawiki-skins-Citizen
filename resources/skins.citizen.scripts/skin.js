@@ -93,7 +93,11 @@ function main( window ) {
 		recordGoLanding( { mw, performance: window.performance, pageStart } );
 	}, { timeout: 3000 } );
 
-	search.init( { window, document, triggerOpen: commandPalette.triggerOpen } );
+	search.init( {
+		window, document, triggerOpen: commandPalette.triggerOpen,
+		preferencesChanged: config.wgCitizenEnablePreferences === true ?
+			mw.hook( 'citizen.preferences.changed' ) : undefined
+	} );
 	createNotifications( { document, mw } ).init();
 	// Observer setup reads geometry (getComputedStyle, full heading sweep).
 	// Wait two frames so the reads hit the clean layout left by the first
