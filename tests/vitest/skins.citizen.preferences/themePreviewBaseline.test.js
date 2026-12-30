@@ -40,12 +40,13 @@ afterEach( () => {
 } );
 
 describe( 'themePreviewBaseline', () => {
-	it( 'exports the two identity knobs the preview scope bridges', async () => {
+	it( 'exports the identity knobs the preview scope bridges', async () => {
 		const { IDENTITY_KNOBS } = await importFresh();
 
 		expect( IDENTITY_KNOBS ).toEqual( [
 			'--color-primary-oklch__h',
-			'--color-neutral-oklch__h'
+			'--color-neutral-oklch__h',
+			'--color-neutral-0'
 		] );
 	} );
 

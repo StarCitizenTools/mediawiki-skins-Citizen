@@ -50,6 +50,11 @@
 	// Chroma is intentionally low (peak 0.04) so chrome reads as
 	// gray-with-a-hint rather than fully tinted — closer to
 	// Monet's neutral-variant tier.
+	//
+	// -0 is the page background in light mode, as -1000 is in dark. Text
+	// that must stay white in every theme reads --color-white instead, so
+	// that a tinted page does not tint it.
+	--color-neutral-0: #fff;
 	--color-neutral-50: oklch( 98% 0.005 var( --color-neutral-oklch__h ) );
 	--color-neutral-100: oklch( 94% 0.012 var( --color-neutral-oklch__h ) );
 	--color-neutral-200: oklch( 90% 0.02 var( --color-neutral-oklch__h ) );

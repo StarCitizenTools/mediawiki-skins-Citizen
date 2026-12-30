@@ -223,6 +223,15 @@ function kebabToCamel( name ) {
 	return name.replace( /-(\d)/, '$1' );
 }
 
+// The Citizen primitive that stands in for a Codex one: tinted neutrals for
+// gray, the light page for white, the progressive accent for blue.
+function expectedCitizenPrimitive( codexName ) {
+	return codexName
+		.replace( /^gray-/, 'neutral-' )
+		.replace( /^white$/, 'neutral-0' )
+		.replace( /^blue-/, 'primary-' );
+}
+
 function resolveCodexRef( valueStr ) {
 	// "{ color.gray1000 }" → { kind: 'ref', name: 'gray-1000' }
 	// "#101418"           → { kind: 'literal', value: '#101418' }
@@ -375,12 +384,11 @@ function buildSemanticsTable( mode, versions, codexData, citizenSems, category )
 			return v !== codexVals[ i - 1 ] ? `**${ v }**` : v;
 		} );
 
-		// Compare Citizen primitive choice against the latest Codex semantic
-		// (with gray-N → neutral-N substitution for the comparison).
+		// Compare Citizen primitive choice against the latest Codex semantic.
 		const latestCodex = codexVals[ codexVals.length - 1 ];
 		let citizenCell = citizenPrim;
 		if ( citizenPrim !== '—' && latestCodex !== '—' ) {
-			const expected = latestCodex.replace( /^gray-/, 'neutral-' );
+			const expected = expectedCitizenPrimitive( latestCodex );
 			if ( citizenPrim !== expected && citizenPrim !== latestCodex ) {
 				citizenCell = `**${ citizenPrim }** (Codex: ${ latestCodex })`;
 			}
@@ -516,11 +524,7 @@ function buildDriftSection( versions, codexData, citizenPrims, citizenSems, devi
 					continue;
 				}
 				const citizenPrim = resolveCitizenChain( immediate, mode, citizenSems );
-				// Codex gray-N → Citizen neutral-N (tinted neutrals);
-				// Codex blue-N → Citizen primary-N (progressive accent).
-				const expected = ref.name
-					.replace( /^gray-/, 'neutral-' )
-					.replace( /^blue-/, 'primary-' );
+				const expected = expectedCitizenPrimitive( ref.name );
 				if ( citizenPrim !== expected && citizenPrim !== ref.name ) {
 					record( fullKey, mode, `- Semantic **${ fullKey }** (${ mode }): Codex maps to \`${ ref.name }\`, Citizen maps to \`${ citizenPrim }\`` );
 				}
