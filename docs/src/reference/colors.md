@@ -143,6 +143,8 @@ The tokens above get their colors from these. A palette color doesn't switch bet
 }
 ```
 
+### Main colors
+
 - **Neutral** is for backgrounds and text. [Change it](/customization/theming#neutral-colors) to recolor the whole interface. The Black theme has its own set.
 - **Primary** is the accent. Its hue is [the easiest thing to change](/customization/theming#primary-color) on your wiki.
 - **Gray** is for borders.
@@ -161,6 +163,55 @@ The tokens above get their colors from these. A palette color doesn't switch bet
 | <ColorToken>`--color-neutral-800`</ColorToken> | <ColorToken>`--color-primary-800`</ColorToken> | <ColorToken>`--color-gray-800`</ColorToken> |
 | <ColorToken>`--color-neutral-900`</ColorToken> | <ColorToken>`--color-primary-900`</ColorToken> | <ColorToken>`--color-gray-900`</ColorToken> |
 | <ColorToken>`--color-neutral-1000`</ColorToken> | <ColorToken>`--color-primary-1000`</ColorToken> | <ColorToken>`--color-gray-1000`</ColorToken> |
+
+### Status colors
+
+| Red | Yellow | Green |
+| :--- | :--- | :--- |
+| <ColorToken>`--color-red-50`</ColorToken> | <ColorToken>`--color-yellow-50`</ColorToken> | <ColorToken>`--color-green-50`</ColorToken> |
+| <ColorToken>`--color-red-100`</ColorToken> | <ColorToken>`--color-yellow-100`</ColorToken> | <ColorToken>`--color-green-100`</ColorToken> |
+| <ColorToken>`--color-red-200`</ColorToken> | <ColorToken>`--color-yellow-200`</ColorToken> | <ColorToken>`--color-green-200`</ColorToken> |
+| <ColorToken>`--color-red-300`</ColorToken> | <ColorToken>`--color-yellow-300`</ColorToken> | <ColorToken>`--color-green-300`</ColorToken> |
+| <ColorToken>`--color-red-400`</ColorToken> | <ColorToken>`--color-yellow-400`</ColorToken> | <ColorToken>`--color-green-400`</ColorToken> |
+| <ColorToken>`--color-red-500`</ColorToken> | <ColorToken>`--color-yellow-500`</ColorToken> | <ColorToken>`--color-green-500`</ColorToken> |
+| <ColorToken>`--color-red-600`</ColorToken> | <ColorToken>`--color-yellow-600`</ColorToken> | <ColorToken>`--color-green-600`</ColorToken> |
+| <ColorToken>`--color-red-700`</ColorToken> | <ColorToken>`--color-yellow-700`</ColorToken> | <ColorToken>`--color-green-700`</ColorToken> |
+| <ColorToken>`--color-red-800`</ColorToken> | <ColorToken>`--color-yellow-800`</ColorToken> | <ColorToken>`--color-green-800`</ColorToken> |
+| <ColorToken>`--color-red-900`</ColorToken> | <ColorToken>`--color-yellow-900`</ColorToken> | <ColorToken>`--color-green-900`</ColorToken> |
+| <ColorToken>`--color-red-950`</ColorToken> | <ColorToken>`--color-yellow-950`</ColorToken> | <ColorToken>`--color-green-950`</ColorToken> |
+| <ColorToken>`--color-red-1000`</ColorToken> | <ColorToken>`--color-yellow-1000`</ColorToken> | <ColorToken>`--color-green-1000`</ColorToken> |
+
+### Other colors
+
+Blue stays the same when your wiki changes its accent. For the accent, use primary.
+
+| Orange | Lime | Blue |
+| :--- | :--- | :--- |
+| <ColorToken>`--color-orange-50`</ColorToken> | <ColorToken>`--color-lime-50`</ColorToken> | <ColorToken>`--color-blue-50`</ColorToken> |
+| <ColorToken>`--color-orange-100`</ColorToken> | <ColorToken>`--color-lime-100`</ColorToken> | <ColorToken>`--color-blue-100`</ColorToken> |
+| <ColorToken>`--color-orange-200`</ColorToken> | <ColorToken>`--color-lime-200`</ColorToken> | <ColorToken>`--color-blue-200`</ColorToken> |
+| <ColorToken>`--color-orange-300`</ColorToken> | <ColorToken>`--color-lime-300`</ColorToken> | <ColorToken>`--color-blue-300`</ColorToken> |
+| <ColorToken>`--color-orange-400`</ColorToken> | <ColorToken>`--color-lime-400`</ColorToken> | <ColorToken>`--color-blue-400`</ColorToken> |
+| <ColorToken>`--color-orange-500`</ColorToken> | <ColorToken>`--color-lime-500`</ColorToken> | <ColorToken>`--color-blue-500`</ColorToken> |
+| <ColorToken>`--color-orange-600`</ColorToken> | <ColorToken>`--color-lime-600`</ColorToken> | <ColorToken>`--color-blue-600`</ColorToken> |
+| <ColorToken>`--color-orange-700`</ColorToken> | <ColorToken>`--color-lime-700`</ColorToken> | <ColorToken>`--color-blue-700`</ColorToken> |
+| <ColorToken>`--color-orange-800`</ColorToken> | <ColorToken>`--color-lime-800`</ColorToken> | <ColorToken>`--color-blue-800`</ColorToken> |
+| <ColorToken>`--color-orange-900`</ColorToken> | <ColorToken>`--color-lime-900`</ColorToken> | <ColorToken>`--color-blue-900`</ColorToken> |
+| <ColorToken>`--color-orange-1000`</ColorToken> | <ColorToken>`--color-lime-1000`</ColorToken> | <ColorToken>`--color-blue-1000`</ColorToken> |
+
+| Purple | Pink | Maroon |
+| :--- | :--- | :--- |
+| <ColorToken>`--color-purple-50`</ColorToken> | <ColorToken>`--color-pink-50`</ColorToken> | <ColorToken>`--color-maroon-50`</ColorToken> |
+| <ColorToken>`--color-purple-100`</ColorToken> | <ColorToken>`--color-pink-100`</ColorToken> | <ColorToken>`--color-maroon-100`</ColorToken> |
+| <ColorToken>`--color-purple-200`</ColorToken> | <ColorToken>`--color-pink-200`</ColorToken> | <ColorToken>`--color-maroon-200`</ColorToken> |
+| <ColorToken>`--color-purple-300`</ColorToken> | <ColorToken>`--color-pink-300`</ColorToken> | <ColorToken>`--color-maroon-300`</ColorToken> |
+| <ColorToken>`--color-purple-400`</ColorToken> | <ColorToken>`--color-pink-400`</ColorToken> | <ColorToken>`--color-maroon-400`</ColorToken> |
+| <ColorToken>`--color-purple-500`</ColorToken> | <ColorToken>`--color-pink-500`</ColorToken> | <ColorToken>`--color-maroon-500`</ColorToken> |
+| <ColorToken>`--color-purple-600`</ColorToken> | <ColorToken>`--color-pink-600`</ColorToken> | <ColorToken>`--color-maroon-600`</ColorToken> |
+| <ColorToken>`--color-purple-700`</ColorToken> | <ColorToken>`--color-pink-700`</ColorToken> | <ColorToken>`--color-maroon-700`</ColorToken> |
+| <ColorToken>`--color-purple-800`</ColorToken> | <ColorToken>`--color-pink-800`</ColorToken> | <ColorToken>`--color-maroon-800`</ColorToken> |
+| <ColorToken>`--color-purple-900`</ColorToken> | <ColorToken>`--color-pink-900`</ColorToken> | <ColorToken>`--color-maroon-900`</ColorToken> |
+| <ColorToken>`--color-purple-1000`</ColorToken> | <ColorToken>`--color-pink-1000`</ColorToken> | <ColorToken>`--color-maroon-1000`</ColorToken> |
 
 ## Codex tokens
 
