@@ -29,6 +29,21 @@ a:where( .new:not( [ role='button' ] ) ) {
 		}
 	}
 
+	// Parsoid leaves the number of an unlabeled link to core's
+	// content.parsoid.less, which draws it in the `::after` that holds the
+	// icon here. Core's selector is repeated to take the `::after` back.
+	&[ data-mw-parsoid-version ] a[ rel~='mw:ExtLink' ].autonumber:empty {
+		&::before {
+			content: '[' counter( mw-numbered-ext-link ) ']';
+			counter-increment: mw-numbered-ext-link;
+		}
+
+		&::after {
+			content: '';
+			counter-increment: none;
+		}
+	}
+
 	// Plainlinks
 	.plainlinks a {
 		&.external {
