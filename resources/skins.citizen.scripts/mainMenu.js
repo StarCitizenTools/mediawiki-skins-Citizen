@@ -15,7 +15,7 @@
  * level open beside it or inside that.
  */
 
-const { DROPDOWN_LAYER_CLASS, DROPDOWN_PERSISTENT_CLASS, isInOpenCombobox } = require( './dropdown.js' );
+const { LAYER_CLASS, isInOpenCombobox, hasOpenPopover } = require( './escapeLayers.js' );
 
 // Mirrors @min-width-breakpoint-desktop. Narrower, or by touch, panels open in place.
 const FLYOUT_QUERY = '(min-width: 1120px) and (hover: hover) and (pointer: fine)';
@@ -74,7 +74,7 @@ function isInTriangle( point, a, b, c ) {
  * @param {Document} deps.document
  * @param {Window} deps.window
  * @param {{ msg: function( string, ...string ): string }} deps.mw
- * @return {{ init: function(): void }}
+ * @return {{ init: function(): void, closeAll: function(): void }}
  */
 function createMainMenu( { document, window, mw } ) {
 	/** @type {HTMLElement[]} */
@@ -131,12 +131,12 @@ function createMainMenu( { document, window, mw } ) {
 	}
 
 	/**
-	 * While a level is open, the column's dropdown leaves Escape to this
-	 * script. Panels opened for the page being viewed were not asked for, so
-	 * until the reader opens or closes one, Escape closes the column with them.
+	 * While a level is open, the column leaves Escape to this script. Panels
+	 * opened for the page being viewed were not asked for, so until the reader
+	 * opens or closes one, Escape closes the column with them.
 	 */
 	function syncLayer() {
-		menu.classList.toggle( DROPDOWN_LAYER_CLASS, path.length > 0 && !isOpenedForPage );
+		menu.classList.toggle( LAYER_CLASS, path.length > 0 && !isOpenedForPage );
 	}
 
 	/**
@@ -447,8 +447,8 @@ function createMainMenu( { document, window, mw } ) {
 		if ( !isFlyout && !column.contains( target ) && target !== document.body ) {
 			return;
 		}
-		// The column's dropdown closes the column, with these
-		if ( isOpenedForPage ) {
+		// The browser closes the column, with these, or what is open over them
+		if ( isOpenedForPage || hasOpenPopover( menu.closest( '.citizen-menu__card' ) || menu ) ) {
 			return;
 		}
 		const branch = path[ path.length - 1 ];
@@ -752,23 +752,24 @@ function createMainMenu( { document, window, mw } ) {
 		menu.addEventListener( 'pointerleave', onPointerleave );
 		flyoutQuery.addEventListener( 'change', onFlyoutChange );
 		// Nor does one stay open behind a closed column, or in a page kept for going back
-		const column = menu.closest( '.citizen-site-column' );
-		const details = /** @type {HTMLDetailsElement|null} */ (
-			column && column.querySelector( '.citizen-dropdown-details' )
-		);
-		if ( details ) {
-			details.addEventListener( 'toggle', () => {
-				if ( !details.open ) {
-					closeAll();
-				} else if ( !details.classList.contains( DROPDOWN_PERSISTENT_CLASS ) ) {
+		const card = menu.closest( '.citizen-menu__card' );
+		if ( card ) {
+			card.addEventListener( 'toggle', () => {
+				if ( card.matches( ':popover-open' ) ) {
 					openCurrent();
+				} else {
+					closeAll();
 				}
 			} );
+			// Opened before this script ran
+			if ( card.matches( ':popover-open' ) ) {
+				openCurrent();
+			}
 		}
 		window.addEventListener( 'pagehide', closeAll );
 	}
 
-	return { init };
+	return { init, closeAll };
 }
 
 module.exports = {

@@ -63,7 +63,6 @@ function main( window ) {
 		config = require( './config.json' ),
 		{ createNotifications } = require( './notifications.js' ),
 		search = require( './search.js' ),
-		dropdown = require( './dropdown.js' ),
 		{ createSiteColumn } = require( './siteColumn.js' ),
 		{ createMainMenu } = require( './mainMenu.js' ),
 		clientPrefs = require( '../skins.citizen.preferences/clientPrefs.polyfill.js' ),
@@ -101,14 +100,16 @@ function main( window ) {
 	deferUntilFrame( () => {
 		setupObservers.init( { document, window, mw, IntersectionObserver } );
 	}, 2 );
-	dropdown.init( { document, window } );
 	popoverCards.init( { document, window } );
 	document.querySelector( '.citizen-dock' )?.addEventListener(
 		'click',
 		( event ) => forwardClick( /** @type {MouseEvent} */ ( event ), document )
 	);
-	createSiteColumn( { document, window, clientPrefs: clientPrefs() } ).init();
-	createMainMenu( { document, window, mw } ).init();
+	const mainMenu = createMainMenu( { document, window, mw } );
+	mainMenu.init();
+	createSiteColumn( {
+		document, window, clientPrefs: clientPrefs(), onUndock: mainMenu.closeAll
+	} ).init();
 	createPageTools( { document, window } ).init();
 	createLastModified( { document, Intl } ).init();
 	createPageAside( { document, mw } ).init();

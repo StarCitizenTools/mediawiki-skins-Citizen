@@ -1,17 +1,17 @@
 {{!
-	string msg-statistics Names the list, and tells pointer users what the summary opens.
-	object data-summary The stat the summary shows, with its count compacted.
+	string msg-statistics Names the list, and tells pointer users what the button opens.
+	object data-summary The stat the button shows, with its count compacted.
 	array array-sitestats-items Every stat that is not zero, with its exact count.
 }}
-<details class="citizen-siteStats">
-	<summary class="citizen-siteStats__summary" title="{{msg-statistics}}">
+<div class="citizen-siteStats">
+	<button type="button" class="citizen-siteStats__button" popovertarget="citizen-siteStats__list" title="{{msg-statistics}}">
 		{{#data-summary}}
 		{{#icon}}{{>Icon}}{{/icon}}
 		<span>{{value}}</span>
 		<span>{{label}}</span>
 		{{/data-summary}}
-	</summary>
-	<ul class="citizen-siteStats__list" role="list" aria-label="{{msg-statistics}}">
+	</button>
+	<ul id="citizen-siteStats__list" popover class="citizen-siteStats__list" role="list" aria-label="{{msg-statistics}}">
 		{{#array-sitestats-items}}
 		{{! Both roles are load-bearing: `list-style: none` on the list and `display: flex` on the item
 		    each strip list semantics in Safari, so neither survives on the implicit role alone. }}
@@ -22,4 +22,4 @@
 		</li>
 		{{/array-sitestats-items}}
 	</ul>
-</details>
+</div>

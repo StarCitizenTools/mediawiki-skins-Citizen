@@ -1,6 +1,5 @@
 .citizen-dropdown {
 	.citizen-menu__card {
-		z-index: @z-index-dropdown;
 		min-width: 18rem;
 		max-width: 80vw;
 		content-visibility: hidden;
@@ -21,93 +20,16 @@
 		}
 	}
 
-	&-summary {
-		cursor: pointer;
-
-		// Icons have to use span inside label elements
-		> span:not( .citizen-ui-icon ) {
-			.mixin-citizen-screen-reader-only;
-		}
-
-		&:hover {
-			background-color: var( --background-color-button-quiet--hover );
-		}
-
-		&:active {
-			background-color: var( --background-color-button-quiet--active );
-		}
-
-		// Remove Safari summary marker
-		&::-webkit-details-marker {
-			display: none;
-		}
-
-		// Reset hover styles if it is a touch device
-		// This is dumb but hover:hover overrides active states
-		@media ( hover: none ) {
-			&:hover {
-				background-color: transparent;
-			}
-		}
-	}
-
-	&-details {
-		+ .citizen-menu__card {
-			position: absolute;
-		}
-
-		&[ open ] {
-			+ .citizen-menu__card {
-				.mixin-citizen-card-open();
-			}
-
-			// Match cdx-button--is-active styles for quiet buttons
-			// Extra .cdx-button class needed to beat Codex quiet base specificity
-			> .citizen-dropdown-summary.cdx-button {
-				color: var( --color-emphasized );
-				background-color: var( --background-color-button-quiet--active );
-			}
-		}
+	// As cdx-button--is-active, which popoverCards.js gives to every button that
+	// opens the card, for readers without script or not there yet
+	&:has( > .citizen-menu__card:popover-open ) > .cdx-button.cdx-button--weight-quiet {
+		color: var( --color-emphasized );
+		background-color: var( --background-color-button-quiet--active );
 	}
 
 	@media ( max-width: @max-width-breakpoint-tablet ) {
 		.citizen-menu__card {
 			max-width: ~'calc( 100vw - var( --space-xs ) * 2 )';
-		}
-
-		// Add dismiss affordnance backdrop
-		&-details {
-			&::before {
-				content: '';
-				background: var( --background-color-backdrop-light );
-				opacity: 0;
-				// Sync close timing with the card
-				transition-timing-function: var( --transition-timing-function-ease-in );
-				transition-duration: var( --transition-duration-base );
-				transition-property: opacity;
-			}
-
-			&[ open ] {
-				&::before {
-					position: fixed;
-					inset: 0;
-					z-index: @z-index-off-canvas-backdrop;
-					opacity: 1;
-					// Sync open timing with the card
-					transition-timing-function: var( --transition-timing-function-ease-out );
-					transition-duration: var( --transition-duration-medium );
-				}
-
-				> .citizen-dropdown-summary {
-					position: relative;
-					// Slightly higher than the menu so it is not covered by the box shadow
-					z-index: @z-index-off-canvas + @z-index-stacking-1;
-				}
-
-				+ .citizen-menu__card {
-					z-index: @z-index-off-canvas;
-				}
-			}
 		}
 	}
 }
@@ -200,7 +122,6 @@
 
 @media ( max-width: @max-width-breakpoint-tablet ) {
 	// HACK: Disable page from scolling when a dropdown menu is opened
-	body:has( .citizen-dropdown-details[ open ] + .citizen-menu__card ),
 	body:has( .citizen-menu__card:popover-open ) {
 		overflow: hidden;
 	}

@@ -3,10 +3,8 @@
 	string msg-sitetitle the contents of the sitesubtitle message key
 }}
 <div class="citizen-site-column citizen-header__item citizen-dropdown">
-	<details class="citizen-dropdown-details">
-		{{>SiteColumn__button}}
-	</details>
-	<div id="citizen-site-column__card" class="citizen-site-column__card citizen-menu__card">
+	{{>SiteColumn__button}}
+	<div id="citizen-site-column__card" popover class="citizen-site-column__card citizen-menu__card">
 		<div class="citizen-menu__card-content">
 			<div class="citizen-site-column__header">
 				{{! Not the shared Wordmark partial: only here is a long name cut short,
