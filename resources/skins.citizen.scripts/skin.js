@@ -73,6 +73,7 @@ function main( window ) {
 		setupObservers = require( './setupObservers.js' ),
 		deferUntilFrame = require( './deferUntilFrame.js' ),
 		{ createPageTools } = require( './pageTools.js' ),
+		popoverCards = require( './popoverCards.js' ),
 		{ createPreferences } = require( './preferences.js' ),
 		{ createCommandPalette } = require( './commandPalette.js' ),
 		{ createContentEnhancements } = require( './contentEnhancements.js' );
@@ -100,6 +101,7 @@ function main( window ) {
 		setupObservers.init( { document, window, mw, IntersectionObserver } );
 	}, 2 );
 	dropdown.init( { document, window } );
+	popoverCards.init( { document, window } );
 	createSiteColumn( { document, window, clientPrefs: clientPrefs() } ).init();
 	createMainMenu( { document, window, mw } ).init();
 	createPageTools( { document, window } ).init();

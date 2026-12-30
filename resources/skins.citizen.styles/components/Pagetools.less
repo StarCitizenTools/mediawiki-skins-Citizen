@@ -78,7 +78,8 @@
 
 // Language counter badge
 .citizen-page-languages {
-	.citizen-dropdown-summary {
+	.citizen-dropdown-summary,
+	.citizen-dropdown-button {
 		position: relative; // So that the badge doesn't take a stroll to the far left
 
 		&::after {
@@ -211,27 +212,12 @@
 	}
 
 	// With `__item` unset the bar is the card's containing block, and the bar
-	// shrinks to its controls. Place the card against the viewport instead,
-	// repeating the bar's safe-area term so it still clears a home indicator.
-	.citizen-page-actions .citizen-menu__card {
+	// shrinks to its controls. Without script the card is not a popover, so
+	// place it against the viewport here, by the same measures as one.
+	.client-nojs .citizen-page-actions .citizen-menu__card {
 		position: fixed;
-		// Stated once, like the bar itself: .citizen-menu__card's own margin
-		// would land on top of these offsets and put the card 16px from each
-		// side and 14px off the bar it belongs to. The block-end term is the
-		// bar's inset, then the bar's full height — borders included, which
-		// --toolbar-size alone leaves out — then the gap.
 		inset: auto var( --space-xs ) ~'calc( var( --header-size-block-end ) + max( env( safe-area-inset-bottom ), var( --space-xs ) ) + var( --toolbar-size ) + var( --border-width-base ) * 2 + var( --space-xs ) )' var( --space-xs );
 		margin: 0;
-	}
-
-	// ...and autohide must not take it back: a transformed ancestor is the
-	// containing block for fixed descendants. Dropdown.less already locks page
-	// scroll while a card is open. Opacity too — the card would inherit the fade.
-	.citizen-page-actions:has( .citizen-dropdown-details[ open ] ) {
-		pointer-events: auto;
-		opacity: 1;
-		transform: none;
-		transition: none;
 	}
 
 	// The page header is a stacking context (z-index 1) around the page actions,
@@ -240,7 +226,8 @@
 		z-index: @z-index-sticky + @z-index-stacking-1;
 	}
 
-	.citizen-page-languages .citizen-dropdown-summary::after {
+	.citizen-page-languages .citizen-dropdown-summary::after,
+	.citizen-page-languages .citizen-dropdown-button::after {
 		background: var( --color-surface-1 ); // Blend with background
 	}
 }

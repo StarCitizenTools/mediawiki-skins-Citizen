@@ -250,21 +250,38 @@
 			}
 		}
 
-		.citizen-dropdown {
-			&-summary {
-				.mixin-citizen-floating-control();
-				box-sizing: border-box;
-				gap: var( --space-xs );
-				width: auto;
-				min-width: ~'calc( var( --toolbar-size ) + var( --border-width-base ) * 2 )';
-			}
+		.citizen-dropdown-summary,
+		.citizen-toc-button {
+			.mixin-citizen-floating-control();
+			box-sizing: border-box;
+			gap: var( --space-xs );
+			width: auto;
+			min-width: ~'calc( var( --toolbar-size ) + var( --border-width-base ) * 2 )';
+		}
 
+		.citizen-toc-button {
+			padding: 0;
+			font: inherit;
+			color: inherit;
+			cursor: pointer;
+		}
+
+		.citizen-dropdown {
 			&-details[ open ] {
 				> .citizen-dropdown-summary {
 					background: ~'linear-gradient( var( --background-color-button-quiet--active ), var( --background-color-button-quiet--active ) ) var( --color-surface-1 )';
 				}
 			}
 		}
+	}
+}
+
+@media ( max-width: ( @max-width-breakpoint-tablet ) ) {
+	// At the end the contents button is on
+	.client-js .citizen-toc-card.citizen-menu__card[ popover ] {
+		right: auto;
+		left: var( --space-xs );
+		width: max-content;
 	}
 }
 
@@ -324,10 +341,10 @@
 
 	// The control carries the section you are in as its value, so it is a pill
 	// that grows rather than a fixed square. Sized from content rather than
-	// left to shrink-to-fit: the summary is a flex item inside a fixed,
+	// left to shrink-to-fit: the button is a flex item inside a fixed,
 	// shrink-to-fit block, and an auto width resolves through that chain to the
 	// min-content of a track that is allowed to reach zero — which is zero.
-	.citizen-toc--tracking .citizen-dropdown-summary {
+	.citizen-toc--tracking .citizen-toc-button {
 		inline-size: max-content;
 		padding-inline: var( --space-sm );
 		overflow: hidden;
@@ -336,7 +353,7 @@
 	.citizen-toc--tracking {
 		// The chevron says the same thing as the list glyph and says it about
 		// the value beside it, so the glyph is redundant once there is one.
-		.citizen-dropdown-summary > .citizen-ui-icon {
+		.citizen-toc-button > .citizen-ui-icon {
 			display: none;
 		}
 

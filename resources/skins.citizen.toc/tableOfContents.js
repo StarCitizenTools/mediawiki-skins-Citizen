@@ -706,10 +706,10 @@ class TableOfContents {
 		this.initializeExpandedStatus();
 
 		// Active sections change while the card is closed, and nothing is measured then.
-		const details = this.props.container.querySelector( '.citizen-dropdown-details' );
-		if ( details ) {
-			details.addEventListener( 'toggle', () => {
-				if ( details.hasAttribute( 'open' ) ) {
+		const card = this.props.container.querySelector( '.citizen-toc-card' );
+		if ( card ) {
+			card.addEventListener( 'toggle', ( event ) => {
+				if ( /** @type {ToggleEvent} */ ( event ).newState === 'open' ) {
 					this.updateIndicatorWhenRendered();
 				}
 			} );

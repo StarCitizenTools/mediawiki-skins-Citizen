@@ -21,6 +21,12 @@
 		}
 	}
 
+	// Opens the card as a popover, in place of the details element. Below
+	// desktop only, where a card is placed against the viewport.
+	& &-button {
+		display: none;
+	}
+
 	&-summary {
 		cursor: pointer;
 
@@ -58,17 +64,7 @@
 
 		&[ open ] {
 			+ .citizen-menu__card {
-				content-visibility: visible;
-				clip-path: inset( 0 0 0 0 );
-				transform: none;
-				transition-timing-function: var( --transition-timing-function-ease-out );
-				transition-duration: var( --transition-duration-medium );
-
-				.citizen-menu__card-content {
-					opacity: 1;
-					transition-timing-function: var( --transition-timing-function-ease-out );
-					transition-duration: var( --transition-duration-medium );
-				}
+				.mixin-citizen-card-open();
 			}
 
 			// Match cdx-button--is-active styles for quiet buttons
@@ -152,9 +148,116 @@
 	}
 }
 
+// Undo the browser's own popover box, at no specificity so that every rule
+// for a card still applies
+:where( .citizen-menu__card[ popover ] ) {
+	inset: auto;
+	width: auto;
+	height: auto;
+	padding: 0;
+	overflow: visible;
+	color: inherit;
+}
+
+// Where the details element opens the card, the card is not a popover
+@media ( min-width: @min-width-breakpoint-desktop ) {
+	.citizen-dropdown .citizen-menu__card:where( [ popover ] ) {
+		display: block;
+	}
+}
+
+.client-nojs .citizen-dropdown-details[ open ] + .citizen-menu__card {
+	display: block;
+}
+
 @media ( max-width: @max-width-breakpoint-tablet ) {
 	// HACK: Disable page from scolling when a dropdown menu is opened
-	body:has( .citizen-dropdown-details[ open ] ) {
+	body:has( .citizen-dropdown-details[ open ] ),
+	body:has( .citizen-menu__card:popover-open ) {
 		overflow: hidden;
 	}
+
+	.client-js {
+		.citizen-dropdown .citizen-dropdown-button {
+			display: inline-flex;
+		}
+
+		.citizen-dropdown-button + .citizen-dropdown-details {
+			display: none;
+		}
+
+		// An open popover is in the top layer, so no ancestor can clip it, move
+		// it or paint over it. Its place is stated against the viewport: above
+		// the controls at the bottom, at the end they are on.
+		.citizen-menu__card[ popover ] {
+			position: fixed;
+			// Longhands: CSSJanus does not mirror `inset`
+			top: auto;
+			right: var( --space-xs );
+			bottom: ~'calc( var( --header-size-block-end ) + max( env( safe-area-inset-bottom ), var( --space-xs ) ) + var( --toolbar-size ) + var( --border-width-base ) * 2 + var( --space-xs ) )';
+			left: auto;
+			width: ~'min( 100vw - var( --space-xs ) * 2, 24rem )';
+			max-height: 60vh;
+			margin: 0;
+			.mixin-citizen-card-expand( up );
+			transition-property: clip-path, transform, content-visibility, display, overlay;
+
+			&:popover-open {
+				.mixin-citizen-card-open();
+			}
+		}
+	}
+
+	// The backdrop is a layer of the page rather than the popover's own, which
+	// would also dim what belongs above it, like MediaWiki's notifications
+	.client-js body::after {
+		position: fixed;
+		inset: 0;
+		z-index: @z-index-off-canvas-backdrop;
+		display: none;
+		pointer-events: none;
+		content: '';
+		background: var( --background-color-backdrop-light );
+		opacity: 0;
+		transition-timing-function: var( --transition-timing-function-ease-in );
+		transition-duration: var( --transition-duration-base );
+		transition-property: opacity, display;
+		transition-behavior: allow-discrete;
+	}
+
+	.client-js body:has( .citizen-menu__card:popover-open )::after {
+		display: block;
+		// A press here closes the card and does nothing else, see popoverCards.js
+		pointer-events: auto;
+		opacity: 1;
+		transition-timing-function: var( --transition-timing-function-ease-out );
+		transition-duration: var( --transition-duration-medium );
+	}
+
+	// Not nested in the rules above: Less hoists the block and drops their
+	// selector, which leaves the transition nothing to start from
+	@starting-style {
+		.client-js .citizen-menu__card[ popover ]:popover-open {
+			clip-path: var( --citizen-clip-closed );
+			transform: var( --citizen-translate-closed );
+		}
+
+		.client-js .citizen-menu__card[ popover ]:popover-open .citizen-menu__card-content,
+		.client-js body:has( .citizen-menu__card:popover-open )::after {
+			opacity: 0;
+		}
+	}
+}
+
+// MediaWiki's overlays while they are in an open card, see popoverCards.js.
+// The box is empty: each overlay in it places itself.
+#mw-teleport-target[ popover ] {
+	inset: 0 auto auto 0;
+	width: 0;
+	height: 0;
+	padding: 0;
+	margin: 0;
+	overflow: visible;
+	background: none;
+	border: 0;
 }

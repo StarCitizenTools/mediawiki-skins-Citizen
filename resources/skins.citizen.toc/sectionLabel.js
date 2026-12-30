@@ -1,7 +1,7 @@
 const
 	{ TableOfContents } = require( './tableOfContents.js' ),
 	TOC_ID = 'citizen-toc',
-	SUMMARY_SELECTOR = '.citizen-dropdown-summary',
+	BUTTON_SELECTOR = '.citizen-toc-button',
 	TRACKING_CLASS = 'citizen-toc--tracking',
 	CURRENT_CLASS = 'citizen-toc-current',
 	TRACK_CLASS = 'citizen-toc-current__track',
@@ -160,16 +160,14 @@ class SectionLabel {
 	 */
 	init() {
 		this.toc = this.document.getElementById( TOC_ID );
-		const summary = this.toc && this.toc.querySelector( SUMMARY_SELECTOR );
-		if ( !summary ) {
+		const button = /** @type {HTMLElement|null} */ (
+			this.toc && this.toc.querySelector( BUTTON_SELECTOR )
+		);
+		if ( !button ) {
 			return false;
 		}
 
-		// A div, not a span: Dropdown.less screen-reader-onlys every non-icon
-		// span that is a direct child of a summary, which is how the "Contents"
-		// label beside this is hidden. A span here would be clipped to 1px and
-		// the control would never grow.
-		const current = this.document.createElement( 'div' );
+		const current = this.document.createElement( 'span' );
 		current.className = CURRENT_CLASS;
 		// The control is already named "Contents" by its own label. Announcing
 		// the section here would name it twice, and the card marks the active
@@ -185,14 +183,14 @@ class SectionLabel {
 		chevron.className = 'citizen-ui-icon mw-ui-icon-wikimedia-collapse';
 		current.appendChild( chevron );
 
-		summary.appendChild( current );
+		button.appendChild( current );
 
 		const actions = this.document.querySelector( '.citizen-page-actions' );
 		if ( actions ) {
 			const root = this.document.documentElement;
 			const observer = new this.window.ResizeObserver( () => {
 				const available = root.clientWidth - actions.getBoundingClientRect().width;
-				summary.style.setProperty( '--toc-available-width', `${ available }px` );
+				button.style.setProperty( '--toc-available-width', `${ available }px` );
 				this.measureRoom( current );
 			} );
 			observer.observe( actions, { box: 'border-box' } );
