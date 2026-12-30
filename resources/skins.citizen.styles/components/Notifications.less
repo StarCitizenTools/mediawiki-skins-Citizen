@@ -35,11 +35,6 @@
 	// size themselves. A floor would not do — `min-height` caps nothing, so
 	// five rows simply push past it. Keep in step with
 	// `.citizen-notifications__panel` in App.vue.
-	//
-	// Scoped to this class rather than `.citizen-notifications` so HTML cached
-	// before the frame existed keeps rendering exactly as it did — its flat
-	// skeleton is a set of empty divs and spans, which collapse to nothing
-	// without the rules that used to ship (too late) alongside it.
 	&__placeholder {
 		display: flex;
 		flex-direction: column;
@@ -149,18 +144,6 @@
 		padding: var( --space-xl ) var( --space-md );
 		color: var( --color-subtle );
 		text-align: center;
-	}
-
-	// HTML cached before the placeholder frame existed carries this link as a
-	// direct child, with no footer around it. New markup puts the same link
-	// inside `__placeholder-footer` under a different class, so the two never
-	// collide. Kept because the link is real content rather than an empty
-	// shimmer box: it is the no-JS fallback, and it is what stays on screen
-	// beside the error block when the module fails to load.
-	> .citizen-notifications__see-all {
-		display: block;
-		padding: var( --space-md );
-		font-size: var( --font-size-small );
 	}
 
 	// Load-error fallback (server module-load failure; reused by the Vue
