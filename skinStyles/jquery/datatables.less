@@ -2,9 +2,10 @@
  * Citizen
  *
  * SkinStyles for dataTables
- * Shared by Extension:Cargo and Extension:SemanticResultFormats
+ * Used by Extension:Cargo
+ * Version: DataTables 1.10.21
  *
- * Date: 2024-03-19
+ * Date: 2026-12-30
 */
 
 @import '../../resources/mixins.less';
@@ -277,7 +278,7 @@ table.dataTable tbody tr.selected > * {
 	}
 }
 
-/* Scroller */
+/* Scrolling */
 // Add rounded corner like wikitable
 .dataTables_wrapper .dataTables_scroll {
 	overflow: hidden;
@@ -285,207 +286,6 @@ table.dataTable tbody tr.selected > * {
 	box-shadow: var( --box-shadow-border );
 }
 
-div.dts div.dataTables_scrollBody {
-	background: transparent;
-}
-
-div.dts div.dataTables_scrollBody table {
-	background: transparent;
-	border: 0;
-}
-
 .dataTables_wrapper.no-footer .dataTables_scrollBody {
 	border-bottom-color: var( --border-color-base );
-}
-
-/* Search pane */
-div.dtsp-topRow,
-div.dtsp-topRow.dtsp-bordered,
-div.dtsp-topRow.dtsp-bordered:hover,
-div.dtsp-panesContainer div.dtsp-searchPanes div.dtsp-searchPane div.dataTables_wrapper,
-div.dtsp-panesContainer div.dtsp-searchPanes div.dtsp-searchPane div.dataTables_wrapper:hover {
-	// Consistent border
-	border: 0;
-	border-radius: var( --border-radius-medium );
-}
-
-div.dtsp-columns-2 {
-	// There is no need to hardcode it
-	min-width: auto;
-	max-width: none;
-}
-
-div.dtsp-panesContainer {
-	margin-bottom: var( --space-sm );
-
-	div.dtsp-titleRow {
-		display: flex;
-		flex-wrap: wrap;
-		margin-bottom: var( --space-xxs );
-	}
-
-	div.dtsp-title {
-		flex-grow: 1;
-		padding: var( --space-xs ) 0;
-		color: var( --color-subtle );
-		text-align: start;
-		.mixin-citizen-font-styles( 'overline' );
-	}
-
-	div.dtsp-title,
-	button.dtsp-clearAll,
-	button.dtsp-collapseAll,
-	button.dtsp-showAll {
-		// Use flexbox instead
-		float: none;
-	}
-
-	button.dtsp-clearAll,
-	button.dtsp-collapseAll,
-	button.dtsp-showAll {
-		padding: var( --space-xs ) var( --space-sm );
-		font-weight: var( --font-weight-medium );
-		color: var( --color-emphasized );
-		border: 0;
-		border-radius: var( --border-radius-base );
-
-		&:hover {
-			background-color: var( --background-color-button-quiet--hover );
-			border-radius: var( --border-radius-base );
-		}
-
-		&:active {
-			background-color: var( --background-color-button-quiet--active );
-		}
-	}
-
-	button.dtsp-disabledButton {
-		display: none;
-		color: var( --color-subtle );
-		background-color: transparent !important;
-	}
-
-	div.dtsp-searchPanes {
-		gap: var( --space-xs );
-
-		div.dtsp-searchPane {
-			height: fit-content;
-			margin-top: 0 !important;
-			font-size: var( --font-size-small );
-			border: var( --border-width-base ) solid var( --border-color-base );
-			border-radius: var( --border-radius-medium );
-
-			// Hidden pane
-			&:has( .dtsp-hidden ) {
-				.dtsp-topRow {
-					background-color: transparent;
-
-					&:hover {
-						background-color: var( --background-color-button-quiet--hover );
-						border-radius: var( --border-radius-medium );
-						opacity: 1;
-					}
-
-					.dtsp-disabledButton {
-						// Hide buttons since they have no purposes
-						// Also allows the label to be longer
-						display: none;
-					}
-				}
-			}
-
-			div.dtsp-topRow {
-				min-height: auto;
-				background-color: var( --color-surface-2 );
-				border-bottom-right-radius: 0;
-				border-bottom-left-radius: 0;
-
-				div.dtsp-searchCont input.dtsp-search {
-					padding-left: var( --space-sm );
-					border-radius: var( --border-radius-base );
-				}
-			}
-
-			input.dtsp-paneInputButton {
-				&::placeholder {
-					color: var( --color-subtle );
-				}
-			}
-
-			button.dtsp-paneButton {
-				opacity: var( --opacity-icon-base );
-				filter: var( --filter-invert );
-
-				&:hover {
-					opacity: var( --opacity-icon-base--hover );
-				}
-
-				&:active {
-					opacity: var( --opacity-icon-base--selected );
-				}
-			}
-
-			input.dtsp-paneInputButton,
-			button.dtsp-paneButton {
-				width: 36px;
-				height: 40px;
-				margin: 0;
-				border-radius: var( --border-radius-base );
-
-				&:hover {
-					background-color: var( --background-color-button-quiet--hover );
-				}
-			}
-
-			button.dtsp-searchIcon {
-				background-size: 14px;
-			}
-
-			// Text buttons
-			button.clearButton {
-				font-size: 28px;
-			}
-
-			button.dtsp-collapseButton span.dtsp-caret {
-				top: 4px;
-				font-size: 24px;
-			}
-
-			button.clearButton,
-			button.dtsp-collapseButton span.dtsp-caret {
-				font-weight: var( --font-weight-medium );
-				vertical-align: middle;
-				// Force to be black to work with filter
-				color: #000;
-			}
-
-			button.dtsp-disabledButton {
-				opacity: var( --opacity-icon-base--disabled ) !important;
-			}
-		}
-	}
-
-	div.dataTables_wrapper div.dataTables_scrollBody {
-		background: transparent !important;
-
-		table {
-			tr > th,
-			tr > td {
-				padding: var( --space-xs ) var( --space-sm );
-			}
-		}
-
-		td.dtsp-nameColumn {
-			&:hover {
-				background-color: var( --background-color-button-quiet--hover );
-			}
-		}
-
-		div.dtsp-nameCont span.dtsp-pill {
-			font-size: var( --font-size-small );
-			color: var( --color-base );
-			background: var( --color-surface-2 );
-			border: var( --border-width-base ) solid var( --border-color-base );
-		}
-	}
 }
