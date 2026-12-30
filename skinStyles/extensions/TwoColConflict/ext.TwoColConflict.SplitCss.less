@@ -3,9 +3,7 @@
  *
  * SkinStyles for Extension:TwoColConflict
  * Module: ext.TwoColConflict.SplitCss
- * Version: REL1_39 5a2a947
- *
- * Date: 2023-01-09
+ * Version: REL1_47 ef89f50
 */
 
 /* ext.TwoColConflict.Split.less */
@@ -13,7 +11,6 @@
 .mw-twocolconflict-split-current-version-header,
 .mw-twocolconflict-split-your-version-header {
 	.mw-twocolconflict-revision-label {
-		padding: 0 5px;
 		font-weight: var( --font-weight-semi-bold );
 	}
 }
@@ -119,10 +116,15 @@
 	}
 }
 
-.mw-twocolconflict-copy-notice {
-	p {
-		font-size: 0.875em;
-	}
+// The extension opts these boxes out of dark mode with `notheme`, which also stops
+// OOUI from inverting icons in them. They follow the theme here, so undo that.
+.skin-citizen .mw-twocolconflict-split-editable.notheme .oo-ui-widget.oo-ui-buttonElement.oo-ui-iconElement > .oo-ui-buttonElement-button > .oo-ui-iconElement-icon {
+	filter: var( --filter-invert ) !important;
+}
+
+/* ext.TwoColConflict.Split.editable.less */
+.mw-twocolconflict-split-editable .mw-twocolconflict-split-editor {
+	color: var( --color-emphasized );
 }
 
 /* ext.TwoColConflict.Talk.styles.less */
