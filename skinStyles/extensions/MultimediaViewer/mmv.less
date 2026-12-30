@@ -214,6 +214,11 @@
 		border: var( --border-base );
 		border-radius: var( --border-radius-base );
 
+		// The download dialog sets this again in a module that loads later
+		&.mw-mmv-dialog .mw-mmv-dialog-down-arrow {
+			background-color: var( --color-surface-1 );
+		}
+
 		// MMV assumes a fixed 450px dialog, so its flex rows squeeze the
 		// buttons once the dialog is narrowed.
 		// TODO: Remove once the minimum supported MMV guards these rows itself.
