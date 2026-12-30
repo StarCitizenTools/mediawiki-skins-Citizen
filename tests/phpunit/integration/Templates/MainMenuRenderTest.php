@@ -15,7 +15,7 @@ use Wikimedia\ObjectCache\HashBagOStuff;
 
 /**
  * Renders MainMenu.mustache with its partials for a menu from
- * MediaWiki:Citizen-site-column.json, whose sections arrive as empty sidebar
+ * MediaWiki:Citizen-main-menu.json, whose sections arrive as empty sidebar
  * menus that hooks may have added items to.
  *
  * An integration test for the same reason as PageAsideRenderTest:

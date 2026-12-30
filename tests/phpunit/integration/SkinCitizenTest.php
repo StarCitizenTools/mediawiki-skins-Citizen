@@ -635,9 +635,9 @@ class SkinCitizenTest extends MediaWikiIntegrationTestCase {
 	public function testSiteColumnMenuSectionsTakeTheSidebarMenusPlaces(): void {
 		// The test runner turns database messages off, as declarePanels() notes
 		$this->overrideConfigValue( MainConfigNames::UseDatabaseMessages, true );
-		$this->editPage( 'MediaWiki:Citizen-site-column.json', json_encode( [ 'menu' => [
+		$this->editPage( 'MediaWiki:Citizen-main-menu.json', json_encode( [
 			[ 'id' => 'guides', 'label' => 'Guides', 'items' => [ [ 'label' => 'Example', 'link' => 'Example' ] ] ],
-		] ] ) );
+		] ) );
 		$skin = $this->createSkinForRequest( Title::newMainPage() );
 
 		$sidebar = $skin->buildSidebar();
@@ -651,12 +651,12 @@ class SkinCitizenTest extends MediaWikiIntegrationTestCase {
 
 	public function testSiteColumnMenuMarksThePageBeingViewed(): void {
 		$this->overrideConfigValue( MainConfigNames::UseDatabaseMessages, true );
-		$this->editPage( 'MediaWiki:Citizen-site-column.json', json_encode( [ 'menu' => [
+		$this->editPage( 'MediaWiki:Citizen-main-menu.json', json_encode( [
 			[ 'label' => 'Guides', 'items' => [
 				[ 'label' => 'Here', 'link' => 'Menu current page' ],
 				[ 'label' => 'There', 'link' => 'Elsewhere' ],
 			] ],
-		] ] ) );
+		] ) );
 		$skin = $this->createSkinForRequest( Title::newFromText( 'Menu current page' ) );
 
 		$items = $skin->getTemplateData()['data-main-menu']['data-portlets-first']['array-tree-items'];
@@ -679,11 +679,11 @@ class SkinCitizenTest extends MediaWikiIntegrationTestCase {
 		] );
 		$this->setService( 'MainWANObjectCache', new WANObjectCache( [ 'cache' => new HashBagOStuff() ] ) );
 		$menu = [ [ 'id' => 'guides', 'label' => 'Guides', 'items' => [ [ 'label' => 'A', 'link' => 'A' ] ] ] ];
-		$this->editPage( 'MediaWiki:Citizen-site-column.json', json_encode( [ 'menu' => $menu ] ) );
+		$this->editPage( 'MediaWiki:Citizen-main-menu.json', json_encode( $menu ) );
 		// Caches the sidebar for a language whose cache an edit in the content language leaves alone
 		$this->createSkinForRequest( Title::newMainPage(), [ 'uselang' => 'de' ] )->buildSidebar();
 		$menu[] = [ 'id' => 'community', 'label' => 'Community', 'items' => [ [ 'label' => 'B', 'link' => 'B' ] ] ];
-		$this->editPage( 'MediaWiki:Citizen-site-column.json', json_encode( [ 'menu' => $menu ] ) );
+		$this->editPage( 'MediaWiki:Citizen-main-menu.json', json_encode( $menu ) );
 
 		$sidebar = $this->createSkinForRequest( Title::newMainPage(), [ 'uselang' => 'de' ] )->buildSidebar();
 
@@ -733,9 +733,9 @@ class SkinCitizenTest extends MediaWikiIntegrationTestCase {
 	 */
 	public function testSiteColumnMenuIconStylesLoadOnlyForAMenuWithIcons( array $icon, bool $expected ): void {
 		$this->overrideConfigValue( MainConfigNames::UseDatabaseMessages, true );
-		$this->editPage( 'MediaWiki:Citizen-site-column.json', json_encode( [ 'menu' => [
+		$this->editPage( 'MediaWiki:Citizen-main-menu.json', json_encode( [
 			[ 'label' => 'Guides', 'items' => [ [ 'label' => 'Example', 'link' => 'Example' ] + $icon ] ],
-		] ] ) );
+		] ) );
 		$skin = $this->createSkinForRequest( Title::newMainPage() );
 
 		$skin->getTemplateData();
