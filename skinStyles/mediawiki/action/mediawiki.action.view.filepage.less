@@ -8,63 +8,6 @@
  * Date: 2022-10-28
 */
 
-@import '../../../resources/mixins.less';
-@import '../../../resources/variables.less';
-
-#filetoc {
-	display: flex;
-	padding: 0;
-	margin: 0;
-	font-weight: var( --font-weight-medium );
-	white-space: nowrap;
-	background-color: transparent; // sticky header will handle background
-	border: 0;
-
-	li {
-		padding-right: 0;
-	}
-
-	a {
-		display: block;
-		padding: var( --space-xxs ) var( --space-md );
-		margin-top: var( --space-xs );
-		margin-bottom: var( --space-xs );
-		border-radius: var( --border-radius-base );
-
-		&:hover {
-			background-color: var( --background-color-button-quiet--hover );
-		}
-
-		&:active {
-			background-color: var( --background-color-button-quiet--active );
-		}
-	}
-}
-
-// Not wrapped yet (before init / no JS): scroll on its own instead of
-// letting the items stick out of the box
-:not( .citizen-overflow-content ) > #filetoc {
-	overflow: auto hidden;
-}
-
-// Wrapped: the box must cover all items, or overflowElements pauses itself
-// once the box scrolls out of view and the nav buttons stop working
-.citizen-overflow-content > #filetoc {
-	width: max-content;
-	min-width: 100%;
-}
-
-// The outermost element of the bar is the sticky one: #filetoc itself until
-// overflowElements wraps it, then the wrapper
-:not( .citizen-overflow-content ) > #filetoc,
-.citizen-overflow-wrapper:has( > .citizen-overflow-content > #filetoc ) {
-	.mixin-citizen-sticky-header;
-
-	@media ( min-width: @min-width-breakpoint-desktop ) {
-		right: ~'calc( var( --space-xl ) * -1 )'; // Fix #797
-	}
-}
-
 .mw-filepage-resolutioninfo {
 	margin-top: var( --space-xs );
 	margin-right: ~'calc( var(  --space-xxs ) * -1 )';
@@ -109,10 +52,6 @@
 	margin-bottom: var( --space-xl );
 
 	img {
-		// Large image can overflow
-		max-width: 100%;
-		height: auto;
-		background-color: var( --color-surface-2 );
 		transition: var( --transition-hover );
 		transition-property: transform;
 	}

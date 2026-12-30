@@ -8,8 +8,6 @@
  * Date: 2022-11-30
 */
 
-@import '../../resources/variables.less';
-
 .mw-ui-icon-element {
 	border-radius: var( --border-radius-base );
 
@@ -21,19 +19,6 @@
 @media ( hover: hover ) {
 	.mw-ui-icon-element:not( .disabled ):hover {
 		background-color: var( --background-color-button-quiet--hover );
-	}
-}
-
-@media all and ( min-width: @min-width-breakpoint-desktop ) {
-	.mw-ui-icon-with-label-desktop {
-		color: var( --color-subtle ) !important;
-
-		&:hover,
-		&:focus,
-		&:active,
-		&:visited {
-			color: var( --color-subtle );
-		}
 	}
 }
 

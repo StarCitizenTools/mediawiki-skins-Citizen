@@ -12,18 +12,8 @@
 @import '../../../resources/mixins.less';
 
 /* default.less */
-.mw-plusminus {
-	&-pos {
-		color: var( --color-success );
-	}
-
-	&-neg {
-		color: var( --color-destructive );
-	}
-
-	&-null {
-		color: var( --color-subtle );
-	}
+.mw-plusminus-null {
+	color: var( --color-subtle );
 }
 
 .mw-changeslist {
@@ -40,10 +30,6 @@
 		/* Disable timeline dot for nested changeline */
 		.mw-changeslist-line::before {
 			content: none;
-		}
-
-		&-inner {
-			color: var( --color-subtle );
 		}
 
 		/* Add nested indent line */

@@ -28,18 +28,11 @@
 	color: var( --color-subtle );
 	border: var( --border-width-base ) solid var( --border-color-base );
 	border-radius: var( --border-radius-medium );
-
-	> p {
-		margin-top: 0;
-	}
 }
 
 /* Installed software */
 #sv-software {
 	display: block;
-	max-width: none;
-	line-height: var( --line-height-small );
-	box-shadow: none;
 
 	tbody {
 		display: grid;
@@ -123,15 +116,5 @@ span.mw-version-ext-vcs-version {
 	img {
 		max-width: 100%;
 		height: auto;
-	}
-}
-
-.skin-theme-clientpref-night {
-	#mw-allmessagestable tbody:hover td {
-		background-color: var( --background-color-progressive-subtle );
-	}
-
-	.mw-protectedpages-unknown {
-		color: var( --color-subtle );
 	}
 }
