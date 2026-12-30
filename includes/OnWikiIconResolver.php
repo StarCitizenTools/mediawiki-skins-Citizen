@@ -64,7 +64,13 @@ class OnWikiIconResolver {
 			return null;
 		}
 		if ( preg_match( self::SVG_DATA_URI_PATTERN, $icon ) === 1 ) {
-			return CSSMin::buildUrlValue( $icon );
+			// A raw line break would end the CSS string that holds the URI, and
+			// a data URI reads percent-encoded control characters the same
+			return CSSMin::buildUrlValue( preg_replace_callback(
+				'/[\x00-\x1F\x7F]/',
+				static fn ( array $match ): string => rawurlencode( $match[0] ),
+				$icon
+			) );
 		}
 		return $this->resolveCodexIcon( $icon );
 	}

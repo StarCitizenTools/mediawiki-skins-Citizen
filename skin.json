@@ -771,6 +771,9 @@
 				"citizen-notifications-preferences"
 			]
 		},
+		"skins.citizen.menuIcons": {
+			"class": "MediaWiki\\Skins\\Citizen\\ResourceLoader\\SiteColumnMenuIconsModule"
+		},
 		"skins.citizen.icons": {
 			"selectorWithoutVariant": ".mw-ui-icon-wikimedia-{name}:before",
 			"useDataURI": false,

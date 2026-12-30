@@ -131,6 +131,8 @@ class SiteColumnMenuTest extends MediaWikiIntegrationTestCase {
 		yield 'id breaking the pattern' => [ [ 'label' => 'Bad id', 'id' => 'Bad Id', 'link' => 'Example' ] ];
 		yield 'link not a string' => [ [ 'label' => 'Bad', 'link' => [ 'Example' ] ] ];
 		yield 'children not a list' => [ [ 'label' => 'Bad', 'link' => 'Example', 'items' => 'x' ] ];
+		yield 'icon not a string' => [ [ 'label' => 'Bad', 'link' => 'Example', 'icon' => [ 'home' ] ] ];
+		yield 'file not a string' => [ [ 'label' => 'Bad', 'link' => 'Example', 'file' => 5 ] ];
 	}
 
 	/**
@@ -210,5 +212,35 @@ class SiteColumnMenuTest extends MediaWikiIntegrationTestCase {
 		] ] ] );
 
 		$this->assertSame( 'mainpage-description', $sections['Section']['items'][0]['id'] );
+	}
+
+	public function testGetSectionsNamesEachIconByAClassItsSourcesShare(): void {
+		$sections = $this->getSections( [ [ 'label' => 'Section', 'items' => [
+			[ 'label' => 'A', 'link' => 'A', 'icon' => 'home' ],
+			[ 'label' => 'B', 'link' => 'B', 'icon' => ' home ' ],
+			[ 'label' => 'C', 'link' => 'C', 'icon' => 'home', 'file' => 'Home.svg' ],
+			self::link( 'No icon' ),
+		] ] ] );
+
+		[ $a, $b, $c, $none ] = $sections['Section']['items'];
+		$this->assertMatchesRegularExpression( '/^citizen-menu__icon--[0-9a-f]{8}$/', $a['icon']['class'] );
+		$this->assertSame( [ 'icon' => 'home', 'file' => null ], array_diff_key( $a['icon'], [ 'class' => true ] ) );
+		$this->assertSame( $a['icon']['class'], $b['icon']['class'] );
+		$this->assertNotSame( $a['icon']['class'], $c['icon']['class'] );
+		$this->assertNull( $none['icon'] );
+	}
+
+	public function testGetIconsListsEachIconOnceAtAnyDepth(): void {
+		$sections = $this->getSections( [ [ 'label' => 'Section', 'items' => [
+			[ 'label' => 'Group', 'icon' => 'folder', 'items' => [
+				[ 'label' => 'Child', 'link' => 'Child', 'icon' => 'home' ],
+			] ],
+			[ 'label' => 'Again', 'link' => 'Again', 'icon' => 'home' ],
+		] ] ] );
+
+		$icons = SiteColumnMenu::getIcons( $sections );
+
+		$this->assertSame( [ 'folder', 'home' ], array_column( $icons, 'icon' ) );
+		$this->assertSame( array_keys( $icons ), array_column( $icons, 'class' ) );
 	}
 }
