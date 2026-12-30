@@ -3,11 +3,12 @@ name: 📚 Docs deploy
 on:
   push:
     branches: [main]
-    # The built-in preferences reference is generated from these at build
-    # time, so a change to one of them makes the published docs stale.
+    # The preferences and color references are built from these, so a change
+    # to one of them makes the published docs stale.
     paths:
       - "docs/**"
       - "resources/skins.citizen.preferences/**"
+      - "resources/skins.citizen.tokens/**"
       - "includes/SkinCitizen.php"
       - "i18n/en.json"
   release:

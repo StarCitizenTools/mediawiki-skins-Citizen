@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "docs/**"
+      # The color reference is built from these
+      - "resources/skins.citizen.tokens/**"
   workflow_dispatch:
 
 concurrency:
