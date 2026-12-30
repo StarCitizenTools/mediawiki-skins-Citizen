@@ -3,9 +3,9 @@
  *
  * SkinStyles for Extension:AdvancedSearch
  * Module: ext.advancedSearch.styles
- * Version: REL1_39 3a0eed7
+ * Version: REL1_47 01210bf
  *
- * Date: 2022-12-12
+ * Date: 2026-12-30
 */
 
 @import '../../../resources/mixins.less';
@@ -16,8 +16,7 @@
 }
 
 // Align with Citizen label styles
-.mw-advancedSearch-searchPreview-label,
-.advancedsearch-namespacesPreview-label {
+.mw-advancedSearch-searchPreview-label {
 	margin-right: var( --space-xs );
 	color: var( --color-subtle );
 	.mixin-citizen-font-styles( 'overline' );
@@ -31,14 +30,12 @@
 	border-radius: var( --border-radius-base );
 
 	fieldset {
-		margin-top: var( --space-md );
 		border-top-color: var( --border-color-base );
 	}
 
 	.oo-ui-labelElement > .oo-ui-fieldsetLayout-header > .oo-ui-labelElement-label {
 		font-size: var( --font-size-small );
 		font-weight: var( --font-weight-medium );
-		color: var( --color-subtle );
 		background: var( --color-surface-2 );
 	}
 }
@@ -57,7 +54,6 @@
 			border-color: transparent;
 
 			&:hover {
-				color: inherit;
 				background-color: var( --background-color-button-quiet--hover );
 			}
 
@@ -84,15 +80,8 @@
 	}
 }
 
-.mw-advancedSearch-namespace-selection-header {
-	> .mw-advancedSearch-namespace-search-in-label {
-		font-weight: var( --font-weight-semi-bold );
-	}
-}
-
 .mw-advancedSearch-namespace-selection {
 	max-width: none;
-	margin-top: 0;
 	background: var( --color-surface-2 );
 	border: 0;
 	border-radius: var( --border-radius-base );
@@ -105,23 +94,4 @@
 
 .mw-advancedSearch-namespaceFilter.oo-ui-tagMultiselectWidget {
 	max-width: none;
-}
-
-.mw-advancedSearch-namespaceFilter .oo-ui-tagMultiselectWidget-handle {
-	border-radius: 0 0 var( --border-radius-base ) var( --border-radius-base );
-}
-
-.mw-advancedSearch-namespaceFilter .oo-ui-tagMultiselectWidget-input .oo-ui-inputWidget-input {
-	background-color: var( --color-surface-0 );
-}
-
-.oo-ui-tagMultiselectWidget.oo-ui-widget-enabled.oo-ui-tagMultiselectWidget-outlined .oo-ui-tagItemWidget.oo-ui-widget-enabled {
-	&.selected {
-		background-color: var( --background-color-progressive-subtle );
-		border-color: var( --color-progressive );
-	}
-}
-
-.oo-ui-popupWidget-popup .mw-advancedSearch-tooltip-head {
-	color: var( --color-subtle );
 }
