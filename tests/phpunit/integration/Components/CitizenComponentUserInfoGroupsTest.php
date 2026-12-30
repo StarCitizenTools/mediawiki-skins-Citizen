@@ -49,12 +49,11 @@ class CitizenComponentUserInfoGroupsTest extends MediaWikiIntegrationTestCase {
 		$item = $items[0];
 
 		$this->assertSame( 'group-sysop-member', $item['item-id'] );
-		$this->assertSame( 'citizen-userInfo-usergroup', $item['item-class'] );
 		$this->assertNotNull( $item['array-links'], 'sysop has a grouppage message, so it must link' );
 		$this->assertSame( '', $item['text'], 'a linked group carries no plain-text fallback' );
 		$this->assertStringContainsString(
 			'Administrators',
-			$item['array-links']['href'],
+			$item['array-links']['array-attributes'][0]['value'],
 			'target comes from grouppage-sysop, not the singular member name'
 		);
 		$this->assertSame( 'Administrator', $item['array-links']['text'] );
@@ -86,10 +85,10 @@ class CitizenComponentUserInfoGroupsTest extends MediaWikiIntegrationTestCase {
 		);
 		$this->assertStringContainsString(
 			'Interface_administrators',
-			$link['href'],
+			$link['array-attributes'][0]['value'],
 			'target stays on the content-language grouppage message'
 		);
-		$this->assertStringNotContainsString( 'Oberfl', $link['href'] );
+		$this->assertStringNotContainsString( 'Oberfl', $link['array-attributes'][0]['value'] );
 	}
 
 	public function testNoGroupsProducesNoSection(): void {

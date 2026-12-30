@@ -1,8 +1,10 @@
 {{! Not a nav: the footer is a landmark already, see also Menu.mustache }}
-<div id="{{id}}" {{#className}}class="{{.}}"{{/className}}>
+{{^is-empty}}
+<div id="{{id}}" class="noprint">
 	<ul>
 		{{#array-items}}
 		<li id="{{id}}">{{{html}}}</li>
 		{{/array-items}}
 	</ul>
 </div>
+{{/is-empty}}

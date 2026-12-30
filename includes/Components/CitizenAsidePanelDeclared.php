@@ -100,10 +100,6 @@ class CitizenAsidePanelDeclared implements CitizenAsidePanel {
 			: $this->label;
 	}
 
-	public function getIcon(): string {
-		return '';
-	}
-
 	public function getOrder(): int {
 		return $this->order;
 	}

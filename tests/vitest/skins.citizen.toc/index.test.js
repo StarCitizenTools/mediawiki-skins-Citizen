@@ -62,8 +62,7 @@ describe( 'tableOfContents module entry', () => {
 			matchMedia: vi.fn( () => ( {
 				// Desktop breakpoint matches so the scroll spy is active
 				matches: true,
-				addEventListener: vi.fn(),
-				removeEventListener: vi.fn()
+				addEventListener: vi.fn()
 			} ) ),
 			getComputedStyle: vi.fn( () => ( {
 				getPropertyValue: vi.fn( () => '75' )
@@ -205,8 +204,7 @@ describe( 'tableOfContents module entry', () => {
 		// standing list, and the active section is that pill's value.
 		win.matchMedia = vi.fn( () => ( {
 			matches: false,
-			addEventListener: vi.fn(),
-			removeEventListener: vi.fn()
+			addEventListener: vi.fn()
 		} ) );
 		mw.util.getTargetFromFragment = vi.fn( () => tocItem );
 		const MockIntersectionObserver = vi.fn( function () {

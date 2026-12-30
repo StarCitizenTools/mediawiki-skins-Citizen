@@ -239,16 +239,6 @@ describe( 'createSectionObserver', () => {
 		expect( lastCall[ 0 ] ).toBe( 'scroll' );
 	} );
 
-	it( 'should remove scroll listener and disconnect observer on unmount', () => {
-		const obs = createObserver( { elements: [] } );
-		const scrollHandler = win.addEventListener.mock.calls[ 0 ][ 1 ];
-
-		obs.unmount();
-
-		expect( win.removeEventListener ).toHaveBeenCalledWith( 'scroll', scrollHandler );
-		expect( mockObserverInstance.disconnect ).toHaveBeenCalled();
-	} );
-
 	it( 'should not throw when IntersectionObserver delivers an empty entries array', () => {
 		const el = makeElement( 'empty-test' );
 		const obs = createObserver( { elements: [ el ] } );

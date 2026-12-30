@@ -76,11 +76,6 @@
 		flex-shrink: 0; // let _inner handle the overflow
 		flex-direction: var( --header-direction );
 		gap: var( --space-xxs );
-
-		// Hide top-level menu header labels
-		> .citizen-menu > .citizen-menu__heading {
-			.mixin-citizen-screen-reader-only;
-		}
 	}
 
 	&__start {
@@ -146,13 +141,6 @@
 
 @media ( min-width: @min-width-breakpoint-desktop ) {
 	.citizen-header {
-		inset-block: var( --header-inset-block-start ) var( --header-inset-block-end );
-		inset-inline: var( --header-inset-inline-start ) var( --header-inset-inline-end );
-		border-block-start-width: var( --header-border-block-start-width );
-		border-block-end-width: var( --header-border-block-end-width );
-		border-inline-start-width: var( --header-border-inline-start-width );
-		border-inline-end-width: var( --header-border-inline-end-width );
-
 		// On a side header the divider runs edge to edge, and closes the top
 		// band at --header-size: the header's padding, the logo button, and
 		// the padding under it less the border. The site column's head and the

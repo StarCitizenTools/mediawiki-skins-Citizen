@@ -81,7 +81,7 @@ class PageActionsTest extends MediaWikiUnitTestCase {
 
 		$subject = $actions->get( PageActions::SUBJECT );
 
-		$this->assertSame( [ 'ca-nstab-user' => 'article' ], array_column( $subject, 'icon', 'id' ) );
+		$this->assertSame( [ "[id='ca-nstab-user'] > a" => 'article' ], array_column( $subject, 'icon', 'target' ) );
 	}
 
 	public function testTargetIsAValidSelectorForAnyNamespaceName(): void {

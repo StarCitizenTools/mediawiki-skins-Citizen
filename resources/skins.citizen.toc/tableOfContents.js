@@ -45,22 +45,11 @@ const COLLAPSE_ENABLED_CLASS = 'citizen-toc--collapse-enabled';
  */
 
 /**
- * @callback onToggleClick
- * @param {string} id The id of the list item corresponding to the arrow.
- */
-
-/**
- * @callback onTogglePinned
- */
-
-/**
  * @typedef {Object} TableOfContentsProps
  * @property {HTMLElement} container The container element for the table of contents.
  * @property {onHeadingClick} onHeadingClick Called when a section link is clicked.
  * @property {onHashChange} onHashChange Called when a hash change event
  * matches the id of a LINK_CLASS anchor element.
- * @property {onToggleClick} [onToggleClick] Called when an arrow is clicked.
- * @property {onTogglePinned} onTogglePinned Called when pinned toggle buttons are clicked.
  * @property {Window} window
  * @property {Document} document
  * @property {Object} mw
@@ -122,12 +111,11 @@ class TableOfContents {
 		this.handleHashChange = this.handleHashChange.bind( this );
 
 		// Cache reduced motion preference and listen for changes.
-		this.reducedMotionQuery = this.window.matchMedia( '(prefers-reduced-motion: reduce)' );
-		this.reducedMotionEnabled = this.reducedMotionQuery.matches;
-		this.handleReducedMotionChange = ( e ) => {
+		const reducedMotionQuery = this.window.matchMedia( '(prefers-reduced-motion: reduce)' );
+		this.reducedMotionEnabled = reducedMotionQuery.matches;
+		reducedMotionQuery.addEventListener( 'change', ( e ) => {
 			this.reducedMotionEnabled = e.matches;
-		};
-		this.reducedMotionQuery.addEventListener( 'change', this.handleReducedMotionChange );
+		} );
 
 		this.initialize();
 	}
@@ -626,21 +614,6 @@ class TableOfContents {
 	}
 
 	/**
-	 * Bind event listener for clicking on show/hide Table of Contents links.
-	 */
-	bindPinnedToggleListeners() {
-		if ( !this.props.onTogglePinned ) {
-			return;
-		}
-
-		this.document.querySelectorAll( '.citizen-toc-pinnable-header button' ).forEach( ( btn ) => {
-			btn.addEventListener( 'click', () => {
-				this.props.onTogglePinned();
-			} );
-		} );
-	}
-
-	/**
 	 * Bind event listeners for clicking on section headings and toggle buttons.
 	 */
 	bindSubsectionToggleListeners() {
@@ -675,9 +648,6 @@ class TableOfContents {
 				// so classList check will suffice.
 				if ( e.target.closest( `.${ TOGGLE_CLASS }` ) ) {
 					this.toggleExpandSection( tocSection.id );
-					if ( this.props.onToggleClick ) {
-						this.props.onToggleClick( tocSection.id );
-					}
 				}
 			}
 
@@ -718,16 +688,14 @@ class TableOfContents {
 
 		// Bind event listeners.
 		this.bindSubsectionToggleListeners();
-		this.bindPinnedToggleListeners();
 		this.bindHashChangeListener();
 
 		// Recalculate indicator on resize (element sizes change).
 		// Debounce to avoid calling getBoundingClientRect on every pixel of resize.
-		this.handleResize = this.mw.util.debounce( () => {
+		this.window.addEventListener( 'resize', this.mw.util.debounce( () => {
 			this.invalidateIndicatorCache();
 			this.updateIndicatorBar();
-		}, 200 );
-		this.window.addEventListener( 'resize', this.handleResize );
+		}, 200 ) );
 	}
 
 	/**
@@ -795,16 +763,6 @@ class TableOfContents {
 	}
 
 	/**
-	 * Generates the HTML for the table of contents.
-	 *
-	 * @param {Section[]} sections
-	 * @return {string}
-	 */
-	getTableOfContentsHTML( sections ) {
-		return this.getTableOfContentsListHtml( this.getTableOfContentsData( sections ) );
-	}
-
-	/**
 	 * Generates the table of contents List HTML from the templates
 	 *
 	 * @param {Object} data
@@ -835,22 +793,6 @@ class TableOfContents {
 			'citizen-is-collapse-sections-enabled': tableOfContentsLevel1Sections.length > 3 && sections.length >= tableOfContentsConfig.CitizenTableOfContentsCollapseAtCount
 		};
 	}
-
-	/**
-	 * Cleans up the hash change event listener to prevent memory leaks. This
-	 * should be called when the table of contents is permanently no longer
-	 * needed.
-	 */
-	unmount() {
-		this.unbindHashChangeListener();
-		if ( this.handleResize ) {
-			this.window.removeEventListener( 'resize', this.handleResize );
-		}
-		if ( this.reducedMotionQuery && this.handleReducedMotionChange ) {
-			this.reducedMotionQuery.removeEventListener( 'change', this.handleReducedMotionChange );
-		}
-	}
-
 }
 
 TableOfContents.ACTIVE_SECTION_CLASS = ACTIVE_SECTION_CLASS;

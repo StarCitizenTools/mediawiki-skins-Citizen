@@ -112,8 +112,7 @@ function renderTocDom( data ) {
 function createMockMatchMedia( matches = false ) {
 	return vi.fn( () => ( {
 		matches,
-		addEventListener: vi.fn(),
-		removeEventListener: vi.fn()
+		addEventListener: vi.fn()
 	} ) );
 }
 
@@ -129,8 +128,6 @@ function createToc( container, overrides = {} ) {
 		container,
 		onHeadingClick: vi.fn(),
 		onHashChange: vi.fn(),
-		onToggleClick: vi.fn(),
-		onTogglePinned: vi.fn(),
 		window: {
 			addEventListener: vi.fn(),
 			removeEventListener: vi.fn(),
@@ -669,33 +666,6 @@ describe( 'TableOfContents', () => {
 			toc.handleHashChange();
 
 			expect( onHashChange ).not.toHaveBeenCalled();
-		} );
-	} );
-
-	describe( 'unmount', () => {
-		it( 'should remove hashchange and resize event listeners from window', () => {
-			const { container } = renderTocDom();
-			const win = {
-				addEventListener: vi.fn(),
-				removeEventListener: vi.fn(),
-				location: { hash: '' },
-				matchMedia: createMockMatchMedia(),
-				innerHeight: 800,
-				requestAnimationFrame: ( cb ) => cb()
-			};
-
-			const toc = createToc( container, { window: win } );
-
-			toc.unmount();
-
-			expect( win.removeEventListener ).toHaveBeenCalledWith(
-				'hashchange',
-				expect.any( Function )
-			);
-			expect( win.removeEventListener ).toHaveBeenCalledWith(
-				'resize',
-				expect.any( Function )
-			);
 		} );
 	} );
 } );

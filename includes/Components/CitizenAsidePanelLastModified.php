@@ -27,10 +27,6 @@ class CitizenAsidePanelLastModified implements CitizenAsidePanel {
 		return $this->localizer->msg( 'citizen-page-info-lastmod' )->text();
 	}
 
-	public function getIcon(): string {
-		return 'history';
-	}
-
 	public function getOrder(): int {
 		return 10;
 	}
@@ -63,7 +59,6 @@ class CitizenAsidePanelLastModified implements CitizenAsidePanel {
 			)->text(),
 			'datetime' => wfTimestamp( TS_ISO_8601, $this->lastModifiedData['timestamp'] ),
 			'date' => $this->lastModifiedData['date'],
-			'icon' => $this->getIcon(),
 		];
 	}
 }

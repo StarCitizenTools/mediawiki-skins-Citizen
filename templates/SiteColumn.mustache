@@ -9,15 +9,13 @@
 			<div class="citizen-site-column__header">
 				{{! Not the shared Wordmark partial: only here is a long name cut short,
 				    after two lines, so only here does it need its full text on hover. }}
-				{{#data-logos}}
-				{{#wordmark}}
+				{{#data-logos.wordmark}}
 				<img class="mw-logo-wordmark" alt="{{msg-sitetitle}}"
 					src="{{src}}" width="{{width}}" height="{{height}}">
-				{{/wordmark}}
-				{{^wordmark}}
+				{{/data-logos.wordmark}}
+				{{^data-logos.wordmark}}
 				<div class="mw-logo-wordmark" title="{{msg-sitetitle}}">{{msg-sitetitle}}</div>
-				{{/wordmark}}
-				{{/data-logos}}
+				{{/data-logos.wordmark}}
 			</div>
 			{{#data-main-menu}}
 				{{>MainMenu}}

@@ -103,13 +103,13 @@
 				transform: none;
 			}
 
-			.citizen-sticky-header-page-info {
+			.citizen-sticky-header-page-title {
 				transform: translateX( calc( var( --size-icon ) + var( --space-xs ) ) );
 			}
 
 			// CSSJanus only mirrors translateX() given a plain quantity, never a
 			// calc(), so the offset is negated by hand for RTL
-			&:dir( rtl ) .citizen-sticky-header-page-info {
+			&:dir( rtl ) .citizen-sticky-header-page-title {
 				transform: translateX( calc( ( var( --size-icon ) + var( --space-xs ) ) * -1 ) );
 			}
 		}
@@ -124,30 +124,16 @@
 		}
 	}
 
-	&-page-info {
-		overflow: hidden;
-		transition-timing-function: var( --transition-timing-function-ease );
-		transition-duration: var( --transition-duration-base );
-		transition-property: transform;
-	}
-
-	&-page-title,
-	&-page-tagline {
+	&-page-title {
 		overflow: hidden;
 		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-
-	&-page-title {
 		font-size: var( --font-size-large );
 		font-weight: var( --font-weight-semi-bold );
 		color: var( --color-emphasized );
-	}
-
-	&-page-tagline {
-		display: none;
-		font-size: var( --font-size-x-small );
-		color: var( --color-subtle );
+		white-space: nowrap;
+		transition-timing-function: var( --transition-timing-function-ease );
+		transition-duration: var( --transition-duration-base );
+		transition-property: transform;
 	}
 }
 

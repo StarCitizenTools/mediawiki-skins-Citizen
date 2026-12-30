@@ -29,10 +29,6 @@ class CitizenAsidePanelTableOfContents implements CitizenAsidePanel {
 		return $this->localizer->msg( 'toc' )->text();
 	}
 
-	public function getIcon(): string {
-		return 'listBullet';
-	}
-
 	public function getOrder(): int {
 		return 20;
 	}

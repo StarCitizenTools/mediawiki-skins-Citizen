@@ -19,7 +19,7 @@ class CitizenComponentStickyHeaderTest extends MediaWikiUnitTestCase {
 	 * @param string[] $tabIds
 	 * @return array[]
 	 */
-	private function getButtons( array $tabIds ): array {
+	private function getActions( array $tabIds ): array {
 		$tabs = array_map(
 			static fn ( string $id ): array => [ 'id' => $id, 'array-links' => [ [ 'text' => $id ] ] ],
 			$tabIds
@@ -28,46 +28,34 @@ class CitizenComponentStickyHeaderTest extends MediaWikiUnitTestCase {
 			[ 'is-visible' => true, 'is-sharable' => true, 'msg-citizen-share' => 'Share' ],
 			$tabs
 		) );
-		return $header->getTemplateData()['array-icon-buttons'];
+		return $header->getTemplateData()['array-actions'];
 	}
 
-	public function testButtonsAreInTheBarsOwnOrder(): void {
-		$buttons = $this->getButtons( [
+	public function testActionsAreInTheBarsOwnOrder(): void {
+		$actions = $this->getActions( [
 			'ca-addsection', 'ca-ve-edit', 'ca-edit', 'ca-history',
 			'ca-view', 'ca-viewsource', 'ca-talk', 'ca-nstab-main',
 		] );
 
 		$this->assertSame( [
-			'citizen-share-sticky-header',
-			'ca-view-sticky-header',
-			'ca-subject-sticky-header',
-			'ca-history-sticky-header',
-			'ca-ve-edit-sticky-header',
-			'ca-edit-sticky-header',
-			'ca-viewsource-sticky-header',
-			'ca-addsection-sticky-header',
-			'ca-talk-sticky-header',
-		], array_column( $buttons, 'id' ) );
+			'citizen-share',
+			'ca-view',
+			'ca-subject',
+			'ca-history',
+			'ca-ve-edit',
+			'ca-edit',
+			'ca-viewsource',
+			'ca-addsection',
+			'ca-talk',
+		], array_column( $actions, 'id' ) );
 	}
 
-	public function testOnlyActionsThePageHasGetAButton(): void {
-		$buttons = $this->getButtons( [ 'ca-view' ] );
+	public function testOnlyActionsThePageHasAreShown(): void {
+		$actions = $this->getActions( [ 'ca-view' ] );
 
 		$this->assertSame(
-			[ 'citizen-share-sticky-header', 'ca-view-sticky-header' ],
-			array_column( $buttons, 'id' )
+			[ 'citizen-share', 'ca-view' ],
+			array_column( $actions, 'id' )
 		);
-	}
-
-	public function testButtonIsQuietAndOutOfTheTabOrder(): void {
-		$button = $this->getButtons( [ 'ca-view' ] )[1];
-
-		$this->assertStringContainsString( 'cdx-button--weight-quiet', $button['class'] );
-		$this->assertStringContainsString( 'cdx-button--size-large', $button['class'] );
-		$this->assertStringContainsString( 'cdx-button--icon-only', $button['class'] );
-		$this->assertSame( [
-			[ 'key' => 'tabindex', 'value' => '-1' ],
-			[ 'key' => 'data-mw-citizen-click-target', 'value' => "[id='ca-view'] > a" ],
-		], $button['array-attributes'] );
 	}
 }

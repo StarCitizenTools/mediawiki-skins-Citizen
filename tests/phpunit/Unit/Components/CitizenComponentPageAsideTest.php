@@ -30,7 +30,6 @@ class CitizenComponentPageAsideTest extends MediaWikiUnitTestCase {
 		$mock = $this->createMock( CitizenAsidePanel::class );
 		$mock->method( 'getId' )->willReturn( $id );
 		$mock->method( 'getLabel' )->willReturn( ucfirst( $id ) );
-		$mock->method( 'getIcon' )->willReturn( 'article' );
 		$mock->method( 'getOrder' )->willReturn( $order );
 		$mock->method( 'hasContent' )->willReturn( $hasContent );
 		$mock->method( 'getPlacement' )->willReturn( $placement );

@@ -136,19 +136,11 @@ function createSectionObserver( deps ) {
 		}
 	}
 
-	function bindScrollListener() {
-		win.addEventListener( 'scroll', handleScroll );
-	}
-
-	function unbindScrollListener() {
-		win.removeEventListener( 'scroll', handleScroll );
-	}
-
 	/**
 	 * Pauses intersection observation until `resume` is called.
 	 */
 	function pause() {
-		unbindScrollListener();
+		win.removeEventListener( 'scroll', handleScroll );
 		clearTimeout( timeoutId );
 		timeoutId = undefined;
 		// Assume current is no longer valid while paused.
@@ -159,16 +151,7 @@ function createSectionObserver( deps ) {
 	 * Resumes intersection observation.
 	 */
 	function resume() {
-		bindScrollListener();
-	}
-
-	/**
-	 * Cleans up event listeners and intersection observer. Should be called when
-	 * the observer is permanently no longer needed.
-	 */
-	function unmount() {
-		unbindScrollListener();
-		observer.disconnect();
+		win.addEventListener( 'scroll', handleScroll );
 	}
 
 	/**
@@ -180,21 +163,19 @@ function createSectionObserver( deps ) {
 		elements = list;
 	}
 
-	bindScrollListener();
+	resume();
 
 	/**
 	 * @typedef {Object} SectionObserver
 	 * @property {calcIntersection} calcIntersection
 	 * @property {pause} pause
 	 * @property {resume} resume
-	 * @property {unmount} unmount
 	 * @property {setElements} setElements
 	 */
 	return {
 		calcIntersection,
 		pause,
 		resume,
-		unmount,
 		setElements
 	};
 }

@@ -78,11 +78,6 @@ class CitizenComponentPageTools implements CitizenComponent {
 			// There are edge cases where the menu is completely empty
 			'has-overflow' => (bool)$articleTools,
 			'has-languages' => $hasLanguages,
-			/*
-			 * FIXME: ULS does not trigger for some reason, disabling it for now
-			 * 'is-uls-ready' => $this->shouldShowULS( $variantsData ),
-			 */
-			'is-uls-ready' => false,
 			'int-language-count' => $this->numLanguages,
 			'is-sharable' => $this->config->get( 'CitizenEnableShare' )
 				&& $this->title->exists()
