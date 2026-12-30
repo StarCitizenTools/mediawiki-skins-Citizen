@@ -3698,6 +3698,8 @@ Only site CSS, and gadgets that open or close the menus, need the new selectors:
 | `#citizen-notifications-details` | `.citizen-notifications-button` |
 | `#citizen-search-details`, `#citizen-search-summary` | `#citizen-search-button` |
 | `.citizen-dropdown-details[open] + .citizen-menu__card` | `.citizen-menu__card:popover-open` |
+| `.citizen-dropdown` | `.citizen-header__item`, `.citizen-page-actions__item` or `.citizen-toc` |
+| `.citizen-page-actions__tabs .cdx-button` | `.citizen-page-actions__tabs a` |
 | `#citizen-sticky-header-more`, `#citizen-sticky-header-languages` | `.citizen-sticky-header [popovertarget]` |
 
 An open menu is drawn above everything else on the page, whatever its `z-index`.
