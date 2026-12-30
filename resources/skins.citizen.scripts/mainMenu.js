@@ -8,8 +8,8 @@
  * column, or beside the panel that holds its group, on a click or once the
  * pointer rests on the button. Otherwise it takes the place of the level it
  * opened from, with a button back. Arrow keys move focus within a level.
- * A column opened over the page opens the panels down to the page being
- * viewed.
+ * The menu itself opens no panel for the page being viewed, only marks the
+ * groups that hold it, so the reader always starts from the whole menu.
  *
  * The open levels form a path, outermost first. Opening a group closes any
  * level open beside it or inside that.
@@ -90,8 +90,6 @@ function createMainMenu( { document, window, mw } ) {
 	let isFlyout = false;
 	// Whether the pointer resting on its button opened the outermost, so leaving closes them
 	let isHoverOpened = false;
-	// Whether the open panels are those opened for the page being viewed, untouched by the reader
-	let isOpenedForPage = false;
 	let panelCount = 0;
 	/** @type {ReturnType<typeof setTimeout>|undefined} */
 	let openTimer;
@@ -131,12 +129,10 @@ function createMainMenu( { document, window, mw } ) {
 	}
 
 	/**
-	 * While a level is open, the column leaves Escape to this script. Panels
-	 * opened for the page being viewed were not asked for, so until the reader
-	 * opens or closes one, Escape closes the column with them.
+	 * While a level is open, the column leaves Escape to this script.
 	 */
 	function syncLayer() {
-		menu.classList.toggle( LAYER_CLASS, path.length > 0 && !isOpenedForPage );
+		menu.classList.toggle( LAYER_CLASS, path.length > 0 );
 	}
 
 	/**
@@ -306,7 +302,6 @@ function createMainMenu( { document, window, mw } ) {
 		if ( path.length === 0 ) {
 			isFlyout = false;
 			isHoverOpened = false;
-			isOpenedForPage = false;
 			cancelHoverClose();
 			unbindWhileOpen();
 		}
@@ -333,11 +328,9 @@ function createMainMenu( { document, window, mw } ) {
 	 * @param {HTMLElement} branch
 	 * @param {Object} [options]
 	 * @param {boolean} [options.isHover] Whether the pointer resting on its button opens it
-	 * @param {boolean} [options.takesFocus] Whether a panel that hides its button
-	 *  takes focus in its place, as it does when the reader opens it
 	 * @param {string} [options.pointerType] What pressed its button, if a pointer did
 	 */
-	function open( branch, { isHover = false, takesFocus = true, pointerType = '' } = {} ) {
+	function open( branch, { isHover = false, pointerType = '' } = {} ) {
 		clearTimeout( openTimer );
 		cancelHoverClose();
 		const parent = parentOf( branch );
@@ -373,39 +366,13 @@ function createMainMenu( { document, window, mw } ) {
 			menu.scrollTop = 0;
 		}
 		// The panel hides the button that opened it
-		if ( takesFocus ) {
-			/** @type {HTMLElement} */ ( panel.querySelector( `.${ TITLE_CLASS }` ) ).focus();
-		}
-	}
-
-	/**
-	 * Open the panels down to the page being viewed, in place, so a column
-	 * opened over the page shows where the reader is. Beside the column they
-	 * would cover more of the page, so there, as in a docked column, the
-	 * groups that hold the page are only marked.
-	 */
-	function openCurrent() {
-		const current = menu.querySelector( 'a[aria-current="page"]' );
-		/** @type {HTMLElement[]} */
-		const branches = [];
-		let branch = current && /** @type {HTMLElement|null} */ ( current.closest( `.${ BRANCH_CLASS }` ) );
-		while ( branch ) {
-			branches.unshift( branch );
-			branch = parentOf( branch );
-		}
-		if ( branches.length > 0 && !canFlyout() ) {
-			branches.forEach( ( level ) => open( level, { takesFocus: false } ) );
-			isOpenedForPage = true;
-			syncLayer();
-		}
+		/** @type {HTMLElement} */ ( panel.querySelector( `.${ TITLE_CLASS }` ) ).focus();
 	}
 
 	/**
 	 * @param {MouseEvent} event
 	 */
 	function onClick( event ) {
-		isOpenedForPage = false;
-		syncLayer();
 		const target = /** @type {Element} */ ( event.target );
 		if ( target.closest( `.${ BACK_CLASS }` ) ) {
 			buttonOf( closeLevel() ).focus();
@@ -447,8 +414,8 @@ function createMainMenu( { document, window, mw } ) {
 		if ( !isFlyout && !column.contains( target ) && target !== document.body ) {
 			return;
 		}
-		// The browser closes the column, with these, or what is open over them
-		if ( isOpenedForPage || hasOpenPopover( menu.closest( '.citizen-menu__card' ) || menu ) ) {
+		// The browser closes what is open over them
+		if ( hasOpenPopover( menu.closest( '.citizen-menu__card' ) || menu ) ) {
 			return;
 		}
 		const branch = path[ path.length - 1 ];
@@ -466,7 +433,6 @@ function createMainMenu( { document, window, mw } ) {
 	/**
 	 * Slide the menu in as a level opens in place or closes, so the reader
 	 * sees which way they went: the styles animate it while it has the class.
-	 * Panels the menu opens by itself, as the column opens, do not slide.
 	 *
 	 * @param {string} className
 	 */
@@ -755,16 +721,10 @@ function createMainMenu( { document, window, mw } ) {
 		const card = menu.closest( '.citizen-menu__card' );
 		if ( card ) {
 			card.addEventListener( 'toggle', () => {
-				if ( card.matches( ':popover-open' ) ) {
-					openCurrent();
-				} else {
+				if ( !card.matches( ':popover-open' ) ) {
 					closeAll();
 				}
 			} );
-			// Opened before this script ran
-			if ( card.matches( ':popover-open' ) ) {
-				openCurrent();
-			}
 		}
 		window.addEventListener( 'pagehide', closeAll );
 	}
