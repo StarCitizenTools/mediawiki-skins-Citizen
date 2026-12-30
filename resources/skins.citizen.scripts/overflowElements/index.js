@@ -210,6 +210,10 @@ function init( {
 		activeObservers = null;
 	}
 
+	// Lifts the phone float reset in OverflowElements.less. Must come before the
+	// float reads and before any early return.
+	document.documentElement.classList.add( 'citizen-overflow-ready' );
+
 	const nowrapClasses = config.wgCitizenOverflowNowrapClasses;
 	if ( !nowrapClasses || !Array.isArray( nowrapClasses ) ) {
 		mw.log.error(

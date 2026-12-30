@@ -9,6 +9,19 @@
 	pointer-events: auto;
 }
 
+// The wrapper does not float on phones, so what it is about to wrap must not
+// float before that either, or the text beside it drops when the script runs.
+// CitizenSkinModule sets the variable: it leaves out the classes that skip the
+// wrapper, and the ones a wiki moves onto it.
+@media ( max-width: @max-width-breakpoint-mobile ) {
+	.client-js:not( .citizen-overflow-ready ) .mw-body-content {
+		.wikitable:not( .wikitable .wikitable )@{citizen-overflow-not-stacked},
+		.citizen-overflow@{citizen-overflow-not-stacked} {
+			float: none !important;
+		}
+	}
+}
+
 // Elements enhanced by overflowElements.js
 .citizen-overflow {
 	// The wrapper this element is about to be moved into is a scroll
