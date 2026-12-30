@@ -8,6 +8,8 @@
  * Date: 2026-12-30
 */
 
+@import '../../../resources/mixins.less';
+
 .statstable {
 	> * > tr {
 		&.tux-statstable-even > td {
@@ -15,6 +17,8 @@
 		}
 
 		> th {
+			.mixin-citizen-header-offset-block-start();
+			top: var( --header-offset-block-start );
 			background-color: var( --color-surface-3 );
 			border-color: var( --border-color-base );
 		}
