@@ -1,6 +1,7 @@
  {{!
  	string link-mainpage link to the main page
 	string msg-citizen-site-column-toggle The label used by the site column button
+	bool preferences-enabled whether the wiki has the preferences panel
 }}
 <header class="mw-header citizen-header">
 	{{>Header__logo}}
@@ -11,7 +12,7 @@
 	{{! Left empty for the wiki's own buttons, which its site script adds }}
 	<div class="citizen-header__extra"></div>
 	<div class="citizen-header__end">
-		{{>Preferences}}
+		{{#preferences-enabled}}{{>Preferences}}{{/preferences-enabled}}
 		{{#data-notifications}}{{>Notifications}}{{/data-notifications}}
 		{{>UserMenu}}
 	</div>
