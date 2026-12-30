@@ -915,7 +915,6 @@
 			"+ext.echo.ui": "skinStyles/extensions/Echo/ext.echo.ui.less",
 			"+ext.floatingUI": "skinStyles/extensions/FloatingUI/ext.floatingUI.less",
 			"+ext.flaggedRevs.basic": "skinStyles/extensions/FlaggedRevs/ext.flaggedRevs.basic.less",
-			"+ext.graph.styles": "skinStyles/extensions/Graph/ext.graph.styles.less",
 			"+ext.kartographer.style": "skinStyles/lib/leaflet/leaflet.less",
 			"+ext.Lingo": "skinStyles/extensions/Lingo/ext.Lingo.less",
 			"+ext.maps.leaflet.library": "skinStyles/lib/leaflet/leaflet.less",
