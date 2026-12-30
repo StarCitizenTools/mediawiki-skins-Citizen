@@ -3,9 +3,7 @@
  *
  * SkinStyles for Extension:SyntaxHighlight
  * Module: ext.pygments
- * Version: REL1_43
- *
- * Date: 2025-01-01
+ * Version: REL1_47 19492d3
  */
 
 /* pygments.generated.css */
@@ -17,8 +15,20 @@
 			color: var( --color-syntax-gray );
 		}
 
-		.err {
-			border-color: var( --background-color-destructive-subtle );
+		// Only the extension's dark palette colors these
+		.err,
+		.esc,
+		.g,
+		.ge,
+		.ges,
+		.gs,
+		.l,
+		.ld,
+		.pm,
+		.py,
+		.x {
+			color: inherit;
+			background-color: transparent;
 		}
 
 		.k {
