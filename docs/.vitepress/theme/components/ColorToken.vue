@@ -26,7 +26,7 @@ const { on = "--background-color-base" } = defineProps<{
 	slots = defineSlots<{ default: () => VNode[] }>(),
 	/* Slot text and not a prop, because the Markdown copies of the docs drop components but keep their text. */
 	name = String(slots.default()[0].children),
-	isPalette = /^--color-(?:neutral|primary|gray)-/.test(name),
+	isPalette = /^--color-[a-z]+-\d+$/.test(name),
 	kind = getKind();
 
 if (!name.startsWith("--")) {
@@ -44,14 +44,15 @@ function getKind() {
 <style lang="less">
 .color-token {
 	display: inline-flex;
-	flex-wrap: wrap;
+	flex-direction: column;
 	gap: 4px 12px;
-	align-items: center;
+	align-items: flex-start;
 	min-width: 185px; /* Fits the name of a palette color on one line */
 
 	@media (min-width: 640px) {
 		td:first-child:nth-last-child(2) & {
-			flex-wrap: nowrap;
+			flex-direction: row;
+			align-items: center;
 			white-space: nowrap;
 		}
 	}
