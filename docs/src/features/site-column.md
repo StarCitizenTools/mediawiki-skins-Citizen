@@ -93,4 +93,5 @@ Icons take the color of the text beside them, so single-color glyphs work best. 
 - **A section or item is missing.** Citizen skips one with an invalid field, so check it against the tables above.
 - **The menu still shows `MediaWiki:Sidebar`.** Check that `menu` is a list with at least one section that has items.
 - **An icon is missing, or there's a blank space where it should be.** Check the name against the [Codex icon list](https://doc.wikimedia.org/codex/latest/icons/all-icons.html), or that the file named in `file` exists.
+- **The current page isn't highlighted.** Its link probably points to a redirect. Link the page itself.
 - **A change doesn't show.** Cached pages keep their old menu until the cache expires or the page is purged.

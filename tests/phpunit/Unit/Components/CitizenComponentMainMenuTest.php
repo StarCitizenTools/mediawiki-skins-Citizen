@@ -25,7 +25,7 @@ class CitizenComponentMainMenuTest extends MediaWikiUnitTestCase {
 		$sidebarData = [];
 
 		// Create a new CitizenComponentMainMenu object
-		$mainMenu = new CitizenComponentMainMenu( $sidebarData, $this->createMock( MessageLocalizer::class ), [] );
+		$mainMenu = new CitizenComponentMainMenu( $sidebarData, $this->createMock( MessageLocalizer::class ), [], '' );
 
 		// Assert that the object is an instance of CitizenComponent
 		$this->assertInstanceOf( CitizenComponent::class, $mainMenu );
@@ -38,7 +38,7 @@ class CitizenComponentMainMenuTest extends MediaWikiUnitTestCase {
 	 */
 	public function testGetTemplateData( array $sidebarData ) {
 		// Create a new CitizenComponentMainMenu object
-		$mainMenu = new CitizenComponentMainMenu( $sidebarData, $this->createMock( MessageLocalizer::class ), [] );
+		$mainMenu = new CitizenComponentMainMenu( $sidebarData, $this->createMock( MessageLocalizer::class ), [], '' );
 
 		// Call the getTemplateData method
 		$templateData = $mainMenu->getTemplateData();

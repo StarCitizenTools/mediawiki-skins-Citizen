@@ -196,11 +196,13 @@ final class SiteColumnMenu {
 		}
 
 		$link = null;
+		$page = null;
 		if ( $linkText !== null ) {
-			$link = $this->resolveLink( $linkText );
-			if ( $link === null ) {
+			$resolved = $this->resolveLink( $linkText );
+			if ( $resolved === null ) {
 				return [];
 			}
+			[ 'attributes' => $link, 'page' => $page ] = $resolved;
 		}
 
 		$children = $this->parseItems( $entries, $depth + 1 );
@@ -213,6 +215,7 @@ final class SiteColumnMenu {
 			'id' => $id,
 			'label' => $labelMsg !== null ? $this->localizer->msg( $labelMsg )->text() : $label,
 			'link' => $link,
+			'page' => $page,
 			'icon' => self::getIcon( $icon, $file ),
 			'items' => $isDeepest ? [] : $children,
 		];
@@ -255,7 +258,9 @@ final class SiteColumnMenu {
 	 * Resolves a link the way MediaWiki:Sidebar does, minus its message
 	 * lookups: a URL with a protocol the wiki allows, else a page title.
 	 *
-	 * @return ?array<string, string> Link attributes, or null for a link that resolves to nothing
+	 * @return ?array{attributes: array<string, string>, page: ?string} The link's
+	 *   attributes and the page on this wiki it opens, by prefixed DB key, or null
+	 *   for a link that resolves to nothing
 	 */
 	private function resolveLink( string $link ): ?array {
 		if ( preg_match( '/^(?i:' . $this->urlUtils->validProtocols() . ')/', $link ) ) {
@@ -268,11 +273,19 @@ final class SiteColumnMenu {
 			if ( $target ) {
 				$attributes['target'] = $target;
 			}
-			return $attributes;
+			return [ 'attributes' => $attributes, 'page' => null ];
 		}
 
 		$title = $this->titleFactory->newFromText( $link );
-		return $title ? [ 'href' => $title->fixSpecialName()->getLinkURL() ] : null;
+		if ( !$title ) {
+			return null;
+		}
+		// The name a special page is shown under, whichever alias the link uses
+		$title = $title->fixSpecialName();
+		return [
+			'attributes' => [ 'href' => $title->getLinkURL() ],
+			'page' => $title->isExternal() ? null : $title->getPrefixedDBkey(),
+		];
 	}
 
 	/**
