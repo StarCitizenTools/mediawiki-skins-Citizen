@@ -9,6 +9,7 @@ use MediaWiki\Rest\ResponseInterface;
 use MediaWiki\Skins\Citizen\Rest\WebAppManifestHandler;
 use MediaWiki\Tests\Rest\Handler\HandlerIntegrationTestTrait;
 use MediaWikiIntegrationTestCase;
+use MockHttpTrait;
 
 /**
  * Requests go through the REST router, so these also cover the route in
@@ -19,6 +20,7 @@ use MediaWikiIntegrationTestCase;
  */
 class WebAppManifestHandlerTest extends MediaWikiIntegrationTestCase {
 	use HandlerIntegrationTestTrait;
+	use MockHttpTrait;
 
 	protected function setUp(): void {
 		parent::setUp();
@@ -200,6 +202,30 @@ class WebAppManifestHandlerTest extends MediaWikiIntegrationTestCase {
 		$response = $this->fetchManifest();
 
 		$this->assertSame( 'application/manifest+json', $response->getHeaderLine( 'Content-Type' ) );
+		$this->assertSame( 'public, max-age=604800', $response->getHeaderLine( 'Cache-Control' ) );
+	}
+
+	/**
+	 * Browsers and CDNs keep the response, so one that lacks a logo has to
+	 * expire long before a complete one, or the logo stays missing for a week.
+	 */
+	public function testExpiresSoonWhenALogoCouldNotBeMeasured(): void {
+		$this->installMockHttp( $this->makeFakeHttpRequest( '', 404 ) );
+		$this->overrideConfigValue( MainConfigNames::Logos, [ '1x' => '/missing.png', 'icon' => '/icon.svg' ] );
+
+		$response = $this->fetchManifest();
+
+		$this->assertSame( 'public, max-age=3600', $response->getHeaderLine( 'Cache-Control' ) );
+	}
+
+	public function testConfiguredIconsKeepTheLongExpiryWhateverTheLogos(): void {
+		$this->overrideConfigValues( [
+			MainConfigNames::Logos => [ '1x' => '/missing.png' ],
+			'CitizenManifestOptions' => [ 'icons' => [ [ 'src' => '/app.png', 'sizes' => '192x192' ] ] ],
+		] );
+
+		$response = $this->fetchManifest();
+
 		$this->assertSame( 'public, max-age=604800', $response->getHeaderLine( 'Cache-Control' ) );
 	}
 }
