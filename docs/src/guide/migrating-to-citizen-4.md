@@ -149,7 +149,7 @@ Citizen 4 can tint the neutral surfaces separately from the accent. `--color-neu
 
 ### Deprecated aliases are removed
 
-These names were kept only so older CSS kept working. Citizen 4 no longer declares them, so CSS that still reads them gets no value:
+These names were kept only so older CSS kept working, or were never used. Citizen 4 no longer declares them, so CSS that still reads them gets no value:
 
 | Removed | Use instead |
 | :--- | :--- |
@@ -161,6 +161,7 @@ These names were kept only so older CSS kept working. Citizen 4 no longer declar
 | `--line-height-xxx-small`, `--line-height-xx-small` | The values themselves, `1.25` and `1.375`. Codex still sets these names, but to other values. |
 | `--box-shadow-drop-small`, `--box-shadow-drop-medium`, `--box-shadow-drop-xx-large` | `--box-shadow-small`, `--box-shadow-medium`, `--box-shadow-large` |
 | `--color-syntax-grey` | `--color-syntax-gray` |
+| `--filter-invert-fixed`, `--filter-invert-primary` | The value itself, `invert( 1 ) hue-rotate( 180deg )`, or `--filter-invert` to invert only in dark themes |
 
 ## Pure black mode becomes the Black theme
 
