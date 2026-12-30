@@ -1,0 +1,36 @@
+/*
+ * Citizen
+ *
+ * SkinStyles for Mapbox.js, on top of the Leaflet styles
+ * Used by Extension:Kartographer
+ * Version: Mapbox.js 3.0.1
+ *
+ * Date: 2026-12-30
+ */
+
+// The icons are black images on buttons with their own background, so give the
+// buttons their light colors and invert them as a whole
+.leaflet-bar > a,
+.leaflet-control-layers-toggle,
+.leaflet-container a.leaflet-popup-close-button {
+	color-scheme: light;
+	filter: var( --filter-invert );
+}
+
+// The icons don't scale with the larger Leaflet buttons
+.leaflet-bar > a {
+	width: 26px;
+	height: 26px;
+}
+
+// The arrow is a border here, not a rotated box as in Leaflet
+.leaflet-popup-tip {
+	background: none;
+	border-top-color: var( --color-surface-1 );
+}
+
+// Kartographer puts a white box behind the attribution
+.leaflet-right.leaflet-bottom,
+.mw-kartographer-interactive:hover .leaflet-right.leaflet-bottom {
+	background-color: var( --background-color-backdrop-light );
+}
