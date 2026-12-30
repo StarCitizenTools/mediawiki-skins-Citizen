@@ -216,6 +216,18 @@ describe( 'popoverCards', () => {
 		expect( overlays().hasAttribute( 'popover' ) ).toBe( false );
 	} );
 
+	it( 'puts the overlays back before it has closed, so that they can take focus', () => {
+		card().showPopover();
+		let parent;
+		card().addEventListener( 'beforetoggle', () => {
+			parent = overlays().parentElement;
+		} );
+
+		card().hidePopover();
+
+		expect( parent ).toBe( document.body );
+	} );
+
 	it( 'does not leave the overlays hidden when something else moved them out', () => {
 		card().showPopover();
 		document.body.append( overlays() );
@@ -264,6 +276,36 @@ describe( 'popoverCards', () => {
 			target.dispatchEvent( event );
 			return event;
 		};
+
+		it( 'on the page beside a card without a backdrop, closes the card', () => {
+			card().showPopover();
+
+			fire( document.getElementById( 'outside' ), 'pointerdown' );
+			fire( document.getElementById( 'outside' ), 'pointerup' );
+
+			expect( card().matches( ':popover-open' ) ).toBe( false );
+		} );
+
+		it( 'in the card or on its button, leaves the card to the browser', () => {
+			card().showPopover();
+
+			[ card().querySelector( 'a' ), document.querySelector( '[popovertarget]' ) ].forEach( ( target ) => {
+				fire( target, 'pointerdown' );
+				fire( target, 'pointerup' );
+			} );
+
+			expect( card().matches( ':popover-open' ) ).toBe( true );
+		} );
+
+		it( 'that turns into a scroll, leaves the card open', () => {
+			card().showPopover();
+
+			fire( document.getElementById( 'outside' ), 'pointerdown' );
+			fire( document.getElementById( 'outside' ), 'pointercancel' );
+			fire( document.getElementById( 'outside' ), 'pointerup' );
+
+			expect( card().matches( ':popover-open' ) ).toBe( true );
+		} );
 
 		it( 'on the backdrop, closes the card before the click', () => {
 			card().showPopover();

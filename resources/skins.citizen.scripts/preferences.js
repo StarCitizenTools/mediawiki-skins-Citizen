@@ -18,14 +18,10 @@ function createPreferences( { document, mw } ) {
 	 * @return {void}
 	 */
 	function init() {
-		const details = document.getElementById( 'citizen-preferences-details' );
-		if ( !details ) {
-			return;
-		}
-
-		const summary = details.querySelector( 'summary' );
+		const card = document.getElementById( 'citizen-preferences-dropdown__card' );
+		const button = document.querySelector( '[popovertarget="citizen-preferences-dropdown__card"]' );
 		const contentEl = document.getElementById( 'citizen-preferences-content' );
-		if ( !summary || !contentEl ) {
+		if ( !card || !button || !contentEl ) {
 			return;
 		}
 
@@ -58,7 +54,7 @@ function createPreferences( { document, mw } ) {
 			}
 		}
 
-		const cancelPrefetch = bindIntentPrefetch( summary, MODULE, mw, { vue: true } );
+		const cancelPrefetch = bindIntentPrefetch( button, MODULE, mw, { vue: true } );
 
 		function load() {
 			if ( mounted || loading ) {
@@ -80,8 +76,8 @@ function createPreferences( { document, mw } ) {
 			);
 		}
 
-		details.addEventListener( 'toggle', () => {
-			if ( details.open ) {
+		card.addEventListener( 'toggle', () => {
+			if ( card.matches( ':popover-open' ) ) {
 				load();
 			}
 		} );

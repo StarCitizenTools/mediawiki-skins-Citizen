@@ -1,15 +1,12 @@
 // @vitest-environment jsdom
 
 const { createPreferences } = require( '../../../resources/skins.citizen.scripts/preferences.js' );
+const { stubPopovers } = require( '../mocks/popovers.js' );
 
 const FIXTURE = `
 <div class="citizen-preferences-dropdown">
-	<details id="citizen-preferences-details">
-		<summary class="citizen-dropdown-summary">
-			<span>Preferences</span>
-		</summary>
-	</details>
-	<div id="citizen-preferences-dropdown__card">
+	<button popovertarget="citizen-preferences-dropdown__card">Preferences</button>
+	<div id="citizen-preferences-dropdown__card" class="citizen-menu__card" popover>
 		<div class="citizen-menu__card-content">
 			<div id="citizen-preferences-content" class="citizen-preferences">
 				<div class="citizen-preferences-skeleton" role="status" aria-busy="true" aria-live="polite">
@@ -33,9 +30,11 @@ describe( 'createPreferences', () => {
 	let mw;
 	let resolveLoad;
 	let rejectLoad;
+	let restorePopovers;
 
 	beforeEach( () => {
 		document.body.innerHTML = FIXTURE;
+		restorePopovers = stubPopovers( window );
 		const usingPromise = new Promise( ( resolve, reject ) => {
 			resolveLoad = resolve;
 			rejectLoad = reject;
@@ -49,24 +48,23 @@ describe( 'createPreferences', () => {
 	} );
 
 	afterEach( () => {
+		restorePopovers();
 		document.body.innerHTML = '';
 		vi.useRealTimers();
 		vi.restoreAllMocks();
 	} );
 
+	const getButton = () => document.querySelector( '[popovertarget]' );
+
 	function setupAndOpen() {
 		createPreferences( { document, mw } ).init();
-		const details = document.getElementById( 'citizen-preferences-details' );
-		// Override .open via a data property so we don't trigger jsdom's
-		// native toggle dispatch (which queues a microtask that conflicts
-		// with both fake timers and our manual dispatch).
-		Object.defineProperty( details, 'open', { value: true, configurable: true } );
-		details.dispatchEvent( new Event( 'toggle' ) );
-		return details;
+		const card = document.getElementById( 'citizen-preferences-dropdown__card' );
+		card.showPopover();
+		return card;
 	}
 
 	describe( 'init', () => {
-		it( 'no-ops when the details element is missing', () => {
+		it( 'no-ops when the menu is missing', () => {
 			document.body.innerHTML = '';
 
 			expect( () => {
@@ -82,8 +80,8 @@ describe( 'createPreferences', () => {
 			} ).not.toThrow();
 		} );
 
-		it( 'no-ops when the summary element is missing', () => {
-			document.querySelector( '#citizen-preferences-details summary' ).remove();
+		it( 'no-ops when the button is missing', () => {
+			getButton().remove();
 
 			expect( () => {
 				createPreferences( { document, mw } ).init();
@@ -94,9 +92,9 @@ describe( 'createPreferences', () => {
 	describe( 'intent prefetch', () => {
 		it( 'fires mw.loader.load on pointerenter', () => {
 			createPreferences( { document, mw } ).init();
-			const summary = document.querySelector( '#citizen-preferences-details summary' );
+			const button = getButton();
 
-			summary.dispatchEvent( new Event( 'pointerenter' ) );
+			button.dispatchEvent( new Event( 'pointerenter' ) );
 
 			expect( mw.loader.load ).toHaveBeenCalledWith( 'skins.citizen.preferences' );
 			expect( mw.loader.load ).toHaveBeenCalledTimes( 1 );
@@ -104,46 +102,46 @@ describe( 'createPreferences', () => {
 
 		it( 'fires mw.loader.load on focus', () => {
 			createPreferences( { document, mw } ).init();
-			const summary = document.querySelector( '#citizen-preferences-details summary' );
+			const button = getButton();
 
-			summary.dispatchEvent( new Event( 'focus' ) );
+			button.dispatchEvent( new Event( 'focus' ) );
 
 			expect( mw.loader.load ).toHaveBeenCalledTimes( 1 );
 		} );
 
 		it( 'fires mw.loader.load on touchstart', () => {
 			createPreferences( { document, mw } ).init();
-			const summary = document.querySelector( '#citizen-preferences-details summary' );
+			const button = getButton();
 
-			summary.dispatchEvent( new Event( 'touchstart' ) );
+			button.dispatchEvent( new Event( 'touchstart' ) );
 
 			expect( mw.loader.load ).toHaveBeenCalledTimes( 1 );
 		} );
 
 		it( 'prefetches at most once across multiple intent events', () => {
 			createPreferences( { document, mw } ).init();
-			const summary = document.querySelector( '#citizen-preferences-details summary' );
+			const button = getButton();
 
-			summary.dispatchEvent( new Event( 'pointerenter' ) );
-			summary.dispatchEvent( new Event( 'focus' ) );
-			summary.dispatchEvent( new Event( 'touchstart' ) );
+			button.dispatchEvent( new Event( 'pointerenter' ) );
+			button.dispatchEvent( new Event( 'focus' ) );
+			button.dispatchEvent( new Event( 'touchstart' ) );
 
 			expect( mw.loader.load ).toHaveBeenCalledTimes( 1 );
 		} );
 	} );
 
 	describe( 'toggle handler', () => {
-		it( 'calls mw.loader.using when details opens', async () => {
+		it( 'calls mw.loader.using when the menu opens', async () => {
 			setupAndOpen();
 
 			expect( mw.loader.using ).toHaveBeenCalledWith( 'skins.citizen.preferences' );
 		} );
 
-		it( 'does not call mw.loader.using when details remains closed', async () => {
+		it( 'does not call mw.loader.using when the menu closes', async () => {
 			createPreferences( { document, mw } ).init();
-			const details = document.getElementById( 'citizen-preferences-details' );
+			const card = document.getElementById( 'citizen-preferences-dropdown__card' );
 
-			details.dispatchEvent( new Event( 'toggle' ) );
+			card.dispatchEvent( new Event( 'toggle' ) );
 
 			expect( mw.loader.using ).not.toHaveBeenCalled();
 		} );
@@ -158,13 +156,11 @@ describe( 'createPreferences', () => {
 		} );
 
 		it( 'does not call mw.loader.using again while a load is in flight', () => {
-			const details = setupAndOpen();
+			const card = setupAndOpen();
 
 			// Re-open while the original using() promise is still pending.
-			Object.defineProperty( details, 'open', { value: false, configurable: true } );
-			details.dispatchEvent( new Event( 'toggle' ) );
-			Object.defineProperty( details, 'open', { value: true, configurable: true } );
-			details.dispatchEvent( new Event( 'toggle' ) );
+			card.hidePopover();
+			card.showPopover();
 
 			expect( mw.loader.using.mock.calls.filter( ( [ name ] ) => name !== 'vue' ) ).toHaveLength( 1 );
 		} );
@@ -216,15 +212,13 @@ describe( 'createPreferences', () => {
 		} );
 
 		it( 'short-circuits subsequent toggles after a successful load', async () => {
-			const details = setupAndOpen();
+			const card = setupAndOpen();
 			resolveLoad();
 			await new Promise( ( resolve ) => setTimeout( resolve, 0 ) );
 			mw.loader.using.mockClear();
 
-			Object.defineProperty( details, 'open', { value: false, configurable: true } );
-			details.dispatchEvent( new Event( 'toggle' ) );
-			Object.defineProperty( details, 'open', { value: true, configurable: true } );
-			details.dispatchEvent( new Event( 'toggle' ) );
+			card.hidePopover();
+			card.showPopover();
 
 			expect( mw.loader.using ).not.toHaveBeenCalled();
 		} );

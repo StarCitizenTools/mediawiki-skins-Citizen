@@ -9,17 +9,16 @@
 	string msg-citizen-notifications-preferences Label of the link to the notification preferences.
 }}
 <div class="citizen-notifications-dropdown citizen-header__item citizen-dropdown">
-	<details id="citizen-notifications-details" class="citizen-dropdown-details">
-		<summary
-			class="citizen-dropdown-summary citizen-notifications-button citizen-cdx-button--size-large cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only"
-			title="{{msg-citizen-notifications-label}}"
-			data-counter-text="{{data-notifications.count}}"
-			aria-details="citizen-notifications-dropdown__card">
-			<span class="citizen-ui-icon mw-ui-icon-wikimedia-bell"></span>
-			<span>{{msg-citizen-notifications-label}}</span>
-		</summary>
-	</details>
-	<div id="citizen-notifications-dropdown__card" class="citizen-menu__card">
+	<button
+		type="button"
+		class="citizen-notifications-button citizen-cdx-button--size-large cdx-button cdx-button--weight-quiet cdx-button--icon-only"
+		popovertarget="citizen-notifications-dropdown__card"
+		title="{{msg-citizen-notifications-label}}"
+		data-counter-text="{{data-notifications.count}}">
+		<span class="citizen-ui-icon mw-ui-icon-wikimedia-bell"></span>
+		<span>{{msg-citizen-notifications-label}}</span>
+	</button>
+	<div id="citizen-notifications-dropdown__card" popover class="citizen-menu__card">
 		<div class="citizen-menu__card-content">
 			<div id="citizen-notifications-content" class="citizen-notifications">
 				{{!
