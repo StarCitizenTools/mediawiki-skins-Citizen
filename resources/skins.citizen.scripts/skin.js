@@ -101,6 +101,7 @@ function main( window ) {
 	deferUntilFrame( () => {
 		setupObservers.init( { document, window, mw, IntersectionObserver } );
 	}, 2 );
+	// Before the site column, which takes popovertarget off its button on wide windows
 	popoverCards.init( { document, window } );
 	createTooltips( { document, window } ).init();
 	document.querySelector( '.citizen-dock' )?.addEventListener(
