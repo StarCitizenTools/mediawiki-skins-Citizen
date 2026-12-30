@@ -5,7 +5,7 @@ description: A column beside the header that holds the main menu.
 
 # Site column
 
-The site column sits beside the header and holds what belongs to the whole wiki: the main menu, with its items from `MediaWiki:Sidebar` or [its own page](#customize-the-menu), and the [site statistics](../config/index.md#wgcitizenenablesitecolumnstats). Panels about the current page go in the [page column](./page-column.md).
+The site column sits beside the header and holds what belongs to the whole wiki: the main menu, with its items from `MediaWiki:Sidebar` or [its own page](#customize-the-menu), any [panels](#add-a-panel) your wiki adds, and the [site statistics](../config/index.md#wgcitizenenablesitecolumnstats). Panels about the current page go in the [page column](./page-column.md).
 
 The menu button opens and closes it. On screens at least 1400px wide, it stays open beside the page until the reader closes it, and Citizen remembers that choice. On phones, it opens as a card next to the header, like the other menus.
 
@@ -20,6 +20,10 @@ The column starts closed. To open it for readers who haven't chosen yet, add a d
   }
 }
 ```
+
+## Add a panel
+
+To show content below the menu, such as a list of [recent changes](../customization/recipes.md#show-recent-changes-in-the-site-column), add a [panel](./panels.md#adding-a-panel) with `column` set to `"site"`.
 
 ## Customize the menu
 

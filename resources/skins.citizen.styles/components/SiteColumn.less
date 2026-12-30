@@ -138,13 +138,42 @@
 		border-top: var( --border-width-base ) solid var( --border-color-base );
 	}
 
-	&__menu {
+	// The menu and the panels scroll as one. Not sideways, which the menu's
+	// slide would otherwise allow.
+	&__content {
 		--size-icon: 1rem;
 		flex-grow: 1;
 		min-height: 0;
-		overflow: auto;
+		overflow: hidden auto;
 		overscroll-behavior: contain;
+		// Also lets the rows, which are flex items, get narrower than a long word
+		overflow-wrap: anywhere;
+	}
+
+	&__menu {
 		.mixin-citizen-menu-container();
+	}
+
+	// The panels have the space around them, so with none there is no gap.
+	// With the menu's padding, it adds up to the gap between menu sections.
+	&__panels {
+		--space-panel-inset: var( --space-sm );
+		display: grid;
+		grid-template-columns: minmax( 0, 1fr );
+
+		> .citizen-panel {
+			margin: var( --space-xxs ) var( --space-xs ) var( --space-xs );
+		}
+
+		// Content to read and copy, unlike the header and the card it is in
+		.citizen-panel__body {
+			.user-select( text );
+		}
+	}
+
+	// A group open in the menu's place takes the place of the whole column
+	.citizen-main-menu--behind ~ .citizen-site-column__panels {
+		display: none;
 	}
 }
 

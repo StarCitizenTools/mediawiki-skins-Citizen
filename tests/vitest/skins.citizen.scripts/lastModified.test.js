@@ -99,8 +99,8 @@ describe( 'formatTimeAgo', () => {
 } );
 
 describe( 'createLastModified', () => {
-	const fixture = ( datetime ) => `<time id="citizen-page-aside-lastmod-time" datetime="${ datetime }">3 January 2020</time>`;
-	const text = () => document.getElementById( 'citizen-page-aside-lastmod-time' ).textContent;
+	const fixture = ( datetime ) => `<time id="citizen-panel-lastmod-time" datetime="${ datetime }">3 January 2020</time>`;
+	const text = () => document.getElementById( 'citizen-panel-lastmod-time' ).textContent;
 
 	afterEach( () => {
 		document.body.innerHTML = '';

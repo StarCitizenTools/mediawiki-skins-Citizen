@@ -9,15 +9,15 @@
 	object data-toc
 }}
 {{#data-toc}}
-<nav id="citizen-toc" class="citizen-toc citizen-page-aside__panel citizen-page-aside__panel--toc{{#citizen-is-collapse-sections-enabled}} citizen-toc--collapse-enabled{{/citizen-is-collapse-sections-enabled}}" aria-labelledby="citizen-page-aside-toc-heading" data-order="{{panel-order}}">
-	<div id="citizen-page-aside-toc-heading" class="citizen-page-aside__heading">{{panel-label}}</div>
+<nav id="citizen-toc" class="citizen-toc citizen-panel citizen-panel--toc{{#citizen-is-collapse-sections-enabled}} citizen-toc--collapse-enabled{{/citizen-is-collapse-sections-enabled}}" aria-labelledby="citizen-panel-toc-heading" data-order="{{panel-order}}">
+	<div id="citizen-panel-toc-heading" class="citizen-panel__heading">{{panel-label}}</div>
 	<button type="button" class="citizen-toc-button" popovertarget="mw-panel-toc">
 		<span class="citizen-ui-icon mw-ui-icon-wikimedia-listBullet"></span>
 		<span>{{msg-toc}}</span>
 	</button>
-	<div id="mw-panel-toc" popover class="citizen-page-aside__body citizen-toc-card citizen-menu__card">
+	<div id="mw-panel-toc" popover class="citizen-panel__body citizen-toc-card citizen-menu__card">
 		<div class="citizen-menu__card-content">
-			<a class="citizen-toc-top citizen-toc-link citizen-page-aside__link cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet" title="{{msg-citizen-jumptotop}}" href="#top">
+			<a class="citizen-toc-top citizen-toc-link citizen-panel__link cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet" title="{{msg-citizen-jumptotop}}" href="#top">
 				<div class="citizen-ui-icon mw-ui-icon-wikimedia-arrowUp"></div>
 				<div class="citizen-toc-text">{{msg-citizen-jumptotop}}</div>
 			</a>

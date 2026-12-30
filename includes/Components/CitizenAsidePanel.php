@@ -43,12 +43,6 @@ interface CitizenAsidePanel {
 	public function getPlacement(): string;
 
 	/**
-	 * The ResourceLoader module that fills the body on the client, or null
-	 * when the server renders the body itself.
-	 */
-	public function getModule(): ?string;
-
-	/**
 	 * Template data for the panel's own partial. The container nests it under
 	 * `body`, so nothing a panel returns can meet the container's own keys.
 	 */

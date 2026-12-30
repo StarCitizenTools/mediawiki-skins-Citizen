@@ -8,13 +8,11 @@ use MediaWiki\Cache\GenderCache;
 use MediaWiki\Config\Config;
 use MediaWiki\Language\LanguageConverterFactory;
 use MediaWiki\Language\LanguageNameUtils;
-use MediaWiki\MediaWikiServices;
 use MediaWiki\Output\OutputPage;
 use MediaWiki\Parser\ParserOutputFlags;
 use MediaWiki\Permissions\PermissionManager;
 use MediaWiki\Skin\SkinMustache;
 use MediaWiki\Skin\SkinTemplate;
-use MediaWiki\Skins\Citizen\Components\CitizenAsidePanelDeclared;
 use MediaWiki\Skins\Citizen\Components\CitizenAsidePanelLastModified;
 use MediaWiki\Skins\Citizen\Components\CitizenAsidePanelTableOfContents;
 use MediaWiki\Skins\Citizen\Components\CitizenComponentBodyContent;
@@ -221,18 +219,19 @@ class SkinCitizen extends SkinMustache {
 		// page so its bottom placement holds from the first streamed paint.
 		$isMainPageView = $title->isMainPage() && $this->getActionName() === 'view';
 
-		// Held in a variable because two decisions need it: the aside renders it
-		// as a panel, and the scroll spy is queued only when it has sections.
 		// @phan-suppress-next-line SecurityCheck-XSS Section lines are pre-escaped HTML from the parser
 		$tocPanel = new CitizenAsidePanelTableOfContents(
 			$parentData['data-toc'] ?? [],
 			$localizer,
 			$config
 		);
-		// Captured before the loop below runs the panel's getTemplateData(),
+		// The column is worth its width only with the outline in it, which stays
+		// in view: the other panels alone are blank below the first screen.
+		// The main page is a single-column layout of its own.
+		// Decided before the loop below runs the panel's getTemplateData(),
 		// which decorates the section list in place. Asking afterwards reads
 		// mutated state and only happens to give the same answer.
-		$tocHasContent = $tocPanel->hasContent();
+		$isAsideEnabled = !$isMainPageView && $tocPanel->hasContent();
 
 		$menuSections = $this->getSiteColumnMenuSections() ?? [];
 		// The markup only names the menu's icons; their images come in a stylesheet
@@ -263,7 +262,6 @@ class SkinCitizen extends SkinMustache {
 				$title,
 				$parentData['html-title-heading']
 			),
-			// Built-ins first: the container keeps the first panel with an id.
 			'data-page-aside' => new CitizenComponentPageAside( [
 				new CitizenAsidePanelLastModified(
 					$localizer,
@@ -271,8 +269,6 @@ class SkinCitizen extends SkinMustache {
 					$parentData['data-last-modified']
 				),
 				$tocPanel,
-				// The main page never renders the aside, so it skips the read.
-				...( $isMainPageView ? [] : $this->getDeclaredAsidePanels() ),
 			] ),
 			'data-page-tools' => new CitizenComponentPageTools(
 				$config,
@@ -350,21 +346,17 @@ class SkinCitizen extends SkinMustache {
 			}
 		}
 
-		// The column is worth its width only when something in it stays in
-		// view: a column of flow panels alone is blank below the first screen.
-		// The main page is a single-column layout of its own.
 		// Core's static page-Main_Page class also lands on any page titled
 		// Main_Page, which is an ordinary page once the main page is localised.
 		if ( $isMainPageView ) {
 			$out->addBodyClasses( 'citizen-is-mainpage' );
 		}
 
-		$parentData['aside-enabled'] = !$isMainPageView
-			&& ( $parentData['data-page-aside']['has-sticky-panels'] ?? false );
+		$parentData['aside-enabled'] = $isAsideEnabled;
 
 		$dock = new CitizenComponentDock(
 			match ( true ) {
-				$tocHasContent => $parentData['aside-enabled'] ? CitizenComponentDock::START_TOC : null,
+				$isAsideEnabled => CitizenComponentDock::START_TOC,
 				// The link shows once the page title is scrolled past, which the main
 				// page and the edit form never report: their styles hide the sentinel.
 				$isMainPageView, $this->getActionName() === 'edit' => null,
@@ -375,15 +367,12 @@ class SkinCitizen extends SkinMustache {
 		);
 		$parentData['data-dock'] = $dock->getTemplateData();
 
-		if ( $parentData['aside-enabled'] ) {
+		if ( $isAsideEnabled ) {
 			// This body class depends on template data so it can't move to
 			// getHtmlElementAttributes(). Safe here because getTemplateData()
 			// only runs for the active rendering skin.
 			$out->addBodyClasses( 'citizen-page-aside-enabled' );
-
-			if ( $tocHasContent ) {
-				$out->addModules( [ 'skins.citizen.toc' ] );
-			}
+			$out->addModules( [ 'skins.citizen.toc' ] );
 		}
 
 		return $parentData;
@@ -440,7 +429,7 @@ class SkinCitizen extends SkinMustache {
 	 * @return array<string, string> feature name => default value
 	 */
 	private function getOnWikiDefaults(): array {
-		$data = $this->readOnWikiJsonPerView( PreferencesConfigProvider::PAGE_NAME );
+		$data = MessageCacheJsonReader::newFromServices()->read( PreferencesConfigProvider::PAGE_NAME );
 		return $data === null ? [] : PreferencesConfigProvider::extractDefaults( $data );
 	}
 
@@ -494,44 +483,6 @@ class SkinCitizen extends SkinMustache {
 			$this->siteColumnMenuSections = SiteColumnMenu::readSections( $this->getContext(), $this->getConfig() );
 		}
 		return $this->siteColumnMenuSections;
-	}
-
-	/**
-	 * Panels the wiki declares in MediaWiki:Citizen-page-aside.json.
-	 *
-	 * A declared panel counts as having content when its module is loaded.
-	 * Gadgets queues a gadget's module in BeforePageDisplay, after checking
-	 * every condition the gadget sets, and core runs that hook before the
-	 * skin renders — so by now the list is final. The filter also drops
-	 * modules this page disallows by origin (site scripts on restricted
-	 * special pages, safemode) and modules ResourceLoader does not know.
-	 *
-	 * @return CitizenAsidePanelDeclared[]
-	 */
-	private function getDeclaredAsidePanels(): array {
-		$data = $this->readOnWikiJsonPerView( CitizenAsidePanelDeclared::PAGE_NAME );
-		if ( $data === null ) {
-			return [];
-		}
-		return CitizenAsidePanelDeclared::fromConfig(
-			$data,
-			$this->getOutput()->getModules( true ),
-			$this->getContext()
-		);
-	}
-
-	/**
-	 * A JSON page under the MediaWiki namespace, for a read on every page view.
-	 *
-	 * @param string $pageName Title text under the MediaWiki namespace
-	 * @return ?array Null when the page is missing, empty or not a JSON object
-	 */
-	private function readOnWikiJsonPerView( string $pageName ): ?array {
-		$services = MediaWikiServices::getInstance();
-		return ( new MessageCacheJsonReader(
-			$services->getMessageCache(),
-			$services->getContentLanguage()->getCode()
-		) )->read( $pageName );
 	}
 
 	/**

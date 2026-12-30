@@ -24,7 +24,7 @@
 	}
 
 	// The row layout on top of the quiet Codex button comes from
-	// .citizen-page-aside__link, which these anchors also carry. What is left
+	// .citizen-panel__link, which these anchors also carry. What is left
 	// here is what the indicator rail needs: a row that fills the track and
 	// meets the rail with square corners. Scoped under .citizen-toc to beat
 	// Codex .cdx-button specificity.
@@ -33,7 +33,7 @@
 		// The outline is a dense list, so its rows sit at the interactive
 		// minimum rather than the taller panel-link height. Same specificity as
 		// that rule, so this wins by skin.less importing this file after
-		// PageAside.less.
+		// Panel.less.
 		min-height: @min-size-interactive-pointer;
 		// Keeps a wrapped label clear of the next row, with its first line
 		// level with the toggle
@@ -217,7 +217,7 @@
 
 @media ( max-width: ( @max-width-breakpoint-tablet ) ) {
 	.citizen-toc {
-		> .citizen-page-aside__heading {
+		> .citizen-panel__heading {
 			display: none;
 		}
 

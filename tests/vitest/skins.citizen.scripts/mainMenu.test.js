@@ -8,6 +8,7 @@ const MENU = `
 <div class="citizen-site-column">
 	<button id="menu-button" popovertarget="card">Menu</button>
 	<div id="card" class="citizen-site-column__card citizen-menu__card">
+		<div class="citizen-site-column__content">
 		<section class="citizen-main-menu">
 			<nav id="p-database" class="citizen-menu">
 				<div class="citizen-menu__heading">Database</div>
@@ -50,6 +51,8 @@ const MENU = `
 				</div>
 			</nav>
 		</section>
+		<div class="citizen-site-column__panels"></div>
+		</div>
 		<ul id="statistics" popover></ul>
 	</div>
 </div>
@@ -329,6 +332,16 @@ describe( 'createMainMenu', () => {
 			expect( document.activeElement ).toBe( panel( 'Items' ).querySelector( '.citizen-menu__panel-title' ) );
 			expect( panel( 'Items' ).querySelector( '.citizen-menu__panel-back' ).getAttribute( 'aria-label' ) )
 				.toBe( '(citizen-site-column-menu-back: (citizen-site-column-menu-main))' );
+		} );
+
+		it( 'shows the panel from its top, though the menu scrolls with what is below it', () => {
+			setup( { matches: false } );
+			const scroller = document.querySelector( '.citizen-site-column__content' );
+			scroller.scrollTop = 120;
+
+			button( 'Locations' ).click();
+
+			expect( scroller.scrollTop ).toBe( 0 );
 		} );
 
 		it( 'takes the menu\'s place when a finger taps on a screen that also has a mouse', () => {

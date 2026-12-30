@@ -44,7 +44,7 @@ function formatTimeAgo( date, nowMs, rtf, divisions ) {
  */
 function createLastModified( { document, Intl: IntlObj } ) {
 	function init() {
-		const lastmodEl = document.getElementById( 'citizen-page-aside-lastmod-time' );
+		const lastmodEl = document.getElementById( 'citizen-panel-lastmod-time' );
 		if ( !lastmodEl || typeof IntlObj.RelativeTimeFormat !== 'function' ) {
 			return;
 		}

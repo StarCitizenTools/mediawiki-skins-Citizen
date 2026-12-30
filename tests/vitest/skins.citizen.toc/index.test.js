@@ -12,9 +12,9 @@ const mw = require( '../mocks/mw.js' );
  */
 function createFixture() {
 	document.body.innerHTML = `
-		<nav id="citizen-toc" class="citizen-toc citizen-page-aside__panel citizen-page-aside__panel--toc">
-			<div class="citizen-page-aside__heading">Contents</div>
-			<div id="mw-panel-toc" class="citizen-page-aside__body">
+		<nav id="citizen-toc" class="citizen-toc citizen-panel citizen-panel--toc">
+			<div class="citizen-panel__heading">Contents</div>
+			<div id="mw-panel-toc" class="citizen-panel__body">
 				<div class="citizen-toc-indicator"></div>
 				<ul id="mw-panel-toc-list">
 					<li id="toc-s1" class="citizen-toc-list-item citizen-toc-level-1">
