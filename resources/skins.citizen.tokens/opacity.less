@@ -2,7 +2,7 @@
  * opacity tokens
  * https://doc.wikimedia.org/codex/main/design-tokens/opacity.html
  */
-.tokens-opacity-decls() {
+.tokens-opacity() {
 	// Codex (with Citizen-added --active stop, sitting between
 	// hover and selected — consumed by --background-color-icon--active
 	// in background-color.less).
@@ -22,10 +22,4 @@
 	--opacity-glass: 0.9;
 	--backdrop-opacity: 0.65;
 	--shadow-opacity: 0.03;
-}
-
-.tokens-opacity() {
-	:where( :root ) {
-		.tokens-opacity-decls();
-	}
 }
