@@ -3,18 +3,20 @@
  *
  * SkinStyles for Extension:Lingo
  * Module: ext.Lingo
- * Version: REL1_35 e948775
+ * Version: REL1_47 db0e72f
  *
- * Date: 2022-04-29
+ * Date: 2026-12-30
 */
 
 @import '../../../resources/mixins.less';
 
 @media screen {
-	span.mw-lingo-term {
+	a.mw-lingo-term {
 		border-bottom-color: var( --color-subtle );
 
-		&:hover {
+		&:hover,
+		&:focus,
+		&:active {
 			background-color: var( --background-color-button-quiet--hover );
 		}
 	}
@@ -34,7 +36,7 @@
 }
 
 .mw-lingo-definition-link {
-	& > a::before {
+	& > a::after {
 		filter: var( --filter-invert );
 	}
 }
