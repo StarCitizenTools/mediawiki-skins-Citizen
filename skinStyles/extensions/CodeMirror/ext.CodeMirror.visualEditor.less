@@ -3,34 +3,21 @@
  *
  * SkinStyles for Extension:CodeMirror
  * Module: ext.CodeMirror.visualEditor
- * Version: REL1_43
- *
- * Date: 2025-01-03
+ * Version: REL1_47 0cadfcd
 */
 
-.ve-init-mw-desktopArticleTarget {
-	.cm-scroller,
-	.cm-scroller *,
-	.ext-codemirror-wrapper .ve-ce-paragraphNode {
-		// T382006: Chromium browsers have rounding issues between 1.5 and 1.5em
-		// Site styles or user styles may also affect the result unintentionally, so override it anyway
-		line-height: 1.5;
-	}
-
-	.cm-content {
-		// T381714: Disable the automatic minimum size, so it can shrink
-		// See https://www.w3.org/TR/css-flexbox-1/#min-size-auto
-		min-width: 0;
+.ext-codemirror-wrapper .ve-ce-documentNode-codeEditor-webkit-hide {
+	&::selection,
+	& *::selection {
+		// The highlighted copy is drawn over this text. Citizen's selection color would
+		// show both, and its fill would hide the token colors.
+		-webkit-text-fill-color: transparent;
+		background-color: var( --background-color-progressive-subtle--hover );
 	}
 }
 
-.skin-citizen {
-	.ve-init-mw-desktopArticleTarget {
-		.cm-editor {
-			// T357482
-			// Ensure that CodeMirror overlay is on top of VE so the highlight works properly
-			z-index: 0;
-			padding: 0;
-		}
-	}
+// Link under the pointer while Ctrl or Cmd is held, which has to outrank the token
+// colors in codemirror.mediawiki.less
+html .ve-init-target .cm-mw-theme-default.cm-editor .cm-mw-ve-openLinkToken * {
+	color: var( --color-progressive--hover );
 }
