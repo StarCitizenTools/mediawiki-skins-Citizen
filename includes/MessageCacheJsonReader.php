@@ -5,6 +5,7 @@ declare( strict_types=1 );
 namespace MediaWiki\Skins\Citizen;
 
 use MediaWiki\Language\MessageCache;
+use MediaWiki\MediaWikiServices;
 
 /**
  * Reads a JSON page under the MediaWiki namespace, for a read on every page
@@ -25,6 +26,14 @@ final class MessageCacheJsonReader {
 		private readonly MessageCache $messageCache,
 		private readonly string $contentLanguageCode
 	) {
+	}
+
+	public static function newFromServices(): self {
+		$services = MediaWikiServices::getInstance();
+		return new self(
+			$services->getMessageCache(),
+			$services->getContentLanguage()->getCode()
+		);
 	}
 
 	/**

@@ -86,6 +86,9 @@ function createMainMenu( { document, window, mw } ) {
 	const trail = [];
 	/** @type {HTMLElement} */
 	let menu;
+	// What the menu scrolls in, with the panels below it
+	/** @type {HTMLElement} */
+	let scroller;
 	/** @type {MediaQueryList} */
 	let flyoutQuery;
 	// Whether the open panels are popovers
@@ -378,7 +381,7 @@ function createMainMenu( { document, window, mw } ) {
 			if ( section ) {
 				section.classList.add( SECTION_BEHIND_CLASS );
 			}
-			menu.scrollTop = 0;
+			scroller.scrollTop = 0;
 		}
 		// The panel hides the button that opened it
 		/** @type {HTMLElement} */ ( panel.querySelector( `.${ TITLE_CLASS }` ) ).focus();
@@ -697,7 +700,7 @@ function createMainMenu( { document, window, mw } ) {
 			document.addEventListener( 'pointerdown', onPointerdown );
 			menu.addEventListener( 'pointermove', track, { passive: true } );
 			// Captured, as scrolling does not bubble
-			menu.addEventListener( 'scroll', onScroll, { passive: true, capture: true } );
+			scroller.addEventListener( 'scroll', onScroll, { passive: true, capture: true } );
 		}
 	}
 
@@ -706,7 +709,7 @@ function createMainMenu( { document, window, mw } ) {
 		window.removeEventListener( 'resize', place );
 		document.removeEventListener( 'pointerdown', onPointerdown );
 		menu.removeEventListener( 'pointermove', track );
-		menu.removeEventListener( 'scroll', onScroll, { capture: true } );
+		scroller.removeEventListener( 'scroll', onScroll, { capture: true } );
 		trail.length = 0;
 	}
 
@@ -717,6 +720,7 @@ function createMainMenu( { document, window, mw } ) {
 			return;
 		}
 		menu = found;
+		scroller = menu.closest( '.citizen-site-column__content' ) || menu;
 		branches.forEach( ( branch ) => upgrade( /** @type {HTMLElement} */ ( branch ) ) );
 		flyoutQuery = window.matchMedia( FLYOUT_QUERY );
 

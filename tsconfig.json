@@ -31,7 +31,7 @@
 		"resources/skins.citizen.scripts/standIns.js",
 		"resources/skins.citizen.scripts/toggleState.js",
 		"resources/skins.citizen.scripts/tooltips.js",
-		"resources/skins.citizen.scripts/pageAside.js",
+		"resources/skins.citizen.scripts/panels.js",
 		"resources/types/**/*.d.ts"
 	]
 }

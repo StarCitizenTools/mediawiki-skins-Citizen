@@ -121,6 +121,10 @@ export default defineConfig({
 						link: "/features/page-column",
 					},
 					{
+						text: "Panels",
+						link: "/features/panels",
+					},
+					{
 						text: "Performance mode",
 						link: "/features/performance-mode",
 					},

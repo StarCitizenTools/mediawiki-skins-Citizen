@@ -67,7 +67,7 @@ function main( window ) {
 		{ createMainMenu } = require( './mainMenu.js' ),
 		clientPrefs = require( '../skins.citizen.preferences/clientPrefs.polyfill.js' ),
 		{ createLastModified } = require( './lastModified.js' ),
-		{ createPageAside } = require( './pageAside.js' ),
+		{ createPanels } = require( './panels.js' ),
 		{ createShare } = require( './share.js' ),
 		setupObservers = require( './setupObservers.js' ),
 		deferUntilFrame = require( './deferUntilFrame.js' ),
@@ -127,7 +127,7 @@ function main( window ) {
 		}
 	} );
 	createLastModified( { document, Intl } ).init();
-	createPageAside( { document, mw } ).init();
+	createPanels( { document, mw } ).init();
 	createContentEnhancements( { document, mw } ).init();
 	createShare( {
 		document,

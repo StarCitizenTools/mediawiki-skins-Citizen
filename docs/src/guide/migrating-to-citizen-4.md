@@ -16,6 +16,7 @@ Citizen 4 requires MediaWiki 1.47 or later. Wikis on MediaWiki 1.43–1.46 can s
 - **`$wgCitizenThemeDefault` is removed** — set the default theme in `MediaWiki:Citizen-preferences.json` instead; see [Set the default theme on the wiki](#set-the-default-theme-on-the-wiki).
 - **The `skins.citizen.commandPalette.registerCommand` hook is removed** — register commands through `citizen.commandPalette.register`; see [Migration from previous API](../features/command-palette.md#migration-from-previous-api).
 - **The main menu becomes the site column** — it can stay open beside the page on wide screens, and its classes are renamed; see [The main menu becomes the site column](#the-main-menu-becomes-the-site-column).
+- **Panels have one API for both columns** — the `citizen.pageAside.register` hook, `MediaWiki:Citizen-page-aside.json` and the panel classes are renamed; see [Panels have one API for both columns](#panels-have-one-api-for-both-columns).
 - **`$wgCitizenEnableDrawerSiteStats` is renamed** to `$wgCitizenEnableSiteColumnStats`; see [Renamed setting and message](#renamed-setting-and-message).
 - **Page controls on phones and tablets move to one toolbar** — the contents button and page actions at the bottom of the screen are now the dock; see [The bottom controls become the dock](#the-bottom-controls-become-the-dock).
 - **Menus are popovers** — the main menu, the page's "More" and languages menus, and the search, preferences, notifications and user menus in the header, open from real buttons, and the sticky header no longer has copies of the page menus; see [The menus become popovers](#the-menus-become-popovers).
@@ -206,6 +207,26 @@ The main menu now sits in the [site column](../features/site-column.md), which c
 | `.citizen-drawer__menu` | `.citizen-site-column__menu` |
 
 The column's head shows the wordmark without the logo, so `.citizen-drawer__logo` and `.citizen-drawer__siteinfo` are gone. The site statistics (`.citizen-siteStats`) move to the column's foot, `.citizen-site-column__footer`, where they show the article count and open a list of all the counts.
+
+## Panels have one API for both columns
+
+[Panels](../features/panels.md) can now go in the site column too, so the names that said "page aside" have changed. If your wiki or a gadget adds a panel, update them. The old names do nothing.
+
+| Citizen 3 | Citizen 4 |
+| :--- | :--- |
+| `citizen.pageAside.register` | `citizen.panels.register` |
+| `#citizen-page-aside-{id}` | `#citizen-panel-{id}` |
+| `.citizen-page-aside__panel` | `.citizen-panel` |
+| `.citizen-page-aside__panel--{id}` | `.citizen-panel--{id}` |
+| `.citizen-page-aside__heading` | `.citizen-panel__heading` |
+| `.citizen-page-aside__body` | `.citizen-panel__body` |
+| `.citizen-page-aside__link` | `.citizen-panel__link` |
+
+`register()` works as before. A panel about the whole wiki, such as recent changes, can move to the site column with `column: 'site'`. The column itself is still `.citizen-page-aside`.
+
+Citizen 4 no longer reads `MediaWiki:Citizen-page-aside.json`, so you can delete it: `register()` adds the panel on its own. Check that the call sets `label`, `placement` and `order`, because the page used to override them. A sticky panel no longer brings the page column to pages without a table of contents.
+
+A gadget that also runs on Citizen 3 can add the same callback to both hooks, because each version fires only its own.
 
 ## Renamed setting and message
 

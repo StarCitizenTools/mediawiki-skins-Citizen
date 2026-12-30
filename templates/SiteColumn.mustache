@@ -17,9 +17,13 @@
 				<div class="mw-logo-wordmark" title="{{msg-sitetitle}}">{{msg-sitetitle}}</div>
 				{{/data-logos.wordmark}}
 			</div>
-			{{#data-main-menu}}
-				{{>MainMenu}}
-			{{/data-main-menu}}
+			<div class="citizen-site-column__content">
+				{{#data-main-menu}}
+					{{>MainMenu}}
+				{{/data-main-menu}}
+				{{! panels.js puts the panels scripts add here }}
+				<div class="citizen-site-column__panels"></div>
+			</div>
 			{{#data-site-stats}}
 			<div class="citizen-site-column__footer">{{>SiteStats}}</div>
 			{{/data-site-stats}}

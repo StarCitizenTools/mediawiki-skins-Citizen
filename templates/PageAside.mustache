@@ -2,7 +2,6 @@
 	object data-page-aside
 		array array-flow-panels panels that scroll with the page, ordered
 		array array-sticky-panels panels that ride in one sticky block, ordered
-		bool has-sticky-panels whether to open that block
 		Each entry carries panel-id, panel-label, panel-order, panel-placement,
 		is-<id>, and body — the panel's own template data. Panels in either
 		zone render through the shared chrome in PageAsidePanel. The table of
@@ -13,16 +12,13 @@
 <aside class="citizen-page-aside" aria-label="{{msg-citizen-page-aside-label}}">
 	{{#data-page-aside}}
 		{{#array-flow-panels}}
-			{{#is-toc}}{{#body}}{{>TableOfContents}}{{/body}}{{/is-toc}}
-			{{^is-toc}}{{>PageAsidePanel}}{{/is-toc}}
+			{{>PageAsidePanel}}
 		{{/array-flow-panels}}
-		{{#has-sticky-panels}}
 		<div class="citizen-page-aside__sticky">
 			{{#array-sticky-panels}}
 				{{#is-toc}}{{#body}}{{>TableOfContents}}{{/body}}{{/is-toc}}
 				{{^is-toc}}{{>PageAsidePanel}}{{/is-toc}}
 			{{/array-sticky-panels}}
 		</div>
-		{{/has-sticky-panels}}
 	{{/data-page-aside}}
 </aside>

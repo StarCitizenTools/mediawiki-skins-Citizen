@@ -9,7 +9,6 @@ use MediaWiki\Language\MessageLocalizer;
 use MediaWiki\Linker\LinkRenderer;
 use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
-use MediaWiki\Skins\Citizen\Components\CitizenAsidePanelDeclared;
 use MediaWiki\Skins\Citizen\MessageCacheJsonReader;
 use MediaWiki\Title\TitleFactory;
 use MediaWiki\Utils\UrlUtils;
@@ -43,6 +42,8 @@ final class SiteColumnMenu {
 		'user-page',
 	];
 
+	private const ID_PATTERN = '/^[a-z][a-z0-9-]*$/';
+
 	/** How deep items nest below a section. Deeper items are drawn at this depth. */
 	private const MAX_DEPTH = 3;
 
@@ -67,11 +68,8 @@ final class SiteColumnMenu {
 	 * @return ?array<string, array{label: string, items: list<array>}> As getSections()
 	 */
 	public static function readSections( MessageLocalizer $localizer, Config $mainConfig ): ?array {
+		$data = MessageCacheJsonReader::newFromServices()->read( self::PAGE_NAME );
 		$services = MediaWikiServices::getInstance();
-		$data = ( new MessageCacheJsonReader(
-			$services->getMessageCache(),
-			$services->getContentLanguage()->getCode()
-		) )->read( self::PAGE_NAME );
 		return $data === null ? null : ( new self(
 			$data,
 			$localizer,
@@ -292,7 +290,7 @@ final class SiteColumnMenu {
 	 */
 	private function getId( array $entry ): string|false|null {
 		$id = self::getString( $entry, 'id' );
-		return is_string( $id ) && preg_match( CitizenAsidePanelDeclared::ID_PATTERN, $id ) !== 1 ? false : $id;
+		return is_string( $id ) && preg_match( self::ID_PATTERN, $id ) !== 1 ? false : $id;
 	}
 
 	/**

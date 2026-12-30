@@ -1,5 +1,6 @@
 .citizen-page-aside {
 	--size-icon: 1rem;
+	--space-panel-inset: var( --space-xs );
 
 	@media ( min-width: @min-width-breakpoint-desktop ) {
 		display: flex;
@@ -7,29 +8,11 @@
 		grid-area: aside;
 		gap: var( --space-sm );
 		margin-top: var( --space-sm ); // align with first paragraph
-		contain: paint style;
-
-		// Size containment is for the outline's sake: it stops a long outline
-		// growing the grid row. But a size-contained box contributes no height
-		// of its own, so the row is sized by the article alone and paint
-		// containment clips any rail taller than it. A heading-less article has
-		// no outline, can be shorter than its own rail, and would be clipped —
-		// so the size half only applies where the outline is. Not wherever
-		// there is a sticky block: a declared or registered sticky panel opens
-		// one on a page with no outline.
+		// `size` stops a long outline growing the grid row.
 		// Not `strict`: pairing `layout` with `size` makes this a reflow root
 		// in Firefox, which strands the sticky ToC at its static position
 		// mid-scroll (#1175). Do not add `layout` back.
-		&:has( .citizen-toc ) {
-			contain: size paint style;
-		}
-	}
-
-	// A declared panel whose script fails is removed, which can leave the
-	// column with no panel. Hiding it drops the empty named landmark; the grid
-	// track stays, so the article does not move.
-	&:not( :has( .citizen-page-aside__panel ) ) {
-		display: none;
+		contain: size paint style;
 	}
 
 	// Sticky panels ride along in one block. The outline inside it is the
@@ -48,7 +31,7 @@
 			min-height: 0;
 			max-height: ~'calc( 100vh - var( --header-offset-block-start ) - var( --header-offset-block-end ) )';
 
-			> .citizen-page-aside__panel {
+			> .citizen-panel {
 				flex-shrink: 0;
 			}
 
@@ -58,67 +41,13 @@
 			}
 		}
 	}
-
-	// Panel chrome: root, heading, body — the shape every panel shares,
-	// whatever renders it. What a body contains is the panel's own; nothing
-	// here reaches into it.
-	&__heading {
-		padding: var( --space-xs ) var( --space-xs ) var( --space-xxs );
-		color: var( --color-subtle );
-		.mixin-citizen-font-styles( 'overline' );
-	}
-
-	&__body {
-		.mixin-citizen-font-styles( 'small' );
-	}
-
-	// A quiet Codex button laid out as a row: what every link in a panel adds
-	// on top of `cdx-button--weight-quiet`. Codex keeps its padding, colour and
-	// states; this turns the centred button into a start-aligned row and gives
-	// it the roomier height a panel link stands at. Scoped under the aside for
-	// (0,2,0), which is what beats `.cdx-button`.
-	& &__link {
-		display: flex;
-		gap: var( --space-xs );
-		align-items: center;
-		justify-content: normal;
-		max-width: none;
-		min-height: 2.25rem;
-		font-size: inherit;
-		font-weight: var( --font-weight-medium );
-		text-wrap: auto;
-	}
-
-	// A panel link without role="button" is a real link, so Citizen's link
-	// mixin still reaches it. Codex's button rules already outrank the mixin's
-	// state colours and its hover/focus underline; the one thing they leave
-	// uncovered is the underline the mixin adds while a link is pressed.
-	& a&__link:not( [ role='button' ] ):active {
-		text-decoration: none;
-	}
-}
-
-// A declared frame waits for its script to claim and fill it. Without
-// JavaScript nothing will, and it would stay a heading over an empty body;
-// a column holding nothing else would be an empty named landmark.
-.client-nojs {
-	.citizen-page-aside__panel[ data-module ],
-	.citizen-page-aside:not( :has( .citizen-page-aside__panel:not( [ data-module ] ) ) ) {
-		display: none;
-	}
 }
 
 @media ( max-width: @max-width-breakpoint-tablet ) {
 	// Only the outline's control survives below tablet; every other panel,
 	// built-in or registered, is desktop-column content until the column has
 	// a presentation for small screens.
-	.citizen-page-aside__panel:not( .citizen-toc ) {
-		display: none;
-	}
-
-	// With every other panel hidden, a rail without an outline holds nothing
-	// perceivable — a named `complementary` landmark with no content in it.
-	.citizen-page-aside:not( :has( .citizen-toc ) ) {
+	.citizen-page-aside .citizen-panel:not( .citizen-toc ) {
 		display: none;
 	}
 
