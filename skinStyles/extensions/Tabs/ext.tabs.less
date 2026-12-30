@@ -3,9 +3,9 @@
  *
  * SkinStyles for Extension:Tabs
  * Module: ext.tabs
- * Version: REL1_39 63ccef2
+ * Version: REL1_47 bc502b4
  *
- * Date: 2023-07-11
+ * Date: 2026-12-30
 */
 
 .tabs-label {
@@ -73,16 +73,33 @@
 	border-radius: 0 0 var( --border-radius-medium ) var( --border-radius-medium );
 }
 
+// Tabs prints a white background for these in the page head. The attribute that
+// sets a background per dropdown has the same specificity and comes later.
+.skin-citizen .tabs-dropdown {
+	.tabs-container,
+	li {
+		background-color: transparent;
+	}
+
+	.tabs-content,
+	ul,
+	ol {
+		background-color: var( --color-surface-1 );
+	}
+}
+
+.tabs-dropdown > * > .tabs-content,
+.tabs-dropdown li ul,
+.tabs-dropdown li ol {
+	border-color: var( --border-color-base );
+	box-shadow: var( --box-shadow-medium );
+}
+
 .tabs-dropdown li,
 .tabs-dropdown > * > .tabs-content > a,
 .tabs-dropdown > * > .tabs-content > p > a,
 .tabs-dropdown ol > li > a {
 	border-top-color: var( --border-color-base );
-}
-
-.tabs-dropdown li ul,
-.tabs-dropdown li ol {
-	border-color: var( --border-color-base );
 }
 
 .tabs-dropdown li ul::before,
