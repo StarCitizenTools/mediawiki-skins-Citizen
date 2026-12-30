@@ -3,11 +3,13 @@
  *
  * SkinStyles for Extension:Score
  * Module: ext.score.popup
- * Version: REL1_39 0a66cef
+ * Version: REL1_47 49d7251
  *
- * Date: 2023-06-10
+ * Date: 2026-12-23
  */
 
-.mw-ext-score img {
+// Score marks the wrapper of SVG output with skin-invert, so inverting the image
+// as well would cancel it out
+.mw-ext-score:not( .skin-invert ) img {
 	filter: var( --filter-invert );
 }
