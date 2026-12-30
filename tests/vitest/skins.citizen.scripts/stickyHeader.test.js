@@ -40,7 +40,9 @@ function buildDropdownDom() {
 				<summary class="citizen-dropdown-summary citizen-cdx-button--size-large cdx-button" aria-details="citizen-page-actions-more__card"></summary>
 			</details>
 			<div id="citizen-page-actions-more__card" class="citizen-menu__card">
-				<ul><li id="ca-history"><a href="#history">History</a></li></ul>
+				<div class="citizen-menu__card-content">
+					<ul><li id="ca-history"><a href="#history">History</a></li></ul>
+				</div>
 			</div>
 		</div>
 		<div id="citizen-sticky-header-more"></div>
@@ -57,7 +59,9 @@ function buildLanguagesDropdownDom() {
 				<summary class="citizen-dropdown-summary citizen-cdx-button--size-large cdx-button" aria-details="citizen-languages__card"></summary>
 			</details>
 			<div id="citizen-languages__card" class="citizen-menu__card">
-				<ul><li id="lang-en"><a href="#en">English</a></li></ul>
+				<div class="citizen-menu__card-content">
+					<ul><li id="lang-en"><a href="#en">English</a></li></ul>
+				</div>
 			</div>
 		</div>
 		<div id="citizen-sticky-header-languages"></div>
@@ -286,6 +290,27 @@ describe( 'StickyHeader', () => {
 			expect( clone.hasAttribute( 'id' ) ).toBe( false );
 			expect( document.querySelectorAll( '[id="citizen-page-more-dropdown"]' ) ).toHaveLength( 1 );
 			expect( clone.querySelector( '.citizen-dropdown-summary' ).hasAttribute( 'aria-details' ) ).toBe( false );
+		} );
+
+		it( 'should take everything Tab can reach in the clone out of the tab order', () => {
+			const { stickyHeader } = buildStickyHeaderDom();
+			buildDropdownDom();
+			const originalCard = document.getElementById( 'citizen-page-actions-more__card' );
+			originalCard.querySelector( '.citizen-menu__card-content' ).insertAdjacentHTML( 'beforeend', `
+				<button type="button">Purge</button>
+				<details><summary>More tools</summary><a href="#info">Page information</a></details>
+				<input type="search">
+				<span tabindex="0">Gadget control</span>
+			` );
+			const header = createStickyHeader( stickyHeader );
+
+			header.initDropdowns();
+
+			const controls = document.getElementById( 'citizen-sticky-header-more' )
+				.querySelectorAll( 'a, button, summary, input, span, .citizen-menu__card-content' );
+			expect( Array.from( controls, ( control ) => control.getAttribute( 'tabindex' ) ) )
+				.toEqual( Array( 8 ).fill( '-1' ) );
+			expect( originalCard.querySelector( '[tabindex="-1"]' ) ).toBeNull();
 		} );
 
 		it( 'should defer building until idle fires', () => {

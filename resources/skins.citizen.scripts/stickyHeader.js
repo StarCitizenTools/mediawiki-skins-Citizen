@@ -3,7 +3,10 @@ const
 	STICKY_HEADER_VISIBLE_CLASS = 'citizen-sticky-header-visible',
 	// Kept in step with @max-width-breakpoint-tablet, which is core's
 	// @min-width-breakpoint-desktop less the 0.02px it reserves for the seam.
-	MOBILE_QUERY = '( max-width: 1119.98px )';
+	MOBILE_QUERY = '( max-width: 1119.98px )',
+	// What Tab can reach in a copied menu. That includes the card's scroll
+	// box: Chromium makes one a Tab stop when nothing inside it is.
+	TAB_STOP_SELECTOR = 'a[href], button, input, select, textarea, summary, [tabindex], .citizen-menu__card-content';
 
 const { initDropdown } = require( './dropdown.js' );
 
@@ -66,11 +69,14 @@ function prepareMenuDropdown( menuDropdown ) {
 	// Sticky header buttons use Codex large size (44px) instead of Citizen's (40px)
 	menuDropdownButton.classList.remove( 'citizen-cdx-button--size-large' );
 	menuDropdownButton.classList.add( 'cdx-button--size-large' );
-	menuDropdownButton.setAttribute( 'tabindex', '-1' );
 
-	// The copied aria-details points at the original card (the clone's own
-	// card just lost its id above). The bar is aria-hidden, so drop the
-	// dangling reference rather than remapping it.
+	// The bar is aria-hidden, so the copy stays out of the Tab order, as the
+	// server keeps the bar's icon buttons, and drops its aria-details, which
+	// points at the original card, rather than remapping it. tabindex rather
+	// than `inert`, which would also block the clicks the copy exists for.
+	menuDropdownClone.querySelectorAll( TAB_STOP_SELECTOR ).forEach( ( element ) => {
+		element.setAttribute( 'tabindex', '-1' );
+	} );
 	menuDropdownButton.removeAttribute( 'aria-details' );
 
 	return menuDropdownClone;
