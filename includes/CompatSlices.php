@@ -29,7 +29,7 @@ final class CompatSlices {
 	/**
 	 * The skin root, i.e. the directory holding resources/compat.
 	 *
-	 * Both sides of the framework must resolve the same one: CompatSkinModule
+	 * Both sides of the framework must resolve the same one: CitizenSkinModule
 	 * scans it for slices to serve, and the marker below is derived from it. If
 	 * they ever diverge, gates ship without a marker to match (or the reverse)
 	 * and every gate in the window breaks at once.

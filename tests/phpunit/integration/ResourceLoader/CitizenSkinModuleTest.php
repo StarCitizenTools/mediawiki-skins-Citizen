@@ -6,7 +6,7 @@ namespace MediaWiki\Skins\Citizen\Tests\Integration\ResourceLoader;
 
 use MediaWiki\Request\FauxRequest;
 use MediaWiki\ResourceLoader\Context;
-use MediaWiki\Skins\Citizen\ResourceLoader\CompatSkinModule;
+use MediaWiki\Skins\Citizen\ResourceLoader\CitizenSkinModule;
 use MediaWikiIntegrationTestCase;
 
 /**
@@ -18,10 +18,10 @@ use MediaWikiIntegrationTestCase;
  * MessageBlobStore or a SQL-backed dependency store — worth investigating rather
  * than annotating away.
  *
- * @covers \MediaWiki\Skins\Citizen\ResourceLoader\CompatSkinModule
+ * @covers \MediaWiki\Skins\Citizen\ResourceLoader\CitizenSkinModule
  * @group Citizen
  */
-class CompatSkinModuleTest extends MediaWikiIntegrationTestCase {
+class CitizenSkinModuleTest extends MediaWikiIntegrationTestCase {
 
 	/**
 	 * No 'features' key is passed on purpose. SkinModule then falls back to
@@ -33,9 +33,9 @@ class CompatSkinModuleTest extends MediaWikiIntegrationTestCase {
 	 * so an empty array is read as map-form and picks up DEFAULT_FEATURES_SPECIFIED,
 	 * which enables `toc`. See CompatSliceCompileTest::newFixtureModule().
 	 */
-	private function newModule( bool $compatEnabled, string $basePath ): CompatSkinModule {
+	private function newModule( bool $compatEnabled, string $basePath ): CitizenSkinModule {
 		$this->overrideConfigValue( 'CitizenCompat', $compatEnabled );
-		$module = new CompatSkinModule( [
+		$module = new CitizenSkinModule( [
 			'styles' => [ 'resources/skins.citizen.styles/skin.less' ],
 			'localBasePath' => $basePath,
 			'remoteBasePath' => '',
@@ -81,7 +81,7 @@ class CompatSkinModuleTest extends MediaWikiIntegrationTestCase {
 	/**
 	 * @return string[]
 	 */
-	private function flattenStyleFiles( CompatSkinModule $module ): array {
+	private function flattenStyleFiles( CitizenSkinModule $module ): array {
 		$flat = [];
 		foreach ( $module->getStyleFiles( $this->newContext() ) as $files ) {
 			foreach ( $files as $file ) {
@@ -114,7 +114,7 @@ class CompatSkinModuleTest extends MediaWikiIntegrationTestCase {
 	/**
 	 * The slice list is asserted directly, not just via the inequality: turning the flag
 	 * on also adds two files to the parent's own 'fileHashes' entry, so the summaries
-	 * would differ even if CompatSkinModule::getDefinitionSummary() appended nothing at
+	 * would differ even if CitizenSkinModule::getDefinitionSummary() appended nothing at
 	 * all. Only the appended entry proves the module's version key actually tracks the
 	 * slices it serves.
 	 */
@@ -136,5 +136,21 @@ class CompatSkinModuleTest extends MediaWikiIntegrationTestCase {
 			],
 			end( $on )
 		);
+	}
+
+	public function testLessGetsTheClassesThatAreNotStacked(): void {
+		$basePath = $this->makeFixture();
+		file_put_contents(
+			"$basePath/resources/skins.citizen.styles/skin.less",
+			'a { &@{citizen-overflow-not-stacked} { color: red; } }'
+		);
+		$this->overrideConfigValue( 'CitizenOverflowNowrapClasses', [ 'my-table', "bad'} class", 1 ] );
+		$this->overrideConfigValue( 'CitizenOverflowInheritedClasses', [ 'floatleft', 'my-float' ] );
+		$module = $this->newModule( false, $basePath );
+		$context = $this->newContext();
+
+		$css = implode( '', $module->readStyleFiles( $module->getStyleFiles( $context ), $context ) );
+
+		$this->assertStringContainsString( 'a:not( .my-table ):not( .my-float ) {', $css );
 	}
 }

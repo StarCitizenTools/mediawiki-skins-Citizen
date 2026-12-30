@@ -103,6 +103,7 @@ function createMockObservers() {
 afterEach( () => {
 	vi.clearAllMocks();
 	document.body.innerHTML = '';
+	document.documentElement.classList.remove( 'citizen-overflow-ready' );
 } );
 
 describe( 'overflowElements', () => {
@@ -322,6 +323,31 @@ describe( 'overflowElements', () => {
 			expect( bodyContent.querySelector( 'table' ).classList.contains( 'floatright' ) ).toBe( false );
 			// Detection is skipped entirely for inherited-class elements
 			expect( win.getComputedStyle ).not.toHaveBeenCalled();
+		} );
+
+		it( 'should lift the stacking that hides floats on phones before reading them', () => {
+			const bodyContent = createBodyContent(
+				'<table class="wikitable" style="float: right;"></table>'
+			);
+			const root = document.documentElement;
+			const observers = createMockObservers();
+
+			init( {
+				document,
+				window: createMockWindow( {
+					getComputedStyle: () => ( {
+						float: root.classList.contains( 'citizen-overflow-ready' ) ? 'right' : 'none'
+					} )
+				} ),
+				mw,
+				IntersectionObserver: observers.IntersectionObserver,
+				ResizeObserver: observers.ResizeObserver,
+				bodyContent,
+				config: createConfig()
+			} );
+
+			const wrapper = document.querySelector( '.citizen-overflow-wrapper' );
+			expect( wrapper.classList.contains( 'citizen-overflow-wrapper--floatright' ) ).toBe( true );
 		} );
 
 		it( 'should finish all computed-style reads before any wrapping', () => {

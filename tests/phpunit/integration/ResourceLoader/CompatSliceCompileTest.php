@@ -11,7 +11,7 @@ use MediaWiki\ResourceLoader\Context;
 use MediaWiki\ResourceLoader\FileModule;
 use MediaWiki\ResourceLoader\ResourceLoader;
 use MediaWiki\Skins\Citizen\CompatSlices;
-use MediaWiki\Skins\Citizen\ResourceLoader\CompatSkinModule;
+use MediaWiki\Skins\Citizen\ResourceLoader\CitizenSkinModule;
 use MediaWikiIntegrationTestCase;
 use Wikimedia\TestingAccessWrapper;
 
@@ -50,7 +50,7 @@ use Wikimedia\TestingAccessWrapper;
  * rather than a defect in this skin. Check the failing variable against the target
  * branch's mediawiki.skin.codex-design-tokens before debugging the slice.
  *
- * @covers \MediaWiki\Skins\Citizen\ResourceLoader\CompatSkinModule
+ * @covers \MediaWiki\Skins\Citizen\ResourceLoader\CitizenSkinModule
  * @covers \MediaWiki\Skins\Citizen\CompatSlices
  * @group Citizen
  */
@@ -231,7 +231,7 @@ class CompatSliceCompileTest extends MediaWikiIntegrationTestCase {
 	 */
 	private function getUnlayeredBaseProperties( Context $context ): array {
 		$module = $this->getServiceContainer()->getResourceLoader()->getModule( 'skins.citizen.styles' );
-		$this->assertInstanceOf( CompatSkinModule::class, $module );
+		$this->assertInstanceOf( CitizenSkinModule::class, $module );
 
 		$properties = [];
 		foreach ( $module->getStyleFiles( $context ) as $files ) {
@@ -294,7 +294,7 @@ class CompatSliceCompileTest extends MediaWikiIntegrationTestCase {
 	 * directories, never a temp directory. Older versions ignore the option and use
 	 * the module's remoteBasePath instead.
 	 *
-	 * @return array{0:CompatSkinModule,1:Context}
+	 * @return array{0:CitizenSkinModule,1:Context}
 	 */
 	private function newFixture( string $sliceBody ): array {
 		$dir = $this->getNewTempDirectory();
@@ -306,7 +306,7 @@ class CompatSliceCompileTest extends MediaWikiIntegrationTestCase {
 		);
 		file_put_contents( "$dir/" . self::FIXTURE_SLICE, $sliceBody );
 
-		$module = new CompatSkinModule( [
+		$module = new CitizenSkinModule( [
 			// Mirrors skin.json. An empty array is NOT list-mode, because
 			// range( 0, -1 ) is [ 0, -1 ]; it falls through to
 			// DEFAULT_FEATURES_SPECIFIED, which enables `toc`, which adds
@@ -334,7 +334,7 @@ class CompatSliceCompileTest extends MediaWikiIntegrationTestCase {
 		$this->overrideConfigValue( 'CitizenCompat', true );
 		$module = $this->getServiceContainer()->getResourceLoader()
 			->getModule( 'skins.citizen.styles' );
-		$this->assertInstanceOf( CompatSkinModule::class, $module );
+		$this->assertInstanceOf( CitizenSkinModule::class, $module );
 		$context = $this->newContext();
 		$basePath = TestingAccessWrapper::newFromObject( $module )->localBasePath;
 
@@ -362,7 +362,7 @@ class CompatSliceCompileTest extends MediaWikiIntegrationTestCase {
 		$this->overrideConfigValue( 'CitizenCompat', true );
 		$module = $this->getServiceContainer()->getResourceLoader()
 			->getModule( 'skins.citizen.styles' );
-		$this->assertInstanceOf( CompatSkinModule::class, $module );
+		$this->assertInstanceOf( CitizenSkinModule::class, $module );
 		$context = $this->newContext();
 		$basePath = TestingAccessWrapper::newFromObject( $module )->localBasePath;
 		$owned = $this->getTokenModuleOwnedProperties( $context );

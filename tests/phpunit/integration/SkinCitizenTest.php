@@ -10,7 +10,7 @@ use MediaWiki\Parser\ParserOutputFlags;
 use MediaWiki\Request\FauxRequest;
 use MediaWiki\ResourceLoader\Module;
 use MediaWiki\Skins\Citizen\CompatSlices;
-use MediaWiki\Skins\Citizen\ResourceLoader\CompatSkinModule;
+use MediaWiki\Skins\Citizen\ResourceLoader\CitizenSkinModule;
 use MediaWiki\Skins\Citizen\SkinCitizen;
 use MediaWiki\Title\Title;
 use MediaWikiIntegrationTestCase;
@@ -224,12 +224,12 @@ class SkinCitizenTest extends MediaWikiIntegrationTestCase {
 	 * every gate in the window breaks at once, silently.
 	 *
 	 * @covers \MediaWiki\Skins\Citizen\CompatSlices
-	 * @covers \MediaWiki\Skins\Citizen\ResourceLoader\CompatSkinModule
+	 * @covers \MediaWiki\Skins\Citizen\ResourceLoader\CitizenSkinModule
 	 */
 	public function testMarkerBasePathMatchesTheModuleServingSlices(): void {
 		$module = $this->getServiceContainer()->getResourceLoader()
 			->getModule( 'skins.citizen.styles' );
-		$this->assertInstanceOf( CompatSkinModule::class, $module );
+		$this->assertInstanceOf( CitizenSkinModule::class, $module );
 
 		$moduleBasePath = TestingAccessWrapper::newFromObject( $module )->localBasePath;
 

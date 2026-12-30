@@ -171,7 +171,7 @@
 			]
 		},
 		"skins.citizen.styles": {
-			"class": "MediaWiki\\Skins\\Citizen\\ResourceLoader\\CompatSkinModule",
+			"class": "MediaWiki\\Skins\\Citizen\\ResourceLoader\\CitizenSkinModule",
 			"features": {
 				"normalize": true,
 				"content-links": false,

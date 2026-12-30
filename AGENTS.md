@@ -168,7 +168,7 @@ For every cache-breaking change, in the **same commit**:
 
    **A slice is a standalone stylesheet, not a fragment of `skin.less`.**
    ResourceLoader compiles every style file as its own LESS entry point, and
-   `CompatSkinModule` appends slices *after* all base styles. Copy-pasting a
+   `CitizenSkinModule` appends slices *after* all base styles. Copy-pasting a
    rule verbatim is therefore wrong. Adapt each rule you move:
 
    - **Carry the imports.** Open the slice with
