@@ -47,7 +47,7 @@ function createSectionObserver( deps ) {
 
 	let elements = initialElements;
 	let /** @type {number | undefined} */ timeoutId;
-	let /** @type {Array<string>} */ currentIds = [];
+	let /** @type {Array<HTMLElement>} */ currentElements = [];
 
 	const observer = new IntersectionObserverCtor( ( entries ) => {
 		if ( entries.length === 0 ) {
@@ -90,14 +90,14 @@ function createSectionObserver( deps ) {
 		);
 
 		// Compare with previous active set — only fire if changed.
-		const activeIds = activeElements.map( ( el ) => el.id );
+		// By element, as heading wrappers have no id.
 		if (
-			activeIds.length !== currentIds.length ||
-			activeIds.some( ( id, i ) => id !== currentIds[ i ] )
+			activeElements.length !== currentElements.length ||
+			activeElements.some( ( el, i ) => el !== currentElements[ i ] )
 		) {
 			onIntersection( activeElements );
 		}
-		currentIds = activeIds;
+		currentElements = activeElements;
 
 		// When finished finding the intersecting element, stop observing all
 		// observed elements. The scroll event handler will be responsible for
@@ -152,7 +152,7 @@ function createSectionObserver( deps ) {
 		clearTimeout( timeoutId );
 		timeoutId = undefined;
 		// Assume current is no longer valid while paused.
-		currentIds = [];
+		currentElements = [];
 	}
 
 	/**
