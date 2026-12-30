@@ -46,6 +46,13 @@ a.fr-toggle-text {
 	background-color: var( --color-surface-2 );
 }
 
+// Below an article, the form is placed outside the container that centers the page
+#mw-data-after-content > #mw-fr-reviewform {
+	width: calc( 100% - var( --padding-page ) * 2 );
+	max-width: var( --width-page );
+	margin-inline: auto;
+}
+
 .fr-rating-controls-disabled {
 	color: var( --color-subtle );
 }
