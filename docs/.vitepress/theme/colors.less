@@ -1,0 +1,80 @@
+@import (reference) "../../../resources/skins.citizen.tokens/primitives-codex.less";
+@import (reference) "../../../resources/skins.citizen.tokens/primitives-citizen.less";
+@import (reference) "../../../resources/skins.citizen.tokens/background-color.less";
+@import (reference) "../../../resources/skins.citizen.tokens/border-color.less";
+@import (reference) "../../../resources/skins.citizen.tokens/color.less";
+
+:root {
+	/* Not .tokens-base(), because its file needs MediaWiki core to compile. */
+	.tokens-primitives-codex();
+	.tokens-primitives-citizen();
+	.tokens-background-color();
+	.tokens-border-color();
+	.tokens-color();
+
+	--vp-home-hero-image-background-image: linear-gradient(
+		-45deg,
+		var(--color-primary-1000),
+		var(--color-primary-600)
+	);
+}
+
+/* Older browsers keep VitePress's own colors. */
+@supports (color: light-dark(#000, #fff)) {
+	:root {
+		--vp-c-bg: var(--background-color-base);
+		--vp-c-bg-alt: var(--background-color-neutral-subtle);
+		--vp-c-bg-elv: var(--background-color-neutral-subtle);
+		--vp-c-bg-soft: var(--background-color-neutral-subtle);
+
+		--vp-c-border: var(--border-color-interactive);
+		--vp-c-divider: var(--border-color-base);
+		--vp-c-gutter: var(--border-color-base);
+
+		--vp-c-text-1: var(--color-base);
+		--vp-c-text-2: var(--color-subtle);
+		--vp-c-text-3: var(--color-placeholder);
+
+		--vp-c-gray-1: var(--background-color-interactive--active);
+		--vp-c-gray-2: var(--background-color-interactive--hover);
+		--vp-c-gray-3: var(--background-color-interactive);
+
+		--vp-c-brand-1: var(--color-progressive);
+		--vp-c-brand-2: var(--color-progressive--hover);
+		--vp-c-brand-3: var(--background-color-progressive);
+
+		--vp-c-green-1: var(--color-success);
+		--vp-c-yellow-1: var(--color-warning);
+		--vp-c-yellow-2: var(--color-warning);
+		--vp-c-red-1: var(--color-destructive);
+		--vp-c-red-2: var(--color-destructive--hover);
+
+		/* See-through, unlike the skin's subtle backgrounds, because VitePress puts them on top of others. */
+		--vp-c-gray-soft: var(--background-color-button-quiet--active);
+		--vp-c-brand-soft: color-mix(in srgb, var(--vp-c-brand-1) 8%, transparent);
+		--vp-c-green-soft: color-mix(in srgb, var(--vp-c-green-1) 8%, transparent);
+		--vp-c-yellow-soft: color-mix(in srgb, var(--vp-c-yellow-1) 8%, transparent);
+		--vp-c-red-soft: color-mix(in srgb, var(--vp-c-red-1) 8%, transparent);
+
+		/* As in the skin, so that code doesn't look like a link. */
+		--vp-code-color: var(--color-emphasized);
+		/* A step stronger than other links, for contrast with the code's background. */
+		--vp-code-link-color: var(--color-link--hover);
+		--vp-code-link-hover-color: var(--color-link--active);
+
+		/* Not brand-2 and brand-1, which are too light for white text in dark mode. */
+		--vp-button-brand-hover-bg: var(--background-color-progressive--hover);
+		--vp-button-brand-active-bg: var(--background-color-progressive--active);
+	}
+
+	/* VitePress gives code in boxes the color of the box, which looks like a link and lacks contrast. */
+	.vp-doc .custom-block {
+		:not(pre) > code {
+			background-color: var(--background-color-base);
+		}
+
+		:not(a, pre) > code {
+			color: var(--vp-code-color);
+		}
+	}
+}

@@ -6,7 +6,7 @@ import ColorToken from "../.vitepress/theme/components/ColorToken.vue";
 
 vi.mock("vitepress", () => ({ withBase: (path: string) => path }));
 
-const componentPath = resolve(import.meta.dirname, "../.vitepress/theme/components/ColorToken.vue");
+const colorsPath = resolve(import.meta.dirname, "../.vitepress/theme/colors.less");
 
 describe("colors reference", () => {
 	it("lists only tokens that the swatches have a color for", () => {
@@ -18,9 +18,9 @@ describe("colors reference", () => {
 				([name]) => name,
 			),
 			source = [
-				...readFileSync(componentPath, "utf8").matchAll(/@import \(reference\) "([^"]+)"/g),
+				...readFileSync(colorsPath, "utf8").matchAll(/@import \(reference\) "([^"]+)"/g),
 			]
-				.map(([, path]) => readFileSync(resolve(dirname(componentPath), path), "utf8"))
+				.map(([, path]) => readFileSync(resolve(dirname(colorsPath), path), "utf8"))
 				.join("\n"),
 			declared = new Set([...source.matchAll(/^\s*(--[\w-]+):/gm)].map(([, name]) => name)),
 			unknown = listed.filter((name) => !declared.has(name));
