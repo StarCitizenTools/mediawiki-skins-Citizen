@@ -899,7 +899,6 @@
 			"+ext.checkUser.styles": "skinStyles/extensions/CheckUser/ext.checkUser.styles.less",
 			"+ext.cite.styles": "skinStyles/extensions/Cite/ext.cite.styles.less",
 			"+ext.citeThisPage": "skinStyles/extensions/CiteThisPage/ext.citeThisPage.less",
-			"+ext.cleanchanges.uls": "skinStyles/extensions/CleanChanges/ext.cleanchanges.uls.less",
 			"+ext.codeEditor.ace": "skinStyles/extensions/CodeEditor/ext.codeEditor.ace.less",
 			"+jquery.codeEditor": "skinStyles/extensions/CodeEditor/jquery.codeEditor.less",
 			"+ext.CodeMirror": "skinStyles/extensions/CodeMirror/ext.CodeMirror.less",
