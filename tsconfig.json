@@ -27,6 +27,7 @@
 		"resources/skins.citizen.scripts/siteColumn.js",
 		"resources/skins.citizen.scripts/pageTools.js",
 		"resources/skins.citizen.scripts/popoverCards.js",
+		"resources/skins.citizen.scripts/portlets.js",
 		"resources/skins.citizen.scripts/standIns.js",
 		"resources/skins.citizen.scripts/toggleState.js",
 		"resources/skins.citizen.scripts/tooltips.js",

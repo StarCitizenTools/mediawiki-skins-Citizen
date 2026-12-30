@@ -241,12 +241,10 @@ On screens at least 1400px wide, the main menu's button shows it beside the page
 If a gadget adds links to a menu by finding the menu's elements itself, switch it to MediaWiki's [`mw.util.addPortletLink()`](https://doc.wikimedia.org/mediawiki-core/REL1_47/js/module-mediawiki.util.html#.addPortletLink). It finds the menu by its ID, so it works in every skin and keeps working when Citizen's markup changes:
 
 ```js
-mw.loader.using( 'mediawiki.util' ).then( () => {
-  mw.util.addPortletLink( 'p-cactions', {
-    href: mw.util.getUrl( 'Special:Example' ),
-    text: 'Example',
-    id: 'ca-example'
-  } );
+mw.util.addPortletLink( 'p-cactions', {
+  href: mw.util.getUrl( 'Special:Example' ),
+  text: 'Example',
+  id: 'ca-example'
 } );
 ```
 
@@ -258,9 +256,9 @@ mw.loader.using( 'mediawiki.util' ).then( () => {
 | The page's tabs | `p-views` or `p-associated-pages` |
 | The user menu | `p-personal` |
 
-Add the link once. The sticky header and the dock open the same menu, so it shows there too.
+To add a whole new group of links, use [`mw.util.addPortlet()`](https://doc.wikimedia.org/mediawiki-core/REL1_47/js/module-mediawiki.util.html#.addPortlet). Citizen makes it look like its own groups when its `selectorHint` is `#p-cactions`, `#p-tb`, `#p-lang`, `#p-personal` or a group in the main menu, such as `#p-navigation`. In the user menu, only screen readers get the label.
 
-To add a whole new group of links, use [`mw.util.addPortlet()`](https://doc.wikimedia.org/mediawiki-core/REL1_47/js/module-mediawiki.util.html#.addPortlet). Citizen does not style these groups yet.
+New groups are not supported beside the page's tabs or `p-dock-bottom`. Add single links there instead.
 
 ### Update selectors
 
