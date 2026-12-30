@@ -126,7 +126,6 @@ Citizen provides custom styles for many popular extensions via [skinStyles](http
 * [Tabs](https://www.mediawiki.org/wiki/Extension:Tabs)
 * [TemplateData](https://www.mediawiki.org/wiki/Extension:TemplateData)
 * [TimedMediaHandler](https://www.mediawiki.org/wiki/Extension:TimedMediaHandler)
-* [TinyMCE](https://www.mediawiki.org/wiki/Extension:TinyMCE)
 * [Translate](https://www.mediawiki.org/wiki/Extension:Translate)
 * [TwoColConflict](https://www.mediawiki.org/wiki/Extension:TwoColConflict)
 * [UniversalLanguageSelector](https://www.mediawiki.org/wiki/Extension:UniversalLanguageSelector)
