@@ -1,11 +1,17 @@
 /*
- * Citizen - SRF Filtered Slider
- * https://starcitizen.tools
+ * Citizen
+ *
+ * SkinStyles for Extension:SemanticResultFormats
+ * Module: ext.srf.filtered.slider
+ * Version: master (eb9e0d7)
+ *
+ * Date: 2026-12-30
 */
 
 @import '../../../../resources/variables.less';
+@import '../dark.less';
 
-.skin-theme-clientpref-night {
+.mixin-srf-dark( {
 	.irs-grid-pol {
 		background: @dark-bg-40;
 	}
@@ -49,4 +55,4 @@
 	.lt-ie9 .irs-single {
 		background: @dark-bg-50;
 	}
-}
+} );

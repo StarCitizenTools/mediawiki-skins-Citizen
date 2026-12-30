@@ -1,11 +1,16 @@
 /*
- * Citizen - SRF jQuery Fancybox
- * https://starcitizen.tools
+ * Citizen
+ *
+ * SkinStyles for Extension:SemanticResultFormats
+ * Module: ext.jquery.fancybox
+ * Version: master (eb9e0d7)
+ *
+ * Date: 2026-12-30
 */
 
-@import '../../../../resources/variables.less';
+@import '../dark.less';
 
-.skin-theme-clientpref-night {
+.mixin-srf-dark( {
 	#fancybox-outer {
 		background: var( --color-surface-0 );
 	}
@@ -19,18 +24,7 @@
 	}
 
 	.fancybox-title-inside {
+		color: var( --color-base );
 		background: var( --color-surface-0 );
 	}
-
-	.fancybox-title-outside {
-		color: var( --color-surface-0 );
-	}
-
-	.fancybox-title-over {
-		color: var( --color-surface-0 );
-	}
-
-	#fancybox-title-float-main {
-		color: var( --color-surface-0 );
-	}
-}
+} );

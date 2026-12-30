@@ -1,11 +1,17 @@
 /*
- * Citizen - SRF Flot Core
- * https://starcitizen.tools
+ * Citizen
+ *
+ * SkinStyles for Extension:SemanticResultFormats
+ * Module: ext.srf.flot.core
+ * Version: master (eb9e0d7)
+ *
+ * Date: 2026-12-30
 */
 
 @import '../../../../resources/variables.less';
+@import '../dark.less';
 
-.skin-theme-clientpref-night {
+.mixin-srf-dark( {
 	.srf-flot-chart-title {
 		color: var( --color-subtle );
 	}
@@ -18,10 +24,14 @@
 		color: var( --color-subtle );
 	}
 
+	.srf-flot-plot .tickLabel {
+		color: var( --color-subtle );
+	}
+
 	.srf-flot-tooltip {
 		color: var( --color-emphasized );
 		background-color: @dark-bg-10;
 		background-image: none;
 		border: var( --border-width-base ) solid @dark-bg-20;
 	}
-}
+} );

@@ -1,9 +1,15 @@
 /*
- * Citizen - SRF jQuery Fullcalendar
- * https://starcitizen.tools
+ * Citizen
+ *
+ * SkinStyles for Extension:SemanticResultFormats
+ * Module: ext.jquery.fullcalendar
+ * Version: master (eb9e0d7)
+ *
+ * Date: 2026-12-30
 */
 
 @import '../../../../resources/variables.less';
+@import '../dark.less';
 
 .srf-container {
 	&.fc {
@@ -13,7 +19,7 @@
 	}
 }
 
-.skin-theme-clientpref-night {
+.mixin-srf-dark( {
 	.fc-highlight {
 		background: var( --background-color-success-subtle );
 	}
@@ -154,4 +160,4 @@
 	.fc-unthemed .fc-list-empty {
 		background-color: @dark-bg-20;
 	}
-}
+} );

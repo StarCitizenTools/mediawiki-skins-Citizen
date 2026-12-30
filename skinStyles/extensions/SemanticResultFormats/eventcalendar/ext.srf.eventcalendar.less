@@ -1,11 +1,22 @@
 /*
- * Citizen - SRF Eventcalendar
- * https://starcitizen.tools
+ * Citizen
+ *
+ * SkinStyles for Extension:SemanticResultFormats
+ * Module: ext.srf.eventcalendar
+ * Version: master (eb9e0d7)
+ *
+ * Date: 2026-12-30
 */
 
 @import '../../../../resources/variables.less';
+@import '../dark.less';
 
-.skin-theme-clientpref-night {
+.mixin-srf-dark( {
+	// jQuery UI icons are dark images
+	.fc-icon-wrap .ui-icon {
+		filter: var( --filter-invert );
+	}
+
 	.srf-ui-legendList,
 	.srf-ui-legendList-sel {
 		color: var( --color-base );
@@ -82,4 +93,4 @@
 	.srf-calendarpane .parameters fieldset {
 		background-color: var( --color-surface-0 );
 	}
-}
+} );

@@ -1,13 +1,18 @@
 /*
- * Citizen - SRF Gallery Overlay
- * https://starcitizen.tools
+ * Citizen
+ *
+ * SkinStyles for Extension:SemanticResultFormats
+ * Module: ext.srf.gallery.overlay
+ * Version: master (eb9e0d7)
+ *
+ * Date: 2026-12-30
 */
 
-@import '../../../../resources/variables.less';
+@import '../dark.less';
 
-.skin-theme-clientpref-night {
+.mixin-srf-dark( {
 	.srf-overlay li.gallerybox div.thumb {
 		background-color: var( --color-surface-0 );
 		background-image: none;
 	}
-}
+} );

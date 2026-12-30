@@ -1,11 +1,17 @@
 /*
- * Citizen - SRF Gallery Slideshow
- * https://starcitizen.tools
+ * Citizen
+ *
+ * SkinStyles for Extension:SemanticResultFormats
+ * Module: ext.srf.gallery.slideshow
+ * Version: master (eb9e0d7)
+ *
+ * Date: 2026-12-30
 */
 
 @import '../../../../resources/variables.less';
+@import '../dark.less';
 
-.skin-theme-clientpref-night {
+.mixin-srf-dark( {
 	.srf-gallery-slideshow .rslides_tabs a {
 		background: @dark-bg-20;
 	}
@@ -13,4 +19,4 @@
 	.srf-gallery-slideshow .rslides_tabs .rslides_here a {
 		background: @dark-bg-60;
 	}
-}
+} );
