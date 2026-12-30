@@ -59,6 +59,7 @@
 					"menus": [
 						"user-interface-preferences",
 						"user-menu",
+						"user-page",
 						"notifications",
 						"views",
 						"actions",

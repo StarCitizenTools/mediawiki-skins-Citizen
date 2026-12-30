@@ -336,6 +336,25 @@ class SkinCitizenTest extends MediaWikiIntegrationTestCase {
 	}
 
 	/**
+	 * @covers \MediaWiki\Skins\Citizen\SkinCitizen::getTemplateData
+	 */
+	public function testUserPageLinkIsOnlyInTheUserInfo(): void {
+		$skin = $this->createSkinForRequest( Title::makeTitle( NS_MAIN, 'UserPageLinkTest' ) );
+		RequestContext::getMain()->setUser( $this->getTestUser()->getUser() );
+		// Core sets the logged-in state here, on its way to rendering the page
+		TestingAccessWrapper::newFromObject( $skin )->setupTemplateContext();
+
+		$data = $skin->getTemplateData();
+
+		$this->assertStringContainsString(
+			'pt-userpage-2',
+			$data['data-user-info']['data-user-page']['html-items']
+		);
+		$this->assertStringContainsString( 'pt-mytalk', $data['data-portlets']['data-user-menu']['html-items'] );
+		$this->assertStringNotContainsString( 'pt-userpage', $data['data-portlets']['data-user-menu']['html-items'] );
+	}
+
+	/**
 	 * A skin rendering $title for $queryParams, with a last-modified timestamp on the
 	 * output, so Last modified always has content: what the tests below observe is
 	 * whether that flow panel is joined by anything that opens the column.

@@ -50,7 +50,6 @@ class NavigationMenuTransformerTest extends MediaWikiUnitTestCase {
 
 	private function createSkinTemplateMock( string $skinName = 'citizen', array $query = [] ): SkinTemplate {
 		$user = $this->createMock( User::class );
-		$user->method( 'isRegistered' )->willReturn( true );
 		$user->method( 'isTemp' )->willReturn( false );
 
 		$sktemplate = $this->createMock( SkinTemplate::class );
@@ -299,13 +298,9 @@ class NavigationMenuTransformerTest extends MediaWikiUnitTestCase {
 		);
 	}
 
-	private function createSkinTemplateWithUser(
-		bool $isRegistered,
-		bool $isTemp
-	): SkinTemplate {
+	private function createSkinTemplateForTempUser(): SkinTemplate {
 		$user = $this->createMock( User::class );
-		$user->method( 'isRegistered' )->willReturn( $isRegistered );
-		$user->method( 'isTemp' )->willReturn( $isTemp );
+		$user->method( 'isTemp' )->willReturn( true );
 
 		$sktemplate = $this->createMock( SkinTemplate::class );
 		$sktemplate->method( 'getSkinName' )->willReturn( 'citizen' );
@@ -314,43 +309,10 @@ class NavigationMenuTransformerTest extends MediaWikiUnitTestCase {
 		return $sktemplate;
 	}
 
-	public function testUserMenuRemovesUserpageForRegistered(): void {
-		$sktemplate = $this->createSkinTemplateWithUser( true, false );
-		$links = [
-			'user-menu' => [
-				'userpage' => [ 'id' => 'pt-userpage' ],
-				'preferences' => [ 'id' => 'pt-preferences' ],
-			],
-		];
-
-		$this->newTransformer()->transform( $sktemplate, $links );
-
-		$this->assertArrayNotHasKey( 'userpage', $links['user-menu'] );
-		$this->assertArrayHasKey( 'preferences', $links['user-menu'] );
-	}
-
-	public function testUserMenuRemovesTmpuserpageAndUserpageForTemp(): void {
-		$sktemplate = $this->createSkinTemplateWithUser( true, true );
-		$links = [
-			'user-menu' => [
-				'tmpuserpage' => [ 'id' => 'pt-tmpuserpage' ],
-				'userpage' => [ 'id' => 'pt-userpage' ],
-				'mytalk' => [ 'id' => 'pt-mytalk' ],
-			],
-		];
-
-		$this->newTransformer()->transform( $sktemplate, $links );
-
-		$this->assertArrayNotHasKey( 'tmpuserpage', $links['user-menu'] );
-		$this->assertArrayNotHasKey( 'userpage', $links['user-menu'] );
-		$this->assertArrayHasKey( 'mytalk', $links['user-menu'] );
-	}
-
 	public function testUserMenuMovesAccountLinksOutAndEndsWithLogoutForTemp(): void {
-		$sktemplate = $this->createSkinTemplateWithUser( true, true );
+		$sktemplate = $this->createSkinTemplateForTempUser();
 		$links = [
 			'user-menu' => [
-				'userpage' => [ 'id' => 'pt-userpage' ],
 				'logout' => [ 'id' => 'pt-logout' ],
 				'createaccount' => [ 'id' => 'pt-createaccount' ],
 				'login' => [ 'id' => 'pt-login' ],
@@ -369,7 +331,7 @@ class NavigationMenuTransformerTest extends MediaWikiUnitTestCase {
 	}
 
 	public function testUserMenuRemovesAnonuserpageForAnon(): void {
-		$sktemplate = $this->createSkinTemplateWithUser( false, false );
+		$sktemplate = $this->createSkinTemplateMock();
 		$links = [
 			'user-menu' => [
 				'anonuserpage' => [ 'id' => 'pt-anonuserpage' ],
@@ -384,7 +346,7 @@ class NavigationMenuTransformerTest extends MediaWikiUnitTestCase {
 	}
 
 	public function testUserMenuMovesAccountLinksOutLoginFirstForAnon(): void {
-		$sktemplate = $this->createSkinTemplateWithUser( false, false );
+		$sktemplate = $this->createSkinTemplateMock();
 		$links = [
 			'user-menu' => [
 				'anontalk' => [ 'text' => 'Talk', 'href' => '/wiki/Special:MyTalk' ],
@@ -406,7 +368,7 @@ class NavigationMenuTransformerTest extends MediaWikiUnitTestCase {
 	}
 
 	public function testUserMenuMovesPrivateWikiLoginOut(): void {
-		$sktemplate = $this->createSkinTemplateWithUser( false, false );
+		$sktemplate = $this->createSkinTemplateMock();
 		$links = [
 			'user-menu' => [
 				'login-private' => [ 'text' => 'Log in', 'href' => '/wiki/Special:UserLogin' ],
@@ -420,7 +382,7 @@ class NavigationMenuTransformerTest extends MediaWikiUnitTestCase {
 	}
 
 	public function testUserMenuAddsNoAccountMenuForRegistered(): void {
-		$sktemplate = $this->createSkinTemplateWithUser( true, false );
+		$sktemplate = $this->createSkinTemplateMock();
 		$links = [
 			'user-menu' => [
 				'mytalk' => [ 'id' => 'pt-mytalk' ],
