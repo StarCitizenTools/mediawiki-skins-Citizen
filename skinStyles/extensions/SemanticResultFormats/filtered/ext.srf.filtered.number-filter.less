@@ -16,17 +16,10 @@
 
 		.filtered-number-slider {
 			.irs-bar,
-			.irs-bar-edge {
-				border-top: var( --border-width-base ) solid var( --border-color-base );
-				border-bottom: var( --border-width-base ) solid var( --border-color-base );
-			}
-
-			.irs-bar-edge {
-				border-left: var( --border-width-base ) solid var( --border-color-base );
-			}
-
-			.irs-line {
-				border: var( --border-width-base ) solid var( --border-color-base );
+			.irs-bar-edge,
+			.irs-line,
+			.irs-slider {
+				border-color: var( --border-color-base );
 			}
 
 			&.mode-min {
@@ -60,7 +53,6 @@
 
 			.irs-slider {
 				background: var( --color-surface-0 );
-				border: var( --border-width-base ) solid var( --border-color-base );
 
 				&::after {
 					background: var( --color-surface-3 );
