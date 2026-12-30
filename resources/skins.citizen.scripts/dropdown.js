@@ -12,8 +12,8 @@ const
 	// On an open layer inside a card that closes on Escape itself, such as a main menu panel
 	DROPDOWN_LAYER_CLASS = 'citizen-dropdown-layer',
 	ESCAPE_OWNER_SELECTOR = `details[open], .${ DROPDOWN_LAYER_CLASS }`,
-	// Rendered only while open
-	CODEX_POPOVER_SELECTOR = '.cdx-popover';
+	// Both are rendered only while a popover is open
+	CODEX_POPOVER_SELECTOR = '.cdx-popover__backdrop, .cdx-popover';
 
 /**
  * Whether Escape belongs to an expanded combobox the target is in.
@@ -101,6 +101,8 @@ class Dropdown {
 	 *
 	 * MediaWiki renders Codex popovers at the end of the body, so one opened
 	 * from the card, like the watchlist popover, is outside it but belongs to it.
+	 * So does the backdrop Codex wraps it in, which covers the page when the
+	 * popover is a bottom sheet: a tap there closes only the popover.
 	 *
 	 * @param {Event} event
 	 */
