@@ -7,16 +7,15 @@
 	id="citizen-page-languages-dropdown"
 	class="citizen-page-languages citizen-page-actions__item citizen-dropdown"
 >
-	<details class="citizen-dropdown-details">
-		<summary
-			class="citizen-dropdown-summary citizen-cdx-button--size-large cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only {{#is-uls-ready}}mw-interlanguage-selector{{/is-uls-ready}}"
-			title="{{msg-citizen-languages-toggle}}"
-			aria-details="citizen-languages__card"
-			data-counter-text="{{int-language-count}}">
-			<span class="citizen-ui-icon mw-ui-icon-wikimedia-language"></span>
-			<span>{{msg-citizen-languages-toggle}}</span>
-		</summary>
-	</details>
+	<button
+		type="button"
+		class="citizen-languages-button citizen-cdx-button--size-large cdx-button cdx-button--weight-quiet cdx-button--icon-only{{#is-uls-ready}} mw-interlanguage-selector{{/is-uls-ready}}"
+		popovertarget="citizen-languages__card"
+		title="{{msg-citizen-languages-toggle}}"
+		data-counter-text="{{int-language-count}}">
+		<span class="citizen-ui-icon mw-ui-icon-wikimedia-language"></span>
+		<span>{{msg-citizen-languages-toggle}}</span>
+	</button>
 	<div id="citizen-languages__card" popover class="citizen-menu__card">
 		<div class="citizen-menu__card-content">
 			{{#data-portlets.data-languages}}{{>Menu}}{{/data-portlets.data-languages}}

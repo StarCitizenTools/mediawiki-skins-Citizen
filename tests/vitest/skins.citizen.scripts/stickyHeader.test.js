@@ -2,6 +2,7 @@
 /* global document, window, MouseEvent */
 
 const { StickyHeader } = require( '../../../resources/skins.citizen.scripts/stickyHeader.js' );
+const { stubPopovers } = require( '../mocks/popovers.js' );
 
 /**
  * Build a minimal sticky header DOM with fake buttons and click targets.
@@ -28,41 +29,15 @@ function buildStickyHeaderDom() {
 }
 
 /**
- * Add an original page-tools dropdown and its sticky mount container.
+ * Add a page menu and the bar's button for it.
+ *
+ * @param {HTMLElement} stickyHeader
+ * @return {HTMLElement} the menu's card
  */
-function buildDropdownDom() {
-	document.body.insertAdjacentHTML( 'beforeend', `
-		<div id="citizen-page-more-dropdown" class="citizen-dropdown">
-			<details class="citizen-dropdown-details">
-				<summary class="citizen-dropdown-summary citizen-cdx-button--size-large cdx-button" aria-details="citizen-page-actions-more__card"></summary>
-			</details>
-			<div id="citizen-page-actions-more__card" class="citizen-menu__card">
-				<div class="citizen-menu__card-content">
-					<ul><li id="ca-history"><a href="#history">History</a></li></ul>
-				</div>
-			</div>
-		</div>
-		<div id="citizen-sticky-header-more"></div>
-	` );
-}
-
-/**
- * Add an original languages dropdown and its sticky mount container.
- */
-function buildLanguagesDropdownDom() {
-	document.body.insertAdjacentHTML( 'beforeend', `
-		<div id="citizen-page-languages-dropdown" class="citizen-dropdown">
-			<details class="citizen-dropdown-details">
-				<summary class="citizen-dropdown-summary citizen-cdx-button--size-large cdx-button" aria-details="citizen-languages__card"></summary>
-			</details>
-			<div id="citizen-languages__card" class="citizen-menu__card">
-				<div class="citizen-menu__card-content">
-					<ul><li id="lang-en"><a href="#en">English</a></li></ul>
-				</div>
-			</div>
-		</div>
-		<div id="citizen-sticky-header-languages"></div>
-	` );
+function buildMenuDom( stickyHeader ) {
+	stickyHeader.insertAdjacentHTML( 'beforeend', '<button popovertarget="menu"><span id="menu-icon"></span></button>' );
+	document.body.insertAdjacentHTML( 'beforeend', '<div id="menu" popover></div>' );
+	return document.getElementById( 'menu' );
 }
 
 /**
@@ -76,17 +51,20 @@ function createStickyHeader( stickyHeaderElement, overrides = {} ) {
 	return new StickyHeader( {
 		stickyHeaderElement,
 		document,
-		window,
 		requestIdleCallback: ( callback ) => callback(),
 		...overrides
 	} );
 }
 
+let restorePopovers;
+
 beforeEach( () => {
+	restorePopovers = stubPopovers( window );
 	vi.stubGlobal( 'matchMedia', vi.fn( () => ( { matches: false } ) ) );
 } );
 
 afterEach( () => {
+	restorePopovers();
 	vi.restoreAllMocks();
 	vi.unstubAllGlobals();
 	document.body.innerHTML = '';
@@ -223,22 +201,43 @@ describe( 'StickyHeader', () => {
 			expect( targetClickSpy ).not.toHaveBeenCalled();
 		} );
 
-		it( 'should dismiss an open cloned menu on hide', () => {
+	} );
+
+	describe( 'the page menus it shares', () => {
+		it.each( [ 'show', 'hide' ] )( 'should close an open one on %s', ( method ) => {
 			const { stickyHeader } = buildStickyHeaderDom();
-			buildDropdownDom();
-			stickyHeader.getBoundingClientRect = vi.fn( () => ( {
-				height: 64, top: 0, bottom: 64, left: 0, right: 100, width: 100, x: 0, y: 0
-			} ) );
+			const card = buildMenuDom( stickyHeader );
 			const header = createStickyHeader( stickyHeader );
-			header.initDropdowns();
-			header.show();
-			const cloneDetails = document.getElementById( 'citizen-sticky-header-more' )
-				.querySelector( 'details' );
-			cloneDetails.open = true;
+			card.showPopover();
 
-			header.hide();
+			header[ method ]();
 
-			expect( cloneDetails.open ).toBe( false );
+			expect( card.matches( ':popover-open' ) ).toBe( false );
+		} );
+
+		it( 'should not fail when the page has no such menu', () => {
+			const { stickyHeader } = buildStickyHeaderDom();
+			buildMenuDom( stickyHeader ).remove();
+			const header = createStickyHeader( stickyHeader );
+
+			expect( () => header.show() ).not.toThrow();
+		} );
+
+		it( 'should keep focus off its menu buttons, and only those', () => {
+			const { stickyHeader } = buildStickyHeaderDom();
+			buildMenuDom( stickyHeader );
+			createStickyHeader( stickyHeader ).init();
+			const press = ( selector ) => {
+				const event = new MouseEvent( 'mousedown', { bubbles: true, cancelable: true } );
+				document.querySelector( selector ).dispatchEvent( event );
+				return event.defaultPrevented;
+			};
+
+			const onMenu = press( '#menu-icon' );
+			const onOther = press( '[data-mw-citizen-click-target="#real-target"]' );
+
+			expect( onMenu ).toBe( true );
+			expect( onOther ).toBe( false );
 		} );
 	} );
 
@@ -259,170 +258,6 @@ describe( 'StickyHeader', () => {
 			// Orphan fake button should have been removed
 			const orphanButton = stickyHeader.querySelector( '[data-mw-citizen-click-target="#orphan-target"]' );
 			expect( orphanButton ).toBeNull();
-		} );
-	} );
-
-	describe( 'initDropdowns / prepareMenuDropdown', () => {
-		it( 'should swap citizen-cdx-button--size-large to cdx-button--size-large on cloned dropdown button', () => {
-			const { stickyHeader } = buildStickyHeaderDom();
-			buildDropdownDom();
-			const header = createStickyHeader( stickyHeader );
-
-			header.initDropdowns();
-
-			const clonedButton = document.getElementById( 'citizen-sticky-header-more' )
-				.querySelector( '.citizen-dropdown-summary' );
-			expect( clonedButton.classList.contains( 'citizen-cdx-button--size-large' ) ).toBe( false );
-			expect( clonedButton.classList.contains( 'cdx-button--size-large' ) ).toBe( true );
-		} );
-
-		it( 'should strip the clone root id and aria-details', () => {
-			const { stickyHeader } = buildStickyHeaderDom();
-			buildDropdownDom();
-			const header = createStickyHeader( stickyHeader );
-
-			header.initDropdowns();
-
-			const clone = document.getElementById( 'citizen-sticky-header-more' ).firstElementChild;
-			expect( clone.hasAttribute( 'id' ) ).toBe( false );
-			expect( document.querySelectorAll( '[id="citizen-page-more-dropdown"]' ) ).toHaveLength( 1 );
-			expect( clone.querySelector( '.citizen-dropdown-summary' ).hasAttribute( 'aria-details' ) ).toBe( false );
-		} );
-
-		it( 'should take everything Tab can reach in the clone out of the tab order', () => {
-			const { stickyHeader } = buildStickyHeaderDom();
-			buildDropdownDom();
-			const originalCard = document.getElementById( 'citizen-page-actions-more__card' );
-			originalCard.querySelector( '.citizen-menu__card-content' ).insertAdjacentHTML( 'beforeend', `
-				<button type="button">Purge</button>
-				<details><summary>More tools</summary><a href="#info">Page information</a></details>
-				<input type="search">
-				<span tabindex="0">Gadget control</span>
-			` );
-			const header = createStickyHeader( stickyHeader );
-
-			header.initDropdowns();
-
-			const controls = document.getElementById( 'citizen-sticky-header-more' )
-				.querySelectorAll( 'a, button, summary, input, span, .citizen-menu__card-content' );
-			expect( Array.from( controls, ( control ) => control.getAttribute( 'tabindex' ) ) )
-				.toEqual( Array( 8 ).fill( '-1' ) );
-			expect( originalCard.querySelector( '[tabindex="-1"]' ) ).toBeNull();
-		} );
-
-		it( 'should defer building until idle fires', () => {
-			const { stickyHeader } = buildStickyHeaderDom();
-			buildDropdownDom();
-			let idleCallback;
-			const header = createStickyHeader( stickyHeader, {
-				requestIdleCallback: ( callback ) => {
-					idleCallback = callback;
-				}
-			} );
-
-			header.initDropdowns();
-			const container = document.getElementById( 'citizen-sticky-header-more' );
-			expect( container.children ).toHaveLength( 0 );
-
-			idleCallback();
-			expect( container.children ).toHaveLength( 1 );
-		} );
-
-		it( 'should not rebuild on a clean ensureDropdowns call', () => {
-			const { stickyHeader } = buildStickyHeaderDom();
-			buildDropdownDom();
-			const header = createStickyHeader( stickyHeader );
-			header.initDropdowns();
-			const firstClone = document.getElementById( 'citizen-sticky-header-more' ).firstElementChild;
-
-			header.ensureDropdowns();
-
-			expect( document.getElementById( 'citizen-sticky-header-more' ).firstElementChild ).toBe( firstClone );
-		} );
-
-		it( 'should rebuild at the next show after a menu mutation and destroy the old instance', async () => {
-			const { stickyHeader } = buildStickyHeaderDom();
-			buildDropdownDom();
-			stickyHeader.getBoundingClientRect = vi.fn( () => ( {
-				height: 64, top: 0, bottom: 64, left: 0, right: 100, width: 100, x: 0, y: 0
-			} ) );
-			const header = createStickyHeader( stickyHeader );
-			header.initDropdowns();
-			const oldDropdown = header.cloneDropdowns[ 0 ];
-			const destroySpy = vi.spyOn( oldDropdown, 'destroy' );
-
-			const newItem = document.createElement( 'li' );
-			newItem.innerHTML = '<a href="#new">Gadget item</a>';
-			document.querySelector( '#citizen-page-actions-more__card ul' ).appendChild( newItem );
-			// jsdom delivers mutation records asynchronously
-			await new Promise( ( resolve ) => setTimeout( resolve, 0 ) );
-			expect( header.dropdownsDirty ).toBe( true );
-
-			header.show();
-
-			expect( destroySpy ).toHaveBeenCalled();
-			const clone = document.getElementById( 'citizen-sticky-header-more' ).firstElementChild;
-			expect( clone.querySelector( 'a[href="#new"]' ) ).not.toBeNull();
-		} );
-
-		it( 'should build a closed clone when the original menu is open', () => {
-			const { stickyHeader } = buildStickyHeaderDom();
-			buildDropdownDom();
-			document.querySelector( '#citizen-page-more-dropdown details' ).open = true;
-			const header = createStickyHeader( stickyHeader );
-
-			header.initDropdowns();
-
-			const clone = document.getElementById( 'citizen-sticky-header-more' ).firstElementChild;
-			expect( clone.querySelector( 'details' ).open ).toBe( false );
-			expect( document.querySelector( '#citizen-page-more-dropdown details' ).open ).toBe( true );
-		} );
-
-		it( 'should not rebuild from a late idle callback after a lazy build', () => {
-			const { stickyHeader } = buildStickyHeaderDom();
-			buildDropdownDom();
-			let idleCallback;
-			const header = createStickyHeader( stickyHeader, {
-				requestIdleCallback: ( callback ) => {
-					idleCallback = callback;
-				}
-			} );
-			header.initDropdowns();
-
-			header.ensureDropdowns();
-			const container = document.getElementById( 'citizen-sticky-header-more' );
-			const firstClone = container.firstElementChild;
-			header.dropdownsDirty = true;
-
-			idleCallback();
-
-			expect( container.firstElementChild ).toBe( firstClone );
-		} );
-
-		it( 'should not mark the mirror dirty when the original menu merely opens', async () => {
-			const { stickyHeader } = buildStickyHeaderDom();
-			buildDropdownDom();
-			const header = createStickyHeader( stickyHeader );
-			header.initDropdowns();
-
-			document.querySelector( '#citizen-page-more-dropdown details' ).open = true;
-			// jsdom delivers mutation records asynchronously
-			await new Promise( ( resolve ) => setTimeout( resolve, 0 ) );
-
-			expect( header.dropdownsDirty ).toBe( false );
-		} );
-
-		it( 'should build clones for both dropdowns when both exist', () => {
-			const { stickyHeader } = buildStickyHeaderDom();
-			buildDropdownDom();
-			buildLanguagesDropdownDom();
-			const header = createStickyHeader( stickyHeader );
-
-			header.initDropdowns();
-
-			expect( document.getElementById( 'citizen-sticky-header-more' ).children ).toHaveLength( 1 );
-			expect( document.getElementById( 'citizen-sticky-header-languages' ).children ).toHaveLength( 1 );
-			expect( header.cloneDropdowns ).toHaveLength( 2 );
 		} );
 	} );
 

@@ -149,31 +149,6 @@
 		font-size: var( --font-size-x-small );
 		color: var( --color-subtle );
 	}
-
-	&-dropdown-container {
-		.citizen-dropdown-details {
-			&[ open ] {
-				.citizen-dropdown-summary {
-					background-color: var( --background-color-button-quiet--active );
-				}
-			}
-		}
-
-		.citizen-dropdown {
-			position: relative;
-		}
-
-		// Lined up with the button's end, and clear of the bar's own edge,
-		// which runs below the button
-		.citizen-menu__card {
-			top: calc( 100% + var( --space-xs ) );
-			right: 0;
-			max-width: 80vw;
-			max-height: 60vh;
-			margin-right: 0;
-			.mixin-citizen-card-expand( down );
-		}
-	}
 }
 
 .citizen-sticky-header-visible {
