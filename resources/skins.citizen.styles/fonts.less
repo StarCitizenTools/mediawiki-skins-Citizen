@@ -70,13 +70,16 @@
 // latin
 .mixin-citizen-roboto-subset( 'RobotoFlex_latin.woff2', ~'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' );
 
-// fallback for Roboto, x-height calibrated against Arial / Liberation Sans
+// Fallback for Roboto. size-adjust matches average text width, not x-height,
+// to keep line breaks when the font swaps; it is a compromise across languages.
+// ascent/descent-override: Roboto's 92.77% / 24.41%, divided by size-adjust.
+// Scripts that Roboto lacks, such as Hebrew, keep this font after the swap.
 @font-face {
 	font-family: 'Roboto-fallback';
 	src: local( 'Arial' ), local( 'Liberation Sans' );
-	size-adjust: 99.06%;
-	ascent-override: 93.66%;
-	descent-override: 24.65%;
+	size-adjust: 99.3%;
+	ascent-override: 93.43%;
+	descent-override: 24.59%;
 	line-gap-override: 0%;
 }
 
