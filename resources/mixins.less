@@ -41,21 +41,6 @@
 	}
 }
 
-// The open state of a card, whichever way it is opened.
-.mixin-citizen-card-open() {
-	content-visibility: visible;
-	clip-path: inset( 0 0 0 0 );
-	transform: none;
-	transition-timing-function: var( --transition-timing-function-ease-out );
-	transition-duration: var( --transition-duration-medium );
-
-	.citizen-menu__card-content {
-		opacity: 1;
-		transition-timing-function: var( --transition-timing-function-ease-out );
-		transition-duration: var( --transition-duration-medium );
-	}
-}
-
 // Pick the closed-state direction for a card.
 // @direction: up | down | left | right (trigger sits on the OPPOSITE side).
 .mixin-citizen-card-expand( @direction ) {

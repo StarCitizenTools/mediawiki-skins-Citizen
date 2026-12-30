@@ -1,60 +1,76 @@
-.citizen-dropdown {
-	.citizen-menu__card {
-		min-width: 18rem;
-		max-width: 80vw;
-		content-visibility: hidden;
-		transition-timing-function: var( --transition-timing-function-ease-in );
-		transition-duration: var( --transition-duration-base );
-		transition-property: clip-path, transform, content-visibility;
-		transition-behavior: allow-discrete;
-
-		.citizen-menu__card-content {
-			opacity: 0;
-			transition-timing-function: var( --transition-timing-function-ease-in );
-			transition-duration: var( --transition-duration-base );
-			transition-property: opacity;
-		}
-
-		&:empty {
-			display: none;
-		}
-	}
-
+.citizen-header__item,
+.citizen-page-actions__item {
 	// As cdx-button--is-active, which popoverCards.js gives to every button that
 	// opens the card, for readers without script or not there yet
 	&:has( > .citizen-menu__card:popover-open ) > .cdx-button.cdx-button--weight-quiet {
 		color: var( --color-emphasized );
 		background-color: var( --background-color-button-quiet--active );
 	}
-
-	@media ( max-width: @max-width-breakpoint-tablet ) {
-		.citizen-menu__card {
-			max-width: ~'calc( 100vw - var( --space-xs ) * 2 )';
-		}
-	}
 }
 
-// Undo the browser's own popover box, at no specificity so that every rule
-// for a card still applies
-:where( .citizen-menu__card[ popover ] ) {
+// For every card: a popover, so in the top layer, where no ancestor can clip it,
+// move it or paint over it. Lighter than the rules that place one, wherever those are.
+.citizen-menu__card {
+	// Undo the browser's own popover box
 	inset: auto;
 	width: auto;
+	min-width: 18rem;
+	max-width: 80vw;
 	height: auto;
+	max-height: 60vh;
 	padding: 0;
+	margin: 0;
+	contain: content;
+	content-visibility: hidden;
 	overflow: visible;
 	color: inherit;
-}
-
-// For every card. Lighter than the rules that place one, wherever those are
-.citizen-menu__card[ popover ] {
-	// In the top layer, so no ancestor can clip it, move it or paint over it
-	position: fixed;
-	max-height: 60vh;
-	margin: 0;
+	.user-select( none );
+	border: var( --border-base );
+	border-radius: var( --border-radius-medium );
+	box-shadow: var( --box-shadow-large );
+	// The direction it opens in, by default away from the header, see
+	// tokens-citizen.less. A card whose button is NOT on the header's edge MUST
+	// call .mixin-citizen-card-expand( ... ) in its own scope.
+	clip-path: var( --citizen-clip-closed );
+	transform: var( --citizen-translate-closed );
+	transition-timing-function: var( --transition-timing-function-ease-in );
+	transition-duration: var( --transition-duration-base );
 	transition-property: clip-path, transform, content-visibility, display, overlay;
+	transition-behavior: allow-discrete;
+	.mixin-citizen-frosted-glass;
+
+	@media ( max-width: @max-width-breakpoint-tablet ) {
+		max-width: ~'calc( 100vw - var( --space-xs ) * 2 )';
+	}
+
+	&-content {
+		max-width: inherit;
+		max-height: inherit;
+		overflow: auto;
+		overscroll-behavior: contain;
+		opacity: 0;
+		transition-timing-function: var( --transition-timing-function-ease-in );
+		transition-duration: var( --transition-duration-base );
+		transition-property: opacity;
+	}
+
+	// Search, preferences and the like lay out their own content
+	&-content:has( > .citizen-menu ) {
+		.mixin-citizen-menu-container();
+	}
 
 	&:popover-open {
-		.mixin-citizen-card-open();
+		content-visibility: visible;
+		clip-path: inset( 0 0 0 0 );
+		transform: none;
+		transition-timing-function: var( --transition-timing-function-ease-out );
+		transition-duration: var( --transition-duration-medium );
+
+		.citizen-menu__card-content {
+			opacity: 1;
+			transition-timing-function: var( --transition-timing-function-ease-out );
+			transition-duration: var( --transition-duration-medium );
+		}
 	}
 }
 
@@ -110,12 +126,12 @@
 // Not nested in the rule for the card: Less hoists the block and drops its selector,
 // which leaves the transition nothing to start from
 @starting-style {
-	.citizen-dropdown .citizen-menu__card[ popover ]:popover-open {
+	.citizen-menu__card:popover-open {
 		clip-path: var( --citizen-clip-closed );
 		transform: var( --citizen-translate-closed );
 	}
 
-	.citizen-dropdown .citizen-menu__card[ popover ]:popover-open .citizen-menu__card-content {
+	.citizen-menu__card:popover-open .citizen-menu__card-content {
 		opacity: 0;
 	}
 }

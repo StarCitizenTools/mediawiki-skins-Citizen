@@ -22,41 +22,6 @@
 .citizen-menu {
 	.mixin-citizen-font-styles( 'small' );
 
-	&__card {
-		// Closed-state animation direction (--citizen-clip-closed and
-		// --citizen-translate-closed) comes from the page-level cascade in
-		// tokens-citizen.less, keyed off the active .citizen-header-position-*
-		// class on <html>. That is correct for cards anchored to the header
-		// (header__end menus) — they inherit and require no per-scope
-		// declaration. Any new card whose trigger is NOT on the same edge as
-		// the active header (search, page-actions, mobile ToC,
-		// future menus) MUST call .mixin-citizen-card-expand( ... ) in its own
-		// scope to pick its direction; inheriting the page-level value will
-		// produce a wrong animation direction.
-		margin: var( --space-xs );
-		contain: content;
-		-webkit-user-select: none;
-		user-select: none;
-		border: var( --border-width-base ) solid var( --border-color-base );
-		border-radius: var( --border-radius-medium );
-		box-shadow: var( --box-shadow-large );
-		clip-path: var( --citizen-clip-closed );
-		transform: var( --citizen-translate-closed );
-		.mixin-citizen-frosted-glass;
-
-		&-content {
-			max-width: inherit;
-			max-height: inherit;
-			overflow: auto;
-			overscroll-behavior: contain;
-		}
-
-		// Search, preferences and the like lay out their own content
-		&-content:has( > .citizen-menu ) {
-			.mixin-citizen-menu-container();
-		}
-	}
-
 	&__heading {
 		padding: var( --space-xs ) var( --space-sm );
 		color: var( --color-subtle );

@@ -4,7 +4,7 @@ const { createSiteColumn, FEATURE } = require( '../../../resources/skins.citizen
 const { stubPopovers } = require( '../mocks/popovers.js' );
 
 const SITE_COLUMN = `
-<div class="citizen-site-column citizen-header__item citizen-dropdown">
+<div class="citizen-site-column citizen-header__item">
 	<button popovertarget="citizen-site-column__card">Main menu</button>
 	<div id="citizen-site-column__card" class="citizen-site-column__card citizen-menu__card" popover>
 		<ul id="statistics" popover></ul>

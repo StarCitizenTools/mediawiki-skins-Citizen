@@ -9,7 +9,7 @@ globalThis.mw = mw;
 // whose content holds the placeholder frame (header, rows, footer) and the
 // hidden error block.
 const FIXTURE = `
-<div class="citizen-dropdown">
+<div>
 	<button class="citizen-notifications-button" popovertarget="citizen-notifications-dropdown__card" data-counter-text="1">Notifications</button>
 	<div id="citizen-notifications-dropdown__card" class="citizen-menu__card" popover>
 		<div class="citizen-menu__card-content">
