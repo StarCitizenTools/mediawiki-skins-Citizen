@@ -10,13 +10,14 @@ Citizen 4 requires MediaWiki 1.47 or later. Wikis on MediaWiki 1.43–1.46 can s
 ## What's changing
 
 * **New color token pipeline** — colors are defined as `light-dark()` pairs built from primitive ramps instead of computed channel math. Most existing overrides keep working; see [Migrate your token overrides](#migrate-your-token-overrides).
-* **Newer browsers required** — readers need Chrome or Edge 123, Firefox 120, Safari 17.5, or later.
+* **Newer browsers required** — readers need Chrome or Edge 123, Firefox 125, Safari 17.5, or later.
 * **Deprecated CSS variables are removed** — see [Deprecated aliases are removed](#deprecated-aliases-are-removed).
 * **Pure black mode becomes the Black theme** — the switch is retired in favor of a real theme; see [Pure black mode becomes the Black theme](#pure-black-mode-becomes-the-black-theme).
 * **`$wgCitizenThemeDefault` is removed** — set the default theme in `MediaWiki:Citizen-preferences.json` instead; see [Set the default theme on the wiki](#set-the-default-theme-on-the-wiki).
 * **The `skins.citizen.commandPalette.registerCommand` hook is removed** — register commands through `citizen.commandPalette.register`; see [Migration from previous API](../features/command-palette.md#migration-from-previous-api).
 * **The main menu becomes the site column** — it can stay open beside the page on wide screens, and its classes are renamed; see [The main menu becomes the site column](#the-main-menu-becomes-the-site-column).
 * **`$wgCitizenEnableDrawerSiteStats` is renamed** to `$wgCitizenEnableSiteColumnStats`; see [Renamed setting and message](#renamed-setting-and-message).
+* **Page controls on phones and tablets move to one toolbar** — the contents button and page actions at the bottom of the screen are now the dock; see [The bottom controls become the dock](#the-bottom-controls-become-the-dock).
 * **Share icons no longer take image URLs** — use a Codex icon name, an embedded SVG or an uploaded file; see [Share icons from image URLs stop showing](#share-icons-from-image-urls-stop-showing).
 * **The web app manifest moves to the REST API** — `api.php?action=appmanifest` is removed; see [The web app manifest moves](#the-web-app-manifest-moves).
 
@@ -206,6 +207,26 @@ The column's head shows the wordmark without the logo, so `.citizen-drawer__logo
 `$wgCitizenEnableDrawerSiteStats` is now `$wgCitizenEnableSiteColumnStats`. If `LocalSettings.php` sets the old name, rename it: the old name is ignored, so the statistics show.
 
 If your wiki changed the menu button's label, move `MediaWiki:Citizen-drawer-toggle` to `MediaWiki:Citizen-site-column-toggle`.
+
+## The bottom controls become the dock
+
+On phones and tablets, the contents button and the page actions used to be two bars at the bottom of the screen. They're now one toolbar, `.citizen-dock`. If your site CSS moved or styled those bars, update its selectors:
+
+| To style… | Use |
+| :--- | :--- |
+| The whole toolbar | `.citizen-dock` |
+| The contents button | `.citizen-dock__toc` |
+| The page actions | `.citizen-dock__end` |
+
+`.citizen-toc` and `.citizen-page-actions` still hold the contents list and the menus the toolbar opens, and on desktop nothing changes.
+
+Readers without JavaScript don't get the toolbar. They find the page actions under the page title and the contents above the article.
+
+Gadgets can add their own floating controls to MediaWiki's `p-dock-bottom` menu, which Citizen now supports on every screen size:
+
+```js
+mw.util.addPortletLink( 'p-dock-bottom', '#feedback', 'Feedback' );
+```
 
 ## Share icons from image URLs stop showing
 
