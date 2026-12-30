@@ -3,20 +3,20 @@ declare( strict_types=1 );
 
 namespace MediaWiki\Skins\Citizen\Hooks;
 
-use MediaWiki\Hook\SidebarBeforeOutputHook;
-use MediaWiki\Hook\SkinBuildSidebarHook;
 use MediaWiki\Html\Html;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Output\Hook\BeforePageDisplayHook;
 use MediaWiki\Output\Hook\OutputPageAfterGetHeadLinksArrayHook;
 use MediaWiki\Output\OutputPage;
 use MediaWiki\ResourceLoader as RL;
+use MediaWiki\Skin\Hook\SidebarBeforeOutputHook;
+use MediaWiki\Skin\Hook\SkinBuildSidebarHook;
+use MediaWiki\Skin\Hook\SkinPageReadyConfigHook;
 use MediaWiki\Skin\Skin;
 use MediaWiki\Skins\Citizen\Menu\MenuItemDecorator;
 use MediaWiki\Skins\Citizen\PreviewChannel;
 use MediaWiki\Skins\Citizen\Rest\WebAppManifestHandler;
 use MediaWiki\Skins\Citizen\SkinCitizen;
-use MediaWiki\Skins\Hook\SkinPageReadyConfigHook;
 
 /**
  * Hooks to run relating the skin

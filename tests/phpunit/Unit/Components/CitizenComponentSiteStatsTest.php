@@ -6,8 +6,8 @@ namespace MediaWiki\Skins\Citizen\Tests\Unit\Components;
 
 use MediaWiki\Config\HashConfig;
 use MediaWiki\Language\Language;
+use MediaWiki\Language\LanguageNameUtils;
 use MediaWiki\Language\MessageLocalizer;
-use MediaWiki\Languages\LanguageNameUtils;
 use MediaWiki\Skins\Citizen\Components\CitizenComponentSiteStats;
 use MediaWikiUnitTestCase;
 
