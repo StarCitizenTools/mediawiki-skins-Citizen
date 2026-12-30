@@ -358,22 +358,24 @@ describe( 'Dropdown', () => {
 
 		// The watchlist popover, opened from a menu item but rendered at the
 		// end of the body.
-		it.each( [ 'mousedown', 'touchstart', 'focusin' ] )( 'should not dismiss on %s inside a Codex popover', ( type ) => {
+		it.each( [
+			[ 'mousedown', 'a Codex popover', '.cdx-popover button' ],
+			[ 'touchstart', 'a Codex popover', '.cdx-popover button' ],
+			[ 'focusin', 'a Codex popover', '.cdx-popover button' ],
+			[ 'mousedown', 'the backdrop of a Codex popover', '.cdx-popover__backdrop' ],
+			[ 'touchstart', 'the backdrop of a Codex popover', '.cdx-popover__backdrop' ]
+		] )( 'should not dismiss on %s in %s', ( type, _, selector ) => {
 			const dropdown = create();
 			dropdown.init();
 			details.open = true;
-
 			const toggleHandler = details.addEventListener.mock.calls
 				.find( ( call ) => call[ 0 ] === 'toggle' )[ 1 ];
 			toggleHandler();
-
-			const popoverButton = {
-				closest: vi.fn( ( selector ) => selector === '.cdx-popover' ? {} : null )
-			};
+			const page = new JSDOM( POPOVER_HTML ).window.document;
 
 			const handler = win.addEventListener.mock.calls
 				.find( ( call ) => call[ 0 ] === type )[ 1 ];
-			handler( { target: popoverButton } );
+			handler( { target: page.querySelector( selector ) } );
 
 			expect( details.open ).toBe( true );
 		} );
