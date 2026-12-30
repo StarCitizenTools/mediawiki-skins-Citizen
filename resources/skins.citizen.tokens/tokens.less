@@ -9,13 +9,10 @@
  * (https://doc.wikimedia.org/codex/main/design-tokens/overview.html);
  * Citizen-specific extensions (surface ramp, syntax-color palette)
  * live in their own files but logically extend the color category.
- *
- * font-modes.less is shared with skins.citizen.styles, which applies the
- * other text sizes for the reader's font-size preference.
  */
 
 @import ( reference ) '../variables.less';
-@import ( reference ) 'font-modes.less';
+@import ( reference ) 'mediawiki.skin.codex-design-tokens/theme-wikimedia-ui-mixin-medium.less';
 @import ( reference ) 'primitives-codex.less';
 @import ( reference ) 'primitives-citizen.less';
 @import ( reference ) 'background-color.less';
