@@ -30,6 +30,24 @@ function isInOpenCombobox( target ) {
 		!!element.closest( '[role="combobox"][aria-expanded="true"]' );
 }
 
+/**
+ * Whether Escape belongs to something open in a card rather than to the card,
+ * so that one press closes one layer. That is an expanded combobox, a
+ * disclosure or other layer in the card, or a Codex popover, like the
+ * watchlist popover, which closes itself. Checked in the card rather than from
+ * focus: Safari leaves focus on the body after a click on a summary.
+ *
+ * @param {KeyboardEvent} event
+ * @param {Element} card
+ * @param {Document} document
+ * @return {boolean}
+ */
+function isEscapeOwnedInside( event, card, document ) {
+	return isInOpenCombobox( event.target ) ||
+		!!card.querySelector( ESCAPE_OWNER_SELECTOR ) ||
+		!!document.querySelector( CODEX_POPOVER_SELECTOR );
+}
+
 // `alt` is deliberately absent: MediaWiki names both `alt` and `option`, and
 // they are different keys, so ⌥ would advertise a key Windows and Linux lack.
 const MODIFIER_GLYPHS = {
@@ -70,12 +88,8 @@ class Dropdown {
 	 *
 	 * Must stay bound on capture: a nested control stops Escape on keydown, and
 	 * by keyup has already collapsed, so the expanded state this reads is only
-	 * available before it runs. An expanded combobox owns Escape, and so does
-	 * a disclosure or other layer open inside the card, so that one press
-	 * closes one layer. That is checked in the card rather than from focus:
-	 * Safari leaves focus on the body after a click on a summary. An open Codex
-	 * popover, like the watchlist popover, owns it too: it closes on Escape
-	 * from a document listener, which runs after this one.
+	 * available before it runs. A Codex popover closes from a document
+	 * listener, which runs after this one too.
 	 *
 	 * @param {KeyboardEvent} event
 	 */
@@ -83,10 +97,7 @@ class Dropdown {
 		if ( event.key !== 'Escape' ) {
 			return;
 		}
-		if ( isInOpenCombobox( event.target ) ||
-			this.target.querySelector( ESCAPE_OWNER_SELECTOR ) ||
-			this.document.querySelector( CODEX_POPOVER_SELECTOR )
-		) {
+		if ( isEscapeOwnedInside( event, this.target, this.document ) ) {
 			return;
 		}
 		const hasFocusInside = this.target.contains( this.document.activeElement );
@@ -273,5 +284,6 @@ module.exports = {
 	Dropdown,
 	DROPDOWN_PERSISTENT_CLASS,
 	DROPDOWN_LAYER_CLASS,
-	isInOpenCombobox
+	isInOpenCombobox,
+	isEscapeOwnedInside
 };

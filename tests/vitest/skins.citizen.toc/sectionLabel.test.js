@@ -6,13 +6,10 @@ const { createSectionLabel } = require( '../../../resources/skins.citizen.toc/se
 const FIXTURE = `
 <nav id="citizen-toc" class="citizen-toc citizen-dropdown citizen-page-aside__panel citizen-page-aside__panel--toc">
 	<div id="citizen-page-aside-toc-heading" class="citizen-page-aside__heading">Contents</div>
-	<details class="citizen-dropdown-details">
-		<summary class="citizen-dropdown-summary">
-			<span class="citizen-ui-icon mw-ui-icon-wikimedia-listBullet"></span>
-			<span>Contents</span>
-		</summary>
-	</details>
-	<div id="mw-panel-toc" class="citizen-page-aside__body citizen-toc-card citizen-menu__card">
+	<button type="button" class="citizen-toc-button" popovertarget="mw-panel-toc" aria-label="Contents">
+		<span class="citizen-ui-icon mw-ui-icon-wikimedia-listBullet"></span>
+	</button>
+	<div id="mw-panel-toc" popover class="citizen-page-aside__body citizen-toc-card citizen-menu__card">
 		<div class="citizen-menu__card-content">
 			<ul id="mw-panel-toc-list" class="citizen-toc-list">
 				<li id="toc-History" class="citizen-toc-list-item"><a><span class="citizen-toc-heading">History</span></a></li>
@@ -49,12 +46,9 @@ describe( 'sectionLabel', () => {
 
 		expect( label.init() ).toBe( true );
 
-		const summary = document.querySelector( '.citizen-dropdown-summary' );
-		// A span here would be caught by the rule that screen-reader-onlys the
-		// "Contents" label beside it.
-		expect( document.querySelector( '.citizen-toc-current' ).tagName ).toBe( 'DIV' );
-		expect( summary.querySelector( '.citizen-toc-current' ).getAttribute( 'aria-hidden' ) ).toBe( 'true' );
-		expect( summary.textContent ).toContain( 'Contents' );
+		const button = document.querySelector( '.citizen-toc-button' );
+		expect( button.querySelector( '.citizen-toc-current' ).getAttribute( 'aria-hidden' ) ).toBe( 'true' );
+		expect( button.getAttribute( 'aria-label' ) ).toBe( 'Contents' );
 	} );
 
 	it( 'does nothing on a page with no contents control', () => {

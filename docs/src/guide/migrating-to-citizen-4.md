@@ -10,7 +10,7 @@ Citizen 4 requires MediaWiki 1.47 or later. Wikis on MediaWiki 1.43–1.46 can s
 ## What's changing
 
 - **New color token pipeline** — colors are defined as `light-dark()` pairs built from primitive ramps instead of computed channel math. Most existing overrides keep working; see [Migrate your token overrides](#migrate-your-token-overrides).
-- **Newer browsers required** — readers need Chrome or Edge 123, Firefox 120, Safari 17.5, or later.
+- **Newer browsers required** — readers need Chrome or Edge 123, Firefox 125, Safari 17.5, or later.
 - **Deprecated CSS variables are removed** — see [Deprecated aliases are removed](#deprecated-aliases-are-removed).
 - **Pure black mode becomes the Black theme** — the switch is retired in favor of a real theme; see [Pure black mode becomes the Black theme](#pure-black-mode-becomes-the-black-theme).
 - **`$wgCitizenThemeDefault` is removed** — set the default theme in `MediaWiki:Citizen-preferences.json` instead; see [Set the default theme on the wiki](#set-the-default-theme-on-the-wiki).
