@@ -3,28 +3,26 @@
  *
  * SkinStyles for Extension:Capiunto
  * Module: capiunto.infobox.main
- * Version: REL1_39 3a6d523
+ * Version: REL1_47 ee13619
  *
- * Date: 2023-07-14
+ * Date: 2026-12-30
 */
 
 @import '../../../resources/variables.less';
 
 .mw-capiunto-infobox {
+	color: var( --color-base );
+}
+
+// A box nested in another box has both classes. Capiunto resets its frame.
+.mw-capiunto-infobox:where( :not( .mw-capiunto-infobox-subbox ) ) {
 	float: none;
 	clear: none;
 	margin: 0 auto var( --space-md ) auto;
 	font-size: var( --font-size-small );
-	color: var( --color-base );
 	background-color: var( --color-surface-1 );
 	border-color: var( --border-color-base );
 	border-radius: var( --border-radius-medium );
-
-	caption,
-	&-top {
-		font-size: 1rem;
-		font-weight: var( --font-weight-semi-bold );
-	}
 
 	/* Sync with floatright styles */
 	@media ( min-width: @min-width-breakpoint-tablet ) {
@@ -32,4 +30,10 @@
 		clear: right;
 		margin-left: var( --space-lg );
 	}
+}
+
+.mw-capiunto-infobox caption,
+.mw-capiunto-infobox-top {
+	font-size: 1rem;
+	font-weight: var( --font-weight-semi-bold );
 }
