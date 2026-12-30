@@ -212,12 +212,7 @@ class WebAppManifestHandler extends Handler {
 				hash( 'sha256', serialize( $logos ) )
 			),
 			self::ICON_CACHE_TTL,
-			function ( $oldValue, &$ttl, array &$setOpts ) use ( $logos ) {
-				// No replica read here, so no lag to declare. Left unsaid,
-				// WANObjectCache reads how long the fetches took as staleness
-				// and keeps the list for thirty seconds.
-				$setOpts['since'] = INF;
-
+			function ( $oldValue, &$ttl ) use ( $logos ) {
 				$icons = $this->buildIcons( $logos );
 				if ( count( $icons ) < count( $logos ) ) {
 					$ttl = self::ICON_CACHE_INCOMPLETE_TTL;
