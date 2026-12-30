@@ -11,7 +11,9 @@ const
 	DROPDOWN_PERSISTENT_CLASS = 'citizen-dropdown-details--persistent',
 	// On an open layer inside a card that closes on Escape itself, such as a main menu panel
 	DROPDOWN_LAYER_CLASS = 'citizen-dropdown-layer',
-	ESCAPE_OWNER_SELECTOR = `details[open], .${ DROPDOWN_LAYER_CLASS }`;
+	ESCAPE_OWNER_SELECTOR = `details[open], .${ DROPDOWN_LAYER_CLASS }`,
+	// Rendered only while open
+	CODEX_POPOVER_SELECTOR = '.cdx-popover';
 
 /**
  * Whether Escape belongs to an expanded combobox the target is in.
@@ -71,7 +73,9 @@ class Dropdown {
 	 * available before it runs. An expanded combobox owns Escape, and so does
 	 * a disclosure or other layer open inside the card, so that one press
 	 * closes one layer. That is checked in the card rather than from focus:
-	 * Safari leaves focus on the body after a click on a summary.
+	 * Safari leaves focus on the body after a click on a summary. An open Codex
+	 * popover, like the watchlist popover, owns it too: it closes on Escape
+	 * from a document listener, which runs after this one.
 	 *
 	 * @param {KeyboardEvent} event
 	 */
@@ -80,7 +84,8 @@ class Dropdown {
 			return;
 		}
 		if ( isInOpenCombobox( event.target ) ||
-			this.target.querySelector( ESCAPE_OWNER_SELECTOR )
+			this.target.querySelector( ESCAPE_OWNER_SELECTOR ) ||
+			this.document.querySelector( CODEX_POPOVER_SELECTOR )
 		) {
 			return;
 		}
@@ -102,7 +107,7 @@ class Dropdown {
 	dismissIfExternalEventTarget( event ) {
 		const target = /** @type {Element|null} */ ( event.target );
 		const inPopover = !!target && typeof target.closest === 'function' &&
-			!!target.closest( '.cdx-popover' );
+			!!target.closest( CODEX_POPOVER_SELECTOR );
 		if ( !inPopover && !this.target.contains( target ) && !this.summary.contains( target ) ) {
 			this.dismiss();
 		}
