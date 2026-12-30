@@ -27,33 +27,7 @@ class CitizenComponentStickyHeader implements CitizenComponent {
 	) {
 	}
 
-	/**
-	 * Creates array of Button components in the sticky header
-	 */
-	private function getIconButtons(): array {
-		$iconButtons = [];
-		foreach ( self::ACTIONS as $kind ) {
-			foreach ( $this->pageActions->get( $kind ) as $action ) {
-				$button = new CitizenComponentButton(
-					icon: $action['icon'],
-					id: ( $kind === PageActions::SUBJECT ? 'ca-subject' : $action['id'] ) . '-sticky-header',
-					attributes: [
-						'tabindex' => '-1',
-						'data-mw-citizen-click-target' => $action['target'],
-					],
-					weight: 'quiet',
-					size: 'large',
-					iconOnly: true,
-				);
-				$iconButtons[] = $button->getTemplateData();
-			}
-		}
-		return $iconButtons;
-	}
-
 	public function getTemplateData(): array {
-		return [
-			'array-icon-buttons' => $this->getIconButtons()
-		];
+		return [ 'array-actions' => array_merge( ...array_map( $this->pageActions->get( ... ), self::ACTIONS ) ) ];
 	}
 }

@@ -5,21 +5,17 @@ const { StickyHeader } = require( '../../../resources/skins.citizen.scripts/stic
 const { stubPopovers } = require( '../mocks/popovers.js' );
 
 /**
- * Build a minimal sticky header DOM with fake buttons and click targets.
+ * Build a minimal sticky header DOM with stand-in buttons and click targets.
  *
  * @return {{ stickyHeader: HTMLElement, realTarget: HTMLElement }}
  */
 function buildStickyHeaderDom() {
 	document.body.innerHTML = `
 		<div id="citizen-sticky-header">
-			<button class="cdx-button" data-mw-citizen-click-target="#real-target">
-				<span></span>
-			</button>
-			<button class="cdx-button" data-mw-citizen-click-target="#orphan-target">
-				<span></span>
-			</button>
+			<button class="cdx-button" data-mw-citizen-click-target="#real-target"></button>
+			<button class="cdx-button" data-mw-citizen-click-target="#orphan-target"></button>
 		</div>
-		<button id="real-target" title="Edit"><span>Edit page</span></button>
+		<button id="real-target"></button>
 	`;
 
 	return {
@@ -73,11 +69,11 @@ afterEach( () => {
 } );
 
 describe( 'StickyHeader', () => {
-	describe( 'handleClick', () => {
+	describe( 'clicks', () => {
 		it( 'should delegate click to real target and call preventDefault + stopPropagation', () => {
 			const { stickyHeader, realTarget } = buildStickyHeaderDom();
 			const header = createStickyHeader( stickyHeader );
-			header.bind();
+			header.init();
 			const targetClickSpy = vi.fn();
 			realTarget.addEventListener( 'click', targetClickSpy );
 			const fakeButton = stickyHeader.querySelector( '[data-mw-citizen-click-target="#real-target"]' );
@@ -90,34 +86,6 @@ describe( 'StickyHeader', () => {
 			expect( preventDefaultSpy ).toHaveBeenCalled();
 			expect( stopPropagationSpy ).toHaveBeenCalled();
 			expect( targetClickSpy ).toHaveBeenCalled();
-		} );
-
-		it( 'should do nothing when clicked element has no data-mw-citizen-click-target', () => {
-			const { stickyHeader } = buildStickyHeaderDom();
-			const header = createStickyHeader( stickyHeader );
-			header.bind();
-			const plainButton = document.createElement( 'button' );
-			plainButton.classList.add( 'cdx-button' );
-			stickyHeader.appendChild( plainButton );
-			const event = new MouseEvent( 'click', { bubbles: true } );
-			const preventDefaultSpy = vi.spyOn( event, 'preventDefault' );
-
-			plainButton.dispatchEvent( event );
-
-			expect( preventDefaultSpy ).not.toHaveBeenCalled();
-		} );
-
-		it( 'should do nothing when click target selector matches no element', () => {
-			const { stickyHeader } = buildStickyHeaderDom();
-			const header = createStickyHeader( stickyHeader );
-			header.bind();
-			const orphanButton = stickyHeader.querySelector( '[data-mw-citizen-click-target="#orphan-target"]' );
-			const event = new MouseEvent( 'click', { bubbles: true } );
-			const preventDefaultSpy = vi.spyOn( event, 'preventDefault' );
-
-			orphanButton.dispatchEvent( event );
-
-			expect( preventDefaultSpy ).not.toHaveBeenCalled();
 		} );
 	} );
 
@@ -149,23 +117,6 @@ describe( 'StickyHeader', () => {
 
 			expect( setPropertySpy ).toHaveBeenCalledTimes( 1 );
 		} );
-
-		it( 'should bind click listener on show', () => {
-			const { stickyHeader } = buildStickyHeaderDom();
-			const header = createStickyHeader( stickyHeader );
-			stickyHeader.getBoundingClientRect = vi.fn( () => ( {
-				height: 64, top: 0, bottom: 64, left: 0, right: 100, width: 100, x: 0, y: 0
-			} ) );
-			const realTarget = document.getElementById( 'real-target' );
-			const targetClickSpy = vi.fn();
-			realTarget.addEventListener( 'click', targetClickSpy );
-
-			header.show();
-			const fakeButton = stickyHeader.querySelector( '[data-mw-citizen-click-target="#real-target"]' );
-			fakeButton.dispatchEvent( new MouseEvent( 'click', { bubbles: true } ) );
-
-			expect( targetClickSpy ).toHaveBeenCalled();
-		} );
 	} );
 
 	describe( 'hide', () => {
@@ -182,25 +133,6 @@ describe( 'StickyHeader', () => {
 			expect( document.body.classList.contains( 'citizen-sticky-header-visible' ) ).toBe( false );
 			expect( document.documentElement.style.getPropertyValue( '--height-sticky-header' ) ).toBe( '64px' );
 		} );
-
-		it( 'should unbind click listener on hide', () => {
-			const { stickyHeader } = buildStickyHeaderDom();
-			const header = createStickyHeader( stickyHeader );
-			stickyHeader.getBoundingClientRect = vi.fn( () => ( {
-				height: 64, top: 0, bottom: 64, left: 0, right: 100, width: 100, x: 0, y: 0
-			} ) );
-			header.show();
-			const realTarget = document.getElementById( 'real-target' );
-			const targetClickSpy = vi.fn();
-			realTarget.addEventListener( 'click', targetClickSpy );
-
-			header.hide();
-			const fakeButton = stickyHeader.querySelector( '[data-mw-citizen-click-target="#real-target"]' );
-			fakeButton.dispatchEvent( new MouseEvent( 'click', { bubbles: true } ) );
-
-			expect( targetClickSpy ).not.toHaveBeenCalled();
-		} );
-
 	} );
 
 	describe( 'the page menus it shares', () => {
@@ -241,27 +173,17 @@ describe( 'StickyHeader', () => {
 		} );
 	} );
 
-	describe( 'initFakeButtons', () => {
-		it( 'should copy attributes to valid buttons, remove orphaned buttons, and add class', () => {
-			const { stickyHeader } = buildStickyHeaderDom();
-			const header = createStickyHeader( stickyHeader );
-
-			header.initFakeButtons();
-
-			// Valid fake button should have copied attributes and the extra class
-			const validButton = stickyHeader.querySelector( '[data-mw-citizen-click-target="#real-target"]' );
-			expect( validButton ).not.toBeNull();
-			expect( validButton.getAttribute( 'title' ) ).toBe( 'Edit' );
-			expect( validButton.lastElementChild.textContent ).toBe( 'Edit page' );
-			expect( validButton.classList.contains( 'citizen-sticky-header-fake-button' ) ).toBe( true );
-
-			// Orphan fake button should have been removed
-			const orphanButton = stickyHeader.querySelector( '[data-mw-citizen-click-target="#orphan-target"]' );
-			expect( orphanButton ).toBeNull();
-		} );
-	} );
-
 	describe( 'init', () => {
+		it( 'should remove only the buttons whose original is missing', () => {
+			const { stickyHeader } = buildStickyHeaderDom();
+
+			createStickyHeader( stickyHeader ).init();
+
+			const targets = Array.from( stickyHeader.querySelectorAll( '[data-mw-citizen-click-target]' ) )
+				.map( ( button ) => button.getAttribute( 'data-mw-citizen-click-target' ) );
+			expect( targets ).toEqual( [ '#real-target' ] );
+		} );
+
 		it( 'should pre-measure the bar height into the CSS variable at idle', () => {
 			const { stickyHeader } = buildStickyHeaderDom();
 			stickyHeader.getBoundingClientRect = vi.fn( () => ( {

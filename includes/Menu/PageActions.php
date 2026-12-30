@@ -12,7 +12,8 @@ namespace MediaWiki\Skins\Citizen\Menu;
  * the page's order, and each only decides which to show and how they look.
  *
  * An action is an array of:
- * - id: id of the original
+ * - id: id of the original, or ca-subject for the subject's tab, whose own id
+ *   depends on the namespace
  * - target: selector of the control that a click is passed on to
  * - icon, text
  * - href: the original link's own, empty for a button
@@ -85,8 +86,6 @@ class PageActions {
 	}
 
 	/**
-	 * The tab's id depends on the namespace
-	 *
 	 * @return array[]
 	 */
 	private function getSubject(): array {
@@ -95,7 +94,7 @@ class PageActions {
 				$action = $this->fromTab( $tab );
 				if ( !$action['is-selected'] ) {
 					// The tab's own icon is an arrow back on some pages
-					return [ [ 'icon' => 'article' ] + $action ];
+					return [ [ 'id' => 'ca-subject', 'icon' => 'article' ] + $action ];
 				}
 			}
 		}

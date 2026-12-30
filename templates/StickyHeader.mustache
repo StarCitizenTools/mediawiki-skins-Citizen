@@ -15,9 +15,19 @@
 				</a>
 			</div>
 			<div class="citizen-sticky-header-end" aria-hidden="true">
-				{{#array-icon-buttons}}
-					{{>Button}}
-				{{/array-icon-buttons}}
+				{{! These pass clicks on to the page tools. see PageActions.php }}
+				{{#array-actions}}
+				<button
+					type="button"
+					id="{{id}}-sticky-header"
+					class="cdx-button cdx-button--weight-quiet cdx-button--icon-only cdx-button--size-large"
+					data-mw-citizen-click-target="{{target}}"
+					title="{{text}}"
+					tabindex="-1">
+					{{#icon}}{{>Icon}}{{/icon}}
+					<span>{{text}}</span>
+				</button>
+				{{/array-actions}}
 				{{! These open the menus of the page tools. see PageTools.mustache }}
 				{{#data-page-tools.has-languages}}
 				<button

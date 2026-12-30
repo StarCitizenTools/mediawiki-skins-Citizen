@@ -5,39 +5,11 @@ const
 	// @min-width-breakpoint-desktop less the 0.02px it reserves for the seam.
 	MOBILE_QUERY = '( max-width: 1119.98px )';
 
-const { forwardClick, getOriginal } = require( './standIns.js' );
-
-/**
- * Copies attribute from an element to another.
- *
- * @param {Element} from
- * @param {Element} to
- * @param {string} attribute
- */
-function copyAttribute( from, to, attribute ) {
-	const fromAttr = from.getAttribute( attribute );
-	if ( fromAttr ) {
-		to.setAttribute( attribute, fromAttr );
-	}
-}
-
-/**
- * Copies button attributes from an element to another.
- *
- * @param {Element} from
- * @param {Element} to
- */
-function copyButtonAttributes( from, to ) {
-	copyAttribute( from, to, 'title' );
-	// Copy button labels
-	if ( to.lastElementChild && from.lastElementChild ) {
-		to.lastElementChild.textContent = from.lastElementChild.textContent || '';
-	}
-}
+const { CLICK_TARGET_ATTRIBUTE, forwardClick, getOriginal } = require( './standIns.js' );
 
 /**
  * Manages the sticky header behavior including show/hide,
- * fake button click delegation, and the page menus it opens.
+ * its stand-in buttons, and the page menus it opens.
  */
 class StickyHeader {
 	constructor( { stickyHeaderElement, document, requestIdleCallback } ) {
@@ -45,7 +17,6 @@ class StickyHeader {
 		this.document = document;
 		this.requestIdleCallback = requestIdleCallback;
 		this.lastHeight = null;
-		this.handleClick = this.handleClick.bind( this );
 	}
 
 	/**
@@ -61,29 +32,6 @@ class StickyHeader {
 		}
 		this.lastHeight = value;
 		this.document.documentElement.style.setProperty( '--height-sticky-header', `${ value }px` );
-	}
-
-	/**
-	 * Handle click on a fake button.
-	 *
-	 * @param {MouseEvent} event
-	 */
-	handleClick( event ) {
-		forwardClick( event, this.document );
-	}
-
-	/**
-	 * Unbind event listeners from sticky header.
-	 */
-	unbind() {
-		this.stickyHeaderElement.removeEventListener( 'click', this.handleClick );
-	}
-
-	/**
-	 * Bind event listeners to sticky header.
-	 */
-	bind() {
-		this.stickyHeaderElement.addEventListener( 'click', this.handleClick );
 	}
 
 	/**
@@ -106,7 +54,6 @@ class StickyHeader {
 		this.closeMenus();
 		this.document.body.classList.add( STICKY_HEADER_VISIBLE_CLASS );
 		this.setCSSVariable( this.stickyHeaderElement.getBoundingClientRect().height );
-		this.bind();
 	}
 
 	/**
@@ -116,33 +63,21 @@ class StickyHeader {
 	hide() {
 		this.closeMenus();
 		this.document.body.classList.remove( STICKY_HEADER_VISIBLE_CLASS );
-		this.unbind();
-	}
-
-	/**
-	 * Initialize fake buttons in sticky header.
-	 */
-	initFakeButtons() {
-		const fakeButtons = this.stickyHeaderElement.querySelectorAll( '.cdx-button[data-mw-citizen-click-target]' );
-
-		fakeButtons.forEach( ( fakeButton ) => {
-			const target = getOriginal( fakeButton, this.document );
-
-			if ( !target ) {
-				fakeButton.remove();
-				return;
-			}
-
-			copyButtonAttributes( target, fakeButton );
-			fakeButton.classList.add( 'citizen-sticky-header-fake-button' );
-		} );
 	}
 
 	/**
 	 * Initialize sticky header.
 	 */
 	init() {
-		this.initFakeButtons();
+		// A script, like VisualEditor's, may have removed a tab since the page was made
+		this.stickyHeaderElement.querySelectorAll( `[${ CLICK_TARGET_ATTRIBUTE }]` ).forEach( ( button ) => {
+			if ( !getOriginal( button, this.document ) ) {
+				button.remove();
+			}
+		} );
+		this.stickyHeaderElement.addEventListener( 'click', ( event ) => {
+			forwardClick( event, this.document );
+		} );
 		// Keeps focus out of the bar, which is hidden from assistive technology:
 		// a menu gives focus back to the button that had it when it closes.
 		this.stickyHeaderElement.addEventListener( 'mousedown', ( event ) => {
