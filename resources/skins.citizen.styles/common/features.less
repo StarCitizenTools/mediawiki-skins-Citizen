@@ -155,3 +155,11 @@
 		}
 	}
 }
+
+// Any theme with a dark color-scheme, including those a wiki defines. Set on
+// the body because a style query can't match the element that it reads from.
+@container style( --citizen-color-scheme: #000 ) {
+	.citizen-feature-image-dimming-clientpref-1 body {
+		--filter-image-brightness: brightness( 0.8 );
+	}
+}
