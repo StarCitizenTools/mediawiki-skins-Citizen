@@ -5,7 +5,7 @@ description: JavaScript hooks provided by Citizen for extensions and gadgets
 
 # Hooks
 
-Citizen fires several [`mw.hook`](https://doc.wikimedia.org/mediawiki-core/master/js/mw.hook.html) events that extensions, gadgets, and user scripts can subscribe to. This page is a quick reference — see the linked feature pages for full details and examples.
+Citizen fires several [`mw.hook`](https://doc.wikimedia.org/mediawiki-core/REL1_47/js/mw.html#.hook) events that extensions, gadgets, and user scripts can subscribe to. This page is a quick reference — see the linked feature pages for full details and examples.
 
 ## Hook reference
 
