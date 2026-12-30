@@ -338,10 +338,6 @@ class SkinCitizen extends SkinMustache {
 		$stickyHeader = new CitizenComponentStickyHeader( $pageActions );
 		$parentData['data-sticky-header'] = $stickyHeader->getTemplateData();
 
-		// TODO: Pass tagline through the component instead of reaching across template data
-		$parentData['data-sticky-header']['html-sticky-header-tagline'] =
-			$this->prepareStickyHeaderTagline( $parentData['data-page-heading']['html-tagline'] );
-
 		// TODO: Pass the home icon through the component instead of injecting into logos data
 		$parentData['data-logos']['icon-home'] = 'home';
 
@@ -546,19 +542,6 @@ class SkinCitizen extends SkinMustache {
 			$services->getMessageCache(),
 			$services->getContentLanguage()->getCode()
 		) )->read( $pageName );
-	}
-
-	/**
-	 * Prepare the tagline for the sticky header
-	 * Replace <a> elements with <span> elements because
-	 * you can't nest <a> elements in <a> elements
-	 */
-	private static function prepareStickyHeaderTagline( string $tagline ): string {
-		return preg_replace(
-			[ '/<a\b[^>]*>/i', '/<\/a\s*>/i' ],
-			[ '<span>', '</span>' ],
-			$tagline
-		) ?? $tagline;
 	}
 
 	/**
