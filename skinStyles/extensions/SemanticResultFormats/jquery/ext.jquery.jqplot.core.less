@@ -8,46 +8,29 @@
  * Date: 2026-12-30
 */
 
-@import '../dark.less';
+.jqplot-target {
+	color: var( --color-subtle );
+}
 
-.mixin-srf-dark( {
-	.jqplot-target {
-		color: var( --color-subtle );
-	}
+// Sit on the plot area or its slices, which keep their light-theme
+// colors in every theme
+.jqplot-point-label,
+.jqplot-data-label {
+	color: #666;
+}
 
-	// Sit on the plot area or its slices, which keep their light-theme
-	// colors in every theme
-	.jqplot-point-label,
-	.jqplot-data-label {
-		color: #666;
-	}
+table.jqplot-table-legend {
+	background-color: var( --color-surface-0 );
+	border: var( --border-width-base ) solid var( --border-color-base );
+}
 
-	.jqplot-meterGauge-tick {
-		color: var( --color-subtle );
-	}
+div.jqplot-table-legend-swatch-outline {
+	border: var( --border-width-base ) solid var( --border-color-base );
+}
 
-	.jqplot-meterGauge-label {
-		color: var( --color-subtle );
-	}
-
-	table.jqplot-table-legend,
-	table.jqplot-cursor-legend {
-		background-color: var( --color-surface-0 );
-		border: var( --border-width-base ) solid var( --border-color-base );
-	}
-
-	div.jqplot-table-legend-swatch-outline {
-		border: var( --border-width-base ) solid var( --border-color-base );
-	}
-
-	.jqplot-cursor-tooltip,
-	.jqplot-highlighter-tooltip,
-	.jqplot-canvasOverlay-tooltip {
-		background: var( --color-surface-3 );
-		border: var( --border-width-base ) solid var( --border-color-base );
-	}
-
-	div.jqplot-noData-container {
-		background-color: var( --color-surface-1 );
-	}
-} );
+.jqplot-cursor-tooltip,
+.jqplot-highlighter-tooltip {
+	color: var( --color-emphasized );
+	background: var( --color-surface-1 );
+	border: var( --border-width-base ) solid var( --border-color-base );
+}

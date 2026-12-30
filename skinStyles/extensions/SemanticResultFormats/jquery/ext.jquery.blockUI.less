@@ -8,18 +8,8 @@
  * Date: 2026-12-30
 */
 
-@import '../dark.less';
-
-.mixin-srf-dark( {
-	.blockUI {
-		&.blockOverlay {
-			background-color: var( --color-surface-0 ) !important;
-		}
-
-		&.blockMsg {
-			color: var( --color-emphasized ) !important;
-			background-color: var( --color-surface-0 ) !important;
-			border: var( --border-width-thick ) solid var( --border-color-base ) !important;
-		}
-	}
-} );
+// Notifications keep the extension's black or red background in every theme,
+// so they need an outline on dark pages
+.blockUI.blockMsg {
+	border: var( --border-width-base ) solid var( --border-color-base ) !important;
+}

@@ -8,52 +8,48 @@
  * Date: 2026-12-30
 */
 
-@import '../dark.less';
+.filtered {
+	.filtered-filters {
+		border: var( --border-width-base ) solid var( --border-color-base );
 
-.mixin-srf-dark( {
-	.filtered {
-		.filtered-filters {
-			border: var( --border-width-base ) solid var( --border-color-base );
+		.filtered-filter {
+			.filtered-filter-label {
+				background: var( --color-surface-0 );
+			}
 
-			.filtered-filter {
-				.filtered-filter-label {
+			.filtered-filter-onoff {
+				&::before {
 					background: var( --color-surface-0 );
-				}
-
-				.filtered-filter-onoff {
-					&::before {
-						background: var( --color-surface-0 );
-					}
-				}
-
-				.filtered-filter-collapse::before {
-					background-color: var( --color-surface-0 );
 				}
 			}
 
-			.filtered-filter-spinner {
-				background: var( --color-surface-0 );
+			.filtered-filter-collapse::before {
+				background-color: var( --color-surface-0 );
 			}
 		}
 
-		.filtered-views {
-			border: var( --border-width-base ) solid var( --border-color-base );
+		.filtered-filter-spinner {
+			background: var( --color-surface-0 );
+		}
+	}
 
-			.filtered-views-selectors-container {
-				border-bottom: var( --border-width-base ) solid var( --border-color-base );
+	.filtered-views {
+		border: var( --border-width-base ) solid var( --border-color-base );
 
-				.filtered-view-selector {
-					border-right: var( --border-width-base ) solid var( --border-color-base );
+		.filtered-views-selectors-container {
+			border-bottom: var( --border-width-base ) solid var( --border-color-base );
 
-					&.selected {
-						background-color: var( --color-surface-1 );
-					}
+			.filtered-view-selector {
+				border-right: var( --border-width-base ) solid var( --border-color-base );
 
-					&.active {
-						background-color: var( --color-surface-2 );
-					}
+				&.selected {
+					background-color: var( --color-surface-1 );
+				}
+
+				&.active {
+					background-color: var( --color-surface-2 );
 				}
 			}
 		}
 	}
-} );
+}

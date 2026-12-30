@@ -8,36 +8,36 @@
  * Date: 2026-12-30
 */
 
-@import '../dark.less';
+.srf-listwidget-navigation a,
+.srf-listwidget-navigation a.last_link,
+.srf-listwidget-navigation .ln-letters a,
+.srf-listwidget-navigation .ln-letters a.ln-last,
+.srf-listwidget .lm-wrapper .lm-letters a,
+.srf-listwidget .lm-wrapper .lm-letters a.lm-last,
+.srf-listwidget .lm-wrapper .lm-menu,
+.ellipse {
+	border-color: var( --border-color-base );
+}
 
-.mixin-srf-dark( {
-	.srf-listwidget-navigation a,
-	.srf-listwidget .lm-wrapper .lm-letters a,
-	.srf-listwidget .lm-wrapper .lm-menu,
-	.ellipse {
-		border-color: var( --border-color-base );
-	}
+.srf-listwidget-navigation a:hover,
+.srf-listwidget-navigation .ln-letters a:hover,
+.srf-listwidget-navigation .ln-letters a.ln-selected,
+.srf-listwidget-navigation a.page_link.active_page,
+.srf-listwidget .lm-wrapper .lm-letters a:hover,
+.srf-listwidget .lm-wrapper .lm-letters a.lm-selected,
+.srf-listwidget .lm-wrapper .lm-menu {
+	background: var( --color-surface-1 );
+}
 
-	.srf-listwidget-navigation a:hover,
-	.srf-listwidget-navigation .ln-letters a.ln-selected,
-	.srf-listwidget-navigation a.page_link.active_page,
-	.srf-listwidget .lm-wrapper .lm-letters a:hover,
-	.srf-listwidget .lm-wrapper .lm-letters a.lm-selected,
-	.srf-listwidget .lm-wrapper .lm-menu {
-		background: var( --color-surface-1 );
-	}
+.srf-listwidget-navigation .ln-letters a.ln-disabled,
+.srf-listwidget .lm-wrapper .lm-letters a.lm-disabled {
+	color: var( --color-subtle );
+}
 
-	.srf-listwidget-navigation a.ln-disabled,
-	.srf-listwidget .lm-wrapper .lm-letters a.lm-disabled {
-		color: var( --color-subtle );
-	}
+.srf-listwidget-navigation .ln-letter-count {
+	color: var( --color-progressive );
+}
 
-	.srf-listwidget-navigation .ln-letter-count,
-	.srf-listwidget .lm-wrapper .lm-letter-count {
-		color: var( --color-progressive );
-	}
-
-	.srf-listwidget .lm-wrapper .lm-menu .lm-no-match {
-		color: var( --color-success );
-	}
-} );
+.srf-listwidget .lm-wrapper .lm-menu .lm-no-match {
+	color: var( --color-success );
+}
