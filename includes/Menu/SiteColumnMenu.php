@@ -8,7 +8,9 @@ use MediaWiki\Config\Config;
 use MediaWiki\Language\MessageLocalizer;
 use MediaWiki\Linker\LinkRenderer;
 use MediaWiki\MainConfigNames;
+use MediaWiki\MediaWikiServices;
 use MediaWiki\Skins\Citizen\Components\CitizenAsidePanelDeclared;
+use MediaWiki\Skins\Citizen\MessageCacheJsonReader;
 use MediaWiki\Title\TitleFactory;
 use MediaWiki\Utils\UrlUtils;
 
@@ -44,6 +46,9 @@ final class SiteColumnMenu {
 	/** How deep items nest below a section. Deeper items are drawn at this depth. */
 	private const MAX_DEPTH = 3;
 
+	/** Followed by a hash of the icon's sources. */
+	private const ICON_CLASS_PREFIX = 'citizen-menu__icon--';
+
 	public function __construct(
 		private readonly array $config,
 		private readonly MessageLocalizer $localizer,
@@ -52,6 +57,29 @@ final class SiteColumnMenu {
 		private readonly LinkRenderer $linkRenderer,
 		private readonly Config $mainConfig
 	) {
+	}
+
+	/**
+	 * The menu's sections, read from the copy of the page in the message
+	 * cache. The skin and the menu's icon stylesheet both read it this way,
+	 * so they name the same icons.
+	 *
+	 * @return ?array<string, array{label: string, items: list<array>}> As getSections()
+	 */
+	public static function readSections( MessageLocalizer $localizer, Config $mainConfig ): ?array {
+		$services = MediaWikiServices::getInstance();
+		$data = ( new MessageCacheJsonReader(
+			$services->getMessageCache(),
+			$services->getContentLanguage()->getCode()
+		) )->read( self::PAGE_NAME );
+		return $data === null ? null : ( new self(
+			$data,
+			$localizer,
+			$services->getTitleFactory(),
+			$services->getUrlUtils(),
+			$services->getLinkRenderer(),
+			$mainConfig
+		) )->getSections();
 	}
 
 	/**
@@ -82,6 +110,20 @@ final class SiteColumnMenu {
 			}
 		}
 		return $sections === [] ? null : $sections;
+	}
+
+	/**
+	 * Every icon the sections name, once each.
+	 *
+	 * @param array<string, array{label: string, items: list<array>}> $sections From getSections()
+	 * @return array<string, array{class: string, icon: ?string, file: ?string}> Icons by class
+	 */
+	public static function getIcons( array $sections ): array {
+		$icons = [];
+		foreach ( $sections as $section ) {
+			self::collectIcons( $section['items'], $icons );
+		}
+		return $icons;
 	}
 
 	/**
@@ -143,9 +185,12 @@ final class SiteColumnMenu {
 		$labelMsg = self::getString( $entry, 'labelMsg' );
 		$label = self::getString( $entry, 'label' );
 		$linkText = self::getString( $entry, 'link' );
+		$icon = self::getString( $entry, 'icon' );
+		$file = self::getString( $entry, 'file' );
 		$entries = $entry['items'] ?? [];
 		if ( $id === false || $labelMsg === false || $label === false || $linkText === false ||
-			( $labelMsg ?? $label ) === null || !is_array( $entries ) || !array_is_list( $entries )
+			$icon === false || $file === false || ( $labelMsg ?? $label ) === null ||
+			!is_array( $entries ) || !array_is_list( $entries )
 		) {
 			return [];
 		}
@@ -168,9 +213,42 @@ final class SiteColumnMenu {
 			'id' => $id,
 			'label' => $labelMsg !== null ? $this->localizer->msg( $labelMsg )->text() : $label,
 			'link' => $link,
+			'icon' => self::getIcon( $icon, $file ),
 			'items' => $isDeepest ? [] : $children,
 		];
 		return $isDeepest ? [ $item, ...$children ] : [ $item ];
+	}
+
+	/**
+	 * @param list<array> $items
+	 * @param array<string, array{class: string, icon: ?string, file: ?string}> &$icons
+	 */
+	private static function collectIcons( array $items, array &$icons ): void {
+		foreach ( $items as $item ) {
+			if ( $item['icon'] !== null ) {
+				$icons[$item['icon']['class']] = $item['icon'];
+			}
+			self::collectIcons( $item['items'], $icons );
+		}
+	}
+
+	/**
+	 * The page only names an icon; the menu's icon stylesheet resolves it,
+	 * so a page view never loads Codex's icons. Both find it by a class
+	 * made from its sources, which items with the same icon share.
+	 *
+	 * @return ?array{class: string, icon: ?string, file: ?string} The icon's
+	 *   sources for OnWikiIconResolver, or null when the item names none
+	 */
+	private static function getIcon( ?string $icon, ?string $file ): ?array {
+		if ( $icon === null && $file === null ) {
+			return null;
+		}
+		return [
+			'class' => self::ICON_CLASS_PREFIX . hash( 'fnv1a32', serialize( [ $icon, $file ] ) ),
+			'icon' => $icon,
+			'file' => $file,
+		];
 	}
 
 	/**

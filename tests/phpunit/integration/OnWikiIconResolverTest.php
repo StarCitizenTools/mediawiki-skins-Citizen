@@ -82,6 +82,10 @@ class OnWikiIconResolverTest extends MediaWikiIntegrationTestCase {
 			'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"/>',
 			'url("data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\"/>")',
 		];
+		yield 'line breaks, percent-encoded so they stay in the string' => [
+			"data:image/svg+xml,<svg>\n)}body{display:none}\r\f</svg>",
+			'url("data:image/svg+xml,<svg>%0A)}body{display:none}%0D%0C</svg>")',
+		];
 	}
 
 	/**

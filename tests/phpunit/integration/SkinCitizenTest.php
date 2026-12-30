@@ -550,4 +550,27 @@ class SkinCitizenTest extends MediaWikiIntegrationTestCase {
 
 		$this->assertArrayHasKey( 'navigation', $sidebar );
 	}
+
+	public static function provideSiteColumnMenuIcons(): iterable {
+		yield 'an item with an icon' => [ [ 'icon' => 'home' ], true ];
+		yield 'no item with an icon' => [ [], false ];
+	}
+
+	/**
+	 * @dataProvider provideSiteColumnMenuIcons
+	 */
+	public function testSiteColumnMenuIconStylesLoadOnlyForAMenuWithIcons( array $icon, bool $expected ): void {
+		$this->overrideConfigValue( MainConfigNames::UseDatabaseMessages, true );
+		$this->editPage( 'MediaWiki:Citizen-site-column.json', json_encode( [ 'menu' => [
+			[ 'label' => 'Guides', 'items' => [ [ 'label' => 'Example', 'link' => 'Example' ] + $icon ] ],
+		] ] ) );
+		$skin = $this->createSkinForRequest( Title::newMainPage() );
+
+		$skin->getTemplateData();
+
+		$this->assertSame(
+			$expected,
+			in_array( 'skins.citizen.menuIcons', $skin->getOutput()->getModuleStyles(), true )
+		);
+	}
 }

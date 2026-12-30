@@ -52,6 +52,24 @@
 		list-style: none;
 	}
 
+	// skins.citizen.menuIcons gives each icon its content and image, so one
+	// it cannot resolve draws nothing
+	&__icon::before {
+		display: block;
+		flex-shrink: 0;
+		width: var( --size-icon );
+		height: var( --size-icon );
+		background-color: currentcolor;
+		-webkit-mask-image: var( --citizen-menu-icon );
+		mask-image: var( --citizen-menu-icon );
+		-webkit-mask-repeat: no-repeat;
+		mask-repeat: no-repeat;
+		-webkit-mask-position: center;
+		mask-position: center;
+		-webkit-mask-size: contain;
+		mask-size: contain;
+	}
+
 	&__branch-label {
 		color: var( --color-subtle );
 		.mixin-citizen-menu-row();
