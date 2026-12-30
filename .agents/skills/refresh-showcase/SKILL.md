@@ -68,6 +68,10 @@ cat showcase-failures.json
 Expect `Captured 24 of 24`. Only keys the manifest does not already hold are
 uploaded, so a re-run of an unchanged wiki costs nothing.
 
+A wiki that answers the headless browser with a 403 is tried once more in a
+visible one, so a browser window may open during the run. Leave it alone; it
+closes when the run ends.
+
 The first refused upload aborts the whole run rather than being collected: a
 wrangler failure is the credentials, the scope or the bucket, never the wiki.
 A capture that failed, by contrast, keeps the screenshot it already had — so a
