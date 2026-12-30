@@ -1,20 +1,13 @@
 // @vitest-environment jsdom
 
 const { createSiteColumn, FEATURE } = require( '../../../resources/skins.citizen.scripts/siteColumn.js' );
-const { DROPDOWN_PERSISTENT_CLASS: PERSISTENT_CLASS } = require( '../../../resources/skins.citizen.scripts/dropdown.js' );
+const { stubPopovers } = require( '../mocks/popovers.js' );
 
 const SITE_COLUMN = `
 <div class="citizen-site-column citizen-header__item citizen-dropdown">
-	<details class="citizen-dropdown-details">
-		<summary class="citizen-dropdown-summary">Main menu</summary>
-	</details>
-	<div id="citizen-site-column__card" class="citizen-site-column__card citizen-menu__card">
-		<div class="citizen-site-column__footer">
-			<details class="citizen-siteStats">
-				<summary class="citizen-siteStats__summary">1.2K articles</summary>
-				<ul class="citizen-siteStats__list"><li>1,284 articles</li></ul>
-			</details>
-		</div>
+	<button popovertarget="citizen-site-column__card">Main menu</button>
+	<div id="citizen-site-column__card" class="citizen-site-column__card citizen-menu__card" popover>
+		<ul id="statistics" popover></ul>
 	</div>
 </div>`;
 
@@ -24,16 +17,30 @@ describe( 'createSiteColumn', () => {
 	let clientPrefs;
 	let win;
 
-	function details() {
-		return document.querySelector( '.citizen-site-column .citizen-dropdown-details' );
+	let onUndock;
+	let restorePopovers;
+
+	const card = () => document.getElementById( 'citizen-site-column__card' );
+	const button = () => document.querySelector( '.citizen-site-column > button' );
+
+	/**
+	 * @return {string} What the menu button does, and shows
+	 */
+	function state() {
+		const isExpanded = button().getAttribute( 'aria-expanded' );
+		if ( button().getAttribute( 'popovertarget' ) === card().id && isExpanded === null ) {
+			return 'popover';
+		}
+		const isActive = button().classList.contains( 'cdx-button--is-active' );
+		return !button().hasAttribute( 'popovertarget' ) && !card().matches( ':popover-open' ) &&
+			isExpanded === String( isActive ) && ( isActive ? 'docked' : 'undocked' );
 	}
 
-	function summary() {
-		return document.querySelector( '.citizen-site-column .citizen-dropdown-summary' );
-	}
-
-	function setup( { matches, value, html = SITE_COLUMN } ) {
-		document.body.innerHTML = html;
+	function setup( { matches, value, isOpen = false } ) {
+		document.body.innerHTML = SITE_COLUMN;
+		if ( isOpen ) {
+			card().showPopover();
+		}
 		saved = value;
 		query = {
 			matches,
@@ -54,7 +61,8 @@ describe( 'createSiteColumn', () => {
 			addEventListener: vi.fn(),
 			removeEventListener: vi.fn()
 		};
-		createSiteColumn( { document, window: win, clientPrefs } ).init();
+		onUndock = vi.fn();
+		createSiteColumn( { document, window: win, clientPrefs, onUndock } ).init();
 	}
 
 	function crossBreakpoint( matches ) {
@@ -62,13 +70,12 @@ describe( 'createSiteColumn', () => {
 		query.listeners.forEach( ( listener ) => listener() );
 	}
 
-	function clickSummary() {
-		const event = new MouseEvent( 'click', { bubbles: true, cancelable: true } );
-		summary().dispatchEvent( event );
-		return event;
-	}
+	beforeEach( () => {
+		restorePopovers = stubPopovers( window );
+	} );
 
 	afterEach( () => {
+		restorePopovers();
 		document.body.innerHTML = '';
 		vi.restoreAllMocks();
 	} );
@@ -76,78 +83,82 @@ describe( 'createSiteColumn', () => {
 	it( 'docks on load when the menu was saved as open on a wide window', () => {
 		setup( { matches: true, value: '1' } );
 
-		expect( details().open ).toBe( true );
-		expect( details().classList.contains( PERSISTENT_CLASS ) ).toBe( true );
+		expect( state() ).toBe( 'docked' );
 	} );
 
 	it( 'stays closed on load when the menu was saved as closed', () => {
 		setup( { matches: true, value: '0' } );
 
-		expect( details().open ).toBe( false );
-		expect( details().classList.contains( PERSISTENT_CLASS ) ).toBe( false );
+		expect( state() ).toBe( 'undocked' );
 	} );
 
-	it( 'ignores the saved state below the breakpoint', () => {
+	it( 'leaves the menu a popover below the breakpoint, whatever was saved', () => {
 		setup( { matches: false, value: '1' } );
 
-		expect( details().open ).toBe( false );
-		expect( details().classList.contains( PERSISTENT_CLASS ) ).toBe( false );
+		expect( state() ).toBe( 'popover' );
+		expect( onUndock ).not.toHaveBeenCalled();
+	} );
+
+	it( 'keeps the button active when the menu is already open below the breakpoint', () => {
+		setup( { matches: false, value: '0', isOpen: true } );
+
+		expect( button().classList.contains( 'cdx-button--is-active' ) ).toBe( true );
 	} );
 
 	it( 'docks and saves the menu when the button is pressed on a wide window', () => {
 		setup( { matches: true, value: '0' } );
 
-		const event = clickSummary();
+		button().click();
 
-		expect( event.defaultPrevented ).toBe( true );
 		expect( clientPrefs.set ).toHaveBeenCalledWith( FEATURE, '1' );
-		expect( details().open ).toBe( true );
-		expect( details().classList.contains( PERSISTENT_CLASS ) ).toBe( true );
+		expect( state() ).toBe( 'docked' );
+		expect( onUndock ).not.toHaveBeenCalled();
 	} );
 
 	it( 'closes and saves a docked menu when the button is pressed again', () => {
 		setup( { matches: true, value: '1' } );
 
-		clickSummary();
+		button().click();
 
 		expect( clientPrefs.set ).toHaveBeenCalledWith( FEATURE, '0' );
-		expect( details().open ).toBe( false );
-		expect( details().classList.contains( PERSISTENT_CLASS ) ).toBe( false );
+		expect( state() ).toBe( 'undocked' );
+		expect( onUndock ).toHaveBeenCalled();
 	} );
 
-	it( 'leaves the button as a plain toggle below the breakpoint', () => {
+	it( 'closes the statistics when the docked column is hidden', () => {
+		setup( { matches: true, value: '1' } );
+		document.getElementById( 'statistics' ).showPopover();
+
+		crossBreakpoint( false );
+
+		expect( document.getElementById( 'statistics' ).matches( ':popover-open' ) ).toBe( false );
+	} );
+
+	it( 'saves nothing when the button is pressed below the breakpoint', () => {
 		setup( { matches: false, value: '0' } );
 
-		const event = clickSummary();
+		button().click();
 
-		expect( event.defaultPrevented ).toBe( false );
 		expect( clientPrefs.set ).not.toHaveBeenCalled();
 	} );
 
-	it( 'closes the docked menu when the window narrows, and docks it again when it widens', () => {
+	it( 'becomes a popover when the window narrows, and docks again when it widens', () => {
 		setup( { matches: true, value: '1' } );
 
 		crossBreakpoint( false );
-		const narrowOpen = details().open;
-		const narrowPersistent = details().classList.contains( PERSISTENT_CLASS );
+		const narrow = state();
 		crossBreakpoint( true );
 
-		expect( narrowOpen ).toBe( false );
-		expect( narrowPersistent ).toBe( false );
-		expect( details().open ).toBe( true );
-		expect( details().classList.contains( PERSISTENT_CLASS ) ).toBe( true );
+		expect( narrow ).toBe( 'popover' );
+		expect( onUndock ).toHaveBeenCalledOnce();
+		expect( state() ).toBe( 'docked' );
 	} );
 
 	it( 'docks the menu when its button was pressed before the script ran', () => {
-		setup( {
-			matches: true,
-			value: '0',
-			html: SITE_COLUMN.replace( '<details class="citizen-dropdown-details">', '<details class="citizen-dropdown-details" open>' )
-		} );
+		setup( { matches: true, value: '0', isOpen: true } );
 
 		expect( clientPrefs.set ).toHaveBeenCalledWith( FEATURE, '1' );
-		expect( details().open ).toBe( true );
-		expect( details().classList.contains( PERSISTENT_CLASS ) ).toBe( true );
+		expect( state() ).toBe( 'docked' );
 	} );
 
 	function pageshow( persisted ) {
@@ -166,8 +177,7 @@ describe( 'createSiteColumn', () => {
 		pageshow( true );
 
 		expect( win.clientPrefs ).toHaveBeenCalledWith( [ FEATURE ] );
-		expect( details().open ).toBe( false );
-		expect( details().classList.contains( PERSISTENT_CLASS ) ).toBe( false );
+		expect( state() ).toBe( 'undocked' );
 	} );
 
 	it( 'leaves a freshly loaded page to the inline script', () => {

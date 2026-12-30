@@ -5,22 +5,44 @@
 // and the .mixin-citizen-site-column-docked-* mixins in mixins.less move each
 // element that clears the header over to make room.
 .citizen-site-column {
-	// Offsets against the header's padding box: 100% plus the border lands just
-	// past the header whatever its height (safe-area padding included), and
-	// 100% - 100dvh reaches the far edge of the window.
-	@past-header: ~'calc( 100% + var( --border-width-base ) )';
-	@far-edge: ~'calc( 100% - 100dvh )';
+	--height-site-column-footer: 3rem;
+	// Where the column sits in the window, clear of the header. The list of
+	// statistics is placed by these too. A bottom header, the mobile default, is
+	// taller by what the home bar takes beyond its own padding.
+	--site-column-block-end: ~'calc( var( --offset-dock ) - var( --space-xs ) + var( --header-border-block-start-width ) )';
+	--site-column-inline-start: ~'calc( var( --header-size-inline-start ) + var( --header-border-inline-end-width ) )';
+	--site-column-inline-end: auto;
 
-	// Outranks the generic card rules in Menu.less and Dropdown.less.
-	.citizen-dropdown-details + .citizen-site-column__card {
-		// A bottom header, the mobile default: the column fills the space above it.
-		inset-block: @far-edge @past-header;
-		inset-inline: 0 auto;
+	/* stylelint-disable length-zero-no-unit -- Need the unit for calc() (#1058) */
+	@media ( max-width: @max-width-breakpoint-tablet ) {
+		.citizen-header-position-mobile-top & {
+			--site-column-block-end: 0px;
+		}
+	}
+
+	@media ( min-width: @min-width-breakpoint-desktop ) {
+		.citizen-header-position-top &,
+		.citizen-header-position-left &,
+		.citizen-header-position-right & {
+			--site-column-block-end: 0px;
+		}
+
+		.citizen-header-position-right & {
+			--site-column-inline-start: auto;
+			--site-column-inline-end: ~'calc( var( --header-size-inline-end ) + var( --header-border-inline-start-width ) )';
+		}
+	}
+	/* stylelint-enable length-zero-no-unit */
+
+	// Outranks the rules for every card in Menu.less and Dropdown.less. Placed
+	// against the window, over the page and docked alike.
+	.citizen-site-column__card.citizen-menu__card {
+		inset-block: ~'calc( var( --header-size-block-start ) + var( --header-border-block-end-width ) )' var( --site-column-block-end );
+		inset-inline: var( --site-column-inline-start ) var( --site-column-inline-end );
 		width: var( --width-site-column );
 		min-width: 0;
 		max-width: ~'calc( 100vw - var( --header-size ) )';
 		max-height: none;
-		margin: 0;
 		border-width: 0;
 		border-inline-end-width: var( --border-width-base );
 		border-radius: 0;
@@ -30,26 +52,12 @@
 
 		@media ( max-width: @max-width-breakpoint-tablet ) {
 			.citizen-header-position-mobile-top & {
-				inset-block: @past-header @far-edge;
+				inset-block-start: ~'calc( var( --header-size-block-start ) - var( --space-xs ) + max( env( safe-area-inset-top ), var( --space-xs ) ) + var( --header-border-block-end-width ) )';
 			}
 		}
 
 		@media ( min-width: @min-width-breakpoint-desktop ) {
-			.citizen-header-position-top & {
-				inset-block: @past-header @far-edge;
-			}
-
-			.citizen-header-position-left &,
 			.citizen-header-position-right & {
-				inset-block: 0;
-			}
-
-			.citizen-header-position-left & {
-				inset-inline: @past-header auto;
-			}
-
-			.citizen-header-position-right & {
-				inset-inline: auto @past-header;
 				border-inline-start-width: var( --border-width-base );
 				border-inline-end-width: 0;
 				.mixin-citizen-card-expand( left );
@@ -95,12 +103,14 @@
 	}
 
 	// Inset so the statistics button's text lines up with the menu's links,
-	// less the button's own padding. Positioned for the statistics list,
-	// which opens upward from here.
+	// less the button's own padding. Sitestats.less places the list from its
+	// height.
 	&__footer {
-		position: relative;
+		display: flex;
 		flex-shrink: 0;
-		padding: var( --space-xs ) ~'calc( var( --space-menu-text-inset ) - var( --space-xs ) )';
+		align-items: center;
+		height: var( --height-site-column-footer );
+		padding: 0 ~'calc( var( --space-menu-text-inset ) - var( --space-xs ) )';
 		border-top: var( --border-width-base ) solid var( --border-color-base );
 	}
 
@@ -116,10 +126,12 @@
 
 @media ( min-width: @min-width-breakpoint-site-column-dock ) {
 	// Docking moves the page over in one step, so the column fades in where it
-	// lands instead of sliding across the gap. Outranks Dropdown.less.
-	.client-js .citizen-site-column .citizen-dropdown-details + .citizen-site-column__card.citizen-menu__card {
+	// lands instead of sliding across the gap.
+	.client-js .citizen-site-column .citizen-site-column__card.citizen-menu__card {
 		--citizen-clip-closed: inset( 0 );
 		--citizen-translate-closed: none;
+		// The browser hides a closed popover, which the docked column is
+		display: block;
 		transition-timing-function: var( --transition-timing-function-ease );
 		transition-property: opacity, visibility, content-visibility;
 
@@ -134,9 +146,9 @@
 	// the column goes at once: fading out, it would show over the page. A
 	// transition takes its duration from the state it ends in, so this one has
 	// none. Hidden, not only transparent, so the column takes no clicks. An open
-	// <details> without the docked class is a press from before siteColumn.js
-	// ran, which opens the menu over the page as on narrower windows.
-	.client-js:not( .citizen-feature-site-column-open-clientpref-1 ) .citizen-site-column .citizen-dropdown-details:not( [ open ] ) + .citizen-site-column__card {
+	// popover is a press from before siteColumn.js ran, which opens the menu
+	// over the page as on narrower windows.
+	.client-js:not( .citizen-feature-site-column-open-clientpref-1 ) .citizen-site-column .citizen-site-column__card.citizen-menu__card:not( :popover-open ) {
 		visibility: hidden;
 		opacity: 0;
 		transition-duration: 0s;
@@ -145,7 +157,7 @@
 	// Docked: shown from the class alone, flat against the page it pushes over.
 	// Nothing passes behind a docked column, so its frosted glass would only
 	// cost a blur on every scrolled frame.
-	.client-js.citizen-feature-site-column-open-clientpref-1 .citizen-site-column .citizen-dropdown-details + .citizen-site-column__card {
+	.client-js.citizen-feature-site-column-open-clientpref-1 .citizen-site-column .citizen-site-column__card.citizen-menu__card {
 		visibility: visible;
 		content-visibility: visible;
 		box-shadow: none;

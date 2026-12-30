@@ -1,14 +1,13 @@
 // @vitest-environment jsdom
 
 const { createMainMenu } = require( '../../../resources/skins.citizen.scripts/mainMenu.js' );
-const { DROPDOWN_LAYER_CLASS } = require( '../../../resources/skins.citizen.scripts/dropdown.js' );
+const { LAYER_CLASS } = require( '../../../resources/skins.citizen.scripts/escapeLayers.js' );
+const { stubPopovers } = require( '../mocks/popovers.js' );
 
 const MENU = `
 <div class="citizen-site-column">
-	<details class="citizen-dropdown-details" open>
-		<summary class="citizen-dropdown-summary">Menu</summary>
-	</details>
-	<div class="citizen-site-column__card citizen-menu__card">
+	<button id="menu-button" popovertarget="card">Menu</button>
+	<div id="card" class="citizen-site-column__card citizen-menu__card">
 		<section class="citizen-main-menu">
 			<nav id="p-database" class="citizen-menu">
 				<div class="citizen-menu__heading">Database</div>
@@ -51,6 +50,7 @@ const MENU = `
 				</div>
 			</nav>
 		</section>
+		<ul id="statistics" popover></ul>
 	</div>
 </div>
 <a id="outside" href="/wiki/Elsewhere">Elsewhere</a>
@@ -59,12 +59,15 @@ const MENU = `
 describe( 'createMainMenu', () => {
 	let query;
 	let added;
+	let restorePopovers = () => {};
+
+	const column = () => document.getElementById( 'card' );
 
 	const mw = {
 		msg: ( key, ...params ) => params.length > 0 ? `(${ key }: ${ params.join( ', ' ) })` : `(${ key })`
 	};
 
-	function setup( { matches = true, popover = true, current = null } = {} ) {
+	function setup( { matches = true, popover = true, current = null, isColumnOpen = false } = {} ) {
 		document.body.innerHTML = MENU;
 		if ( current ) {
 			document.querySelector( `a[href="/wiki/${ current }"]` ).setAttribute( 'aria-current', 'page' );
@@ -78,7 +81,10 @@ describe( 'createMainMenu', () => {
 		};
 		vi.spyOn( window, 'matchMedia' ).mockReturnValue( query );
 		if ( popover ) {
-			HTMLElement.prototype.showPopover = vi.fn();
+			restorePopovers = stubPopovers( window );
+		}
+		if ( isColumnOpen ) {
+			column().showPopover();
 		}
 		createMainMenu( { document, window, mw } ).init();
 	}
@@ -147,7 +153,8 @@ describe( 'createMainMenu', () => {
 		added.forEach( ( { target, type, listener, options } ) => {
 			target.removeEventListener( type, listener, options );
 		} );
-		delete HTMLElement.prototype.showPopover;
+		restorePopovers();
+		restorePopovers = () => {};
 		// placeColumn() shadows the window's size
 		delete document.documentElement.clientWidth;
 		delete document.documentElement.clientHeight;
@@ -196,7 +203,7 @@ describe( 'createMainMenu', () => {
 			button( 'Items' ).click();
 
 			expect( panel( 'Items' ).getAttribute( 'popover' ) ).toBe( 'manual' );
-			expect( panel( 'Items' ).showPopover ).toHaveBeenCalled();
+			expect( panel( 'Items' ).matches( ':popover-open' ) ).toBe( true );
 			expect( button( 'Items' ).getAttribute( 'aria-expanded' ) ).toBe( 'true' );
 			expect( document.activeElement ).toBe( button( 'Items' ) );
 		} );
@@ -434,6 +441,28 @@ describe( 'createMainMenu', () => {
 
 			expect( openNames() ).toEqual( [] );
 			expect( document.activeElement ).toBe( document.getElementById( 'outside' ) );
+		} );
+
+		it( 'closes a level while the column it is in is an open popover', () => {
+			setup( { matches: false } );
+			column().setAttribute( 'popover', '' );
+			column().showPopover();
+			button( 'Items' ).click();
+
+			press( 'Escape', document.body );
+
+			expect( openNames() ).toEqual( [] );
+			expect( column().matches( ':popover-open' ) ).toBe( true );
+		} );
+
+		it( 'leaves the levels open while a popover over them is, which the browser closes', () => {
+			setup( { matches: false } );
+			button( 'Items' ).click();
+			document.getElementById( 'statistics' ).showPopover();
+
+			press( 'Escape', document.body );
+
+			expect( openNames() ).toEqual( [ 'Items' ] );
 		} );
 
 		it( 'leaves a panel open in place to a press from outside the column', () => {
@@ -704,78 +733,76 @@ describe( 'createMainMenu', () => {
 		} );
 	} );
 
-	describe( 'the column\'s dropdown', () => {
+	describe( 'the column', () => {
 		it( 'is left Escape while a level is open', () => {
 			setup();
 			const menu = document.querySelector( '.citizen-main-menu' );
 
 			button( 'Items' ).click();
-			const whileOpen = menu.classList.contains( DROPDOWN_LAYER_CLASS );
+			const whileOpen = menu.classList.contains( LAYER_CLASS );
 			button( 'Items' ).click();
 
 			expect( whileOpen ).toBe( true );
-			expect( menu.classList.contains( DROPDOWN_LAYER_CLASS ) ).toBe( false );
+			expect( menu.classList.contains( LAYER_CLASS ) ).toBe( false );
 		} );
 	} );
 
 	describe( 'the page being viewed', () => {
-		function openColumn( { docked = false } = {} ) {
-			const details = document.querySelector( '.citizen-dropdown-details' );
-			details.classList.toggle( 'citizen-dropdown-details--persistent', docked );
-			details.open = true;
-			details.dispatchEvent( new Event( 'toggle' ) );
-		}
-
 		it( 'opens the panels down to it in place when the column opens over the page, leaving focus', () => {
 			setup( { matches: false, current: 'Rifles' } );
-			document.querySelector( '.citizen-dropdown-summary' ).focus();
+			document.getElementById( 'menu-button' ).focus();
 
-			openColumn();
+			column().showPopover();
 
 			expect( openNames() ).toEqual( [ 'Items', 'Weapons' ] );
-			expect( document.activeElement ).toBe( document.querySelector( '.citizen-dropdown-summary' ) );
+			expect( document.activeElement ).toBe( document.getElementById( 'menu-button' ) );
+		} );
+
+		it( 'opens the panels when the column was open before the script ran', () => {
+			setup( { matches: false, current: 'Rifles', isColumnOpen: true } );
+
+			expect( openNames() ).toEqual( [ 'Items', 'Weapons' ] );
 		} );
 
 		it( 'opens the panel of a group whose own page it is', () => {
 			setup( { matches: false, current: 'Items' } );
 
-			openColumn();
+			column().showPopover();
 
 			expect( openNames() ).toEqual( [ 'Items' ] );
 		} );
 
-		it( 'leaves Escape to the column\'s dropdown while only those panels are open', () => {
+		it( 'leaves Escape to the column while only those panels are open', () => {
 			setup( { matches: false, current: 'Rifles' } );
-			document.querySelector( '.citizen-dropdown-summary' ).focus();
-			openColumn();
+			document.getElementById( 'menu-button' ).focus();
+			column().showPopover();
 
 			press( 'Escape' );
 
 			const menu = document.querySelector( '.citizen-main-menu' );
-			expect( menu.classList.contains( DROPDOWN_LAYER_CLASS ) ).toBe( false );
+			expect( menu.classList.contains( LAYER_CLASS ) ).toBe( false );
 			expect( openNames() ).toEqual( [ 'Items', 'Weapons' ] );
 		} );
 
 		it( 'steps back with Escape once the reader has opened or closed a panel', () => {
 			setup( { matches: false, current: 'Rifles' } );
-			openColumn();
+			column().showPopover();
 			panel( 'Weapons' ).querySelector( '.citizen-menu__panel-back' ).click();
 
 			press( 'Escape', button( 'Weapons' ) );
 
 			expect( openNames() ).toEqual( [] );
-			expect( document.querySelector( '.citizen-dropdown-details' ).open ).toBe( true );
+			expect( column().matches( ':popover-open' ) ).toBe( true );
 		} );
 
 		it.each( [
-			[ 'when the column docks', { matches: false, current: 'Rifles' }, { docked: true } ],
-			[ 'beside the column', { current: 'Rifles' }, {} ],
-			[ 'when no group holds it', { matches: false, current: 'Home' }, {} ],
-			[ 'when the menu does not link it', { matches: false }, {} ]
-		] )( 'opens nothing %s', ( _, options, column ) => {
+			[ 'beside the column', { current: 'Rifles' } ],
+			[ 'when no group holds it', { matches: false, current: 'Home' } ],
+			[ 'when the menu does not link it', { matches: false } ]
+		] )( 'opens nothing %s', ( _, options ) => {
 			setup( options );
 
-			openColumn( column );
+			column().showPopover();
 
 			expect( openNames() ).toEqual( [] );
 		} );
@@ -784,11 +811,10 @@ describe( 'createMainMenu', () => {
 	describe( 'closing everything', () => {
 		it( 'closes panels with the column', () => {
 			setup();
+			column().showPopover();
 			button( 'Items' ).click();
-			const details = document.querySelector( '.citizen-dropdown-details' );
 
-			details.open = false;
-			details.dispatchEvent( new Event( 'toggle' ) );
+			column().hidePopover();
 
 			expect( openNames() ).toEqual( [] );
 		} );
@@ -796,11 +822,10 @@ describe( 'createMainMenu', () => {
 		it( 'leaves closed a panel the pointer was about to open when the column closes', () => {
 			vi.useFakeTimers();
 			setup();
+			column().showPopover();
 			pointer( 'pointerover', button( 'Items' ) );
-			const details = document.querySelector( '.citizen-dropdown-details' );
 
-			details.open = false;
-			details.dispatchEvent( new Event( 'toggle' ) );
+			column().hidePopover();
 			vi.advanceTimersByTime( 1000 );
 
 			expect( openNames() ).toEqual( [] );

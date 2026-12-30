@@ -11,6 +11,7 @@ const FIXTURE = `
 	<div id="card" class="citizen-menu__card" popover>
 		<a id="link" href="#section"><span>Section</span></a>
 		<p id="text">Text</p>
+		<ul id="inner" class="citizen-siteStats__list" popover></ul>
 	</div>
 </div>
 <main id="outside"><a id="next" href="#next"></a></main>
@@ -46,11 +47,19 @@ describe( 'popoverCards', () => {
 	} );
 
 	afterEach( () => {
-		if ( card().matches( ':popover-open' ) ) {
-			card().hidePopover();
-		}
+		document.querySelectorAll( '[popover]' ).forEach( ( popover ) => popover.hidePopover() );
 		restorePopovers();
 		vi.restoreAllMocks();
+	} );
+
+	it( 'takes over a card that was open before the script ran', () => {
+		document.body.innerHTML = FIXTURE;
+		card().showPopover();
+
+		start();
+
+		expect( document.getElementById( 'button' ).classList.contains( 'cdx-button--is-active' ) ).toBe( true );
+		expect( overlays().parentElement ).toBe( card() );
 	} );
 
 	it( 'closes when a link in the card is followed', () => {
@@ -228,6 +237,19 @@ describe( 'popoverCards', () => {
 		expect( parent ).toBe( document.body );
 	} );
 
+	it( 'keeps the overlays while a card in it opens and closes', () => {
+		const inner = document.getElementById( 'inner' );
+		card().showPopover();
+
+		inner.showPopover();
+		const parent = overlays().parentElement;
+		inner.hidePopover();
+
+		expect( parent ).toBe( card() );
+		expect( overlays().parentElement ).toBe( card() );
+		expect( overlays().getAttribute( 'popover' ) ).toBe( 'manual' );
+	} );
+
 	it( 'does not leave the overlays hidden when something else moved them out', () => {
 		card().showPopover();
 		document.body.append( overlays() );
@@ -244,9 +266,9 @@ describe( 'popoverCards', () => {
 	} );
 
 	describe( 'on Escape', () => {
-		const pressEscape = () => {
+		const pressEscape = ( target = document.body ) => {
 			const event = new window.KeyboardEvent( 'keydown', { key: 'Escape', bubbles: true, cancelable: true } );
-			document.body.dispatchEvent( event );
+			target.dispatchEvent( event );
 			return event;
 		};
 
@@ -255,6 +277,52 @@ describe( 'popoverCards', () => {
 			overlays().innerHTML = '<div class="cdx-popover"></div>';
 
 			expect( pressEscape().defaultPrevented ).toBe( true );
+		} );
+
+		it.each( [
+			[ 'an expanded combobox has focus', '<input role="combobox" aria-expanded="true">' ],
+			[ 'a layer in it that closes itself is open', '<input><div class="citizen-escape-layer"></div>' ]
+		] )( 'leaves the card open while %s', ( _, html ) => {
+			document.getElementById( 'text' ).innerHTML = html;
+			card().showPopover();
+
+			expect( pressEscape( document.querySelector( '#text input' ) ).defaultPrevented ).toBe( true );
+		} );
+
+		it.each( [
+			[ 'a combobox is collapsed', '<input role="combobox" aria-expanded="false">' ],
+			[ 'what is expanded is not a combobox', '<button aria-expanded="true"></button>' ]
+		] )( 'lets the browser close the card while %s', ( _, html ) => {
+			document.getElementById( 'text' ).innerHTML = html;
+			card().showPopover();
+
+			expect( pressEscape( document.querySelector( '#text > *' ) ).defaultPrevented ).toBe( false );
+		} );
+
+		it( 'leaves a popover in the card to the browser, also over a layer that closes itself', () => {
+			document.getElementById( 'text' ).innerHTML = '<div class="citizen-escape-layer"></div>';
+			card().showPopover();
+			document.getElementById( 'inner' ).showPopover();
+
+			expect( pressEscape().defaultPrevented ).toBe( false );
+		} );
+
+		it.each( [
+			[ 'the button that opened the card when focus was in it', 'link', 'button' ],
+			[ 'nothing when focus was not in it', null, '' ]
+		] )( 'gives focus to %s', ( _, focused, expected ) => {
+			// jsdom does not know that it is open, and focuses nothing in it
+			card().style.display = 'block';
+			document.getElementById( 'button' ).click();
+			card().showPopover();
+			if ( focused ) {
+				document.getElementById( focused ).focus();
+			}
+			pressEscape();
+
+			card().hidePopover();
+
+			expect( document.activeElement.id ).toBe( expected );
 		} );
 
 		it( 'lets the browser close the card otherwise', () => {

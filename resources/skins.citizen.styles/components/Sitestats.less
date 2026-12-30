@@ -5,23 +5,20 @@
 	color: var( --color-subtle );
 	.mixin-citizen-font-styles( 'small' );
 
-	&__summary {
+	&__button {
 		display: flex;
 		gap: var( --space-xxs );
 		align-items: center;
-		width: fit-content;
 		padding: var( --space-xxs ) var( --space-xs );
+		font: inherit;
 		font-variant-numeric: tabular-nums;
+		color: inherit;
 		white-space: nowrap;
 		cursor: pointer;
-		list-style: none;
+		background: none;
 		border-radius: var( --border-radius-base );
 		transition: var( --transition-hover );
 		transition-property: color, background-color;
-
-		&::-webkit-details-marker {
-			display: none;
-		}
 
 		// Only where hovering is real: a tap leaves :hover behind
 		@media ( hover: hover ) {
@@ -36,20 +33,20 @@
 		}
 	}
 
-	&[ open ] &__summary {
+	&:has( :popover-open ) &__button {
 		color: var( --color-emphasized );
 		background-color: var( --background-color-button-quiet--active );
 	}
 
-	// Rises from the foot's top edge, over the menu
-	&__list {
-		position: absolute;
-		inset-inline-start: var( --space-xs );
-		bottom: ~'calc( 100% - var( --space-xxs ) )';
-		z-index: @z-index-stacking-1;
-		min-width: 12rem;
+	// Rises from the foot's top edge, over the menu, as wide as the column
+	// allows. In the top layer, so placed against the window like the column.
+	&__list[ popover ] {
+		inset-block: auto var( --site-column-block-end );
+		inset-inline: var( --site-column-inline-start ) var( --site-column-inline-end );
+		width: ~'calc( var( --width-site-column ) - var( --border-width-base ) - var( --space-xs ) * 2 )';
 		padding: var( --space-xs ) 0;
-		margin: 0;
+		margin: 0 var( --space-xs ) ~'calc( var( --height-site-column-footer ) - var( --space-xxs ) )';
+		color: inherit;
 		list-style: none;
 		border: var( --border-width-base ) solid var( --border-color-base );
 		border-radius: var( --border-radius-medium );

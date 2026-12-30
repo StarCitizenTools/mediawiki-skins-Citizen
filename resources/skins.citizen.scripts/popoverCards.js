@@ -1,7 +1,9 @@
 const
-	{ addKeyhints, isEscapeOwnedInside } = require( './dropdown.js' ),
+	{ hasOpenPopover, isEscapeOwnedInside } = require( './escapeLayers.js' ),
+	{ addKeyhints } = require( './keyhints.js' ),
 	{ MOBILE_QUERY } = require( './stickyHeader.js' ),
-	CARD_SELECTOR = '.citizen-menu__card[popover]',
+	// The site statistics open in a card, the site column, which stays open under them
+	CARD_SELECTOR = '.citizen-menu__card[popover], .citizen-siteStats__list[popover]',
 	OVERLAYS_ID = 'mw-teleport-target',
 	BUTTON_ACTIVE_CLASS = 'cdx-button--is-active';
 
@@ -18,6 +20,10 @@ class PopoverCard {
 	constructor( { card, document } ) {
 		this.card = card;
 		this.document = document;
+		this.isHost = false;
+		/** @type {HTMLElement|null} */
+		this.opener = null;
+		this.isFocusLost = false;
 		this.onKeydown = this.onKeydown.bind( this );
 		this.onFocusin = this.onFocusin.bind( this );
 	}
@@ -68,11 +74,12 @@ class PopoverCard {
 	 * element at the end of the body, which an open card would cover: it is in
 	 * the browser's top layer. The element joins it there while it is open. It
 	 * goes inside the card, so that a press in an overlay is not taken for one
-	 * outside the card.
+	 * outside the card. A card that opens in another leaves it where it is.
 	 */
 	hostOverlays() {
 		const overlays = this.document.getElementById( OVERLAYS_ID );
-		if ( overlays ) {
+		if ( overlays && !overlays.hasAttribute( 'popover' ) ) {
+			this.isHost = true;
 			this.card.append( overlays );
 			overlays.setAttribute( 'popover', 'manual' );
 			overlays.showPopover();
@@ -81,9 +88,10 @@ class PopoverCard {
 
 	releaseOverlays() {
 		const overlays = this.document.getElementById( OVERLAYS_ID );
-		if ( !overlays ) {
+		if ( !overlays || !this.isHost ) {
 			return;
 		}
+		this.isHost = false;
 		// Even when something else has moved it out: the attribute alone hides it
 		overlays.removeAttribute( 'popover' );
 		if ( this.card.contains( overlays ) ) {
@@ -98,9 +106,29 @@ class PopoverCard {
 	 * @param {KeyboardEvent} event
 	 */
 	onKeydown( event ) {
-		if ( event.key === 'Escape' && isEscapeOwnedInside( event, this.card, this.document ) ) {
-			event.preventDefault();
+		// The browser closes a popover open in the card first
+		if ( event.key !== 'Escape' || hasOpenPopover( this.card ) ) {
+			return;
 		}
+		if ( isEscapeOwnedInside( event, this.card, this.document ) ) {
+			event.preventDefault();
+		} else {
+			this.isFocusLost = this.card.contains( this.document.activeElement );
+		}
+	}
+
+	/**
+	 * After Escape, the browser gives focus back to what had it when the card
+	 * opened. In Safari that is not the button, which a press does not focus.
+	 */
+	returnFocus() {
+		const { activeElement, body } = this.document;
+		if ( this.isFocusLost && this.opener &&
+			( activeElement === body || this.card.contains( activeElement ) )
+		) {
+			this.opener.focus();
+		}
+		this.isFocusLost = false;
 	}
 
 	onToggle() {
@@ -115,6 +143,7 @@ class PopoverCard {
 		} else {
 			this.document.removeEventListener( 'keydown', this.onKeydown, true );
 			this.document.removeEventListener( 'focusin', this.onFocusin );
+			this.returnFocus();
 		}
 	}
 
@@ -127,6 +156,15 @@ class PopoverCard {
 				this.releaseOverlays();
 			}
 		} );
+		this.getButtons().forEach( ( button ) => {
+			button.addEventListener( 'click', () => {
+				this.opener = /** @type {HTMLElement} */ ( button );
+			} );
+		} );
+		// Opened before this script ran
+		if ( this.isOpen() ) {
+			this.onToggle();
+		}
 		this.card.addEventListener( 'click', ( event ) => {
 			if ( /** @type {Element} */ ( event.target ).closest( 'a' ) ) {
 				this.close();

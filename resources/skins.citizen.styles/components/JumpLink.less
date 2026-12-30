@@ -1,8 +1,8 @@
 /*
  * Skip link — the first focusable control on the page.
  *
- * Visually hidden until focused, then drawn above the fixed header and any
- * open dropdown card (WCAG 2.2 SC 2.4.11). Core's notification toasts sit
+ * Visually hidden until focused, then drawn above the fixed header (WCAG 2.2
+ * SC 2.4.11). An open menu makes way for it. Core's notification toasts sit
  * higher still, so a toast raised at the moment the link is focused can
  * partly cover it — 2.4.11 permits partial obscuring, and chasing core's
  * z-index would only move the problem.
@@ -33,7 +33,7 @@
 		// scrolling.
 		inset-block-start: var( --space-xs );
 		inset-inline-start: var( --space-xs );
-		// Above the header ( @z-index-fixed, 200 ) and any open dropdown card ( 350 ).
+		// Above the header ( @z-index-fixed, 200 ), also while it is raised ( 350 )
 		z-index: @z-index-overlay;
 		padding: var( --space-xs ) var( --space-md );
 		font-weight: var( --font-weight-medium );
@@ -44,5 +44,11 @@
 		border-width: var( --border-width-base );
 		border-radius: var( --border-radius-medium );
 		box-shadow: var( --box-shadow-medium );
+
+		// An open menu is in the top layer, above any z-index. Without script
+		// nothing closes it as focus leaves it, so it makes way for the link.
+		& ~ * .citizen-menu__card:popover-open {
+			visibility: hidden;
+		}
 	}
 }
