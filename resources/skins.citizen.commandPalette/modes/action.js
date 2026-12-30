@@ -72,7 +72,8 @@ function createActionCommand( documentRef, specialPages ) {
 				const id = listItem ?
 					listItem.id + '-command-palette-item' : '';
 				const url = link.getAttribute( 'href' ) || '#';
-				const labelElement = link.querySelector( 'span:not([class*="icon"])' );
+				// Last, as keyhints.js puts the link's access key before its label
+				const labelElement = link.querySelector( 'span:last-of-type:not([class*="icon"])' );
 
 				if ( !labelElement || seenUrls.has( url ) ) {
 					return;
