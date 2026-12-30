@@ -161,4 +161,17 @@ describe( 'skin.js boot path', () => {
 		// Scroll observer + sticky sentinel observer come up after the frames
 		expect( global.IntersectionObserver ).toHaveBeenCalled();
 	} );
+
+	it.each( [
+		[ 'hide', '', false ],
+		[ 'keep', '<div class="mw-revision"></div>', true ],
+		[ 'keep', '<table class="diff"></table>', true ]
+	] )( 'should %s the view tab after VisualEditor closes with "%s" in the page', ( _, content, isShown ) => {
+		document.body.innerHTML += `<ul><li id="ca-view" class="selected citizen-view-latest"></li></ul>${ content }`;
+		bootSkin();
+
+		mw.hook( 've.deactivationComplete' ).fire();
+
+		expect( document.getElementById( 'ca-view' ).classList.contains( 'citizen-view-latest' ) ).toBe( isShown );
+	} );
 } );

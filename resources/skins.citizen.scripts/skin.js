@@ -113,6 +113,12 @@ function main( window ) {
 		document, window, clientPrefs: clientPrefs(), onUndock: mainMenu.closeAll
 	} ).init();
 	createPageTools( { document, window } ).init();
+	// A save in VisualEditor can end on the latest revision without a reload
+	mw.hook( 've.deactivationComplete' ).add( () => {
+		if ( !document.querySelector( '.diff, .mw-revision' ) ) {
+			document.getElementById( 'ca-view' )?.classList.remove( 'citizen-view-latest' );
+		}
+	} );
 	createLastModified( { document, Intl } ).init();
 	createPageAside( { document, mw } ).init();
 	createContentEnhancements( { document, mw } ).init();

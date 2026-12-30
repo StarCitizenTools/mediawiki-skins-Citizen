@@ -91,12 +91,14 @@
 // second joins it as an icon. The tab of the editor already open is selected
 // and hidden, which leaves the other one whole (#929).
 .client-js {
-	.citizen-ve-edit-merged:not( .selected ):has( + .citizen-ve-edit-merged:not( .selected ) ) > a {
+	// The first of two. Not `:has( + … )`: it restyles the whole page whenever a
+	// script adds or moves an element.
+	.citizen-ve-edit-merged:nth-last-child( 2 of .citizen-ve-edit-merged:not( .selected ) ) > a {
 		border-top-right-radius: 0;
 		border-bottom-right-radius: 0;
 	}
 
-	.citizen-ve-edit-merged:not( .selected ) + .citizen-ve-edit-merged:not( .selected ) {
+	.citizen-ve-edit-merged:not( .selected ) ~ .citizen-ve-edit-merged:not( .selected ) {
 		margin-left: ~'calc( var( --space-xxs ) * -1 )';
 
 		> a {

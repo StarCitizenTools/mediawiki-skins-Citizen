@@ -84,7 +84,11 @@
 	}
 
 	// Reset border radius between thead tbody, tbody tfoot, etc.
-	> :where( thead, tbody, tfoot ):has( + :where( thead, tbody, tfoot ):not( :empty ) ) {
+	// Every section with rows but the last. Not `:has( + … )`: it restyles the
+	// whole page whenever a script adds or moves an element. So does
+	// `:nth-last-child()` without the section names before it, as the browser
+	// then tries it on every element around a table row.
+	> :where( thead, tbody, tfoot ):nth-last-child( n + 2 of :where( :is( thead, tbody, tfoot ):not( :empty ) ) ) {
 		tr:last-of-type {
 			th,
 			td {

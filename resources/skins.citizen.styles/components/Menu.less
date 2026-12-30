@@ -326,8 +326,10 @@
 	// Hide selected item. The link is hidden from the tab order and from
 	// assistive technology too: it only points back at the page already
 	// open, and a focusable link nobody can see leaves a tab stop with no
-	// visible focus (WCAG 2.4.7).
-	.selected {
+	// visible focus (WCAG 2.4.7). NavigationMenuTransformer marks the one that
+	// leads to another page. Not `:has( .diff )`: it restyles the whole page
+	// whenever a script adds or moves an element.
+	.selected:not( .citizen-view-latest ) {
 		.mixin-citizen-screen-reader-only;
 		visibility: hidden;
 	}
@@ -335,22 +337,5 @@
 	// Hide empty menu
 	&-empty {
 		display: none !important;
-	}
-}
-
-// HACK: Restore view button on revision page (#845)
-// There are no good way to target revision page
-.action-view {
-	&:has( .diff ),
-	&:has( .mw-revision ) {
-		#ca-view {
-			position: relative;
-			visibility: visible;
-			width: auto;
-			height: auto;
-			overflow: initial;
-			white-space: unset;
-			clip-path: unset;
-		}
 	}
 }
