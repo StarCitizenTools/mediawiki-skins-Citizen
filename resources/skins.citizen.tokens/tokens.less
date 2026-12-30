@@ -11,18 +11,7 @@
  * live in their own files but logically extend the color category.
  */
 
-@import ( reference ) 'mediawiki.skin.codex-design-tokens/theme-wikimedia-ui-mixin-medium.less';
-@import ( reference ) 'primitives-codex.less';
-@import ( reference ) 'primitives-citizen.less';
-@import ( reference ) 'background-color.less';
-@import ( reference ) 'border-color.less';
-@import ( reference ) 'color.less';
-@import ( reference ) 'box-shadow.less';
-@import ( reference ) 'surface.less';
-@import ( reference ) 'syntax-color.less';
-@import ( reference ) 'opacity.less';
-@import ( reference ) 'font.less';
-@import ( reference ) 'misc.less';
+@import ( reference ) 'base.less';
 @import ( reference ) 'dark-overrides.less';
 @import ( reference ) 'themes/black.less';
 
@@ -33,21 +22,8 @@
 }
 
 @layer citizen-tokens {
-	.tokens-primitives-codex();
-	.tokens-primitives-citizen();
-
-	.tokens-background-color();
-	.tokens-border-color();
-	.tokens-color();
-	.tokens-box-shadow();
-	.tokens-surface();
-	.tokens-syntax-color();
-	.tokens-opacity();
-	.tokens-font();
-	.tokens-misc();
-
 	:where( :root ) {
-		color-scheme: light;
+		.tokens-base();
 	}
 
 	// Built-in theme rules use the bare clientpref class so they apply on

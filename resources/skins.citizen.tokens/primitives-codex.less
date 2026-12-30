@@ -11,7 +11,7 @@
  *
  * Source: https://github.com/wikimedia/design-codex/blob/v2.5.1/packages/codex-design-tokens/src/themes/wikimedia-ui.json
  */
-.tokens-primitives-codex-decls() {
+.tokens-primitives-codex() {
 	// ----- Achromatic -----
 	--color-white: #fff;
 	--color-black: #000;
@@ -159,10 +159,4 @@
 	--color-maroon-800: #854848;
 	--color-maroon-900: #512e2e;
 	--color-maroon-1000: oklch( 16% 0.03 23 );
-}
-
-.tokens-primitives-codex() {
-	:where( :root ) {
-		.tokens-primitives-codex-decls();
-	}
 }

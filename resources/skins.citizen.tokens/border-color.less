@@ -2,7 +2,7 @@
  * border-color tokens
  * https://doc.wikimedia.org/codex/main/design-tokens/color.html#border-color
  */
-.tokens-border-color-decls() {
+.tokens-border-color() {
 	// Chrome borders. Routed through gray-N (achromatic) rather than
 	// neutral-N (tinted) so borders read as pure structure regardless
 	// of theme. Citizen uses softer stops than Codex spec — see
@@ -76,10 +76,4 @@
 	--border-color-option-purple: var( --color-purple-500 );
 	--border-color-option-pink: var( --color-pink-500 );
 	--border-color-option-maroon: var( --color-maroon-500 );
-}
-
-.tokens-border-color() {
-	:where( :root ) {
-		.tokens-border-color-decls();
-	}
 }

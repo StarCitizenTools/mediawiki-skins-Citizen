@@ -132,11 +132,8 @@ function parseCitizenPrimitives() {
 }
 
 function parseCitizenSemantics() {
-	// Parse every .less file in the token module directory except the
-	// entry (tokens.less) and the primitive files (already handled by
-	// parseCitizenPrimitives). Each category file is parsed for token
-	// declarations.
-	const SKIP = new Set( [ 'tokens.less', 'primitives-codex.less', 'primitives-citizen.less' ] );
+	// parseCitizenPrimitives handles the primitives
+	const SKIP = new Set( [ 'primitives-codex.less', 'primitives-citizen.less' ] );
 	const files = readdirSync( CITIZEN_TOKENS_DIR )
 		.filter( name => name.endsWith( '.less' ) && !SKIP.has( name ) )
 		.map( name => join( CITIZEN_TOKENS_DIR, name ) );

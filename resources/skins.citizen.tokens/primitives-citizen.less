@@ -13,7 +13,7 @@
 // theme-preview knob bridge in skins.citizen.preferences/themePreview.less.
 @color-primary-oklch__h-default: 262.29;
 
-.tokens-primitives-citizen-decls() {
+.tokens-primitives-citizen() {
 	// Retheming knobs — override in MediaWiki:Citizen.css to retheme.
 	// --color-primary-oklch__h:  accent hue (links, buttons, focus rings).
 	// --color-neutral-oklch__h:  chrome tint hue. Defaults to the accent
@@ -66,10 +66,4 @@
 	--color-neutral-800: oklch( 22% 0.02 var( --color-neutral-oklch__h ) );
 	--color-neutral-900: oklch( 17% 0.012 var( --color-neutral-oklch__h ) );
 	--color-neutral-1000: oklch( 11% 0.01 var( --color-neutral-oklch__h ) );
-}
-
-.tokens-primitives-citizen() {
-	:where( :root ) {
-		.tokens-primitives-citizen-decls();
-	}
 }

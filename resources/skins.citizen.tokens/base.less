@@ -1,0 +1,36 @@
+/**
+ * Every base token, for an element to declare. The page declares them on
+ * the root (tokens.less), and a theme preview declares them again on itself
+ * (skins.citizen.preferences/themePreview.less).
+ *
+ * A new token file goes here, so that the previews get it too.
+ */
+
+@import ( reference ) 'mediawiki.skin.codex-design-tokens/theme-wikimedia-ui-mixin-medium.less';
+@import ( reference ) 'primitives-codex.less';
+@import ( reference ) 'primitives-citizen.less';
+@import ( reference ) 'background-color.less';
+@import ( reference ) 'border-color.less';
+@import ( reference ) 'color.less';
+@import ( reference ) 'box-shadow.less';
+@import ( reference ) 'surface.less';
+@import ( reference ) 'syntax-color.less';
+@import ( reference ) 'opacity.less';
+@import ( reference ) 'misc.less';
+
+.tokens-base() {
+	color-scheme: light;
+
+	.tokens-primitives-codex();
+	.tokens-primitives-citizen();
+	.tokens-background-color();
+	.tokens-border-color();
+	.tokens-color();
+	.tokens-box-shadow();
+	.tokens-surface();
+	.tokens-syntax-color();
+	.tokens-opacity();
+	// The other text sizes are in skins.citizen.styles (common/features.less)
+	.cdx-mode-medium();
+	.tokens-misc();
+}

@@ -4,7 +4,7 @@
  * Shared by the syntax highlighters, such as SyntaxHighlight and
  * CodeMirror.
  */
-.tokens-syntax-color-decls() {
+.tokens-syntax-color() {
 	--color-syntax-red: light-dark( #a90c2d, #fe95b2 );
 	--color-syntax-orange: light-dark( #973906, #fab387 );
 	--color-syntax-yellow: light-dark( #7e4f0c, #f9e2af );
@@ -17,10 +17,4 @@
 	--color-syntax-pink: light-dark( #8d3077, #f5c2e7 );
 	--color-syntax-violet: light-dark( #485595, #b4befe );
 	--color-syntax-gray: light-dark( #585a66, #c0c2ce );
-}
-
-.tokens-syntax-color() {
-	:where( :root ) {
-		.tokens-syntax-color-decls();
-	}
 }
