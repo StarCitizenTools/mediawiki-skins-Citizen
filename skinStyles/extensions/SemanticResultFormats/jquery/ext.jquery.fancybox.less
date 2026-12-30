@@ -8,23 +8,19 @@
  * Date: 2026-12-30
 */
 
-@import '../dark.less';
+#fancybox-outer {
+	background: var( --color-surface-0 );
+}
 
-.mixin-srf-dark( {
-	#fancybox-outer {
-		background: var( --color-surface-0 );
-	}
+#fancybox-content {
+	border: 0 solid var( --color-surface-0 );
+}
 
-	#fancybox-content {
-		border: 0 solid var( --color-surface-0 );
-	}
+#fancybox-error {
+	color: var( --color-subtle );
+}
 
-	#fancybox-error {
-		color: var( --color-subtle );
-	}
-
-	.fancybox-title-inside {
-		color: var( --color-base );
-		background: var( --color-surface-0 );
-	}
-} );
+.fancybox-title-inside {
+	color: var( --color-base );
+	background: var( --color-surface-0 );
+}

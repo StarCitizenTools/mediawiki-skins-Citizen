@@ -8,8 +8,6 @@
  * Date: 2026-12-30
 */
 
-@import '../dark.less';
-
 .srf-container {
 	&.fc {
 		table {
@@ -18,124 +16,106 @@
 	}
 }
 
-.mixin-srf-dark( {
-	.fc-highlight {
-		background: var( --background-color-success-subtle );
-	}
+.fc-highlight {
+	background: var( --background-color-progressive-subtle );
+}
 
-	.fc-bgevent {
-		background: var( --color-success );
-	}
+.fc-bgevent {
+	background: var( --color-success );
+}
 
-	.fc-nonbusiness {
-		background: var( --background-color-progressive-subtle );
-	}
+.fc-nonbusiness {
+	background: var( --color-surface-2 );
+}
 
-	.fc-state-default {
-		color: var( --color-base );
-		text-shadow: 0 1px 1px rgba( 0, 0, 0, 0.75 );
-		background-color: var( --color-surface-1 );
-		background-image: none;
-		border-color: var( --border-color-base );
-		box-shadow: inset 0 1px 0 rgba( 0, 0, 0, 0.2 ), 0 1px 2px rgba( 0, 0, 0, 0.05 );
-	}
+.fc-state-default {
+	color: var( --color-base );
+	text-shadow: none;
+	background-color: var( --color-surface-1 );
+	background-image: none;
+	border-color: var( --border-color-base );
+	box-shadow: none;
+}
 
-	.fc-state-hover,
-	.fc-state-down,
-	.fc-state-active,
-	.fc-state-disabled {
-		background-color: var( --color-surface-2 );
-	}
+.fc-state-hover,
+.fc-state-down,
+.fc-state-active,
+.fc-state-disabled {
+	background-color: var( --color-surface-2 );
+}
 
-	.fc-state-down,
-	.fc-state-active {
-		background-color: var( --color-surface-3 );
-		box-shadow: inset 0 2px 4px rgba( 0, 0, 0, 0.15 ), 0 1px 2px rgba( 0, 0, 0, 0.05 );
-	}
+.fc-state-down,
+.fc-state-active {
+	background-color: var( --color-surface-3 );
+}
 
-	.fc-event {
-		border: var( --border-width-base ) solid var( --background-color-progressive );
-	}
+// The extension gives every event a fixed background color, and the skin's
+// visited link color would win over its text
+a.fc-event:any-link,
+a.fc-event:any-link:hover {
+	color: var( --color-inverted-fixed );
+}
 
-	.fc-event,
-	.fc-event-dot {
-		background-color: var( --background-color-progressive );
-	}
+.fc-event .fc-bg {
+	background: var( --color-surface-0 );
+}
 
-	.fc-event,
-	.fc-event:hover {
-		color: var( --color-inverted-primary );
-	}
+.fc-h-event.fc-selected .fc-resizer {
+	background: var( --color-surface-0 );
+}
 
-	.fc-event .fc-bg {
-		background: var( --color-surface-0 );
-	}
+.fc-now-indicator {
+	border: 0 solid var( --color-destructive );
+}
 
-	.fc-h-event.fc-selected .fc-resizer {
-		background: var( --color-surface-0 );
-	}
+.fc-unthemed th,
+.fc-unthemed td,
+.fc-unthemed thead,
+.fc-unthemed tbody,
+.fc-unthemed .fc-divider,
+.fc-unthemed .fc-row,
+.fc-unthemed .fc-content,
+.fc-unthemed .fc-popover,
+.fc-unthemed .fc-list-view,
+.fc-unthemed .fc-list-heading td {
+	border-color: var( --border-color-base );
+}
 
-	.fc-day-grid-event.fc-selected::after {
-		background: var( --color-surface-0 );
-	}
+.fc-unthemed .fc-popover {
+	background-color: var( --color-surface-0 );
+}
 
-	.fc-now-indicator {
-		border: 0 solid var( --color-destructive );
-	}
+.fc-unthemed .fc-divider,
+.fc-unthemed .fc-popover .fc-header,
+.fc-unthemed .fc-list-heading td {
+	background: var( --color-surface-2 );
+}
 
-	.fc-unthemed th,
-	.fc-unthemed td,
-	.fc-unthemed thead,
-	.fc-unthemed tbody,
-	.fc-unthemed .fc-divider,
-	.fc-unthemed .fc-row,
-	.fc-unthemed .fc-content,
-	.fc-unthemed .fc-popover,
-	.fc-unthemed .fc-list-view,
-	.fc-unthemed .fc-list-heading td {
-		border-color: var( --border-color-base );
-	}
+.fc-unthemed .fc-popover .fc-header .fc-close {
+	color: var( --color-subtle );
+}
 
-	.fc-unthemed .fc-popover {
-		background-color: var( --color-surface-0 );
-	}
+.fc-unthemed td.fc-today {
+	background: light-dark( #fcf8e3, var( --color-surface-3 ) );
+}
 
-	.fc-unthemed .fc-divider,
-	.fc-unthemed .fc-popover .fc-header,
-	.fc-unthemed .fc-list-heading td {
-		background: var( --color-surface-2 );
-	}
+.fc-unthemed .fc-disabled-day {
+	background: var( --color-surface-2 );
+}
 
-	.fc-unthemed .fc-popover .fc-header .fc-close {
-		color: var( --color-subtle );
-	}
+.fc-unthemed .fc-list-item:hover td {
+	background-color: var( --color-surface-1 );
+}
 
-	.fc-unthemed td.fc-today {
-		background: var( --color-surface-3 );
-	}
+.fc-basic-view .fc-day-top .fc-week-number {
+	color: var( --color-subtle );
+	background-color: var( --color-surface-2 );
+}
 
-	.fc-unthemed .fc-disabled-day {
-		background: var( --color-surface-2 );
-	}
+.fc-time-grid-event.fc-selected .fc-resizer {
+	background: var( --color-surface-0 );
+}
 
-	.fc-unthemed .fc-list-item:hover td {
-		background-color: var( --color-surface-1 );
-	}
-
-	.ui-widget .fc-event {
-		color: var( --color-emphasized );
-	}
-
-	.fc-basic-view .fc-day-top .fc-week-number {
-		color: var( --color-subtle );
-		background-color: var( --color-surface-2 );
-	}
-
-	.fc-time-grid-event.fc-selected .fc-resizer {
-		background: var( --color-surface-0 );
-	}
-
-	.fc-unthemed .fc-list-empty {
-		background-color: var( --color-surface-2 );
-	}
-} );
+.fc-unthemed .fc-list-empty {
+	background-color: var( --color-surface-2 );
+}

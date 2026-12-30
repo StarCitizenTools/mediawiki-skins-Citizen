@@ -8,60 +8,56 @@
  * Date: 2026-12-30
 */
 
-@import '../dark.less';
+.filtered-filters .filtered-number {
+	border: var( --border-width-base ) solid var( --border-color-base );
 
-.mixin-srf-dark( {
-	.filtered-filters .filtered-number {
-		border: var( --border-width-base ) solid var( --border-color-base );
+	.filtered-number-slider {
+		.irs-bar,
+		.irs-bar-edge,
+		.irs-line,
+		.irs-slider {
+			border-color: var( --border-color-base );
+		}
 
-		.filtered-number-slider {
+		&.mode-min {
 			.irs-bar,
-			.irs-bar-edge,
-			.irs-line,
-			.irs-slider {
-				border-color: var( --border-color-base );
-			}
-
-			&.mode-min {
-				.irs-bar,
-				.irs-bar-edge {
-					background: var( --color-surface-0 );
-				}
-
-				.irs-line {
-					background: var( --color-surface-2 );
-				}
-			}
-
-			&.mode-max,
-			&.mode-range {
-				.irs-bar,
-				.irs-bar-edge {
-					background: var( --color-surface-2 );
-				}
-
-				.irs-line {
-					background: var( --color-surface-0 );
-				}
-			}
-
-			&.mode-select {
-				.irs-line {
-					background: var( --color-surface-0 );
-				}
-			}
-
-			.irs-slider {
+			.irs-bar-edge {
 				background: var( --color-surface-0 );
+			}
 
-				&::after {
-					background: var( --color-surface-3 );
-				}
+			.irs-line {
+				background: var( --color-surface-2 );
+			}
+		}
 
-				&:hover::after {
-					background: var( --color-destructive );
-				}
+		&.mode-max,
+		&.mode-range {
+			.irs-bar,
+			.irs-bar-edge {
+				background: var( --color-surface-2 );
+			}
+
+			.irs-line {
+				background: var( --color-surface-0 );
+			}
+		}
+
+		&.mode-select {
+			.irs-line {
+				background: var( --color-surface-0 );
+			}
+		}
+
+		.irs-slider {
+			background: var( --color-surface-0 );
+
+			&::after {
+				background: var( --color-subtle );
+			}
+
+			&:hover::after {
+				background: var( --background-color-destructive );
 			}
 		}
 	}
-} );
+}

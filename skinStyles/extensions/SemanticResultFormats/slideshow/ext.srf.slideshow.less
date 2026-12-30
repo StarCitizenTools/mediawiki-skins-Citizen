@@ -8,23 +8,19 @@
  * Date: 2026-12-30
 */
 
-@import '../dark.less';
+.srf-slideshow .slideshow-nav {
+	background: var( --color-surface-1 );
+	border: var( --border-width-base ) solid var( --border-color-base );
+}
 
-.mixin-srf-dark( {
-	.srf-slideshow .slideshow-nav {
-		background: var( --color-surface-1 );
-		border: var( --border-width-base ) solid var( --border-color-base );
-	}
+.srf-slideshow .slideshow-nav-readout {
+	color: var( --color-emphasized );
+}
 
-	.srf-slideshow .slideshow-nav-readout {
-		color: var( --color-emphasized );
-	}
+.slideshow-nav-wrapper {
+	background: var( --color-surface-1 );
+}
 
-	.slideshow-nav-wrapper {
-		background: var( --color-surface-1 );
-	}
-
-	.srf-slideshow .slideshow-element {
-		background-color: var( --color-surface-0 );
-	}
-} );
+.srf-slideshow .slideshow-element {
+	background-color: var( --color-surface-0 );
+}

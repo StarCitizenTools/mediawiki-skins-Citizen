@@ -8,31 +8,29 @@
  * Date: 2026-12-30
 */
 
-@import '../dark.less';
+.jcarousel-skin-smw .jcarousel-container {
+	background: var( --color-surface-0 );
+}
 
-.mixin-srf-dark( {
-	.jcarousel-skin-smw .jcarousel-container {
-		background: var( --color-surface-0 );
-	}
+.jcarousel-skin-smw .jcarousel-container-horizontal {
+	border-color: var( --border-color-base );
+}
 
-	.jcarousel-skin-smw .jcarousel-container-horizontal {
-		border-color: var( --border-color-base );
-	}
+.jcarousel-skin-smw .jcarousel-item-placeholder {
+	color: var( --color-emphasized );
+	background: var( --color-surface-0 );
+}
 
-	.jcarousel-skin-smw .jcarousel-item-placeholder {
-		color: var( --color-emphasized );
-		background: var( --color-surface-0 );
-	}
+.jcarousel-skin-smw .jcarousel-next-horizontal,
+.jcarousel-skin-smw .jcarousel-prev-horizontal {
+	color: var( --color-subtle );
+	background-color: var( --color-surface-1 );
+	border-color: var( --border-color-base );
+}
 
-	.jcarousel-skin-smw .jcarousel-next-horizontal,
-	.jcarousel-skin-smw .jcarousel-prev-horizontal {
-		color: var( --color-subtle );
-		background-color: var( --color-surface-1 );
-		border-color: var( --border-color-base );
-	}
-
-	.jcarousel-skin-smw .jcarousel-next-horizontal:hover,
-	.jcarousel-skin-smw .jcarousel-prev-horizontal:hover {
-		background-color: var( --color-surface-2 );
-	}
-} );
+.jcarousel-skin-smw .jcarousel-next-horizontal:hover,
+.jcarousel-skin-smw .jcarousel-prev-horizontal:hover {
+	color: var( --color-base );
+	background-color: var( --color-surface-1--hover );
+	border-color: var( --border-color-base );
+}

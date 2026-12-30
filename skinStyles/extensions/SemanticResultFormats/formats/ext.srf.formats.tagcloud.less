@@ -8,15 +8,11 @@
  * Date: 2026-12-30
 */
 
-@import '../dark.less';
+.srf-tagcloud ul {
+	background-color: var( --color-surface-0 );
+	border: 4px solid var( --border-color-base );
+}
 
-.mixin-srf-dark( {
-	.srf-tagcloud ul {
-		background-color: var( --color-surface-0 );
-		border: 4px solid var( --border-color-base );
-	}
-
-	.srf-tagcloud-sphere canvas#gradient {
-		border: var( --border-width-base ) solid var( --color-surface-0 );
-	}
-} );
+.srf-tagcloud-sphere canvas#gradient {
+	border: var( --border-width-base ) solid var( --color-surface-0 );
+}
