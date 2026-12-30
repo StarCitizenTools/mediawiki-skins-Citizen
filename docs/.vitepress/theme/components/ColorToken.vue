@@ -42,21 +42,6 @@ function getKind() {
 </script>
 
 <style lang="less">
-@import (reference) "../../../../resources/skins.citizen.tokens/primitives-codex.less";
-@import (reference) "../../../../resources/skins.citizen.tokens/primitives-citizen.less";
-@import (reference) "../../../../resources/skins.citizen.tokens/background-color.less";
-@import (reference) "../../../../resources/skins.citizen.tokens/border-color.less";
-@import (reference) "../../../../resources/skins.citizen.tokens/color.less";
-
-/* Not .tokens-base(), because its file needs MediaWiki core to compile. */
-:root {
-	.tokens-primitives-codex();
-	.tokens-primitives-citizen();
-	.tokens-background-color();
-	.tokens-border-color();
-	.tokens-color();
-}
-
 .color-token {
 	display: inline-flex;
 	flex-wrap: wrap;
