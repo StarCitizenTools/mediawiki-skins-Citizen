@@ -639,6 +639,31 @@ class SkinCitizenTest extends MediaWikiIntegrationTestCase {
 		$this->assertArrayHasKey( 'navigation', $sidebar );
 	}
 
+	public static function provideSidebarsWithAToolbox(): iterable {
+		$menus = "* navigation\n** mainpage|mainpage\n* help\n** helppage|help";
+		yield 'last, where core adds it' => [ $menus, [ 'p-navigation', 'p-help' ] ];
+		yield 'first' => [ "* TOOLBOX\n$menus", [ 'p-navigation', 'p-help' ] ];
+		yield 'in an empty sidebar' => [ '', [] ];
+	}
+
+	/**
+	 * @dataProvider provideSidebarsWithAToolbox
+	 */
+	public function testToolboxIsInThePageToolsWhereverTheSidebarHasIt( string $sidebar, array $mainMenuIds ): void {
+		$this->overrideConfigValue( MainConfigNames::UseDatabaseMessages, true );
+		$this->editPage( 'MediaWiki:Sidebar', $sidebar );
+		$skin = $this->createSkinForRequest( Title::newFromText( 'Toolbox test' ) );
+
+		$data = $skin->getTemplateData();
+
+		$mainMenu = $data['data-main-menu'];
+		$this->assertSame( [ 'p-tb' ], array_column( $data['data-page-tools']['data-article-tools'], 'id' ) );
+		$this->assertSame(
+			$mainMenuIds,
+			array_column( [ $mainMenu['data-portlets-first'] ?? [], ...$mainMenu['array-portlets-rest'] ], 'id' )
+		);
+	}
+
 	public static function provideSiteColumnMenuIcons(): iterable {
 		yield 'an item with an icon' => [ [ 'icon' => 'home' ], true ];
 		yield 'no item with an icon' => [ [], false ];

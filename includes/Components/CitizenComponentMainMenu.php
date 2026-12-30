@@ -41,8 +41,10 @@ class CitizenComponentMainMenu implements CitizenComponent {
 		foreach ( $this->menuSections as $key => $section ) {
 			$sections[Sanitizer::escapeIdForAttribute( "p-$key" )] = $section;
 		}
+		$first = $this->sidebarData['data-portlets-first'];
 		return [
-			'data-portlets-first' => $this->getMenuData( $this->sidebarData['data-portlets-first'], $sections ),
+			// None when the sidebar only had the toolbox, which is in the page tools
+			'data-portlets-first' => $first === null ? null : $this->getMenuData( $first, $sections ),
 			'array-portlets-rest' => array_map(
 				fn ( array $data ): array => $this->getMenuData( $data, $sections ),
 				$this->sidebarData[ 'array-portlets-rest' ]
