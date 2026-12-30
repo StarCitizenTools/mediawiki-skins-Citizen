@@ -36,6 +36,13 @@ class WebAppManifestHandler extends Handler {
 	private const CACHE_MAX_AGE = 604800;
 
 	/**
+	 * How long browsers and CDNs keep a manifest that lacks a logo. A logo may
+	 * never become measurable, and without an object cache every request
+	 * fetches the logos again, so this is longer than the server's own retry.
+	 */
+	private const CACHE_MAX_AGE_INCOMPLETE = 3600;
+
+	/**
 	 * Bounds on fetching the wiki's own logo files, in seconds.
 	 *
 	 * Without them each request inherits $wgHTTPTimeout, so a server that
@@ -85,8 +92,14 @@ class WebAppManifestHandler extends Handler {
 				->createHttpError( 404, [ 'message' => 'Disabled by configuration' ] );
 		}
 
-		$response = $this->getResponseFactory()->createJson( $this->getMembers(), self::CONTENT_TYPE );
-		$response->setHeader( ResponseHeaders::CACHE_CONTROL, 'public, max-age=' . self::CACHE_MAX_AGE );
+		$configured = $this->getConfiguredMembers();
+		$members = $this->getMembers( $configured );
+		$lacksLogo = !isset( $configured['icons'] )
+			&& count( $members['icons'] ?? [] ) < count( $this->getConfiguredLogos() );
+		$maxAge = $lacksLogo ? self::CACHE_MAX_AGE_INCOMPLETE : self::CACHE_MAX_AGE;
+
+		$response = $this->getResponseFactory()->createJson( $members, self::CONTENT_TYPE );
+		$response->setHeader( ResponseHeaders::CACHE_CONTROL, 'public, max-age=' . $maxAge );
 
 		return $response;
 	}
@@ -97,10 +110,10 @@ class WebAppManifestHandler extends Handler {
 	}
 
 	/**
-	 * Members from $wgCitizenManifestOptions, over the ones Citizen generates.
+	 * The configured members, over the ones Citizen generates.
 	 */
-	private function getMembers(): array {
-		$members = $this->getConfiguredMembers() + [
+	private function getMembers( array $configured ): array {
+		$members = $configured + [
 			'name' => $this->config->get( MainConfigNames::Sitename ),
 			'lang' => $this->contentLanguage->toBcp47Code(),
 			'dir' => $this->contentLanguage->getDir(),
