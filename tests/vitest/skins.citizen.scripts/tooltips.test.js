@@ -8,7 +8,9 @@ const FIXTURE = `
 <button id="open" class="cdx-button--icon-only cdx-button--is-active" title="Personal menu"></button>
 <button id="search" class="cdx-button--icon-only" title="Search [/]"><span>Search</span></button>
 <a id="edit" class="cdx-button--icon-only" title="Edit section: Plan [draft]"><span>Edit</span></a>
-<button id="labelled" title="Edit this page">Edit</button>`;
+<button id="labelled" title="Edit this page">Edit</button>
+<nav class="citizen-page-actions__tabs"><a id="tab" class="citizen-page-actions__icon-tab" title="Past revisions"><span>History</span></a></nav>
+<div class="citizen-menu__card"><a id="row" class="citizen-page-actions__icon-tab" title="Past revisions"><span>History</span></a></div>`;
 
 describe( 'createTooltips', () => {
 	let restorePopovers;
@@ -62,6 +64,15 @@ describe( 'createTooltips', () => {
 		expect( atOnce ).toBe( null );
 		expect( shown() ).toBe( 'Main menu' );
 		expect( get( 'menu' ).title ).toBe( '' );
+	} );
+
+	it( 'shows the title of an icon-only page tab, but not once the tab is a row in a menu', () => {
+		rest( 'tab' );
+		const forTab = shown();
+		rest( 'row' );
+
+		expect( forTab ).toBe( 'Past revisions' );
+		expect( shown() ).toBe( null );
 	} );
 
 	it( 'shows a shortcut in the title as a key, only for the button that has one', () => {

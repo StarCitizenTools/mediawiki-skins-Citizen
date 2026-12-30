@@ -1,21 +1,11 @@
 const
 	{ CLICK_TARGET_ATTRIBUTE, getOriginal } = require( './standIns.js' ),
-	MOBILE_QUERY = '( max-width: 1119.98px )',
+	{ MOBILE_QUERY } = require( './stickyHeader.js' ),
 	BAR_SELECTOR = '.citizen-page-actions',
 	CARD_SELECTOR = '#citizen-page-actions-more__card .citizen-menu__card-content',
 	VIEWS_ID = 'p-views',
 	ASSOCIATED_ID = 'p-associated-pages',
-	LIST_SELECTOR = '.citizen-menu__content-list',
-	// What MenuItemDecorator adds to a tab. A list, not a prefix match, so
-	// nothing else can be taken by mistake.
-	BUTTON_CLASSES = [
-		'citizen-cdx-button--size-large',
-		'cdx-button',
-		'cdx-button--fake-button',
-		'cdx-button--fake-button--enabled',
-		'cdx-button--weight-quiet',
-		'cdx-button--icon-only'
-	];
+	LIST_SELECTOR = '.citizen-menu__content-list';
 
 /**
  * Below desktop the dock stands in for the page-actions bar, whose tabs are
@@ -36,8 +26,6 @@ class PageTools {
 		this.window = window;
 		/** @type {{node: Element, parent: Element, next: Node|null}[]} */
 		this.moves = [];
-		/** @type {WeakMap<Element, string[]>} */
-		this.buttonChrome = new WeakMap();
 		this.shell = null;
 		this.isCollapsed = false;
 		this.sync = this.sync.bind( this );
@@ -69,37 +57,6 @@ class PageTools {
 		}
 		this.moves.push( { node, parent: origin, next: node.nextSibling } );
 		parent.insertBefore( node, before );
-	}
-
-	/**
-	 * In the bar these links are buttons; in the card they are rows, and
-	 * Codex's button styles would set them apart from every row beside them.
-	 *
-	 * @param {Element} scope
-	 */
-	undress( scope ) {
-		scope.querySelectorAll( 'a' ).forEach( ( link ) => {
-			const worn = BUTTON_CLASSES.filter( ( name ) => link.classList.contains( name ) );
-			if ( worn.length > 0 ) {
-				this.buttonChrome.set( link, worn );
-				link.classList.remove( ...worn );
-			}
-		} );
-	}
-
-	/**
-	 * Put it back on the way out.
-	 *
-	 * @param {Element} scope
-	 */
-	dress( scope ) {
-		scope.querySelectorAll( 'a' ).forEach( ( link ) => {
-			const worn = this.buttonChrome.get( link );
-			if ( worn ) {
-				link.classList.add( ...worn );
-				this.buttonChrome.delete( link );
-			}
-		} );
 	}
 
 	/**
@@ -176,7 +133,6 @@ class PageTools {
 		const associated = this.document.getElementById( ASSOCIATED_ID );
 		if ( associated && bar.contains( associated ) && !card.contains( associated ) ) {
 			this.moveNode( associated, card, card.firstChild );
-			this.undress( associated );
 		}
 
 		const views = this.document.getElementById( VIEWS_ID );
@@ -204,7 +160,6 @@ class PageTools {
 		const target = this.ensureShell();
 		if ( target ) {
 			this.moveNode( item, target, null );
-			this.undress( item );
 		}
 	}
 
@@ -216,7 +171,6 @@ class PageTools {
 		// Reverse order, so each node's remembered next sibling is back in
 		// place before it is reinserted.
 		this.moves.reverse().forEach( ( { node, parent, next } ) => {
-			this.dress( node );
 			parent.insertBefore( node, next );
 		} );
 		this.moves = [];

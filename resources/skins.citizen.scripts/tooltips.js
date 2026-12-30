@@ -6,7 +6,7 @@
  * whose menu is open or docked are left to the browser, and so are all of them
  * in a browser that cannot place the tooltip from the styles.
  */
-const SELECTOR = '.cdx-button--icon-only[title]:not( .cdx-button--is-active )';
+const SELECTOR = ':is( .cdx-button--icon-only, .citizen-page-actions__tabs .citizen-page-actions__icon-tab )[title]:not( .cdx-button--is-active )';
 const HOVER_DELAY = 400;
 // Mirrors position-anchor in Tooltip.less
 const ANCHOR_NAME = '--citizen-tooltip';

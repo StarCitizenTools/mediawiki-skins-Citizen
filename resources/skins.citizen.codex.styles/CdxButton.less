@@ -47,10 +47,9 @@
 	}
 }
 
-// Codex's own button colors, restated one class higher. Buttons that sit in
-// Citizen menus (the page tools, for one) also match the menu link rules,
-// such as `.citizen-menu .mw-list-item a`, which outrank Codex's button rules
-// and would turn their text from --color-neutral to --color-base.
+// Codex's own button colors, restated one class higher, so that a button an
+// extension or a gadget puts in a menu keeps them. Menu link rules, such as
+// `.citizen-menu .mw-list-item a`, outrank Codex's.
 :root .cdx-button {
 	&:enabled,
 	&.cdx-button--fake-button--enabled {
