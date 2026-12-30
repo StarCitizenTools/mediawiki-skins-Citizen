@@ -22,6 +22,7 @@
 		"resources/skins.citizen.scripts/dropdown.js",
 		"resources/skins.citizen.scripts/goLanding.js",
 		"resources/skins.citizen.scripts/loadingIndicator.js",
+		"resources/skins.citizen.scripts/mainMenu.js",
 		"resources/skins.citizen.scripts/siteColumn.js",
 		"resources/skins.citizen.scripts/pageTools.js",
 		"resources/skins.citizen.scripts/pageAside.js",

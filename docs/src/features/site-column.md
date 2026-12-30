@@ -59,7 +59,7 @@ The menu shows the links in `MediaWiki:Sidebar` until you give it its own. Decla
 
 Other skins keep using `MediaWiki:Sidebar`, and so does Citizen if the page has no valid `menu`. Menus that extensions add show after your sections.
 
-An item with `items` is a group, which lists its items under it. If the group has a `link`, it comes first, as "Overview". Items nest up to three levels deep, so at the third level, a group's link and items are listed in its place.
+An item with `items` is a group, which opens its items in a panel. If the group has a `link`, the panel starts with it, as "Overview". Items nest up to three levels deep, so a group at the third level doesn't open: its link and items are listed in its place.
 
 ### Section fields
 

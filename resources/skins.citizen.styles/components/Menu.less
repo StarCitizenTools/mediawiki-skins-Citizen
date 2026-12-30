@@ -105,6 +105,190 @@
 	}
 }
 
+// The chevron that marks a group's button, pointing where its panel opens
+.mixin-citizen-menu-chevron( @turn ) {
+	.mixin-citizen-section-chevron();
+	flex-shrink: 0;
+	width: var( --size-icon );
+	height: var( --size-icon );
+	opacity: var( --opacity-icon-base );
+	-webkit-mask-size: 75%;
+	mask-size: 75%;
+	transform: rotate( @turn );
+}
+
+// A button in the menu, plain until hovered; an open one keeps the tint
+.mixin-citizen-menu-button() {
+	margin: 0;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+	background-color: transparent;
+	border: 0;
+	border-radius: var( --border-radius-base );
+
+	&:hover,
+	&[ aria-expanded='true' ] {
+		background-color: var( --background-color-button-quiet--hover );
+	}
+
+	&:active {
+		background-color: var( --background-color-button-quiet--active );
+	}
+}
+
+// Groups in the main menu open as panels once mainMenu.js turns each label
+// into a button. Under client-js the menu takes that shape from first paint,
+// so it does not change when the script arrives. Without JavaScript, every
+// level shows inline.
+.client-js {
+	.citizen-menu__branch-label {
+		.mixin-citizen-menu-button();
+		width: 100%;
+		font-weight: var( --font-weight-medium );
+		color: var( --color-base );
+
+		&::after {
+			margin-inline-start: auto;
+			.mixin-citizen-menu-chevron( 90deg );
+		}
+
+		// CSSJanus does not mirror rotations
+		&:dir( rtl )::after {
+			transform: rotate( -90deg );
+		}
+	}
+
+	.citizen-menu__panel {
+		display: none;
+	}
+
+	.citizen-menu__branch--open > .citizen-menu__panel {
+		display: block;
+	}
+
+	.citizen-menu__branch-list {
+		margin: 0;
+		border: 0;
+	}
+}
+
+.citizen-menu__panel {
+	&-header {
+		display: flex;
+		flex-direction: column;
+		gap: var( --space-xxs );
+		margin-bottom: var( --space-xs );
+	}
+
+	&-back {
+		.mixin-citizen-menu-button();
+		display: flex;
+		gap: var( --space-xs );
+		align-items: center;
+		min-height: 2.25rem;
+		padding-inline: var( --space-md );
+		color: var( --color-subtle );
+
+		&::before {
+			.mixin-citizen-menu-chevron( -90deg );
+		}
+
+		&:dir( rtl )::before {
+			transform: rotate( 90deg );
+		}
+	}
+
+	// Sized as the heading of the list below it, like a section's in the
+	// column, but in the emphasized color, as it names where the reader is
+	&-title {
+		display: flex;
+		gap: var( --space-sm );
+		align-items: center;
+		padding: var( --space-xs ) var( --space-md );
+		color: var( --color-emphasized );
+		.mixin-citizen-font-styles( 'overline' );
+	}
+
+	// Beside the column, or beside the panel that holds its group: a popover,
+	// so the column's clipping does not cut it off. mainMenu.js sets its
+	// place, with its first row level with its button.
+	&[ popover ] {
+		inset: auto;
+		width: var( --width-site-column );
+		max-height: ~'calc( 100dvh - var( --space-xs ) * 2 )';
+		padding: var( --space-xs );
+		margin: var( --space-xs );
+		overflow: auto;
+		overscroll-behavior: contain;
+		color: inherit;
+		border: var( --border-width-base ) solid var( --border-color-base );
+		border-radius: var( --border-radius-medium );
+		box-shadow: var( --box-shadow-large );
+		.mixin-citizen-frosted-glass;
+
+		// Its button stays in view beside it, so it needs no name or way back
+		> .citizen-menu__panel-header {
+			display: none;
+		}
+	}
+}
+
+// A panel open in place shows instead of the level it opened from: that
+// level hides all but the path down to the panel, and the panel's button.
+.citizen-main-menu--behind {
+	> :not( .citizen-menu--behind ),
+	> .citizen-menu--behind > :not( .citizen-menu__content ),
+	> .citizen-menu--behind > .citizen-menu__content > :not( .citizen-menu__content-list ),
+	> .citizen-menu--behind > .citizen-menu__content > .citizen-menu__content-list > :not( .citizen-menu__branch--open ),
+	> .citizen-menu--behind > .citizen-menu__content > .citizen-menu__content-list > .citizen-menu__branch--open > .citizen-menu__branch-label {
+		display: none;
+	}
+}
+
+// The menu slides in from the side the reader moves toward as a panel opens
+// in its place or closes: from the end going in, from the start coming back.
+// CSSJanus does not mirror translations, so the distance's sign does it.
+.citizen-main-menu {
+	--citizen-menu-slide: var( --space-xl );
+
+	&:dir( rtl ) {
+		--citizen-menu-slide: calc( var( --space-xl ) * -1 );
+	}
+
+	@media ( prefers-reduced-motion: no-preference ) {
+		&--slide-forward {
+			animation: citizen-menu-slide-forward var( --transition-duration-medium ) var( --transition-timing-function-ease-out );
+		}
+
+		&--slide-back {
+			animation: citizen-menu-slide-back var( --transition-duration-medium ) var( --transition-timing-function-ease-out );
+		}
+	}
+}
+
+@keyframes citizen-menu-slide-forward {
+	from {
+		opacity: 0;
+		transform: translateX( var( --citizen-menu-slide ) );
+	}
+}
+
+@keyframes citizen-menu-slide-back {
+	from {
+		opacity: 0;
+		transform: translateX( calc( var( --citizen-menu-slide ) * -1 ) );
+	}
+}
+
+.citizen-menu__branch--behind > .citizen-menu__panel {
+	> :not( .citizen-menu__branch-list ),
+	> .citizen-menu__branch-list > :not( .citizen-menu__branch--open ),
+	> .citizen-menu__branch-list > .citizen-menu__branch--open > .citizen-menu__branch-label {
+		display: none;
+	}
+}
+
 .mw-portlet {
 	// Hide selected item. The link is hidden from the tab order and from
 	// assistive technology too: it only points back at the page already

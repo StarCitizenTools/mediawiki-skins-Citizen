@@ -65,6 +65,7 @@ function main( window ) {
 		search = require( './search.js' ),
 		dropdown = require( './dropdown.js' ),
 		{ createSiteColumn } = require( './siteColumn.js' ),
+		{ createMainMenu } = require( './mainMenu.js' ),
 		clientPrefs = require( '../skins.citizen.preferences/clientPrefs.polyfill.js' ),
 		{ createLastModified } = require( './lastModified.js' ),
 		{ createPageAside } = require( './pageAside.js' ),
@@ -100,6 +101,7 @@ function main( window ) {
 	}, 2 );
 	dropdown.init( { document, window } );
 	createSiteColumn( { document, window, clientPrefs: clientPrefs() } ).init();
+	createMainMenu( { document, window, mw } ).init();
 	createPageTools( { document, window } ).init();
 	createLastModified( { document, Intl } ).init();
 	createPageAside( { document, mw } ).init();

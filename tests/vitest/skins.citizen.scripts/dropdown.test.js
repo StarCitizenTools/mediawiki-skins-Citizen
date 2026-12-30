@@ -1,4 +1,10 @@
-const { Dropdown, initDropdown, DROPDOWN_PERSISTENT_CLASS } = require( '../../../resources/skins.citizen.scripts/dropdown.js' );
+const { JSDOM } = require( 'jsdom' );
+const {
+	Dropdown,
+	initDropdown,
+	DROPDOWN_PERSISTENT_CLASS,
+	DROPDOWN_LAYER_CLASS
+} = require( '../../../resources/skins.citizen.scripts/dropdown.js' );
 
 describe( 'Dropdown', () => {
 	let details;
@@ -193,16 +199,18 @@ describe( 'Dropdown', () => {
 			expect( details.open ).toBe( false );
 		} );
 
-		it( 'should leave Escape to a disclosure open inside its card, wherever focus is', () => {
+		it.each( [
+			[ 'a disclosure', '<details open><summary>More</summary></details>' ],
+			[ 'another layer', `<div class="${ DROPDOWN_LAYER_CLASS }"></div>` ]
+		] )( 'should leave Escape to %s open inside its card, wherever focus is', ( _, html ) => {
 			const dropdown = create();
 			dropdown.init();
 			details.open = true;
 			const toggleHandler = details.addEventListener.mock.calls
 				.find( ( call ) => call[ 0 ] === 'toggle' )[ 1 ];
 			toggleHandler();
-			target.querySelector.mockImplementation(
-				( selector ) => selector === 'details[open]' ? {} : null
-			);
+			const card = new JSDOM( html ).window.document.body;
+			target.querySelector.mockImplementation( ( selector ) => card.querySelector( selector ) );
 
 			const keydownHandler = win.addEventListener.mock.calls
 				.find( ( call ) => call[ 0 ] === 'keydown' )[ 1 ];
@@ -210,6 +218,7 @@ describe( 'Dropdown', () => {
 
 			expect( details.open ).toBe( true );
 		} );
+
 
 		it( 'should not dismiss on other keys', () => {
 			const dropdown = create();

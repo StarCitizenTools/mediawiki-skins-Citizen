@@ -108,7 +108,10 @@ class MainMenuRenderTest extends MediaWikiIntegrationTestCase {
 		$xpath = $this->render();
 
 		$branch = $xpath->query( '//li[@id="n-items"]' )->item( 0 );
-		$entries = $xpath->query( './ul[@class="citizen-menu__branch-list"]/li', $branch );
+		$entries = $xpath->query(
+			'./div[@class="citizen-menu__panel"]/ul[@class="citizen-menu__branch-list"]/li',
+			$branch
+		);
 
 		$label = $xpath->query( './span[contains(@class, "citizen-menu__branch-label")]', $branch )->item( 0 );
 		$this->assertSame( 'Items', $label->textContent );
