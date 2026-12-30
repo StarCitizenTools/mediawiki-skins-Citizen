@@ -3,12 +3,10 @@
  *
  * SkinStyles for Extension:Popups
  * Module: ext.popups.main
- * Version: REL1_43
+ * Version: REL1_47 ed0141c
  *
- * Date: 2025-01-04
+ * Date: 2026-12-23
 */
-
-@import '../../../resources/variables.less';
 
 .mwe-popups {
 	background: var( --color-surface-1 );
@@ -52,46 +50,6 @@
 					background-image: linear-gradient( to bottom, rgba( 255, 255, 255, 0 ), var( --color-surface-1 ) 50% ) !important;
 				}
 			}
-		}
-	}
-
-	&.mwe-popups-no-image-pointer {
-		&::before {
-			border-top-color: var( --border-color-base );
-		}
-
-		&::after {
-			border-top-color: var( --color-surface-1 );
-		}
-	}
-
-	&.mwe-popups-image-pointer {
-		&::after {
-			border-top-color: var( --color-surface-1 );
-		}
-
-		&.flipped-x {
-			&::after {
-				border-top-color: var( --color-surface-1 );
-			}
-		}
-	}
-
-	&.flipped-x-y {
-		&::after {
-			border-bottom-color: var( --color-surface-1 );
-		}
-
-		&.mwe-popups-is-tall {
-			&::after {
-				border-bottom-color: var( --color-surface-1 );
-			}
-		}
-	}
-
-	&.flipped-y {
-		&::after {
-			border-bottom-color: var( --color-surface-1 );
 		}
 	}
 }
