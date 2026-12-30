@@ -3,14 +3,33 @@
  *
  * SkinStyles for Extension:SemanticMediaWiki
  * Module: smw.jsonview
- * Version: 5.0.2
+ * Version: 7.5.2 (ca488b2)
  *
- * Date: 2025-06-12
+ * Date: 2026-12-30
 */
 
 // Disable sticky header since it collides with anchor and adds no value
 #citizen-page-header-sticky-sentinel {
 	display: none;
+}
+
+/* jquery/jquery.jsonview.css */
+.jsonview .prop {
+	color: var( --color-emphasized );
+}
+
+.jsonview .null,
+.jsonview .undefined {
+	color: var( --color-destructive );
+}
+
+.jsonview .bool,
+.jsonview .num {
+	color: var( --color-progressive );
+}
+
+.jsonview .string {
+	color: var( --color-success );
 }
 
 /* smw/smw.jsonview.css */
