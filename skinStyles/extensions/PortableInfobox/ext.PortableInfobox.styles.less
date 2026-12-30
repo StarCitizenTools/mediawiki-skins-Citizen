@@ -3,16 +3,32 @@
  *
  * SkinStyles for Extension:PortableInfobox
  * Module: ext.PortableInfobox.styles
- * Version: 0.6 16a77dc
+ * Version: 0.8 fc0eb3a
  *
- * Date: 2024-04-17
+ * Date: 2026-12-30
 */
 
 :root {
-	--pi-background: var( --color-surface-2 );
 	--pi-border-color: var( --border-color-base );
-	--pi-secondary-background: var( --color-surface-3 );
 	--pi-margin: var( --space-md );
+	.pi-backgrounds();
+
+	// PortableInfobox sets its own dark colors with these selectors. They apply
+	// only in dark mode, so that a wiki's :root colors still win in light mode.
+	&.skin-theme-clientpref-night:not( .client-darkmode ) {
+		.pi-backgrounds();
+	}
+
+	@media ( prefers-color-scheme: dark ) {
+		&.skin-theme-clientpref-os:not( .client-darkmode ) {
+			.pi-backgrounds();
+		}
+	}
+}
+
+.pi-backgrounds() {
+	--pi-background: var( --color-surface-2 );
+	--pi-secondary-background: var( --color-surface-3 );
 }
 
 .pi-caption {
