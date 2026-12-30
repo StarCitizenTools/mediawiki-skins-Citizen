@@ -431,7 +431,7 @@ class SkinCitizenTest extends MediaWikiIntegrationTestCase {
 
 		$data = $skin->getTemplateData();
 
-		$this->assertTrue( $data['back-to-top-enabled'] );
+		$this->assertTrue( $data['data-dock']['has-back-to-top'] );
 	}
 
 	/**
@@ -445,7 +445,7 @@ class SkinCitizenTest extends MediaWikiIntegrationTestCase {
 
 		$data = $skin->getTemplateData();
 
-		$this->assertFalse( $data['back-to-top-enabled'] );
+		$this->assertFalse( $data['data-dock']['has-back-to-top'] );
 	}
 
 	/**
@@ -456,7 +456,7 @@ class SkinCitizenTest extends MediaWikiIntegrationTestCase {
 
 		$data = $skin->getTemplateData();
 
-		$this->assertFalse( $data['back-to-top-enabled'] );
+		$this->assertFalse( $data['data-dock']['has-back-to-top'] );
 	}
 
 	/**
@@ -467,7 +467,7 @@ class SkinCitizenTest extends MediaWikiIntegrationTestCase {
 
 		$data = $skin->getTemplateData();
 
-		$this->assertFalse( $data['back-to-top-enabled'] );
+		$this->assertFalse( $data['data-dock']['has-back-to-top'] );
 	}
 
 	/**

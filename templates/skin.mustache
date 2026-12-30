@@ -10,13 +10,15 @@
 	string msg-citizen-jumptotop label for the link back to the top
 	string msg-citizen-jumptocontent label for the link that skips the site header and jumps to the page content
 	bool aside-enabled whether the page aside has a sticky panel with content
-	bool back-to-top-enabled whether the page needs its own link back to the top, having no table of contents to hold one
 	bool is-mainpage whether this is a view of the wiki's main page
+	object data-dock for the dock template partial. see Dock.mustache for documentation.
 	object data-footer for footer template partial. see Footer.mustache for documentation.
 }}
 
 <a class="mw-jump-link citizen-jump-link" href="#bodyContent">{{msg-citizen-jumptocontent}}</a>
 {{>Header}}
+{{! Before the page, so that its controls come before the article in the tab order }}
+{{#data-dock}}{{>Dock}}{{/data-dock}}
 <div class="citizen-page-container">
 	<div class="citizen-sitenotice-container">{{{html-site-notice}}}</div>
 	<main class="mw-body" id="content">
@@ -32,11 +34,6 @@
 				{{#data-body-content}}{{{html-body-content}}}{{/data-body-content}}
 			</div>
 			{{#aside-enabled}}{{>PageAside}}{{/aside-enabled}}
-			{{#back-to-top-enabled}}
-			<a class="citizen-back-to-top noprint" href="#top" title="{{msg-citizen-jumptotop}}" aria-label="{{msg-citizen-jumptotop}}">
-				<span class="citizen-ui-icon mw-ui-icon-wikimedia-arrowUp"></span>
-			</a>
-			{{/back-to-top-enabled}}
 			{{>PageFooter}}
 		</div>
 		{{#is-mainpage}}{{>PageHeader}}{{/is-mainpage}}

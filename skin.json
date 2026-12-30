@@ -64,6 +64,7 @@
 						"actions",
 						"variants",
 						"associated-pages",
+						"dock-bottom",
 						"footer-info",
 						"footer-places",
 						"footer-icons"
@@ -229,6 +230,7 @@
 				"resources/skins.citizen.scripts/overflowElements/stickyRows.js",
 				"resources/skins.citizen.scripts/performance.js",
 				"resources/skins.citizen.scripts/pageTools.js",
+				"resources/skins.citizen.scripts/standIns.js",
 				"resources/skins.citizen.scripts/popoverCards.js",
 				"resources/skins.citizen.scripts/pageAside.js",
 				"resources/skins.citizen.scripts/preferences.js",

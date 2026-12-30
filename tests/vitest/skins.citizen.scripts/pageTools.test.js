@@ -32,15 +32,17 @@ const MORE = `
 		</div>
 	</div>`;
 
+const DOCK = '<div class="citizen-dock"><a data-mw-citizen-click-target="[id=\'ca-ve-edit\'] > a"></a></div>';
+
 const BAR = `
 <div class="citizen-page-actions">
 	<div class="citizen-page-actions__tabs">${ TABS }</div>${ MORE }
-</div>`;
+</div>${ DOCK }`;
 
 // Full-page caches keep serving markup from before the tabs wrapper existed.
 const CACHED_BAR = `
 <div class="citizen-page-actions">${ TABS }${ MORE }
-</div>`;
+</div>${ DOCK }`;
 
 function makeWindow( matches ) {
 	return {
@@ -72,7 +74,7 @@ describe( 'pageTools', () => {
 		expect( cardViewIds() ).toEqual( [ 'ca-move' ] );
 	} );
 
-	it( 'keeps only the editor in the bar below tablet', () => {
+	it( 'keeps only what the dock stands in for in the bar below desktop', () => {
 		const tools = createPageTools( { document, window: makeWindow( true ) } );
 
 		tools.init();
@@ -134,7 +136,7 @@ describe( 'pageTools', () => {
 		expect( cardViewIds() ).toEqual( [ 'ca-move' ] );
 	} );
 
-	it( 'builds no shell when the editor is the only view', () => {
+	it( 'builds no shell when the dock has the only view', () => {
 		document.getElementById( 'ca-view' ).remove();
 		document.getElementById( 'ca-history' ).remove();
 		const tools = createPageTools( { document, window: makeWindow( true ) } );
@@ -168,7 +170,7 @@ describe( 'pageTools', () => {
 		expect( inBar ).toEqual( [ 'ca-ve-edit' ] );
 	} );
 
-	it( 'leaves a late editor button in the bar', async () => {
+	it( 'sends a late tab that the dock has no button for into the card', async () => {
 		const tools = createPageTools( {
 			document,
 			window: { matchMedia: () => ( { matches: true, addEventListener: () => {} } ), MutationObserver }
@@ -180,7 +182,7 @@ describe( 'pageTools', () => {
 		document.querySelector( '#p-views .citizen-menu__content-list' ).appendChild( late );
 		await new Promise( ( resolve ) => setTimeout( resolve, 0 ) );
 
-		expect( document.getElementById( 'ca-edit' ).closest( '.citizen-menu__card' ) ).toBeNull();
+		expect( cardViewIds() ).toContain( 'ca-edit' );
 	} );
 
 	it( 'takes the button chrome off the rows it moves into the card', () => {

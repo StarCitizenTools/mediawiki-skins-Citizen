@@ -266,6 +266,12 @@
 	// dynamic states live in .mixin-citizen-header-offset-block-start.
 	--header-offset-block-start: var( --header-size-block-start );
 	--header-offset-block-end: var( --header-size-block-end );
+
+	// The dock: its distance from the bottom of the viewport, which the cards it
+	// opens follow, and the height of a control in it, borders included
+	// Escaped, or Less runs max() itself and leaves nothing of it
+	--offset-dock: ~'calc( var( --header-size-block-end ) + max( env( safe-area-inset-bottom ), var( --space-xs ) ) )';
+	--height-dock: calc( var( --toolbar-size ) + var( --border-width-base ) * 2 );
 }
 
 .citizen-body {

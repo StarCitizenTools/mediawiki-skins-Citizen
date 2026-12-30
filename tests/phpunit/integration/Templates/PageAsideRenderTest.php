@@ -250,15 +250,15 @@ class PageAsideRenderTest extends MediaWikiIntegrationTestCase {
 		$this->assertSame( 'citizen-page-aside-toc-heading', $nav->getAttribute( 'aria-labelledby' ) );
 
 		$children = $this->elementChildren( $nav );
-		$this->assertCount( 4, $children, 'heading, the two below-desktop controls, body' );
-		[ $heading, $button, $details, $body ] = $children;
+		$this->assertCount( 3, $children, 'heading, the control for readers without script, body' );
+		[ $heading, $details, $body ] = $children;
 		// The root nav is the one landmark; a nav body would nest a second.
 		$this->assertSame( [ 'div', 'div' ], [ $heading->nodeName, $body->nodeName ] );
 		$this->assertSame( 'citizen-page-aside__heading', $heading->getAttribute( 'class' ) );
 		$this->assertSame( 'citizen-page-aside-toc-heading', $heading->getAttribute( 'id' ) );
 		$this->assertSame( 'Contents', trim( $heading->textContent ) );
-		$this->assertSame( 'button', $button->nodeName );
-		$this->assertSame( $body->getAttribute( 'id' ), $button->getAttribute( 'popovertarget' ) );
+		// Dock.mustache opens it by this id
+		$this->assertSame( 'mw-panel-toc', $body->getAttribute( 'id' ) );
 		$this->assertTrue( $body->hasAttribute( 'popover' ) );
 		// Dropdown.less opens `.citizen-dropdown-details[open] + .citizen-menu__card`,
 		// so the details must be the body's immediate previous sibling.
