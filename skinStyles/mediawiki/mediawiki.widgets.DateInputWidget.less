@@ -1,0 +1,31 @@
+/*
+ * Citizen
+ *
+ * SkinStyles for mediawiki.widgets.DateInputWidget
+ * Version: REL1_47
+ *
+ * Date: 2026-12-30
+*/
+
+// Core uses fixed light-mode colors for these
+.mw-widget-dateInputWidget.oo-ui-widget-disabled .mw-widget-dateInputWidget-handle {
+	text-shadow: none;
+}
+
+.mw-widget-calendarWidget {
+	&-day-additional {
+		color: var( --color-subtle );
+	}
+
+	&-item {
+		&:hover {
+			color: var( --color-inverted-primary );
+			background-color: var( --background-color-progressive );
+		}
+
+		&-selected {
+			color: var( --color-inverted-primary );
+			background-color: var( --background-color-progressive--active );
+		}
+	}
+}
