@@ -3,7 +3,48 @@
  *
  * SkinStyles for Extension:Cargo
  * Module: ext.cargo.calendar
- * Version: REL1_39 b4c6314
+ * Version: 3.9.8 94f4b02
  *
- * Date: 2023-01-03
+ * Date: 2026-12-30
 */
+
+.fc-unthemed {
+	th,
+	td,
+	thead,
+	tbody,
+	.fc-divider,
+	.fc-row,
+	.fc-content,
+	.fc-popover,
+	.fc-list-view,
+	.fc-list-heading td {
+		border-color: var( --border-color-base );
+	}
+
+	.fc-popover {
+		background-color: var( --color-surface-1 );
+	}
+
+	.fc-divider,
+	.fc-popover .fc-header,
+	.fc-list-heading td {
+		background: var( --color-surface-2 );
+	}
+
+	.fc-popover .fc-header .fc-close {
+		color: var( --color-subtle );
+	}
+
+	td.fc-today {
+		background: var( --background-color-warning-subtle );
+	}
+
+	.fc-list-item:hover td {
+		background-color: var( --background-color-button-quiet--hover );
+	}
+
+	.fc-list-empty {
+		background-color: var( --color-surface-2 );
+	}
+}
