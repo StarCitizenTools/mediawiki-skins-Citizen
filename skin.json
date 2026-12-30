@@ -893,7 +893,6 @@
 			"+ext.cargo.slick": "skinStyles/extensions/Cargo/ext.cargo.slick.less",
 			"+ext.cargo.diagram": "skinStyles/extensions/Cargo/ext.cargo.diagram.less",
 			"+ext.cargo.drilldown": "skinStyles/extensions/Cargo/ext.cargo.drilldown.less",
-			"+ext.categoryTree.css": "skinStyles/extensions/CategoryTree/ext.categoryTree.css.less",
 			"+ext.centralNotice.display": "skinStyles/extensions/CentralNotice/ext.centralNotice.display.less",
 			"+ext.checkUser.styles": "skinStyles/extensions/CheckUser/ext.checkUser.styles.less",
 			"+ext.cite.styles": "skinStyles/extensions/Cite/ext.cite.styles.less",
