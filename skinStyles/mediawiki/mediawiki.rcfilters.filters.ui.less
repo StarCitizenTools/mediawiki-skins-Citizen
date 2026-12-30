@@ -11,3 +11,26 @@
 .mw-rcfilters-ui-itemMenuOptionWidget:not( :last-child ):not( .mw-rcfilters-ui-itemMenuOptionWidget-identifier-talk ) {
 	border-color: var( --border-color-subtle );
 }
+
+// This circle is white in every theme, so its check has to stay black
+.mw-rcfilters-ui-highlightColorPickerWidget .mw-rcfilters-ui-highlightColorPickerWidget-buttonSelect .mw-rcfilters-ui-highlightColorPickerWidget-buttonSelect-color-none.oo-ui-buttonElement-frameless > .oo-ui-buttonElement-button > .oo-ui-iconElement-icon.oo-ui-icon-check {
+	filter: none;
+}
+
+.mw-rcfilters-ui-changesListWrapperWidget .mw-rcfilters-ui-changesListWrapperWidget-enhanced-grey td:not( :nth-child( -n+2 ) ) {
+	background-color: var( --background-color-neutral );
+}
+
+// Core only darkens its light highlight colors in the Dark and Automatic
+// themes. The first layer dims them, the second keeps their hue.
+@media screen {
+	.skin-theme-clientpref-black .mw-rcfilters-ui-changesListWrapperWidget {
+		li[ class*='mw-rcfilters-highlight-color-' ],
+		[ class*='mw-rcfilters-highlight-color-' ] tr:first-child,
+		tr[ class*='mw-rcfilters-highlight-color-' ].mw-rcfilters-ui-highlights-enhanced-toplevel:not( .mw-rcfilters-ui-changesListWrapperWidget-enhanced-grey ) td:not( :nth-child( -n+2 ) ),
+		tr[ class*='mw-rcfilters-highlight-color-' ].mw-rcfilters-ui-highlights-enhanced-nested:not( .mw-rcfilters-ui-changesListWrapperWidget-enhanced-grey ) td:not( :nth-child( -n+4 ) ) {
+			background-image: linear-gradient( rgba( 0, 0, 0, 0.7 ), rgba( 0, 0, 0, 0.7 ) ), linear-gradient( #595959, #595959 );
+			background-blend-mode: normal, color-burn;
+		}
+	}
+}
