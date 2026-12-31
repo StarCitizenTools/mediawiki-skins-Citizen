@@ -9,6 +9,8 @@ description: >-
 
 The command palette is a keyboard-driven launcher for the wiki. Open it with / or Ctrl+K (⌘K on macOS), then just start typing to search. With the input empty and no mode active, type / to list up to ten modes and commands, or ? to browse them all.
 
+To close it, press Esc or click outside it. On a touch screen, tap the back arrow at the start of the search field.
+
 If your wiki has a [preferences panel](./preferences.md), you can turn off **Slash shortcut** under **Behavior**. The other shortcuts and the search button still open the palette, and / still lists modes and commands inside it.
 
 If you run a wiki without the panel, you can turn the shortcut off by setting the [on-wiki default](./preferences.md#defaults) for `citizen-feature-search-shortcut` to `"0"`.
