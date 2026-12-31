@@ -167,7 +167,6 @@ async function record(browser, origin, folder) {
 		names = new Map(),
 		answers = new Map(),
 		pages = [];
-	let html = "";
 
 	/** @param {import("playwright").APIResponse|import("playwright").Response} response */
 	async function keep(response) {
@@ -180,11 +179,15 @@ async function record(browser, origin, folder) {
 		bodies.set(response.url(), { body: await response.body(), type });
 	}
 
-	// Twice over, because ResourceLoader changes the version in its URLs once it
-	// has built a module for the first time. The first round only makes it do that.
-	for (const [index, viewport] of [...VIEWPORTS, ...VIEWPORTS].entries()) {
-		const isWarmUp = index < VIEWPORTS.length,
-			context = await browser.newContext({ viewport }),
+	/**
+	 * Keeps everything the page loads at one screen size.
+	 *
+	 * @param {{ width: number, height: number }} viewport
+	 * @param {string[]} queries What to look up in the command palette.
+	 * @returns {Promise<string>} The page's HTML.
+	 */
+	async function visit(viewport, queries) {
+		const context = await browser.newContext({ viewport }),
 			page = await newPage(context),
 			pending = [],
 			/** Its failure must wait for the end of the run, which removes the wiki. */
@@ -211,9 +214,8 @@ async function record(browser, origin, folder) {
 			}
 		});
 
-		const response = await page.goto(url, { waitUntil: "networkidle" });
-
-		html = (await response?.text()) ?? "";
+		const response = await page.goto(url, { waitUntil: "networkidle" }),
+			html = (await response?.text()) ?? "";
 
 		if (!html.includes("modules=site.styles")) {
 			throw new Error("The wiki does not load its own MediaWiki:Citizen.css");
@@ -221,7 +223,7 @@ async function record(browser, origin, folder) {
 
 		await openPanels(page);
 
-		for (const query of isWarmUp ? [] : LOOKUPS) {
+		for (const query of queries) {
 			await lookUp(page, query);
 
 			if (query.startsWith("/cat:")) {
@@ -238,10 +240,15 @@ async function record(browser, origin, folder) {
 
 		await context.close();
 
-		if (isWarmUp) {
-			bodies.clear();
-		}
+		return html;
 	}
+
+	// ResourceLoader changes the version in its URLs once it has built a module for
+	// the first time. This round only makes it do that.
+	await Promise.all(VIEWPORTS.map((viewport) => visit(viewport, [])));
+	bodies.clear();
+
+	const [html] = await Promise.all(VIEWPORTS.map((viewport) => visit(viewport, LOOKUPS)));
 
 	const { request } = await browser.newContext(),
 		titles = new Set(EDITS.map(({ title }) => title).filter((one) => !one.includes(":")));
