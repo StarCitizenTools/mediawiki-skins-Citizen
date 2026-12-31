@@ -1,0 +1,10 @@
+{
+	"preferences": {
+		"skin-theme": {
+			"options": [
+				{ "value": "day", "labelMsg": "citizen-theme-day-label" },
+				{ "value": "night", "labelMsg": "citizen-theme-night-label" }
+			]
+		}
+	}
+}

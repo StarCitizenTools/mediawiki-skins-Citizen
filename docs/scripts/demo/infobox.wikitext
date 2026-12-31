@@ -1,0 +1,20 @@
+<div class="infobox"><div class="infobox-image">[[File:{{{image}}}|240px|alt={{{name}}}]]</div>
+{|
+|+ {{{name}}}
+|-
+! scope="row" | Shape
+| Cylinder
+|-
+! scope="row" | Height
+| {{{height}}}
+|-
+! scope="row" | Girth
+| {{{girth}}}
+|-
+! scope="row" | Material
+| {{{material}}}
+|-
+! scope="row" | Condition
+| {{{condition}}}
+|}
+</div>

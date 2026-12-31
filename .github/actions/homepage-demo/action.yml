@@ -1,0 +1,60 @@
+name: Get the homepage demo
+description: >-
+  Puts the docs homepage's demo in place for a build. By default that is the one
+  the published docs already have. Recording a new one starts a throwaway wiki
+  running the checked-out skin, which takes too long for every deploy, and needs
+  Node and the docs' npm dependencies.
+
+inputs:
+  record:
+    description: Whether to record a new demo ("true") or reuse the published one
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Reuse the published demo
+      if: inputs.record != 'true'
+      shell: bash
+      env:
+        REPOSITORY: ${{ github.server_url }}/${{ github.repository }}
+      run: |
+        PUBLISHED="$RUNNER_TEMP/published-docs"
+        FOUND=0
+        # 2 means there is no such branch, as in a fork. Anything else is a failure.
+        git ls-remote --exit-code --heads "$REPOSITORY" gh-pages >/dev/null || FOUND=$?
+        if [ "$FOUND" -eq 2 ]; then
+          echo "::warning::This repository has no published docs to take the homepage demo from."
+          exit 0
+        fi
+        git clone --quiet --depth 1 --branch gh-pages --filter=blob:none --sparse "$REPOSITORY" "$PUBLISHED"
+        git -C "$PUBLISHED" sparse-checkout set demo
+        if [ -f "$PUBLISHED/demo/index.html" ]; then
+          mkdir -p docs/src/public
+          cp -R "$PUBLISHED/demo" docs/src/public/
+        else
+          echo "::warning::The published docs have no homepage demo yet. Run the Docs deploy workflow with \"Record the homepage demo\" checked."
+        fi
+
+    - name: Install mwenv
+      if: inputs.record == 'true'
+      shell: bash
+      env:
+        VERSION: v0.4.0
+      run: |
+        mkdir -p "$RUNNER_TEMP/mwenv"
+        curl -fsSL "https://github.com/ProfessionalWiki/mwenv/releases/download/$VERSION/mwenv-$(uname -s)-$(uname -m).tar.gz" \
+          | tar -xz -C "$RUNNER_TEMP/mwenv" mwenv
+        echo "$RUNNER_TEMP/mwenv" >> "$GITHUB_PATH"
+
+    - name: Install Chromium
+      if: inputs.record == 'true'
+      shell: bash
+      working-directory: docs
+      run: npx playwright install --with-deps --only-shell chromium
+
+    - name: Record the demo
+      if: inputs.record == 'true'
+      shell: bash
+      working-directory: docs
+      run: npm run docs:demo

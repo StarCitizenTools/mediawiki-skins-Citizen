@@ -92,6 +92,19 @@ export function monogramFor(name: string): string {
 	return (words[0][0] + words[1][0]).toUpperCase();
 }
 
+/** A copy in random order (Fisher-Yates). */
+export function shuffled<T>(list: readonly T[]): T[] {
+	const copy = [...list];
+
+	for (let last = copy.length - 1; last > 0; last--) {
+		const pick = Math.floor(Math.random() * (last + 1));
+
+		[copy[last], copy[pick]] = [copy[pick], copy[last]];
+	}
+
+	return copy;
+}
+
 function assertKnownTags(
 	entry: ShowcaseSource,
 ): asserts entry is ShowcaseSource & { tags: ShowcaseTag[] } {

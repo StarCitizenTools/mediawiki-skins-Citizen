@@ -10,6 +10,10 @@ layout: page
 
 Every one of these runs the same skin, customized by its own community.
 
+<script setup>
+import ShowcaseGrid from "../../.vitepress/theme/components/ShowcaseGrid.vue";
+</script>
+
 <ShowcaseGrid />
 
 ## Add your wiki

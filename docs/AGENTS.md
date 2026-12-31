@@ -23,4 +23,5 @@ This is the VitePress documentation site for the Citizen MediaWiki skin. Content
 - Use LESS instead of CSS.
 - Use VitePress CSS variables when applicable.
 - VitePress config files under `.vitepress/` use TypeScript.
+- The homepage demo is a recording of the skin (`scripts/demo/`), made by hand rather than on every deploy. `npm run docs:demo` records one locally. After changing what it shows, or what the homepage reaches for inside it (`scripts/demo/parts.js`), run the Docs deploy workflow with `record-demo` once the change is on `main`.
 - To suppress an oxlint warning on a single line, use `// oxlint-disable-next-line rule-name`. Old `// eslint-disable-*` comments are inert under oxlint and should be removed when encountered.

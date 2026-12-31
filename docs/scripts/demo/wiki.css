@@ -1,0 +1,74 @@
+/* MediaWiki:Citizen.css of the demo wiki: what a wiki would add for its own logo and templates. */
+:root.skin-theme-clientpref-night .mw-logo-icon {
+	filter: invert( 1 );
+}
+
+.hatnote {
+	margin-bottom: 12px;
+	padding-bottom: 8px;
+	border-bottom: 1px solid var( --border-color-subtle );
+	color: var( --color-subtle );
+	font-size: 0.875rem;
+	font-style: italic;
+}
+
+.infobox {
+	display: flex;
+	overflow: hidden;
+	margin-bottom: 16px;
+	border: 1px solid var( --border-color-subtle );
+	border-radius: 8px;
+	background: var( --color-surface-1 );
+	font-size: 0.875rem;
+	line-height: 1.43;
+}
+
+.infobox-image {
+	display: grid;
+	overflow: hidden;
+	flex: 0 0 34%;
+	place-content: center;
+	min-width: 0;
+	background: var( --color-surface-2 );
+}
+
+.infobox table {
+	flex: 1;
+	margin: 12px 14px;
+	border-collapse: collapse;
+}
+
+.infobox caption {
+	padding-bottom: 6px;
+	color: var( --color-emphasized );
+	font-size: 1rem;
+	font-weight: 600;
+	text-align: start;
+}
+
+.infobox th {
+	padding: 3px 0;
+	color: var( --color-subtle );
+	font-weight: 400;
+	text-align: start;
+}
+
+.infobox td {
+	padding: 3px 0;
+	color: var( --color-emphasized );
+	font-weight: 500;
+	text-align: end;
+}
+
+@media ( min-width: 640px ) {
+	.infobox {
+		display: block;
+		float: right;
+		width: 240px;
+		margin: 4px 0 16px 28px;
+	}
+
+	.infobox table {
+		width: calc( 100% - 28px );
+	}
+}

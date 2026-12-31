@@ -26,6 +26,8 @@ Please use one of the following legacy releases:
 
 ## Get the skin
 
+<!-- #region get -->
+
 :::: tabs
 == Manual
 
@@ -72,13 +74,19 @@ The `git` repository includes development files. For production environments whe
 :::
 ::::
 
+<!-- #endregion get -->
+
 ## Activate
+
+<!-- #region activate -->
 
 To enable the skin, add this to your `LocalSettings.php`:
 
 ```php [LocalSettings.php]
 wfLoadSkin( 'Citizen' );
 ```
+
+<!-- #endregion activate -->
 
 Head over to `Special:Version` to verify that the skin is successfully enabled.
 

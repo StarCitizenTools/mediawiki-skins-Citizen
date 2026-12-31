@@ -1,10 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
 	formatArticleCount,
 	formatGenerator,
 	joinShowcase,
 	monogramFor,
 	SHOWCASE_TAGS,
+	shuffled,
 } from "../.vitepress/theme/utils/showcase.ts";
 import showcaseSources from "../data/showcase.json";
 
@@ -103,6 +104,23 @@ describe("joinShowcase", () => {
 
 	it("exposes exactly four tags", () => {
 		expect(Object.keys(SHOWCASE_TAGS)).toEqual(["games", "media", "technology", "real-world"]);
+	});
+});
+
+describe("shuffled", () => {
+	it("keeps every item and leaves the list alone", () => {
+		const list = [1, 2, 3, 4, 5];
+
+		expect(shuffled(list).toSorted((a, b) => a - b)).toEqual(list);
+		expect(list).toEqual([1, 2, 3, 4, 5]);
+	});
+
+	it("changes the order", () => {
+		const random = vi.spyOn(Math, "random").mockReturnValue(0);
+
+		expect(shuffled([1, 2, 3, 4, 5])).toEqual([2, 3, 4, 5, 1]);
+
+		random.mockRestore();
 	});
 });
 

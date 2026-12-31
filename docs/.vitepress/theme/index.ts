@@ -7,7 +7,6 @@ import ColorToken from "./components/ColorToken.vue";
 import CopyCode from "./components/CopyCode.vue";
 import LinkGrid from "./components/LinkGrid.vue";
 import LinkCard from "./components/LinkCard.vue";
-import ShowcaseGrid from "./components/ShowcaseGrid.vue";
 import VersionSwitcher from "./components/VersionSwitcher.vue";
 import "./colors.less";
 import "./styles.less";
@@ -20,7 +19,6 @@ export default {
 		app.component("CopyCode", CopyCode);
 		app.component("LinkGrid", LinkGrid);
 		app.component("LinkCard", LinkCard);
-		app.component("ShowcaseGrid", ShowcaseGrid);
 		app.component("VersionSwitcher", VersionSwitcher);
 		app.component("CopyOrDownloadAsMarkdownButtons", CopyOrDownloadAsMarkdownButtons);
 	},

@@ -52,6 +52,8 @@
 		"no-magic-numbers": "off",
 		// reason: short identifiers like `r`, `md`, `a`, `b` are conventional in callbacks and well-scoped; enforcing a min length is churn
 		"id-length": "off",
+		// Leaves the later lines of a wrapped comment alone; the autofix would capitalize them mid-sentence
+		"capitalized-comments": ["warn", "always", { "ignoreConsecutiveComments": true }],
 		// Vue SFCs use PascalCase, TS files use camelCase — allow both
 		"unicorn/filename-case": ["warn", { "cases": { "camelCase": true, "pascalCase": true } }],
 		// reason: ternary expressions are used idiomatically for the search-provider toggle and other config branches; a guard-style rewrite would be less readable
