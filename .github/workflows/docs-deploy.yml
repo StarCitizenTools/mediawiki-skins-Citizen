@@ -14,6 +14,11 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      record-demo:
+        description: Record the homepage demo
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -45,6 +50,11 @@ jobs:
       - name: Install dependencies
         working-directory: docs
         run: npm ci
+
+      - name: Get the homepage demo
+        uses: ./.github/actions/homepage-demo
+        with:
+          record: ${{ inputs.record-demo }}
 
       - name: Build with VitePress
         working-directory: docs
@@ -140,6 +150,9 @@ jobs:
       - name: Install dependencies
         working-directory: docs
         run: npm ci
+
+      - name: Get the homepage demo
+        uses: ./.github/actions/homepage-demo
 
       - name: Build
         working-directory: docs

@@ -4,9 +4,15 @@ on:
   pull_request:
     paths:
       - "docs/**"
+      - ".github/actions/homepage-demo/**"
       # The color reference is built from these
       - "resources/skins.citizen.tokens/**"
   workflow_dispatch:
+    inputs:
+      record-demo:
+        description: Record the homepage demo
+        type: boolean
+        default: false
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -60,6 +66,11 @@ jobs:
       - name: Install dependencies
         working-directory: docs
         run: npm ci
+
+      - name: Get the homepage demo
+        uses: ./.github/actions/homepage-demo
+        with:
+          record: ${{ inputs.record-demo }}
 
       - name: Build
         working-directory: docs

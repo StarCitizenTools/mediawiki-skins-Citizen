@@ -78,6 +78,7 @@ import {
 	formatArticleCount,
 	formatGenerator,
 	monogramFor,
+	shuffled,
 	SHOWCASE_TAGS,
 	type ShowcaseEntry,
 	type ShowcaseTag,
@@ -144,15 +145,7 @@ function onSortChange(): void {
 		return;
 	}
 
-	const urls = data.map((entry) => entry.url);
-
-	for (let i = urls.length - 1; i > 0; i--) {
-		const j = Math.floor(Math.random() * (i + 1));
-
-		[urls[i], urls[j]] = [urls[j], urls[i]];
-	}
-
-	shuffledUrls.value = urls;
+	shuffledUrls.value = shuffled(data.map((entry) => entry.url));
 }
 
 /** `data` already arrives largest-first, so that mode needs no work. */

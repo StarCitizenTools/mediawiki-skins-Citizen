@@ -1,0 +1,39 @@
+<div class="hatnote" role="note">Not to be confused with the [[larger object]], which must also remain unharmed.</div>
+{{Infobox cylinder
+| name = Small cylinder
+| image = Small cylinder.svg
+| height = 5.1in
+| girth = ~4.5in
+| material = Mostly carbon
+| condition = Unharmed
+}}
+The '''small cylinder''' is a cylinder of above average size. '''It is imperative that the cylinder remain unharmed.'''
+
+== Handling ==
+Hold the cylinder with both hands. Keep it at room temperature, on a level surface and away from narrow tubes. If you are unsure whether an activity could harm the cylinder, choose another activity.
+
+== Removal from tubes ==
+During an independent study, the cylinder got stuck in a candy tube filled with butter and microwaved mashed banana. Many methods were suggested.
+
+{| class="wikitable"
+! Method !! Assessment
+|-
+| Drill a hole in the tube || Power tools could damage the cylinder
+|-
+| Cut the tube open || No blades that close to the cylinder
+|-
+| Boil the butter || Could damage the other contents
+|-
+| Use liquid nitrogen || Not readily available
+|-
+| Take a hot bath || Might help clear your head
+|}
+
+== Geometry ==
+With a height of 5.1in and a girth of about 4.5in, its volume is about 8.2 cubic inches.
+
+== In case of harm ==
+This section is empty. Let's keep it that way.
+
+[[Category:Cylinders]]
+[[Category:Objects that must remain unharmed]]

@@ -78,19 +78,27 @@ EOF
 
 ### 7. Rebuild the docs site
 
-The versioned docs (`/v<MINOR>/`) deploy **automatically** when Release Please publishes the release — `📚 Docs deploy` (`docs-deploy.yml`) runs its `deploy-version` job on the `release: published` event. Don't trigger that.
+The versioned docs (`/v<MINOR>/`) deploy **automatically** when Release Please publishes the release — `📚 Docs deploy` (`docs-deploy.yml`) runs its `deploy-version` job on the `release: published` event. Leave that first run alone.
 
-The **root docs** still need a manual rebuild: the changelogs page is built from the GitHub releases API, so it won't show the new release (with the notes you just wrote) until the root docs rebuild. Editing the release fires `release: edited`, **not** `published`, so step 6 does not re-trigger any deploy. Dispatch it after editing:
+The **root docs** still need a manual rebuild: the changelogs page is built from the GitHub releases API, so it won't show the new release (with the notes you just wrote) until the root docs rebuild. The homepage's "Citizen X.Y.Z is out" line waits for the same rebuild: it reads the version from `skin.json`, which Release Please has already bumped, so there is nothing to edit. Editing the release fires `release: edited`, **not** `published`, so step 6 does not re-trigger any deploy. Dispatch it after editing:
 
 ```bash
-gh workflow run docs-deploy.yml --ref main
+gh workflow run docs-deploy.yml --ref main -f record-demo=true
 # the dispatched run takes a few seconds to register, then capture and watch it
 sleep 5
 RUN_ID=$(gh run list --workflow=docs-deploy.yml --event=workflow_dispatch -L 1 --json databaseId --jq '.[0].databaseId')
 gh run watch "$RUN_ID" --exit-status
 ```
 
-This runs only the `deploy-main` job (`deploy-version` is skipped on `workflow_dispatch` — expected). Wait for it to succeed, then confirm the live changelogs page lists the new version before reporting done.
+`record-demo` records the homepage's demo again from the released skin. Every other deploy reuses the published recording. If the recording fails, fix it later and dispatch without the flag, so the changelogs page isn't held up.
+
+Once that run has recorded and published the new demo, build the versioned docs again. They were built when the release was published, so their homepage still shows the previous skin:
+
+```bash
+gh run rerun "$(gh run list --workflow=docs-deploy.yml --event=release -L 1 --json databaseId --jq '.[0].databaseId')"
+```
+
+The dispatched run runs only the `deploy-main` job (`deploy-version` is skipped on `workflow_dispatch` — expected). Wait for it to succeed, then confirm the live changelogs page lists the new version, and the homepage names it above the headline, before reporting done.
 
 > `📖 Docs CI` (`ci-docs.yml`) only lints and builds docs PRs — it does **not** deploy. Don't use it here.
 
