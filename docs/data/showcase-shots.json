@@ -251,6 +251,13 @@
 		"checkedAt": "2026-12-30T06:09:17.262Z",
 		"consecutiveFailures": 0
 	},
+	"https://ramm.wiki": {
+		"shot": "shots/453d0162629f1144.webp",
+		"shotW": 1440,
+		"shotH": 900,
+		"checkedAt": "2026-12-31T04:16:16.056Z",
+		"consecutiveFailures": 0
+	},
 	"https://theapplewiki.com": {
 		"shot": "shots/ac4b425f094bdde1.webp",
 		"shotW": 1440,
