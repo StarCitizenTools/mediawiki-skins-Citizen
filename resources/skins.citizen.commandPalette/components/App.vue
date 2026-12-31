@@ -34,6 +34,7 @@
 				:active-descendant-id="activeDescendantId"
 				@exit-mode="handleExitMode"
 				@close-help="orchCloseHelp"
+				@close="close"
 				@update:free-text="handleFreeTextUpdate( $event )"
 				@select-token="tokenInput.selectToken( $event )"
 				@remove-token="handleRemoveToken( $event )"

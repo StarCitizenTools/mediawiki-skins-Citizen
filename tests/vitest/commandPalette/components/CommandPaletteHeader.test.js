@@ -99,6 +99,26 @@ describe( 'CommandPaletteHeader back button', () => {
 	} );
 } );
 
+describe( 'CommandPaletteHeader close button', () => {
+	it( 'asks to close the palette from the main search', async () => {
+		const wrapper = mountHeader();
+
+		await wrapper.get( '.citizen-command-palette-header__close' ).trigger( 'click' );
+
+		expect( wrapper.emitted( 'close' ) ).toHaveLength( 1 );
+	} );
+
+	it.each( [
+		[ 'a mode is active', { activeMode: { id: 'user' } } ],
+		[ 'help is showing', { helpVisible: true } ]
+	] )( 'gives way to the back button while %s', ( _label, props ) => {
+		const wrapper = mountHeader( props );
+
+		expect( wrapper.find( '.citizen-command-palette-header__close' ).exists() ).toBe( false );
+		expect( wrapper.find( '.citizen-command-palette-header__back' ).exists() ).toBe( true );
+	} );
+} );
+
 describe( 'CommandPaletteHeader placeholder', () => {
 	it( 'keeps the mode\'s own placeholder while the help overlay describes it', () => {
 		const wrapper = mountHeader( {

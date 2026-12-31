@@ -1,11 +1,11 @@
 <template>
 	<div
 		class="citizen-command-palette-header"
-		:class="{ 'citizen-command-palette-header--mode-active': activeMode || helpVisible }"
+		:class="{ 'citizen-command-palette-header--mode-active': showBack }"
 	>
 		<transition name="citizen-command-palette-header-back">
 			<cdx-button
-				v-if="activeMode || helpVisible"
+				v-if="showBack"
 				class="citizen-command-palette-header__back"
 				weight="quiet"
 				icon-only
@@ -19,6 +19,16 @@
 			</cdx-button>
 		</transition>
 		<div class="citizen-command-palette-header__input-area">
+			<cdx-button
+				v-if="!showBack"
+				class="citizen-command-palette-header__close citizen-cdx-button--size-large"
+				weight="quiet"
+				icon-only
+				:aria-label="$i18n( 'citizen-command-palette-keyhint-close' ).text()"
+				@click="$emit( 'close' )"
+			>
+				<cdx-icon :icon="cdxIconArrowPrevious"></cdx-icon>
+			</cdx-button>
 			<cdx-icon
 				class="citizen-command-palette-header__icon"
 				:icon="currentIcon"
@@ -126,9 +136,11 @@ module.exports = exports = defineComponent( {
 			default: null
 		}
 	},
-	emits: [ 'update:freeText', 'select-token', 'exit-mode', 'close-help' ],
+	emits: [ 'update:freeText', 'select-token', 'exit-mode', 'close-help', 'close' ],
 	setup( props, { expose, emit } ) {
 		const searchInputRef = ref( null );
+
+		const showBack = computed( () => Boolean( props.activeMode ) || props.helpVisible );
 
 		const currentIcon = computed( () => {
 			if ( props.helpVisible ) {
@@ -179,6 +191,7 @@ module.exports = exports = defineComponent( {
 
 		return {
 			searchInputRef,
+			showBack,
 			currentIcon,
 			currentPlaceholder,
 			onBackClick,
@@ -212,6 +225,20 @@ module.exports = exports = defineComponent( {
 		inset-inline-start: calc( var( --citizen-command-palette-side-padding ) - @spacing-50 );
 		min-width: var( --citizen-command-palette-back-button-size );
 		margin-block: auto;
+	}
+
+	// Takes the place of the search icon where there may be no Esc key to close
+	// the palette with. An arrow, as an X would look like the clear button.
+	&__close {
+		// Taller than the input, so keep it from making the header taller
+		margin-block: -4px;
+
+		// Outranks the display that the button size class sets
+		.citizen-command-palette-header &.cdx-button {
+			@media ( hover: hover ) and ( pointer: fine ) {
+				display: none;
+			}
+		}
 	}
 
 	&-back-enter-active,
@@ -262,6 +289,12 @@ module.exports = exports = defineComponent( {
 		&.cdx-icon {
 			width: 40px;
 			color: @color-placeholder;
+		}
+
+		.citizen-command-palette-header__close + & {
+			@media not all and ( hover: hover ) and ( pointer: fine ) {
+				display: none;
+			}
 		}
 	}
 
