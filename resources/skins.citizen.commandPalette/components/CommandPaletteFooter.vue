@@ -27,10 +27,15 @@ module.exports = exports = defineComponent( {
 @import 'mediawiki.skin.variables.less';
 
 .citizen-command-palette__footer {
-	display: flex;
+	display: none;
 	justify-content: flex-end;
 	padding: var( --space-sm ) var( --citizen-command-palette-side-padding );
 	color: var( --color-subtle );
 	border-top: var( --border-subtle );
+
+	// Same condition as the keyboard hints, which are all it holds
+	@media ( hover: hover ) and ( pointer: fine ) {
+		display: flex;
+	}
 }
 </style>
