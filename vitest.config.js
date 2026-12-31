@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import vue from '@vitejs/plugin-vue';
 
@@ -67,6 +68,10 @@ export default defineConfig( {
 		setupFiles: [ 'tests/vitest/setup.js' ],
 		testTimeout: 10000,
 		hookTimeout: 15000,
+		execArgv: [
+			'--require',
+			fileURLToPath( new URL( './tests/vitest/resolveHook.cjs', import.meta.url ) )
+		],
 		coverage: {
 			provider: 'v8',
 			reportsDirectory: 'coverage/js',

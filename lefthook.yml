@@ -7,7 +7,7 @@ pre-commit:
         jobs:
           - name: js-lint
             run: npx eslint --no-warn-ignored {staged_files}
-            glob: "**/*.{js,vue}"
+            glob: "**/*.{js,cjs,vue}"
           - name: style-lint
             run: npx stylelint --allow-empty-input {staged_files}
             glob: "**/*.{less,css,vue}"
@@ -18,8 +18,8 @@ pre-commit:
             run: npm run lint:md
             glob: "*.md"
     - name: test
-      run: npx vitest run
-      glob: "**/*.{js,vue}"
+      run: npx vitest run --config vitest.precommit.config.js
+      glob: "**/*.{js,cjs,mjs,vue,mustache}"
 
 commit-msg:
   commands:
