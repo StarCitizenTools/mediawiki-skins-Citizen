@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html class="client-nojs skin-theme-clientpref-os citizen-feature-autohide-navigation-clientpref-1 citizen-feature-image-dimming-clientpref-0 citizen-feature-custom-font-size-clientpref-standard citizen-feature-custom-width-clientpref-standard citizen-feature-performance-mode-clientpref-1 citizen-feature-search-shortcut-clientpref-1 citizen-feature-site-column-open-clientpref-0 citizen-header-position-left citizen-header-position-mobile-bottom citizen-v4 skin-thumbsize-clientpref-standard skin-underline-clientpref-browser" lang="en" dir="ltr" data-mw-citizen-html="4.0">
+<head>
+<meta name="robots" content="noindex">
+<script>(function standIn({ scripts, pages, answers }) {
+	// oxlint-disable-next-line unicorn/consistent-function-scoping -- see above
+	const pathOf = (url) => {
+		const { pathname, search } = new URL(url, location.href);
+
+		return pathname + search;
+	};
+
+	// ResourceLoader adds its scripts one element at a time, so the recorded
+	// file can be swapped in just before the browser asks for it.
+	for (const method of ["appendChild", "insertBefore"]) {
+		const original = Node.prototype[method];
+
+		Node.prototype[method] = function (node, ...rest) {
+			if (node instanceof HTMLScriptElement && node.src.includes("/load.php")) {
+				const file = scripts[pathOf(node.src)];
+
+				if (file) {
+					node.src = file;
+				} else {
+					console.error(`Not in the recording: ${decodeURIComponent(node.src)}`);
+				}
+			}
+
+			return original.call(this, node, ...rest);
+		};
+	}
+
+	// oxlint-disable-next-line unicorn/consistent-function-scoping -- see above
+	const json = (body) =>
+			new Response(JSON.stringify(body), { headers: { "Content-Type": "application/json" } }),
+		originalFetch = window.fetch;
+
+	window.fetch = (resource, init) => {
+		const url = new URL(resource instanceof Request ? resource.url : resource, location.href);
+
+		if (!url.pathname.includes("/rest.php/")) {
+			return originalFetch(resource, init);
+		}
+
+		if (!url.pathname.endsWith("/search/title")) {
+			console.error(`Not in the recording: ${url}`);
+		}
+
+		const query = (url.searchParams.get("q") ?? "").toLowerCase();
+
+		return Promise.resolve(
+			json({ pages: pages.filter(({ title }) => title.toLowerCase().includes(query)) }),
+		);
+	};
+
+	/** The parameters that hold what the reader typed. */
+	const TYPED = new Set(["auprefix", "pssearch", "gpssearch", "gsrsearch"]),
+		/** Splits a query into what was typed and all else that affects the answer. */
+		// oxlint-disable-next-line unicorn/consistent-function-scoping -- see above
+		readQuery = (search) => {
+			const rest = new URLSearchParams();
+			let typed = "";
+
+			for (const [name, value] of new URLSearchParams(search)) {
+				if (TYPED.has(name)) {
+					typed = value.toLowerCase();
+					rest.set(name, "");
+				} else if (!/limit$|maxage$|^iiurlwidth$/.test(name)) {
+					rest.set(name, value);
+				}
+			}
+
+			rest.sort();
+
+			return { typed, rest: rest.toString() };
+		},
+		merge = (one, other) => {
+			if (Array.isArray(one) && Array.isArray(other)) {
+				return [...one, ...other];
+			}
+
+			if (one && other && typeof one === "object" && typeof other === "object") {
+				const merged = { ...one };
+
+				for (const [key, value] of Object.entries(other)) {
+					merged[key] = key in one ? merge(one[key], value) : value;
+				}
+
+				return merged;
+			}
+
+			return other;
+		},
+		// The action API's answers. Each was recorded with a full name typed, so
+		// part of one gets the answers for all the names that start that way.
+		recorded = answers.map(([query, body]) => ({ ...readQuery(query), body })),
+		// oxlint-disable-next-line typescript/unbound-method -- called with its own `this` below
+		originalOpen = XMLHttpRequest.prototype.open;
+
+	XMLHttpRequest.prototype.open = function open(method, address, ...rest) {
+		const url = new URL(address, location.href);
+
+		if (!url.pathname.endsWith("/api.php")) {
+			originalOpen.call(this, method, address, ...rest);
+			return;
+		}
+
+		const query = readQuery(url.search),
+			alike = recorded.filter((one) => one.rest === query.rest);
+
+		if (alike.length === 0) {
+			console.error(`Not in the recording: ${url.search}`);
+		}
+
+		const body = alike
+				.filter((one) => one.typed.startsWith(query.typed))
+				.reduce((all, one) => merge(all, one.body), {}),
+			file = new Blob([JSON.stringify(body)], { type: "application/json" });
+
+		originalOpen.call(this, method, URL.createObjectURL(file), ...rest);
+	};
+
+	// Links lead to pages that were never recorded.
+	addEventListener(
+		"click",
+		(event) => {
+			const link = event.target instanceof Element && event.target.closest("a[href]");
+
+			if (link && !link.getAttribute("href").startsWith("#")) {
+				event.preventDefault();
+			}
+		},
+		true,
+	);
+	// The middle button, which would open one in a new tab.
+	addEventListener("auxclick", (event) => {
+		if (event.target instanceof Element && event.target.closest("a[href]")) {
+			event.preventDefault();
+		}
+	});
+	// The command palette goes to its results itself. Where the browser can't call
+	// that off, the homepage brings the recording back.
+	window.open = () => ({});
+	window.navigation?.addEventListener("navigate", (event) => {
+		if (event.cancelable && event.navigationType !== "reload" && !event.hashChange) {
+			event.preventDefault();
+		}
+	});
+
+	// Left to the browser, a link to a section would scroll the homepage as well.
+	addEventListener("click", (event) => {
+		const link = event.target instanceof Element && event.target.closest('a[href^="#"]');
+
+		if (!link || event.defaultPrevented) {
+			return;
+		}
+
+		event.preventDefault();
+
+		const target = document.getElementById(
+				decodeURIComponent(link.getAttribute("href").slice(1)),
+			),
+			padding = Number.parseFloat(
+				getComputedStyle(document.documentElement).scrollPaddingTop,
+			);
+
+		scrollTo({
+			top: target ? target.getBoundingClientRect().top + window.scrollY - (padding || 0) : 0,
+		});
+
+		if (target) {
+			if (target.tabIndex < 0) {
+				target.tabIndex = -1;
+			}
+
+			target.focus({ preventScroll: true });
+		}
+	});
+})({"scripts":{"/w/load.php?lang=en&modules=startup&only=scripts&raw=1&skin=citizen":"assets/3c238ae61b4e6de6.js","/w/load.php?lang=en&modules=jquery%2Csite%7Cjquery.client%2CmakeCollapsible%7Cmediawiki.String%2CTitle%2Capi%2Cbase%2Ccldr%2Ccookie%2CjqueryMsg%2Clanguage%2Cstorage%2Ctoc%2Cuser%2Cutil%7Cmediawiki.libs.pluralruleparser%7Cmediawiki.page.ready%7Cskins.citizen.scripts%2Ctoc&skin=citizen&version=12mzv":"assets/e45523e18edd0434.js","/w/load.php?lang=en&modules=vue&skin=citizen&version=12o6y":"assets/977bfa35440c6bcd.js","/w/load.php?lang=en&modules=skins.citizen.preferences&skin=citizen&version=g3mfv":"assets/9e3664393e3773fb.js","/w/load.php?lang=en&modules=skins.citizen.share&skin=citizen&version=1jq9j":"assets/d6cb9e9f1c067e4a.js","/w/load.php?lang=en&modules=skins.citizen.commandPalette&skin=citizen&version=15cqg":"assets/e16ee121d6fd426a.js"},"pages":[{"id":1,"key":"Main_Page","title":"Main Page","excerpt":"Main Page","matched_title":null,"anchor":null,"description":null,"thumbnail":null},{"id":10,"key":"Larger_object","title":"Larger object","excerpt":"Larger object","matched_title":null,"anchor":null,"description":null,"thumbnail":null},{"id":11,"key":"Cylinder_safety","title":"Cylinder safety","excerpt":"Cylinder safety","matched_title":null,"anchor":null,"description":null,"thumbnail":null},{"id":12,"key":"Small_cylinder_(5.1in)","title":"Small cylinder (5.1in)","excerpt":"Small cylinder (5.1in)","matched_title":null,"anchor":null,"description":null,"thumbnail":null}],"answers":[["?action=query&format=json&prop=revisions&titles=Small_cylinder_(5.1in)&rvlimit=50&rvprop=ids%7Ctimestamp%7Cuser%7Ccomment%7Csize%7Cflags%7Ctags&maxage=1200&smaxage=1200",{"batchcomplete":"","query":{"normalized":[{"from":"Small_cylinder_(5.1in)","to":"Small cylinder (5.1in)"}],"pages":{"12":{"pageid":12,"ns":0,"title":"Small cylinder (5.1in)","revisions":[{"revid":16,"parentid":15,"user":"Robin","timestamp":"2026-12-31T06:43:34Z","size":1369,"comment":"Confirm that the cylinder is unharmed","tags":[]},{"revid":15,"parentid":14,"user":"Sasha","timestamp":"2026-12-31T06:43:34Z","size":1368,"comment":"List the suggested removal methods","tags":[]},{"revid":14,"parentid":13,"user":"Robin","timestamp":"2026-12-31T06:43:33Z","size":611,"comment":"Add an infobox and handling instructions","tags":[]},{"revid":13,"parentid":0,"user":"Kim","timestamp":"2026-12-31T06:43:33Z","size":119,"comment":"Start the page","tags":[]}]}}}}],["?action=query&format=json&list=tags&tgprop=displayname&tglimit=max&maxage=1200&smaxage=1200",{"batchcomplete":"","limits":{"tags":500},"query":{"tags":[{"name":"mw-blank","displayname":"Blanking"},{"name":"mw-changed-redirect-target","displayname":"Redirect target changed"},{"name":"mw-contentmodelchange","displayname":"\u003ca href=\"https://www.mediawiki.org/wiki/Special:MyLanguage/Help:ChangeContentModel\">content model change\u003c/a>"},{"name":"mw-edited-other-users-css","displayname":"Edited other user's CSS"},{"name":"mw-edited-other-users-js","displayname":"Edited other user's JS"},{"name":"mw-ipblock-appeal","displayname":"IP block appeal"},{"name":"mw-manual-revert","displayname":"Manual revert"},{"name":"mw-new-redirect","displayname":"New redirect"},{"name":"mw-recreated","displayname":"Recreated"},{"name":"mw-removed-redirect","displayname":"Removed redirect"},{"name":"mw-replace","displayname":"Replaced"},{"name":"mw-reverted","displayname":"Reverted"},{"name":"mw-rollback","displayname":"Rollback"},{"name":"mw-server-side-upload","displayname":"Server-side upload"},{"name":"mw-undo","displayname":"Undo"}]}}],["?action=query&format=json&prop=imageinfo&iiprop=url%7Cmediatype&maxage=1200&smaxage=1200&iiurlwidth=160&generator=images&titles=Small_cylinder_(5.1in)&gimlimit=50",{"batchcomplete":"","query":{"pages":{"2":{"pageid":2,"ns":6,"title":"File:Small cylinder.svg","imagerepository":"local","imageinfo":[{"thumburl":"assets/e841b8ebfc4fe51a.svg","thumbwidth":240,"thumbheight":150,"thumbattribs":{"src":"/w/images/b/b8/Small_cylinder.svg","decoding":"async","loading":"lazy","width":160,"height":100},"url":"assets/e841b8ebfc4fe51a.svg","descriptionurl":"https://wiki.example.org/wiki/File:Small_cylinder.svg","descriptionshorturl":"https://wiki.example.org/wiki/Special:Redirect/page/2","mediatype":"DRAWING"}]}}}}],["?action=query&format=json&prop=imageinfo&iiprop=size%7Cmime%7Cextmetadata%7Cuser%7Ctimestamp&iiextmetadatafilter=LicenseShortName&maxage=1200&smaxage=1200&titles=File%3ASmall%20cylinder.svg",{"batchcomplete":"","query":{"pages":{"2":{"pageid":2,"ns":6,"title":"File:Small cylinder.svg","imagerepository":"local","imageinfo":[{"timestamp":"2026-12-31T06:43:28Z","user":"Robin","size":343,"width":240,"height":150,"extmetadata":[],"mime":"image/svg+xml"}]}}}}],["?action=query&format=json&list=allusers&auprefix=Kim&aulimit=10&auprop=editcount%7Cgroups%7Cimplicitgroups&maxage=1200&smaxage=1200",{"batchcomplete":"","query":{"allusers":[{"userid":4,"name":"Kim","editcount":7,"groups":["*","user","autoconfirmed"],"implicitgroups":["*","user","autoconfirmed"]}]}}],["?action=query&format=json&list=allusers&auprefix=Robin&aulimit=10&auprop=editcount%7Cgroups%7Cimplicitgroups&maxage=1200&smaxage=1200",{"batchcomplete":"","query":{"allusers":[{"userid":5,"name":"Robin","editcount":6,"groups":["*","user","autoconfirmed"],"implicitgroups":["*","user","autoconfirmed"]}]}}],["?action=query&format=json&list=allusers&auprefix=Sasha&aulimit=10&auprop=editcount%7Cgroups%7Cimplicitgroups&maxage=1200&smaxage=1200",{"batchcomplete":"","query":{"allusers":[{"userid":6,"name":"Sasha","editcount":2,"groups":["*","user","autoconfirmed"],"implicitgroups":["*","user","autoconfirmed"]}]}}],["?action=query&format=json&prop=imageinfo&iiprop=url%7Cmediatype&maxage=1200&smaxage=1200&iiurlwidth=160&generator=prefixsearch&gpssearch=Candy%20tube&gpsnamespace=6&gpslimit=50",{"batchcomplete":"","query":{"pages":{"3":{"pageid":3,"ns":6,"title":"File:Candy tube.svg","index":1,"imagerepository":"local","imageinfo":[{"thumburl":"assets/6066614b825ea2f3.svg","thumbwidth":240,"thumbheight":150,"thumbattribs":{"src":"/w/images/4/4c/Candy_tube.svg","decoding":"async","loading":"lazy","width":160,"height":100},"url":"assets/6066614b825ea2f3.svg","descriptionurl":"https://wiki.example.org/wiki/File:Candy_tube.svg","descriptionshorturl":"https://wiki.example.org/wiki/Special:Redirect/page/3","mediatype":"DRAWING"}]}}}}],["?action=query&format=json&prop=imageinfo&iiprop=size%7Cmime%7Cextmetadata%7Cuser%7Ctimestamp&iiextmetadatafilter=LicenseShortName&maxage=1200&smaxage=1200&titles=File%3ACandy%20tube.svg",{"batchcomplete":"","query":{"pages":{"3":{"pageid":3,"ns":6,"title":"File:Candy tube.svg","imagerepository":"local","imageinfo":[{"timestamp":"2026-12-31T06:43:28Z","user":"Robin","size":349,"width":240,"height":150,"extmetadata":[],"mime":"image/svg+xml"}]}}}}],["?action=query&format=json&prop=imageinfo&iiprop=url%7Cmediatype&maxage=1200&smaxage=1200&iiurlwidth=160&generator=prefixsearch&gpssearch=Larger%20object&gpsnamespace=6&gpslimit=50",{"batchcomplete":"","query":{"pages":{"4":{"pageid":4,"ns":6,"title":"File:Larger object.svg","index":1,"imagerepository":"local","imageinfo":[{"thumburl":"assets/a435e37f780e8318.svg","thumbwidth":240,"thumbheight":150,"thumbattribs":{"src":"/w/images/1/1b/Larger_object.svg","decoding":"async","loading":"lazy","width":160,"height":100},"url":"assets/a435e37f780e8318.svg","descriptionurl":"https://wiki.example.org/wiki/File:Larger_object.svg","descriptionshorturl":"https://wiki.example.org/wiki/Special:Redirect/page/4","mediatype":"DRAWING"}]}}}}],["?action=query&format=json&prop=imageinfo&iiprop=size%7Cmime%7Cextmetadata%7Cuser%7Ctimestamp&iiextmetadatafilter=LicenseShortName&maxage=1200&smaxage=1200&titles=File%3ALarger%20object.svg",{"batchcomplete":"","query":{"pages":{"4":{"pageid":4,"ns":6,"title":"File:Larger object.svg","imagerepository":"local","imageinfo":[{"timestamp":"2026-12-31T06:43:28Z","user":"Robin","size":311,"width":240,"height":150,"extmetadata":[],"mime":"image/svg+xml"}]}}}}],["?action=query&format=json&prop=imageinfo&iiprop=url%7Cmediatype&maxage=1200&smaxage=1200&iiurlwidth=160&generator=prefixsearch&gpssearch=Small%20cylinder&gpsnamespace=6&gpslimit=50",{"batchcomplete":"","query":{"pages":{"2":{"pageid":2,"ns":6,"title":"File:Small cylinder.svg","index":1,"imagerepository":"local","imageinfo":[{"thumburl":"assets/e841b8ebfc4fe51a.svg","thumbwidth":240,"thumbheight":150,"thumbattribs":{"src":"/w/images/b/b8/Small_cylinder.svg","decoding":"async","loading":"lazy","width":160,"height":100},"url":"assets/e841b8ebfc4fe51a.svg","descriptionurl":"https://wiki.example.org/wiki/File:Small_cylinder.svg","descriptionshorturl":"https://wiki.example.org/wiki/Special:Redirect/page/2","mediatype":"DRAWING"}]}}}}],["?action=query&format=json&list=prefixsearch&pssearch=Objects%20that%20must%20remain%20unharmed&psnamespace=14&pslimit=10&maxage=1200&smaxage=1200",{"batchcomplete":"","query":{"prefixsearch":[{"ns":14,"title":"Category:Objects that must remain unharmed","pageid":8}]}}],["?action=query&format=json&list=categorymembers&cmtitle=Category%3AObjects%20that%20must%20remain%20unharmed&cmtype=subcat%7Cpage&cmlimit=50&maxage=1200&smaxage=1200",{"batchcomplete":"","query":{"categorymembers":[{"pageid":9,"ns":14,"title":"Category:Cylinders"},{"pageid":10,"ns":0,"title":"Larger object"},{"pageid":12,"ns":0,"title":"Small cylinder (5.1in)"}]}}],["?action=query&format=json&list=prefixsearch&pssearch=Cylinders&psnamespace=14&pslimit=10&maxage=1200&smaxage=1200",{"batchcomplete":"","query":{"prefixsearch":[{"ns":14,"title":"Category:Cylinders","pageid":9}]}}],["?action=query&format=json&list=categorymembers&cmtitle=Category%3ACylinders&cmtype=subcat%7Cpage&cmlimit=50&maxage=1200&smaxage=1200",{"batchcomplete":"","query":{"categorymembers":[{"pageid":11,"ns":0,"title":"Cylinder safety"},{"pageid":12,"ns":0,"title":"Small cylinder (5.1in)"}]}}]]})</script>
+<meta charset="UTF-8">
+<title>Small cylinder (5.1in) - Cylinderpedia</title>
+<script>document.documentElement.className="client-js skin-theme-clientpref-os citizen-feature-autohide-navigation-clientpref-1 citizen-feature-image-dimming-clientpref-0 citizen-feature-custom-font-size-clientpref-standard citizen-feature-custom-width-clientpref-standard citizen-feature-performance-mode-clientpref-1 citizen-feature-search-shortcut-clientpref-1 citizen-feature-site-column-open-clientpref-0 citizen-header-position-left citizen-header-position-mobile-bottom citizen-v4 skin-thumbsize-clientpref-standard skin-underline-clientpref-browser";RLCONF={"wgBreakFrames":false,"wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgRequestId":"8ac7d67213eb95209c3aeb85","wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"Small_cylinder_(5.1in)","wgTitle":"Small cylinder (5.1in)","wgCurRevisionId":16,"wgRevisionId":16,"wgArticleId":12,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":["Cylinders","Objects that must remain unharmed"],"wgPageViewLanguage":"en","wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgRelevantPageName":"Small_cylinder_(5.1in)","wgRelevantArticleId":12,"wgIsProbablyEditable":true,"wgRelevantPageIsProbablyEditable":true,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgParsoidHtmlVersion":"2.8.0"};
+RLSTATE={"site.styles":"ready","user.styles":"ready","user":"ready","user.options":"loading","skins.citizen.styles":"ready","skins.citizen.codex.styles":"ready","skins.citizen.icons":"ready","jquery.makeCollapsible.styles":"ready","skins.citizen.tokens":"ready"};RLPAGEMODULES=["site","mediawiki.page.ready","jquery.makeCollapsible","mediawiki.toc","skins.citizen.scripts","skins.citizen.toc"];</script>
+<script>(RLQ=window.RLQ||[]).push(function(){mw.loader.impl(function(){return["user.options@12s5i",function($,jQuery,require,module){mw.user.tokens.set({"patrolToken":"+\\","watchToken":"+\\","csrfToken":"+\\"});
+}];});});</script>
+<link rel="stylesheet" href="assets/d06d9d6417dc4186.css">
+<script async="" src="assets/3c238ae61b4e6de6.js"></script>
+<meta name="ResourceLoaderDynamicStyles" content="">
+<link rel="stylesheet" href="assets/39859d7a9b87fd45.css">
+<meta name="generator" content="MediaWiki 1.47.2">
+<meta name="robots" content="max-image-preview:standard">
+<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0e12">
+<script>window.clientPrefs=(features)=>{let className=document.documentElement.className;let storage;try{storage=localStorage.getItem('mwclientpreferences');}catch(e){}if(storage){storage.split(',').forEach((pref)=>{const feature=pref.replace(/-clientpref-\w+$|[^\w-]+/g,'');if(features&&!features.includes(feature)){return;}const pattern=new RegExp('(^| )'+feature+'-clientpref-\\w+( |$)');if(pattern.test(className)){className=className.replace(pattern,'$1'+pref+'$2');}else{className+=' '+pref;}});document.documentElement.className=className;}};;clientPrefs();</script>
+</head>
+<body class="citizen-page-aside-enabled citizen-sections-enabled mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject mw-editable page-Small_cylinder_5_1in rootpage-Small_cylinder_5_1in skin-citizen action-view skin--responsive">
+<div id="mw-aria-live-region" class="mw-aria-live-region" aria-live="polite"></div>
+<a class="mw-jump-link citizen-jump-link" href="#bodyContent">Jump to content</a>
+<header class="mw-header citizen-header">
+	<div class="citizen-header__logo">
+		<a href="/wiki/Main_Page" class="mw-logo citizen-cdx-button--size-large cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--icon-only cdx-button--weight-quiet" title="Visit the main page">
+			<img class="mw-logo-icon" src="assets/10bffc89cac3baa5.svg" alt="" aria-hidden="true" height="32" width="32">
+			<span class="citizen-ui-icon mw-ui-icon-wikimedia-home"></span>
+			<span>Visit the main page</span>
+		</a>
+	</div>
+	<div class="citizen-header__start">
+		
+<div class="citizen-search citizen-header__item">
+	<button
+		type="button"
+		id="citizen-search-button"
+		class="citizen-cdx-button--size-large cdx-button cdx-button--weight-quiet cdx-button--icon-only"
+		popovertarget="citizen-search__card"
+		title="Search [/]">
+		<span class="citizen-ui-icon mw-ui-icon-wikimedia-search"></span>
+		<span>Search</span>
+	</button>
+	<div role="search" id="citizen-search__card" popover class="citizen-menu__card">
+		<div class="citizen-menu__card-content">
+			<form action="/w/index.php" class="citizen-search__form" id="searchform" autocomplete="off">
+				<input type="hidden" name="title" value="Special:Search">
+				<label class="citizen-search__formIcon" for="searchInput">
+					<span class="citizen-ui-icon mw-ui-icon-wikimedia-search"></span>
+					<span class="screen-reader-text">Search</span>
+				</label>
+				<input type="search" name="search" placeholder="Search Cylinderpedia" aria-label="Search Cylinderpedia" autocapitalize="none" spellcheck="false" title="Search Cylinderpedia [f]" accesskey="f" id="searchInput">
+			</form>
+		</div>
+	</div>
+</div>
+
+		<div class="citizen-site-column citizen-header__item">
+			<button
+		type="button"
+		class="citizen-cdx-button--size-large cdx-button cdx-button--weight-quiet cdx-button--icon-only"
+		popovertarget="citizen-site-column__card"
+		title="Main menu">
+		<span class="citizen-ui-icon mw-ui-icon-wikimedia-menu"></span>
+		<span>Main menu</span>
+	</button>
+	<div id="citizen-site-column__card" popover class="citizen-site-column__card citizen-menu__card">
+				<div class="citizen-menu__card-content">
+					<div class="citizen-site-column__header">
+						<div class="mw-logo-wordmark" title="Cylinderpedia">Cylinderpedia</div>
+					</div>
+					<div class="citizen-site-column__content">
+							<nav id="citizen-main-menu" class="citizen-main-menu citizen-site-column__menu" aria-label="Navigation menu">
+						<div
+	id="p-navigation"
+	class="citizen-menu mw-portlet mw-portlet-navigation"
+	role="group" aria-label="Navigation"
+	
+>
+	<div class="citizen-menu__heading">
+		Navigation
+	</div>
+	<div class="citizen-menu__content">
+		
+		<ul class="citizen-menu__content-list">
+			
+			<li id="n-mainpage-description" class="mw-list-item"><a href="/wiki/Main_Page" title="Visit the main page [z]" accesskey="z"><span class="citizen-ui-icon mw-ui-icon-home mw-ui-icon-wikimedia-home"></span> <span>Main page</span></a></li><li id="n-recentchanges" class="mw-list-item"><a href="/wiki/Special:RecentChanges" title="A list of recent changes in the wiki [r]" accesskey="r"><span class="citizen-ui-icon mw-ui-icon-recentChanges mw-ui-icon-wikimedia-recentChanges"></span> <span>Recent changes</span></a></li><li id="n-randompage" class="mw-list-item"><a href="/wiki/Special:Random" title="Load a random page [x]" accesskey="x"><span class="citizen-ui-icon mw-ui-icon-die mw-ui-icon-wikimedia-die"></span> <span>Random page</span></a></li><li id="n-help-mediawiki" class="mw-list-item"><a href="https://www.mediawiki.org/wiki/Special:MyLanguage/Help:Contents"><span class="citizen-ui-icon mw-ui-icon-help mw-ui-icon-wikimedia-help"></span> <span>Help about MediaWiki</span></a></li><li id="n-specialpages" class="mw-list-item"><a href="/wiki/Special:SpecialPages" title="A list of all special pages [q]" accesskey="q"><span class="citizen-ui-icon mw-ui-icon-specialPages mw-ui-icon-wikimedia-specialPages"></span> <span>Special pages</span></a></li>
+		</ul>
+		
+	</div></div>
+
+						
+					</nav>				<div class="citizen-site-column__panels"></div>
+					</div>
+				</div>
+			</div>
+		</div>	</div>
+	<div class="citizen-header__extra"></div>
+	<div class="citizen-header__end">
+		
+<div class="citizen-preferences-dropdown citizen-header__item">
+	<button
+		type="button"
+		class="citizen-cdx-button--size-large cdx-button cdx-button--weight-quiet cdx-button--icon-only"
+		popovertarget="citizen-preferences-dropdown__card"
+		title="Preferences">
+		<span class="citizen-ui-icon mw-ui-icon-wikimedia-configure"></span>
+		<span>Preferences</span>
+	</button>
+	<div id="citizen-preferences-dropdown__card" popover class="citizen-menu__card">
+		<div class="citizen-menu__card-content">
+			<div id="citizen-preferences-content" class="citizen-preferences">
+				<div class="citizen-preferences-skeleton" role="status" aria-busy="true" aria-live="polite">
+					<div class="citizen-preferences-skeleton__heading"></div>
+					<div class="citizen-preferences-skeleton__row">
+						<div class="citizen-preferences-skeleton__label"></div>
+						<div class="citizen-preferences-skeleton__description"></div>
+					</div>
+					<div class="citizen-preferences-skeleton__row">
+						<div class="citizen-preferences-skeleton__label"></div>
+						<div class="citizen-preferences-skeleton__description"></div>
+					</div>
+					<div class="citizen-preferences-skeleton__row">
+						<div class="citizen-preferences-skeleton__label"></div>
+						<div class="citizen-preferences-skeleton__description"></div>
+					</div>
+					<div class="citizen-preferences-skeleton__heading"></div>
+					<div class="citizen-preferences-skeleton__row">
+						<div class="citizen-preferences-skeleton__label"></div>
+						<div class="citizen-preferences-skeleton__description"></div>
+					</div>
+					<div class="citizen-preferences-skeleton__row">
+						<div class="citizen-preferences-skeleton__label"></div>
+						<div class="citizen-preferences-skeleton__description"></div>
+					</div>
+				</div>
+				<div class="citizen-preferences-error" role="alert" hidden>
+					<p class="citizen-preferences-error__message">Couldn&#039;t load preferences. Check your connection and try again.</p>
+					<button class="cdx-button citizen-preferences-error__retry" type="button">
+						Retry
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+		
+		<div class="citizen-userMenu citizen-header__item">
+			<button
+				type="button"
+				class="citizen-cdx-button--size-large cdx-button cdx-button--weight-quiet cdx-button--icon-only"
+				popovertarget="citizen-userMenu__card"
+				title="Personal menu">
+				<span class="citizen-ui-icon mw-ui-icon-wikimedia-userAvatar"></span>
+				<span>Personal menu</span>
+			</button>
+			<div id="citizen-userMenu__card" popover class="citizen-menu__card">
+				<div class="citizen-menu__card-content">
+					<div class="citizen-userInfo">
+	<div class="citizen-userInfo-title">
+		<div>Not logged in</div>
+		
+	</div>
+	<div class="citizen-userInfo-text">
+		<div>Your IP address will be publicly visible if you make any edits.</div>
+	</div>
+	<ul id="citizen-user-account" class="citizen-userInfo-account"><li id="pt-login" class="mw-list-item"><a href="/w/index.php?title=Special:UserLogin&amp;returnto=Small+cylinder+%285.1in%29" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o"><span class="citizen-ui-icon mw-ui-icon-logIn mw-ui-icon-wikimedia-logIn"></span> <span>Log in</span></a></li><li id="pt-createaccount" class="mw-list-item"><a href="/w/index.php?title=Special:CreateAccount&amp;returnto=Small+cylinder+%285.1in%29" title="You are encouraged to create an account and log in; however, it is not mandatory"><span class="citizen-ui-icon mw-ui-icon-userAvatar mw-ui-icon-wikimedia-userAvatar"></span> <span>Create account</span></a></li></ul>
+</div>
+					<div class="citizen-userMenu__menus">
+						<div
+	id="p-user-interface-preferences"
+	class="citizen-menu mw-portlet mw-portlet-user-interface-preferences emptyPortlet"
+	role="group" aria-label="Appearance"
+	
+>
+	<div class="citizen-menu__heading">
+		Appearance
+	</div>
+	<div class="citizen-menu__content">
+		
+		<ul class="citizen-menu__content-list">
+			
+			
+		</ul>
+		
+	</div></div>
+
+						<div
+	id="p-personal"
+	class="citizen-menu mw-portlet mw-portlet-personal"
+	role="group" aria-label="Personal tools"
+	 title="User menu"
+>
+	<div class="citizen-menu__heading">
+		Personal tools
+	</div>
+	<div class="citizen-menu__content">
+		
+		<ul class="citizen-menu__content-list">
+			
+			<li id="pt-anontalk" class="mw-list-item"><a href="/wiki/Special:MyTalk" title="Discussion about edits from this IP address [n]" accesskey="n"><span class="citizen-ui-icon mw-ui-icon-userTalk mw-ui-icon-wikimedia-userTalk"></span> <span>Talk</span></a></li><li id="pt-anoncontribs" class="mw-list-item"><a href="/wiki/Special:MyContributions" title="A list of edits made from this IP address [y]" accesskey="y"><span class="citizen-ui-icon mw-ui-icon-userContributions mw-ui-icon-wikimedia-userContributions"></span> <span>Contributions</span></a></li>
+		</ul>
+		
+	</div></div>
+
+					</div>
+				</div>
+			</div>
+		</div>	</div>
+</header>
+
+<div class="citizen-dock noprint">
+	<div id="p-dock-bottom" class="mw-portlet mw-portlet-dock-bottom emptyPortlet">
+		<ul></ul>
+	</div>
+	<div class="citizen-dock__toolbar">
+		<div class="citizen-dock__start">
+			<button
+				type="button"
+				class="citizen-dock__toc"
+				popovertarget="mw-panel-toc">
+				<span class="citizen-ui-icon mw-ui-icon-wikimedia-listBullet"></span>
+				<span class="screen-reader-text">Contents</span>
+			</button>
+		</div>
+		<div class="citizen-dock__end">
+			<button
+				type="button"
+				class="citizen-dock__button citizen-cdx-button--size-large cdx-button cdx-button--weight-quiet cdx-button--icon-only"
+				data-mw-citizen-click-target="#citizen-share"
+				title="Share this page">
+				<span class="citizen-ui-icon mw-ui-icon-share mw-ui-icon-wikimedia-share"></span>
+				<span>Share this page</span>
+			</button>
+			<div class="citizen-dock__edit">
+				<a
+					href="/w/index.php?title=Small_cylinder_(5.1in)&amp;action=edit"
+					class="citizen-dock__button citizen-cdx-button--size-large cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-primary cdx-button--action-progressive cdx-button--icon-only"
+					data-mw-citizen-click-target="[id=&#039;ca-edit&#039;] &gt; a"
+					title="Edit">
+					<span class="citizen-ui-icon mw-ui-icon-edit mw-ui-icon-wikimedia-edit"></span>
+					<span>Edit</span>
+				</a>
+			</div>
+			<button
+				type="button"
+				class="citizen-dock__button citizen-cdx-button--size-large cdx-button cdx-button--weight-quiet cdx-button--icon-only"
+				popovertarget="citizen-page-actions-more__card"
+				title="More actions">
+				<span class="citizen-ui-icon mw-ui-icon-wikimedia-ellipsis"></span>
+				<span>More actions</span>
+			</button>
+		</div>
+	</div>
+</div>
+
+<div class="citizen-page-container">
+	<div class="citizen-sitenotice-container"><div id="siteNotice"></div></div>
+	<main class="mw-body" id="content">
+		<header class="mw-body-header citizen-page-header" id="citizen-page-header">
+	<div class="citizen-page-header-inner">
+		
+<div class="citizen-page-heading">
+	<div class="firstHeading-container">
+		<h1 id="firstHeading" class="firstHeading mw-first-heading"><span lang="en" dir="ltr"><span class="mw-page-title-main">Small cylinder <span class="mw-page-title-parenthesis">(5.1in)</span></span></span></h1>
+		
+		<div class="mw-indicators">
+		</div>	</div>
+	<div id="siteSub">From Cylinderpedia</div>
+</div>
+		
+<div class="citizen-page-actions">
+	
+<div class="citizen-share-trigger citizen-page-actions__item">
+	<button
+		type="button"
+		id="citizen-share"
+		class="citizen-share citizen-cdx-button--size-large cdx-button cdx-button--weight-quiet cdx-button--icon-only"
+		title="Share this page"
+		aria-haspopup="dialog"
+	>
+		<span class="citizen-ui-icon mw-ui-icon-wikimedia-share"></span>
+		<span>Share this page</span>
+	</button>
+	<dialog
+		id="citizen-share-dialog"
+		class="citizen-share-dialog"
+		aria-label="Share this page"
+	>
+		<div id="citizen-share-dialog-content" class="citizen-share-dialog__content">
+			<div class="citizen-share-skeleton" role="status" aria-busy="true" aria-live="polite">
+				<div class="citizen-share-skeleton__bar citizen-share-skeleton__bar--short"></div>
+				<div class="citizen-share-skeleton__bar citizen-share-skeleton__bar--wide"></div>
+				<div class="citizen-share-skeleton__bar citizen-share-skeleton__bar--medium"></div>
+			</div>
+		</div>
+	</dialog>
+</div>
+
+	
+	<nav class="citizen-page-actions__tabs" aria-label="Views">
+		<div
+	id="p-views"
+	class="citizen-menu mw-portlet mw-portlet-views"
+	role="group" aria-label="Views"
+	
+>
+	<div class="citizen-menu__heading">
+		Views
+	</div>
+	<div class="citizen-menu__content">
+		
+		<ul class="citizen-menu__content-list">
+			
+			<li id="ca-view" class="selected mw-list-item"><a href="/wiki/Small_cylinder_(5.1in)"><span class="citizen-ui-icon mw-ui-icon-eye mw-ui-icon-wikimedia-eye"></span> <span>Read</span></a></li><li id="ca-edit" class="mw-list-item"><a href="/w/index.php?title=Small_cylinder_(5.1in)&amp;action=edit" title="Edit this page [e]" accesskey="e"><span class="citizen-ui-icon mw-ui-icon-edit mw-ui-icon-wikimedia-edit"></span> <span>Edit</span></a></li><li id="ca-history" class="mw-list-item"><a href="/w/index.php?title=Small_cylinder_(5.1in)&amp;action=history" class="citizen-page-actions__icon-tab" title="Past revisions of this page [h]" accesskey="h"><span class="citizen-ui-icon mw-ui-icon-history mw-ui-icon-wikimedia-history"></span> <span>View history</span></a></li>
+		</ul>
+		
+	</div></div>
+
+		<div
+	id="p-associated-pages"
+	class="citizen-menu mw-portlet mw-portlet-associated-pages"
+	role="group" aria-label="Related pages"
+	
+>
+	<div class="citizen-menu__heading">
+		Related pages
+	</div>
+	<div class="citizen-menu__content">
+		
+		<ul class="citizen-menu__content-list">
+			
+			<li id="ca-nstab-main" class="selected mw-list-item"><a href="/wiki/Small_cylinder_(5.1in)" title="View the content page [c]" accesskey="c"><span class="citizen-ui-icon mw-ui-icon-article mw-ui-icon-wikimedia-article"></span> <span>Page</span></a></li><li id="ca-talk" class="new mw-list-item"><a href="/w/index.php?title=Talk:Small_cylinder_(5.1in)&amp;action=edit&amp;redlink=1" rel="discussion" class="new citizen-page-actions__icon-tab" title="Discussion about the content page (page does not exist) [t]" accesskey="t"><span class="citizen-ui-icon mw-ui-icon-speechBubbles mw-ui-icon-wikimedia-speechBubbles"></span> <span>Discussion</span></a></li>
+		</ul>
+		
+	</div></div>
+
+	</nav>
+	<div
+	id="citizen-page-more-dropdown"
+	class="citizen-page-actions-more citizen-page-actions__item"
+>
+	<button
+		type="button"
+		class="citizen-cdx-button--size-large cdx-button cdx-button--weight-quiet cdx-button--icon-only"
+		popovertarget="citizen-page-actions-more__card"
+		title="More actions">
+		<span class="citizen-ui-icon mw-ui-icon-wikimedia-ellipsis"></span>
+		<span>More actions</span>
+	</button>
+	<div id="citizen-page-actions-more__card" popover class="citizen-menu__card">
+		<div class="citizen-menu__card-content">
+					<div
+	id="p-cactions"
+	class="citizen-menu mw-portlet mw-portlet-cactions emptyPortlet"
+	role="group" aria-label="More"
+	 title="More options"
+>
+	<div class="citizen-menu__heading">
+		More
+	</div>
+	<div class="citizen-menu__content">
+		
+		<ul class="citizen-menu__content-list">
+			
+			
+		</ul>
+		
+	</div></div>
+
+			<div
+	id="p-tb"
+	class="citizen-menu mw-portlet mw-portlet-tb"
+	role="group" aria-label="Tools"
+	
+>
+	<div class="citizen-menu__heading">
+		Tools
+	</div>
+	<div class="citizen-menu__content">
+		
+		<ul class="citizen-menu__content-list">
+			
+			<li id="t-whatlinkshere" class="mw-list-item"><a href="/wiki/Special:WhatLinksHere/Small_cylinder_(5.1in)" title="A list of all wiki pages that link here [j]" accesskey="j"><span class="citizen-ui-icon mw-ui-icon-articleRedirect mw-ui-icon-wikimedia-articleRedirect"></span> <span>What links here</span></a></li><li id="t-recentchangeslinked" class="mw-list-item"><a href="/wiki/Special:RecentChangesLinked/Small_cylinder_(5.1in)" rel="nofollow" title="Recent changes in pages linked from this page [k]" accesskey="k"><span class="citizen-ui-icon mw-ui-icon-recentChanges mw-ui-icon-wikimedia-recentChanges"></span> <span>Related changes</span></a></li><li id="t-print" class="mw-list-item"><a href="javascript:print();" rel="alternate" title="Printable version of this page [p]" accesskey="p"><span class="citizen-ui-icon mw-ui-icon-printer mw-ui-icon-wikimedia-printer"></span> <span>Printable version</span></a></li><li id="t-permalink" class="mw-list-item"><a href="/w/index.php?title=Small_cylinder_(5.1in)&amp;oldid=16" title="Permanent link to this revision of this page"><span class="citizen-ui-icon mw-ui-icon-link mw-ui-icon-wikimedia-link"></span> <span>Permanent link</span></a></li><li id="t-info" class="mw-list-item"><a href="/w/index.php?title=Small_cylinder_(5.1in)&amp;action=info" title="More information about this page"><span class="citizen-ui-icon mw-ui-icon-infoFilled mw-ui-icon-wikimedia-infoFilled"></span> <span>Page information</span></a></li>
+		</ul>
+		
+	</div></div>
+
+		</div>
+	</div>
+</div>
+</div>
+	</div>
+</header>
+<div id="citizen-page-header-sticky-sentinel"></div>
+
+		<div class="citizen-body-container">
+			<div id="bodyContent" class="citizen-body">
+				<div id="contentSub"><div id="mw-content-subtitle"></div></div>
+				
+				
+				<div id="mw-content-text" class="mw-body-content"><div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr" data-mw-parsoid-version="0.24.3.0" data-mw-html-version="2.8.0"><section data-mw-section-id="0" id="mwAQ"><div class="hatnote" role="note" id="mwAg">Not to be confused with the <a rel="mw:WikiLink" href="https://wiki.example.org/wiki/Larger_object" title="Larger object" id="mwAw">larger object</a>, which must also remain unharmed.</div>
+<div class="infobox" about="#mwt1" typeof="mw:Transclusion" id="mwBA" data-mw='{"parts":[{"template":{"target":{"wt":"Infobox cylinder\n","href":"./Template:Infobox_cylinder"},"params":{"name":{"wt":"Small cylinder"},"image":{"wt":"Small cylinder.svg"},"height":{"wt":"5.1in"},"girth":{"wt":"~4.5in"},"material":{"wt":"Mostly carbon"},"condition":{"wt":"Unharmed"}},"i":0}}]}'><div class="infobox-image"><span typeof="mw:File"><a href="https://wiki.example.org/wiki/File:Small_cylinder.svg" class="mw-file-description"><img resource="https://wiki.example.org/wiki/File:Small_cylinder.svg" src="assets/e841b8ebfc4fe51a.svg" decoding="async" loading="lazy" alt="Small cylinder" data-file-width="240" data-file-height="150" data-file-type="drawing" height="150" width="240" class="mw-file-element"/></a></span></div>
+<table>
+<caption>Small cylinder</caption>
+<tbody><tr>
+<th scope="row">Shape</th>
+<td>Cylinder</td></tr>
+<tr>
+<th scope="row">Height</th>
+<td>5.1in</td></tr>
+<tr>
+<th scope="row">Girth</th>
+<td>~4.5in</td></tr>
+<tr>
+<th scope="row">Material</th>
+<td>Mostly carbon</td></tr>
+<tr>
+<th scope="row">Condition</th>
+<td>Unharmed</td></tr>
+</tbody></table>
+</div>
+<p id="mwBQ">The <b id="mwBg">small cylinder</b> is a cylinder of above average size. <b id="mwBw">It is imperative that the cylinder remain unharmed.</b></p>
+
+<meta property="mw:PageProp/toc" id="mwCA" data-mw='{"autoGenerated":true}'/></section><section data-mw-section-id="1" id="mwCQ" aria-labelledby="Handling"><div class="mw-heading mw-heading2"><h2 id="Handling">Handling</h2><span class="mw-editsection">
+	<a href="/w/index.php?title=Small_cylinder_(5.1in)&amp;action=edit&amp;section=1" title="Edit section: Handling" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only ">
+    <span class="citizen-ui-icon mw-ui-icon-edit mw-ui-icon-wikimedia-edit"></span><span>edit</span>
+</a>
+
+</span></div><div class="mw-collapsible-content">
+<p id="mwCg">Hold the cylinder with both hands. Keep it at room temperature, on a level surface and away from narrow tubes. If you are unsure whether an activity could harm the cylinder, choose another activity.</p>
+
+</div></section><section data-mw-section-id="2" id="mwCw" aria-labelledby="Removal_from_tubes"><div class="mw-heading mw-heading2"><h2 id="Removal_from_tubes">Removal from tubes</h2><span class="mw-editsection">
+	<a href="/w/index.php?title=Small_cylinder_(5.1in)&amp;action=edit&amp;section=2" title="Edit section: Removal from tubes" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only ">
+    <span class="citizen-ui-icon mw-ui-icon-edit mw-ui-icon-wikimedia-edit"></span><span>edit</span>
+</a>
+
+</span></div><div class="mw-collapsible-content">
+<p id="mwDA">During an independent study, the cylinder got stuck in a candy tube filled with butter and microwaved mashed banana. Many methods were suggested.</p>
+
+<table class="wikitable" id="mwDQ">
+<tbody id="mwDg"><tr id="mwDw"><th id="mwEA">Method</th><th id="mwEQ">Assessment</th></tr>
+<tr id="mwEg">
+<td id="mwEw">Drill a hole in the tube</td><td id="mwFA">Power tools could damage the cylinder</td></tr>
+<tr id="mwFQ">
+<td id="mwFg">Cut the tube open</td><td id="mwFw">No blades that close to the cylinder</td></tr>
+<tr id="mwGA">
+<td id="mwGQ">Boil the butter</td><td id="mwGg">Could damage the other contents</td></tr>
+<tr id="mwGw">
+<td id="mwHA">Use liquid nitrogen</td><td id="mwHQ">Not readily available</td></tr>
+<tr id="mwHg">
+<td id="mwHw">Take a hot bath</td><td id="mwIA">Might help clear your head</td></tr>
+</tbody></table>
+
+</div></section><section data-mw-section-id="3" id="mwIQ" aria-labelledby="Geometry"><div class="mw-heading mw-heading2"><h2 id="Geometry">Geometry</h2><span class="mw-editsection">
+	<a href="/w/index.php?title=Small_cylinder_(5.1in)&amp;action=edit&amp;section=3" title="Edit section: Geometry" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only ">
+    <span class="citizen-ui-icon mw-ui-icon-edit mw-ui-icon-wikimedia-edit"></span><span>edit</span>
+</a>
+
+</span></div><div class="mw-collapsible-content">
+<p id="mwIg">With a height of 5.1in and a girth of about 4.5in, its volume is about 8.2 cubic inches.</p>
+
+</div></section><section data-mw-section-id="4" id="mwIw" aria-labelledby="In_case_of_harm"><div class="mw-heading mw-heading2"><h2 id="In_case_of_harm">In case of harm</h2><span class="mw-editsection">
+	<a href="/w/index.php?title=Small_cylinder_(5.1in)&amp;action=edit&amp;section=4" title="Edit section: In case of harm" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only ">
+    <span class="citizen-ui-icon mw-ui-icon-edit mw-ui-icon-wikimedia-edit"></span><span>edit</span>
+</a>
+
+</span></div><div class="mw-collapsible-content">
+<p id="mwJA">This section is empty. Let's keep it that way.</p>
+
+<link rel="mw:PageProp/Category" href="./Category:Cylinders" id="mwJQ"/>
+<link rel="mw:PageProp/Category" href="./Category:Objects_that_must_remain_unharmed" id="mwJg"/></div></section>
+<!-- 
+NewPP limit report
+Parsed by 5f264c812e38
+Cached time: 20261231064334
+Cache expiry: 86400
+Reduced expiry: false
+Complications: [show‐toc, use‐parsoid]
+CPU time usage: 0.115 seconds
+Real time usage: 0.115 seconds
+Preprocessor visited node count: 22/1000000
+Revision size: 1369/2097152 bytes
+Post‐expand include size: 325/2097152 bytes
+Template argument size: 78/2097152 bytes
+Highest expansion depth: 3/100
+Expensive parser function count: 0/100
+Unstrip recursion depth: 0/20
+Unstrip post‐expand size: 0/5000000 bytes
+-->
+<!--
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    3.680      1 Template:Infobox_cylinder
+100.00%    3.680      1 -total
+-->
+
+<!-- Render ID 7fcbfc95-04e5-11f2-8542-47cedb28f3de -->
+
+<!-- Saved in parser cache with key mediawiki:pcache:12:|#|:idhash:useParsoid=1 and timestamp 20261231064334 and revision id 16. Rendering was triggered because: page-edit
+ -->
+
+<!-- Parsoid 0.24.3.0 -->
+</div><!--
+Post‐processing cache key mediawiki:postproc‐pcache:12:|#|:idhash:collapsibleSections=1!injectTOC=0!postproc=1!skin=citizen!useParsoid=1, generated at 20261231064426
+-->
+<div class="printfooter" data-nosnippet="">Retrieved from "<a dir="ltr" href="https://wiki.example.org/w/index.php?title=Small_cylinder_(5.1in)&amp;oldid=16">https://wiki.example.org/w/index.php?title=Small_cylinder_(5.1in)&amp;oldid=16</a>"</div></div>
+			</div>
+			
+<aside class="citizen-page-aside" aria-label="Page column">
+			<div id="citizen-panel-lastmod" class="citizen-panel citizen-panel--lastmod" data-order="10">
+				<div id="citizen-panel-lastmod-heading" class="citizen-panel__heading">Last modified</div>
+				<div class="citizen-panel__body">
+<a class="citizen-panel__link cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet" href="/w/index.php?title=Small_cylinder_(5.1in)&amp;diff=" title="This page was last edited on 31 December 2026, at 06:43.">
+	<span class="citizen-ui-icon mw-ui-icon-wikimedia-history"></span>
+	<time id="citizen-panel-lastmod-time" datetime="2026-12-31T06:43:34Z">31 December 2026</time>
+</a>
+</div>
+			</div>
+		<div class="citizen-page-aside__sticky">
+				
+<nav id="citizen-toc" class="citizen-toc citizen-panel citizen-panel--toc" aria-labelledby="citizen-panel-toc-heading" data-order="20">
+	<div id="citizen-panel-toc-heading" class="citizen-panel__heading">Contents</div>
+	<button type="button" class="citizen-toc-button" popovertarget="mw-panel-toc">
+		<span class="citizen-ui-icon mw-ui-icon-wikimedia-listBullet"></span>
+		<span>Contents</span>
+	</button>
+	<div id="mw-panel-toc" popover class="citizen-panel__body citizen-toc-card citizen-menu__card">
+		<div class="citizen-menu__card-content">
+			<a class="citizen-toc-top citizen-toc-link citizen-panel__link cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet" title="Back to top" href="#top">
+				<div class="citizen-ui-icon mw-ui-icon-wikimedia-arrowUp"></div>
+				<div class="citizen-toc-text">Back to top</div>
+			</a>
+			<div class="citizen-toc-contents" id="mw-panel-toc-list">
+				<div class="citizen-toc-indicator"></div>
+				<ul class="citizen-toc-list">
+					<li id="toc-Handling"
+			class="citizen-toc-list-item citizen-toc-level-1">
+			<a class="citizen-toc-link citizen-panel__link cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet" href="#Handling">
+				<div class="citizen-toc-content">
+					<div class="citizen-toc-text">
+						<span class="citizen-toc-numb">1</span>
+						<span class="citizen-toc-heading">Handling</span>
+					</div>
+					
+				</div>
+			</a>
+			
+			<ul id="toc-Handling-sublist" class="citizen-toc-list">
+			</ul>
+		</li>
+		<li id="toc-Removal_from_tubes"
+			class="citizen-toc-list-item citizen-toc-level-1">
+			<a class="citizen-toc-link citizen-panel__link cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet" href="#Removal_from_tubes">
+				<div class="citizen-toc-content">
+					<div class="citizen-toc-text">
+						<span class="citizen-toc-numb">2</span>
+						<span class="citizen-toc-heading">Removal from tubes</span>
+					</div>
+					
+				</div>
+			</a>
+			
+			<ul id="toc-Removal_from_tubes-sublist" class="citizen-toc-list">
+			</ul>
+		</li>
+		<li id="toc-Geometry"
+			class="citizen-toc-list-item citizen-toc-level-1">
+			<a class="citizen-toc-link citizen-panel__link cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet" href="#Geometry">
+				<div class="citizen-toc-content">
+					<div class="citizen-toc-text">
+						<span class="citizen-toc-numb">3</span>
+						<span class="citizen-toc-heading">Geometry</span>
+					</div>
+					
+				</div>
+			</a>
+			
+			<ul id="toc-Geometry-sublist" class="citizen-toc-list">
+			</ul>
+		</li>
+		<li id="toc-In_case_of_harm"
+			class="citizen-toc-list-item citizen-toc-level-1">
+			<a class="citizen-toc-link citizen-panel__link cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet" href="#In_case_of_harm">
+				<div class="citizen-toc-content">
+					<div class="citizen-toc-text">
+						<span class="citizen-toc-numb">4</span>
+						<span class="citizen-toc-heading">In case of harm</span>
+					</div>
+					
+				</div>
+			</a>
+			
+			<ul id="toc-In_case_of_harm-sublist" class="citizen-toc-list">
+			</ul>
+		</li>
+	</ul>
+			</div>		</div>
+	</div>
+</nav>
+
+				
+		</div>
+</aside>
+
+			<footer class="citizen-page-footer">
+				<div id="catlinks" class="catlinks" data-mw-interface=""><div id="mw-normal-catlinks" class="mw-normal-catlinks"><a href="/wiki/Special:Categories" title="Special:Categories">Categories</a>: <ul><li><a href="/wiki/Category:Cylinders" title="Category:Cylinders">Cylinders</a></li><li><a href="/wiki/Category:Objects_that_must_remain_unharmed" title="Category:Objects that must remain unharmed">Objects that must remain unharmed</a></li></ul></div></div>
+					<div class="page-info">
+    <section class="page-info__item">
+        <div class="page-info__label">Last modified</div>
+        <div id="footer-info-lastmod" class="page-info__text"> This page was last edited on 31 December 2026, at 06:43.</div>
+    </section>
+    <section class="page-info__item">
+        <div class="page-info__label">Parser</div>
+        <div id="footer-info-renderedwith" class="page-info__text">Page was rendered with <a href="https://www.mediawiki.org/wiki/Special:MyLanguage/Parsoid" class="extiw" title="mw:Special:MyLanguage/Parsoid">Parsoid</a>.</div>
+    </section>
+</div>
+
+			</footer>		</div>
+		
+	</main>
+	
+	 
+
+<footer class="mw-footer citizen-footer" >
+	<div class="citizen-footer__container">
+		<section class="citizen-footer__content">
+			<div class="citizen-footer__siteinfo">
+				<div id="footer-sitetitle" class="citizen-footer__sitetitle mw-wiki-title">
+					<img class="mw-logo-icon" src="assets/10bffc89cac3baa5.svg" alt="" aria-hidden="true" loading="lazy" height="48" width="48">
+					<div class="mw-logo-wordmark">Cylinderpedia</div>
+									</div>
+				<p id="footer-desc" class="citizen-footer__desc">Edit this text on <a href="/wiki/MediaWiki:Citizen-footer-desc" title="MediaWiki:Citizen-footer-desc">MediaWiki:Citizen-footer-desc</a></p>
+			</div>
+			
+<div id="footer-places" class="noprint">
+	<ul>
+		<li id="footer-places-privacy"><a href="/wiki/Cylinderpedia:Privacy_policy">Privacy policy</a></li>
+		<li id="footer-places-about"><a href="/wiki/Cylinderpedia:About">About Cylinderpedia</a></li>
+		<li id="footer-places-disclaimers"><a href="/wiki/Cylinderpedia:General_disclaimer">Disclaimers</a></li>
+	</ul>
+</div>
+
+		</section>
+		<section class="citizen-footer__bottom">
+			<div id="footer-tagline">Edit this text on <a href="/wiki/MediaWiki:Citizen-footer-tagline" title="MediaWiki:Citizen-footer-tagline">MediaWiki:Citizen-footer-tagline</a></div>
+			
+
+		</section>
+	</div>
+</footer>
+
+</div>
+<div class="citizen-sticky-header-container">
+	<div id="citizen-sticky-header" class="citizen-sticky-header">
+		<div class="citizen-sticky-header-background"></div>
+		<div class="citizen-sticky-header-inner">
+			<div class="citizen-sticky-header-start">
+				<a
+					href="#top"
+					title="Back to top"
+					class="citizen-sticky-header-backtotop cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--size-large cdx-button--weight-quiet"
+					tabindex="-1"
+					aria-hidden="true"
+				>
+					<div class="citizen-ui-icon mw-ui-icon-wikimedia-arrowUp"></div>
+					<div class="citizen-sticky-header-page-title"><span lang="en" dir="ltr"><span class="mw-page-title-main">Small cylinder (5.1in)</span></span></div>
+				</a>
+			</div>
+			<div class="citizen-sticky-header-end" aria-hidden="true">
+				<button
+					type="button"
+					id="citizen-share-sticky-header"
+					class="cdx-button cdx-button--weight-quiet cdx-button--icon-only cdx-button--size-large"
+					data-mw-citizen-click-target="#citizen-share"
+					title="Share this page"
+					tabindex="-1">
+					<span class="citizen-ui-icon mw-ui-icon-share mw-ui-icon-wikimedia-share"></span>
+					<span>Share this page</span>
+				</button>
+				<button
+					type="button"
+					id="ca-view-sticky-header"
+					class="cdx-button cdx-button--weight-quiet cdx-button--icon-only cdx-button--size-large"
+					data-mw-citizen-click-target="[id=&#039;ca-view&#039;] &gt; a"
+					title="Read"
+					tabindex="-1">
+					<span class="citizen-ui-icon mw-ui-icon-eye mw-ui-icon-wikimedia-eye"></span>
+					<span>Read</span>
+				</button>
+				<button
+					type="button"
+					id="ca-history-sticky-header"
+					class="cdx-button cdx-button--weight-quiet cdx-button--icon-only cdx-button--size-large"
+					data-mw-citizen-click-target="[id=&#039;ca-history&#039;] &gt; a"
+					title="View history"
+					tabindex="-1">
+					<span class="citizen-ui-icon mw-ui-icon-history mw-ui-icon-wikimedia-history"></span>
+					<span>View history</span>
+				</button>
+				<button
+					type="button"
+					id="ca-edit-sticky-header"
+					class="cdx-button cdx-button--weight-quiet cdx-button--icon-only cdx-button--size-large"
+					data-mw-citizen-click-target="[id=&#039;ca-edit&#039;] &gt; a"
+					title="Edit"
+					tabindex="-1">
+					<span class="citizen-ui-icon mw-ui-icon-edit mw-ui-icon-wikimedia-edit"></span>
+					<span>Edit</span>
+				</button>
+				<button
+					type="button"
+					id="ca-talk-sticky-header"
+					class="cdx-button cdx-button--weight-quiet cdx-button--icon-only cdx-button--size-large"
+					data-mw-citizen-click-target="[id=&#039;ca-talk&#039;] &gt; a"
+					title="Discussion"
+					tabindex="-1">
+					<span class="citizen-ui-icon mw-ui-icon-speechBubbles mw-ui-icon-wikimedia-speechBubbles"></span>
+					<span>Discussion</span>
+				</button>
+				<button
+					type="button"
+					class="cdx-button cdx-button--weight-quiet cdx-button--icon-only cdx-button--size-large"
+					popovertarget="citizen-page-actions-more__card"
+					title="More actions"
+					tabindex="-1">
+					<span class="citizen-ui-icon mw-ui-icon-wikimedia-ellipsis"></span>
+					<span>More actions</span>
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>(RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgBackendResponseTime":68,"wgPageParseReport":{"limitreport":{"cputime":"0.115","walltime":"0.115","ppvisitednodes":{"value":22,"limit":1000000},"revisionsize":{"value":1369,"limit":2097152},"postexpandincludesize":{"value":325,"limit":2097152},"templateargumentsize":{"value":78,"limit":2097152},"expansiondepth":{"value":3,"limit":100},"expensivefunctioncount":{"value":0,"limit":100},"unstrip-depth":{"value":0,"limit":20},"unstrip-size":{"value":0,"limit":5000000},"timingprofile":["100.00%    3.680      1 Template:Infobox_cylinder","100.00%    3.680      1 -total"]},"cachereport":{"origin":"5f264c812e38","timestamp":"20261231064334","ttl":86400,"transientcontent":false}}});});</script>
+</body>
+</html>
