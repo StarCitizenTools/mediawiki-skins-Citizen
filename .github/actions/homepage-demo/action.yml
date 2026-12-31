@@ -9,10 +9,25 @@ inputs:
   record:
     description: Whether to record a new demo ("true") or reuse the published one
     default: "false"
+  mwenv-version:
+    description: The mwenv release that runs the wiki
+    default: v0.4.0
 
 runs:
   using: composite
   steps:
+    # Building this image is the slowest part of a recording. A build that does
+    # not record only looks it up, because GitHub deletes caches nobody uses.
+    # The key needs the PHP version too if the recorder ever asks for one, as
+    # the image depends on nothing else.
+    - name: Find the saved PHP image
+      id: php-image
+      uses: actions/cache/restore@v6
+      with:
+        path: ${{ runner.temp }}/mwenv-php.tar
+        key: mwenv-php-${{ runner.arch }}-${{ inputs.mwenv-version }}
+        lookup-only: ${{ inputs.record != 'true' }}
+
     - name: Reuse the published demo
       if: inputs.record != 'true'
       shell: bash
@@ -40,7 +55,7 @@ runs:
       if: inputs.record == 'true'
       shell: bash
       env:
-        VERSION: v0.4.0
+        VERSION: ${{ inputs.mwenv-version }}
       run: |
         mkdir -p "$RUNNER_TEMP/mwenv"
         curl -fsSL "https://github.com/ProfessionalWiki/mwenv/releases/download/$VERSION/mwenv-$(uname -s)-$(uname -m).tar.gz" \
@@ -51,10 +66,29 @@ runs:
       if: inputs.record == 'true'
       shell: bash
       working-directory: docs
-      run: npx playwright install --with-deps --only-shell chromium
+      # Without --with-deps, which downloads fonts a recording does not need. The
+      # libraries Chromium does need are part of GitHub's Ubuntu image.
+      run: npx playwright install --only-shell chromium
+
+    - name: Load the saved PHP image
+      if: inputs.record == 'true' && steps.php-image.outputs.cache-hit == 'true'
+      shell: bash
+      run: docker load --input "$RUNNER_TEMP/mwenv-php.tar"
 
     - name: Record the demo
       if: inputs.record == 'true'
       shell: bash
       working-directory: docs
       run: npm run docs:demo
+
+    - name: Export the PHP image
+      if: inputs.record == 'true' && steps.php-image.outputs.cache-hit != 'true'
+      shell: bash
+      run: docker save --output "$RUNNER_TEMP/mwenv-php.tar" mwenv-php
+
+    - name: Save the PHP image
+      if: inputs.record == 'true' && steps.php-image.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: ${{ runner.temp }}/mwenv-php.tar
+        key: ${{ steps.php-image.outputs.cache-primary-key }}
