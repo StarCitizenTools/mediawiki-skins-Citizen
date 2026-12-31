@@ -287,6 +287,14 @@
 		"checkedAt": "2026-12-30T06:08:19.435Z",
 		"consecutiveFailures": 0
 	},
+	"https://ramm.wiki": {
+		"articles": 3300,
+		"lang": "en",
+		"generator": "MediaWiki 1.47.2",
+		"defaultSkin": "citizen",
+		"checkedAt": "2026-12-31T04:16:14.738Z",
+		"consecutiveFailures": 0
+	},
 	"https://theapplewiki.com": {
 		"articles": 6860,
 		"lang": "en",
