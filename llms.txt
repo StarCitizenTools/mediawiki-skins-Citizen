@@ -212,4 +212,5 @@ A beautiful, usable, and responsive MediaWiki skin
 - [Citizen 3.7.0](/changelogs/v3.7.0.md)
 - [Citizen 3.8.0](/changelogs/v3.8.0.md)
 - [Citizen 3.9.0](/changelogs/v3.9.0.md)
+- [Citizen 4.0.0](/changelogs/v4.0.0.md)
 - [Latest Changelog](/changelogs/latest.md): Changelog of the latest version of Citizen.

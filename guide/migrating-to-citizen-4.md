@@ -22,6 +22,7 @@ Citizen 4 requires MediaWiki 1.47 or later. Wikis on MediaWiki 1.43–1.46 can s
 * **Menus are popovers** — the main menu, the page's "More" and languages menus, and the search, preferences, notifications and user menus in the header, open from real buttons, and the sticky header no longer has copies of the page menus; see [The menus become popovers](#the-menus-become-popovers).
 * **Header buttons are in new groups** — `.citizen-header__inner` is gone, and buttons your wiki adds have their own place; see [Header buttons are in new groups](#header-buttons-are-in-new-groups).
 * **Menus are no longer `<nav>` elements** — each menu, such as `#p-tb`, is now a `<div>`, so that screen readers list only a few navigation regions. The same goes for the footer's lists, `#footer-places` and `#footer-icons`. Site CSS that names the tag, like `nav#p-tb`, needs to drop it.
+* **Collapsible sections use MediaWiki's class on Parsoid pages** — the content of a section is `.mw-collapsible-content` there, and still `.citizen-section-body` on pages rendered with the legacy parser. Site CSS that styles section content needs both.
 * **Share icons no longer take image URLs** — use a Codex icon name, an embedded SVG or an uploaded file; see [Share icons from image URLs stop showing](#share-icons-from-image-urls-stop-showing).
 * **The web app manifest moves to the REST API** — `api.php?action=appmanifest` is removed; see [The web app manifest moves](#the-web-app-manifest-moves).
 
