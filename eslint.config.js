@@ -19,7 +19,8 @@ module.exports = defineConfig( [
 		'i18n/',
 		'scripts/',
 		'vendor/',
-		'vitest.config.js'
+		'vitest.config.js',
+		'vitest.precommit.config.js'
 	] ),
 
 	// Config files at the repository root
