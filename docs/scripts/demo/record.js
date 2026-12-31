@@ -248,9 +248,8 @@ async function record(browser, origin, folder) {
 	await Promise.all(VIEWPORTS.map((viewport) => visit(viewport, [])));
 	bodies.clear();
 
-	const [html] = await Promise.all(VIEWPORTS.map((viewport) => visit(viewport, LOOKUPS)));
-
-	const { request } = await browser.newContext(),
+	const [html] = await Promise.all(VIEWPORTS.map((viewport) => visit(viewport, LOOKUPS))),
+		{ request } = await browser.newContext(),
 		titles = new Set(EDITS.map(({ title }) => title).filter((one) => !one.includes(":")));
 
 	for (const title of titles) {
