@@ -29,7 +29,7 @@
 		"jsdom": "^31.3.0",
 		"less": "^4.9.1",
 		"lightningcss": "^1.33.0",
-		"markdown-it": "15.2.1",
+		"markdown-it": "15.2.2",
 		"markdownlint-cli": "^0.50.1",
 		"oxfmt": "^0.84.0",
 		"oxlint": "^1.99.0",
