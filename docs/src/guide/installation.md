@@ -29,7 +29,7 @@ Please use one of the following legacy releases:
 :::: tabs
 == Manual
 
-1. [Download the latest release](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/archive/refs/heads/main.zip).
+1. [Download the latest release](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/releases/latest).
 2. Extract the contents into a directory called `Citizen` in your `skins/` folder.
 
 ```text
