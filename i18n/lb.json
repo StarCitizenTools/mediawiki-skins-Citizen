@@ -6,6 +6,10 @@
 		]
 	},
 	"citizen-prefs-talkpage": "[[mw:Skin_talk:Citizen|Diskussioun]]",
+	"citizen-site-column-toggle": "Haaptmenü",
+	"citizen-site-column-menu-main": "Haaptmenü",
+	"citizen-usermenu-toggle": "Perséinleche Menü",
+	"citizen-search-toggle": "Sich",
 	"citizen-notifications-title": "Notifikatiounen",
 	"citizen-notifications-label": "Notifikatiounen",
 	"citizen-notifications-source-local": "Dës Wiki",
@@ -25,6 +29,7 @@
 	"citizen-sitestats-users-label": "Benotzer",
 	"citizen-sitestats-edits-label": "Ännerungen",
 	"citizen-page-info-lastmod": "Fir d'lescht geännert",
+	"citizen-page-info-renderedwith": "Parser",
 	"citizen-jumptotop": "Zeréck no uewen",
 	"citizen-jumptocontent": "Op den Inhalt sprangen",
 	"citizen-search-empty-desc": "Tippt fir unzefänke mat sichen",

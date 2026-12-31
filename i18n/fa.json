@@ -38,6 +38,7 @@
 	"citizen-search-noresults-title": "او نه! نتیجه‌ای برای $1 یافت نشد",
 	"citizen-share": "هم‌رسانی این صفحه",
 	"citizen-share-copy-link": "رونویسی پیوند",
+	"citizen-share-qr-retry": "تلاش دوباره",
 	"citizen-tagline-ns-talk": "صفحهٔ بحث برای {{SUBJECTPAGENAME}}",
 	"citizen-tagline-ns-project": "اطلاعات درباره {{SITENAME}}",
 	"citizen-tagline-ns-file": "پرونده در {{SITENAME}}",
