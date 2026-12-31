@@ -75,6 +75,8 @@ Counts are rounded down and shown with a `+`, as in `1.1M+ articles`. That's why
 
 If a wiki's API can't be reached at all — a firewall that turns bots away, say, or a static site with no API — add `"expectUnreachable": true` to its entry so the refresh stops flagging it every time. It only quiets the alert: the screenshot is still captured as usual.
 
+The homepage shows ten wikis from the showcase: the Star Citizen Wiki, which Citizen was made for, and nine others picked at random on each visit. They appear in random order, and every other wiki with a screenshot has the same chance.
+
 ::: tip Maintainer note: how the refresh runs
 The three scripts under `docs/scripts/showcase/` are run by hand from a maintainer's machine, not on a schedule. They used to be scheduled workflows, and that failed: from a GitHub-hosted runner, 13 of the 24 wikis listed at the time answered HTTP 403 to every request, and a real browser driven by Playwright reached only two more. The same requests succeed from an ordinary connection, so it's the runner's address range rather than anything about the client — mostly Miraheze-hosted and Cloudflare-fronted sites turning it away. Half a refresh reads as a dozen dead wikis, which is worse than no refresh at all.
 

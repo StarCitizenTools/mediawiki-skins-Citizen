@@ -1,10 +1,10 @@
 # Citizen
 
-> Elevate your wiki
+> Documentation for Citizen Skin
 
 Base URL: https://mwcitizen.skin/
 
-A beautiful, usable, and responsive MediaWiki skin
+A modern MediaWiki skin with power tools built in.
 
 ## Guide
 

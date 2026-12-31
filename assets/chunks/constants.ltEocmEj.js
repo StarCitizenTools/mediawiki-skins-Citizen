@@ -1,0 +1,1 @@
+var e=`StarCitizenTools`,t=`mediawiki-skins-Citizen`,n=`https://media.mwcitizen.skin`;export{t as n,n as r,e as t};
