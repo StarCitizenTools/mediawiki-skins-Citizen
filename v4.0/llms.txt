@@ -1,0 +1,216 @@
+# Citizen
+
+> Elevate your wiki
+
+Base URL: https://mwcitizen.skin/v4.0/
+
+A beautiful, usable, and responsive MediaWiki skin
+
+## Guide
+
+- [Introduction](/v4.0/guide/introduction.md): Introduction to the Citizen skin
+- [Installation](/v4.0/guide/installation.md): Installing the Citizen skin to your wiki
+- [Upgrading](/v4.0/guide/upgrading.md): Upgrade Citizen without breaking the pages your wiki still has cached
+
+## Configuration
+
+- [Configuration](/v4.0/config.md): MediaWiki skin configuration for the Citizen skin.
+- [Extensions and gadgets](/v4.0/config/extensions.md): Extensions and gadgets that integrate well with Citizen
+
+## Features
+
+- [Command palette](/v4.0/features/command-palette.md): A keyboard-driven palette for jumping to pages, running actions, and searching the wiki.
+- [Overflow handling](/v4.0/features/overflow.md): Stop wide tables and code blocks from pushing the whole page sideways — Citizen scrolls them in place, with navigation buttons and sticky headers.
+- [Page column](/v4.0/features/page-column.md): A column beside the article for Last modified, the table of contents and your own panels.
+- [Panels](/v4.0/features/panels.md): Add your own content to the page column or the site column.
+- [Performance mode](/v4.0/features/performance-mode.md): A lightweight mode that strips animations and visual effects for fast page loads.
+- [Preferences](/v4.0/features/preferences.md): A panel for personalizing the skin, extensible with on-wiki JSON or JavaScript.
+- [Progressive web app](/v4.0/features/progressive-web-app.md): Citizen generates a web app manifest so readers can install your wiki as a standalone app.
+- [Share](/v4.0/features/share.md): Share the current page via the browser's native share sheet or a configurable grid of services.
+- [Site column](/v4.0/features/site-column.md): A column beside the header that holds the main menu.
+
+## Customization
+
+- [Theming](/v4.0/customization/theming.md): Customizing the look and feel of Citizen
+- [Recipes](/v4.0/customization/recipes.md): Common customizations and CSS snippets for Citizen
+
+## Reference
+
+- [Classes](/v4.0/reference/classes.md): The classes Citizen provides for formatting content and adding interactivity
+- [Colors](/v4.0/reference/colors.md): The color variables to use in templates and site CSS, with their light and dark values
+- [Hooks](/v4.0/reference/hooks.md): JavaScript hooks provided by Citizen for extensions and gadgets
+
+## Community
+
+- [Showcase](/v4.0/community/showcase.md): Wikis using Citizen
+
+## Project
+
+- [Changelogs](/v4.0/changelogs.md): Changelogs of all Citizen stable releases.
+- [Migrating to Citizen 4](/v4.0/guide/migrating-to-citizen-4.md): What changes in Citizen 4 and how to update your wiki for it
+- [Contribute](/v4.0/contribute.md): How to contribute to the Citizen skin.
+- [Preview channel](/v4.0/contribute/preview-channel.md): How the preview channel ships upcoming Citizen features ahead of a stable release
+
+## Other
+
+- [Citizen 1.10.0](/v4.0/changelogs/v1.10.0.md)
+- [Citizen 1.13.0](/v4.0/changelogs/v1.13.0.md)
+- [Citizen 1.14.0](/v4.0/changelogs/v1.14.0.md)
+- [Citizen 1.14.1](/v4.0/changelogs/v1.14.1.md)
+- [Citizen 1.15.0](/v4.0/changelogs/v1.15.0.md)
+- [Citizen 1.16.0](/v4.0/changelogs/v1.16.0.md)
+- [Citizen 1.16.1](/v4.0/changelogs/v1.16.1.md)
+- [Citizen 1.17.0](/v4.0/changelogs/v1.17.0.md)
+- [Citizen 1.17.1](/v4.0/changelogs/v1.17.1.md)
+- [Citizen 1.17.2](/v4.0/changelogs/v1.17.2.md)
+- [Citizen 1.17.3](/v4.0/changelogs/v1.17.3.md)
+- [Citizen 1.17.4](/v4.0/changelogs/v1.17.4.md)
+- [Citizen 1.17.5](/v4.0/changelogs/v1.17.5.md)
+- [Citizen 1.17.6](/v4.0/changelogs/v1.17.6.md)
+- [Citizen 1.17.7](/v4.0/changelogs/v1.17.7.md)
+- [Citizen 1.17.8](/v4.0/changelogs/v1.17.8.md)
+- [Citizen 1.17.9](/v4.0/changelogs/v1.17.9.md)
+- [Citizen 1.9.4](/v4.0/changelogs/v1.9.4.md)
+- [Citizen 1.9.5](/v4.0/changelogs/v1.9.5.md)
+- [Citizen 2.0.0](/v4.0/changelogs/v2.0.0.md)
+- [Citizen 2.0.0-alpha.1](/v4.0/changelogs/v2.0.0-alpha.1.md)
+- [Citizen 2.0.0-alpha.2](/v4.0/changelogs/v2.0.0-alpha.2.md)
+- [Citizen 2.0.0-beta.0](/v4.0/changelogs/v2.0.0-beta.0.md)
+- [Citizen 2.0.0-beta.1](/v4.0/changelogs/v2.0.0-beta.1.md)
+- [Citizen 2.0.0-beta.2](/v4.0/changelogs/v2.0.0-beta.2.md)
+- [Citizen 2.0.0-beta.3](/v4.0/changelogs/v2.0.0-beta.3.md)
+- [Citizen 2.0.0-beta.4](/v4.0/changelogs/v2.0.0-beta.4.md)
+- [Citizen 2.0.1](/v4.0/changelogs/v2.0.1.md)
+- [Citizen 2.1.0](/v4.0/changelogs/v2.1.0.md)
+- [Citizen 2.10.0](/v4.0/changelogs/v2.10.0.md)
+- [Citizen 2.10.1](/v4.0/changelogs/v2.10.1.md)
+- [Citizen 2.11.0](/v4.0/changelogs/v2.11.0.md)
+- [Citizen 2.11.1](/v4.0/changelogs/v2.11.1.md)
+- [Citizen 2.12.0](/v4.0/changelogs/v2.12.0.md)
+- [Citizen 2.13.0](/v4.0/changelogs/v2.13.0.md)
+- [Citizen 2.13.1](/v4.0/changelogs/v2.13.1.md)
+- [Citizen 2.13.2](/v4.0/changelogs/v2.13.2.md)
+- [Citizen 2.13.3](/v4.0/changelogs/v2.13.3.md)
+- [Citizen 2.13.4](/v4.0/changelogs/v2.13.4.md)
+- [Citizen 2.13.5](/v4.0/changelogs/v2.13.5.md)
+- [Citizen 2.14.0](/v4.0/changelogs/v2.14.0.md)
+- [Citizen 2.14.1](/v4.0/changelogs/v2.14.1.md)
+- [Citizen 2.15.0](/v4.0/changelogs/v2.15.0.md)
+- [Citizen 2.15.1](/v4.0/changelogs/v2.15.1.md)
+- [Citizen 2.16.0](/v4.0/changelogs/v2.16.0.md)
+- [Citizen 2.16.1](/v4.0/changelogs/v2.16.1.md)
+- [Citizen 2.17.0](/v4.0/changelogs/v2.17.0.md)
+- [Citizen 2.17.1](/v4.0/changelogs/v2.17.1.md)
+- [Citizen 2.17.2](/v4.0/changelogs/v2.17.2.md)
+- [Citizen 2.18.0](/v4.0/changelogs/v2.18.0.md)
+- [Citizen 2.18.1](/v4.0/changelogs/v2.18.1.md)
+- [Citizen 2.19.0](/v4.0/changelogs/v2.19.0.md)
+- [Citizen 2.2.0](/v4.0/changelogs/v2.2.0.md)
+- [Citizen 2.20.0](/v4.0/changelogs/v2.20.0.md)
+- [Citizen 2.21.0](/v4.0/changelogs/v2.21.0.md)
+- [Citizen 2.22.0](/v4.0/changelogs/v2.22.0.md)
+- [Citizen 2.22.1](/v4.0/changelogs/v2.22.1.md)
+- [Citizen 2.23.0](/v4.0/changelogs/v2.23.0.md)
+- [Citizen 2.24.0](/v4.0/changelogs/v2.24.0.md)
+- [Citizen 2.25.0](/v4.0/changelogs/v2.25.0.md)
+- [Citizen 2.26.0](/v4.0/changelogs/v2.26.0.md)
+- [Citizen 2.27.0](/v4.0/changelogs/v2.27.0.md)
+- [Citizen 2.28.0](/v4.0/changelogs/v2.28.0.md)
+- [Citizen 2.29.0](/v4.0/changelogs/v2.29.0.md)
+- [Citizen 2.3.0](/v4.0/changelogs/v2.3.0.md)
+- [Citizen 2.3.1](/v4.0/changelogs/v2.3.1.md)
+- [Citizen 2.3.2](/v4.0/changelogs/v2.3.2.md)
+- [Citizen 2.3.3](/v4.0/changelogs/v2.3.3.md)
+- [Citizen 2.3.4](/v4.0/changelogs/v2.3.4.md)
+- [Citizen 2.3.5](/v4.0/changelogs/v2.3.5.md)
+- [Citizen 2.3.6](/v4.0/changelogs/v2.3.6.md)
+- [Citizen 2.30.0](/v4.0/changelogs/v2.30.0.md)
+- [Citizen 2.31.0](/v4.0/changelogs/v2.31.0.md)
+- [Citizen 2.32.0](/v4.0/changelogs/v2.32.0.md)
+- [Citizen 2.33.0](/v4.0/changelogs/v2.33.0.md)
+- [Citizen 2.34.0](/v4.0/changelogs/v2.34.0.md)
+- [Citizen 2.35.0](/v4.0/changelogs/v2.35.0.md)
+- [Citizen 2.36.0](/v4.0/changelogs/v2.36.0.md)
+- [Citizen 2.37.0](/v4.0/changelogs/v2.37.0.md)
+- [Citizen 2.38.0](/v4.0/changelogs/v2.38.0.md)
+- [Citizen 2.38.1](/v4.0/changelogs/v2.38.1.md)
+- [Citizen 2.38.2](/v4.0/changelogs/v2.38.2.md)
+- [Citizen 2.38.3](/v4.0/changelogs/v2.38.3.md)
+- [Citizen 2.39.0](/v4.0/changelogs/v2.39.0.md)
+- [Citizen 2.39.1](/v4.0/changelogs/v2.39.1.md)
+- [Citizen 2.39.2](/v4.0/changelogs/v2.39.2.md)
+- [Citizen 2.39.3](/v4.0/changelogs/v2.39.3.md)
+- [Citizen 2.39.4](/v4.0/changelogs/v2.39.4.md)
+- [Citizen 2.4.0](/v4.0/changelogs/v2.4.0.md)
+- [Citizen 2.4.1](/v4.0/changelogs/v2.4.1.md)
+- [Citizen 2.4.2](/v4.0/changelogs/v2.4.2.md)
+- [Citizen 2.4.3](/v4.0/changelogs/v2.4.3.md)
+- [Citizen 2.4.4](/v4.0/changelogs/v2.4.4.md)
+- [Citizen 2.40.0](/v4.0/changelogs/v2.40.0.md)
+- [Citizen 2.40.1](/v4.0/changelogs/v2.40.1.md)
+- [Citizen 2.40.2](/v4.0/changelogs/v2.40.2.md)
+- [Citizen 2.5.0](/v4.0/changelogs/v2.5.0.md)
+- [Citizen 2.5.1](/v4.0/changelogs/v2.5.1.md)
+- [Citizen 2.5.2](/v4.0/changelogs/v2.5.2.md)
+- [Citizen 2.6.0](/v4.0/changelogs/v2.6.0.md)
+- [Citizen 2.6.1](/v4.0/changelogs/v2.6.1.md)
+- [Citizen 2.6.2](/v4.0/changelogs/v2.6.2.md)
+- [Citizen 2.6.3](/v4.0/changelogs/v2.6.3.md)
+- [Citizen 2.6.4](/v4.0/changelogs/v2.6.4.md)
+- [Citizen 2.6.5](/v4.0/changelogs/v2.6.5.md)
+- [Citizen 2.6.6](/v4.0/changelogs/v2.6.6.md)
+- [Citizen 2.7.0](/v4.0/changelogs/v2.7.0.md)
+- [Citizen 2.7.1](/v4.0/changelogs/v2.7.1.md)
+- [Citizen 2.7.10](/v4.0/changelogs/v2.7.10.md)
+- [Citizen 2.7.11](/v4.0/changelogs/v2.7.11.md)
+- [Citizen 2.7.2](/v4.0/changelogs/v2.7.2.md)
+- [Citizen 2.7.3](/v4.0/changelogs/v2.7.3.md)
+- [Citizen 2.7.4](/v4.0/changelogs/v2.7.4.md)
+- [Citizen 2.7.5](/v4.0/changelogs/v2.7.5.md)
+- [Citizen 2.7.6](/v4.0/changelogs/v2.7.6.md)
+- [Citizen 2.7.7](/v4.0/changelogs/v2.7.7.md)
+- [Citizen 2.7.8](/v4.0/changelogs/v2.7.8.md)
+- [Citizen 2.7.9](/v4.0/changelogs/v2.7.9.md)
+- [Citizen 2.8.0](/v4.0/changelogs/v2.8.0.md)
+- [Citizen 2.8.1](/v4.0/changelogs/v2.8.1.md)
+- [Citizen 2.8.2](/v4.0/changelogs/v2.8.2.md)
+- [Citizen 2.8.3](/v4.0/changelogs/v2.8.3.md)
+- [Citizen 2.8.4](/v4.0/changelogs/v2.8.4.md)
+- [Citizen 2.8.5](/v4.0/changelogs/v2.8.5.md)
+- [Citizen 2.9.0](/v4.0/changelogs/v2.9.0.md)
+- [Citizen 2.9.1](/v4.0/changelogs/v2.9.1.md)
+- [Citizen 3.0.0](/v4.0/changelogs/v3.0.0.md)
+- [Citizen 3.1.0](/v4.0/changelogs/v3.1.0.md)
+- [Citizen 3.10.0](/v4.0/changelogs/v3.10.0.md)
+- [Citizen 3.11.0](/v4.0/changelogs/v3.11.0.md)
+- [Citizen 3.12.0](/v4.0/changelogs/v3.12.0.md)
+- [Citizen 3.13.0](/v4.0/changelogs/v3.13.0.md)
+- [Citizen 3.14.0](/v4.0/changelogs/v3.14.0.md)
+- [Citizen 3.15.0](/v4.0/changelogs/v3.15.0.md)
+- [Citizen 3.15.1](/v4.0/changelogs/v3.15.1.md)
+- [Citizen 3.16.0](/v4.0/changelogs/v3.16.0.md)
+- [Citizen 3.16.1](/v4.0/changelogs/v3.16.1.md)
+- [Citizen 3.17.0](/v4.0/changelogs/v3.17.0.md)
+- [Citizen 3.17.1](/v4.0/changelogs/v3.17.1.md)
+- [Citizen 3.18.0](/v4.0/changelogs/v3.18.0.md)
+- [Citizen 3.19.0](/v4.0/changelogs/v3.19.0.md)
+- [Citizen 3.2.0](/v4.0/changelogs/v3.2.0.md)
+- [Citizen 3.20.0](/v4.0/changelogs/v3.20.0.md)
+- [Citizen 3.21.0](/v4.0/changelogs/v3.21.0.md)
+- [Citizen 3.22.0](/v4.0/changelogs/v3.22.0.md)
+- [Citizen 3.23.0](/v4.0/changelogs/v3.23.0.md)
+- [Citizen 3.24.0](/v4.0/changelogs/v3.24.0.md)
+- [Citizen 3.25.0](/v4.0/changelogs/v3.25.0.md)
+- [Citizen 3.25.1](/v4.0/changelogs/v3.25.1.md)
+- [Citizen 3.25.2](/v4.0/changelogs/v3.25.2.md)
+- [Citizen 3.3.0](/v4.0/changelogs/v3.3.0.md)
+- [Citizen 3.3.1](/v4.0/changelogs/v3.3.1.md)
+- [Citizen 3.3.2](/v4.0/changelogs/v3.3.2.md)
+- [Citizen 3.4.0](/v4.0/changelogs/v3.4.0.md)
+- [Citizen 3.5.0](/v4.0/changelogs/v3.5.0.md)
+- [Citizen 3.6.0](/v4.0/changelogs/v3.6.0.md)
+- [Citizen 3.7.0](/v4.0/changelogs/v3.7.0.md)
+- [Citizen 3.8.0](/v4.0/changelogs/v3.8.0.md)
+- [Citizen 3.9.0](/v4.0/changelogs/v3.9.0.md)
+- [Citizen 4.0.0](/v4.0/changelogs/v4.0.0.md)
+- [Latest Changelog](/v4.0/changelogs/latest.md): Changelog of the latest version of Citizen.
