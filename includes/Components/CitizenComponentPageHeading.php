@@ -11,6 +11,7 @@ use MediaWiki\Language\LanguageConverterFactory;
 use MediaWiki\Language\MessageLocalizer;
 use MediaWiki\Output\OutputPage;
 use MediaWiki\Skin\Components\SkinComponentUtils;
+use MediaWiki\Title\NamespaceInfo;
 use MediaWiki\Title\Title;
 use MediaWiki\User\Registration\UserRegistrationLookup;
 use MediaWiki\User\User;
@@ -28,6 +29,7 @@ class CitizenComponentPageHeading implements CitizenComponent {
 		private readonly GenderCache $genderCache,
 		private readonly UserRegistrationLookup $userRegistrationLookup,
 		private readonly LanguageConverterFactory $languageConverterFactory,
+		private readonly NamespaceInfo $namespaceInfo,
 		private readonly Language $lang,
 		private readonly MessageLocalizer $localizer,
 		private readonly OutputPage $out,
@@ -201,14 +203,32 @@ class CitizenComponentPageHeading implements CitizenComponent {
 			return $this->buildUserTagline();
 		}
 
-		if ( $title->getNsText() ) {
-			$nsMsgKey = 'citizen-tagline-ns-' . strtolower( $title->getNsText() );
-			if ( !$this->localizer->msg( $nsMsgKey )->isDisabled() ) {
-				return $this->localizer->msg( $nsMsgKey )->parse();
+		return $this->buildNamespaceTagline() ?? $this->getCitizenTagline( 'citizen-tagline' );
+	}
+
+	/**
+	 * Return the tagline defined for the current namespace, if any.
+	 *
+	 * The skin ships its messages under canonical namespace names, but wikis
+	 * may already define them under the localised name, so that one wins.
+	 */
+	private function buildNamespaceTagline(): ?string {
+		$names = [
+			$this->title->getNsText(),
+			$this->namespaceInfo->getCanonicalName( $this->title->getNamespace() ),
+		];
+
+		foreach ( $names as $name ) {
+			if ( !$name ) {
+				continue;
+			}
+			$msg = $this->localizer->msg( 'citizen-tagline-ns-' . strtolower( $name ) );
+			if ( !$msg->isDisabled() ) {
+				return $msg->parse();
 			}
 		}
 
-		return $this->getCitizenTagline( 'citizen-tagline' );
+		return null;
 	}
 
 	private function isUserPage(): bool {

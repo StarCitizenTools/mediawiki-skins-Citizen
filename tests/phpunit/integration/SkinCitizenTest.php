@@ -58,6 +58,7 @@ class SkinCitizenTest extends MediaWikiIntegrationTestCase {
 			$this->getServiceContainer()->getTempUserConfig(),
 			$this->getServiceContainer()->getSpecialPageFactory(),
 			$this->getServiceContainer()->getUserRegistrationLookup(),
+			$this->getServiceContainer()->getNamespaceInfo(),
 			null,
 			[
 				'name' => 'Citizen',

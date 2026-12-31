@@ -38,7 +38,8 @@
 				"UserGroupManager",
 				"TempUserConfig",
 				"SpecialPageFactory",
-				"UserRegistrationLookup"
+				"UserRegistrationLookup",
+				"NamespaceInfo"
 			],
 			"optional_services": [
 				"MobileFrontend.Context"
