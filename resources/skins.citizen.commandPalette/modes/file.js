@@ -27,8 +27,6 @@ const FILE_NAMESPACE = 6;
 const RESULT_LIMIT = 50;
 
 const KB = 1024;
-const MB = KB * 1024;
-const GB = MB * 1024;
 
 // Brand-cased MIME subtypes that look wrong in plain uppercase (WEBM, WEBP).
 // Anything not listed falls through to .toUpperCase() in friendlyType().
@@ -85,13 +83,15 @@ function formatFileSize( bytes ) {
 	if ( bytes < KB ) {
 		return bytes + ' B';
 	}
-	if ( bytes < MB ) {
-		return ( bytes / KB ).toFixed( 1 ) + ' KB';
+	const units = [ 'KB', 'MB', 'GB' ];
+	let value = bytes / KB;
+	let unit = 0;
+	// Test the rounded number: 1023.95 KB prints as "1024.0", so it is 1.0 MB.
+	while ( unit < units.length - 1 && Number( value.toFixed( 1 ) ) >= KB ) {
+		value /= KB;
+		unit++;
 	}
-	if ( bytes < GB ) {
-		return ( bytes / MB ).toFixed( 1 ) + ' MB';
-	}
-	return ( bytes / GB ).toFixed( 1 ) + ' GB';
+	return value.toFixed( 1 ) + ' ' + units[ unit ];
 }
 
 /**

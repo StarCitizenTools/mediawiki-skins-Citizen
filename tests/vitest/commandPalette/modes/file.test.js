@@ -579,6 +579,21 @@ describe( 'file mode', () => {
 			expect( sizePair.value ).toMatch( /MB$/ );
 		} );
 
+		it.each( [
+			[ 1023, '1023 B' ],
+			[ 1048524, '1023.9 KB' ],
+			[ 1048525, '1.0 MB' ],
+			[ 1073741823, '1.0 GB' ]
+		] )( 'formats a size of %i bytes as %s', async ( size, expected ) => {
+			mockGet.mockResolvedValue( { query: { pages: {
+				101: { title: 'File:Lecture.mp3', imageinfo: [ { size } ] }
+			} } } );
+
+			const detail = await mode.getItemDetail( ITEM_101, undefined );
+
+			expect( detail.pairs[ 0 ].value ).toBe( expected );
+		} );
+
 		it( 'loads the detail of a listed file from a shared repository', async () => {
 			mockGet.mockResolvedValueOnce( { query: { pages: SHARED_PAGES } } );
 			mockGet.mockResolvedValueOnce( { query: { pages: { '-1': SHARED_PAGES[ '-1' ] } } } );
