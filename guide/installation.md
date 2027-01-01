@@ -82,6 +82,13 @@ wfLoadSkin( 'Citizen' );
 
 Head over to `Special:Version` to verify that the skin is successfully enabled.
 
+## Try it first
+
+Loading the skin doesn't change your wiki's default, so you can look around before your readers see anything new:
+
+* Add `?useskin=citizen` to a page URL to view that one page in Citizen. If the URL already has a `?`, use `&useskin=citizen` instead.
+* Log in and pick Citizen under `Special:Preferences` → Appearance to browse with it. Only your account is affected.
+
 ## Configure
 
 ### Set as default
