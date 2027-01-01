@@ -941,7 +941,6 @@
 			"+ext.smw.special.styles": "skinStyles/extensions/SemanticMediaWiki/ext.smw.special.styles.less",
 			"+ext.smw.styles": "skinStyles/extensions/SemanticMediaWiki/ext.smw.styles.less",
 			"+ext.smw.suggester": "skinStyles/extensions/SemanticMediaWiki/ext.smw.suggester.less",
-			"+ext.smw.vtabs.styles": "skinStyles/extensions/SemanticMediaWiki/ext.smw.vtabs.styles.less",
 			"+smw.content.schema": "skinStyles/extensions/SemanticMediaWiki/smw.content.schema.less",
 			"+smw.jsonview": "skinStyles/extensions/SemanticMediaWiki/smw.jsonview.less",
 			"+smw.special.facetedsearch.styles": "skinStyles/extensions/SemanticMediaWiki/smw.special.facetedsearch.styles.less",
