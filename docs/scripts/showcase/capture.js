@@ -29,6 +29,10 @@ export function shotKey(bytes) {
  * matched on the PopupSignupForm_<n> container its loader creates, which holds
  * the dialog, the backdrop and the banner. Its own mc-* classes are too short a
  * prefix to match on without catching a wiki's own markup.
+ *
+ * CentralNotice carries a wiki farm's own campaigns, such as Miraheze's
+ * fundraiser, across every wiki it hosts. The wiki's own site notice is a
+ * sibling and stays.
  */
 const BANNER_CSS = `
 	.mw-cookiewarning-container,
@@ -36,7 +40,8 @@ const BANNER_CSS = `
 	[id*="cookie-banner"],
 	[class*="cookie-consent"],
 	[aria-label*="cookie" i],
-	[id^="PopupSignupForm_"] { display: none !important; }
+	[id^="PopupSignupForm_"],
+	#centralNotice { display: none !important; }
 `,
 	NAVIGATION_TIMEOUT_MS = 45_000,
 	SETTLE_TIMEOUT_MS = 15_000;
