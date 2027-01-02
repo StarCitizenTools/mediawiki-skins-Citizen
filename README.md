@@ -10,7 +10,7 @@
 </p>
 </div>
 
-![Citizen skin screenshot](https://upload.wikimedia.org/wikipedia/commons/0/07/Screenshot-skin-citizen.png)
+![An overview of the Citizen skin: layouts for desktop and phone, all notifications in one list, reader preferences, themes made with CSS variables, a header on any side, 50+ supported extensions and a command palette](https://media.mwcitizen.skin/readme/940cd6ce77c7feaa.webp)
 
 <h3 align="center">
   Citizen is a beautiful, usable, responsive <a href="https://www.mediawiki.org">MediaWiki</a> skin that makes <a href="https://www.mediawiki.org/wiki/Manual:Extensions">extensions</a> part of the cohesive experience.
