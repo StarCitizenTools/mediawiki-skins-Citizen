@@ -5,7 +5,7 @@ description: Introduction to the Citizen skin
 
 # Introduction
 
-![Citizen skin screenshot showing the responsive layout and modern interface](https://upload.wikimedia.org/wikipedia/commons/0/07/Screenshot-skin-citizen.png)
+![An overview of the Citizen skin: layouts for desktop and phone, all notifications in one list, reader preferences, themes made with CSS variables, a header on any side, 50+ supported extensions and a command palette](https://media.mwcitizen.skin/readme/940cd6ce77c7feaa.webp)
 
 Citizen is a beautiful, usable, responsive MediaWiki skin that makes extensions part of the cohesive experience. Originally made for the Star Citizen Wiki, it has now been made flexible to run on various MediaWiki configurations.
 
