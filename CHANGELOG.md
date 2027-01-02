@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [4.0.1](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/compare/v4.0.0...v4.0.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **commandPalette:** 🐛 put focus back where it was after closing ([2f425ca](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/2f425ca53cf3eb4e07ad2c52c0ea98903cbbabba))
+* **commandPalette:** 🐛 show file sizes in the right unit in file mode ([ef7bb44](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/ef7bb447be7a849cb6594df859ae9d3d1dcde75d))
+* **menu:** 🐛 keep the current page link readable on hover and press ([6451e90](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/6451e900f29a0f31295be0517f017946f203af98))
+* **pageHeading:** 🐛 use namespace taglines on localised namespaces ([76ba2fb](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/commit/76ba2fb059b7dabe091db471a368bb8ed1baecde))
+
 ## [4.0.0](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/compare/v3.25.2...v4.0.0) (2026-12-31)
 
 ### ⚠ BREAKING CHANGES
