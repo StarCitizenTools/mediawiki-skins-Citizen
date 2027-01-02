@@ -174,6 +174,34 @@
 		"checkedAt": "2027-01-02T02:23:05.939Z",
 		"consecutiveFailures": 0
 	},
+	"https://wiki.eveuniversity.org": {
+		"shot": "shots/e258698fbca90af2.webp",
+		"shotW": 1440,
+		"shotH": 900,
+		"checkedAt": "2027-01-02T02:32:40.940Z",
+		"consecutiveFailures": 0
+	},
+	"https://arcraiders.wiki": {
+		"shot": "shots/a164795f68114317.webp",
+		"shotW": 1440,
+		"shotH": 900,
+		"checkedAt": "2027-01-02T02:32:40.375Z",
+		"consecutiveFailures": 0
+	},
+	"https://bandori.miraheze.org": {
+		"shot": "shots/b55e49ade7e5e601.webp",
+		"shotW": 1440,
+		"shotH": 900,
+		"checkedAt": "2027-01-02T02:32:40.457Z",
+		"consecutiveFailures": 0
+	},
+	"https://growtopiawiki.com": {
+		"shot": "shots/1893271a5c9aa64b.webp",
+		"shotW": 1440,
+		"shotH": 900,
+		"checkedAt": "2027-01-02T02:32:40.376Z",
+		"consecutiveFailures": 0
+	},
 	"https://tolkiengateway.net": {
 		"shot": "shots/121b3dea790187bc.webp",
 		"shotW": 1440,
@@ -258,6 +286,27 @@
 		"checkedAt": "2027-01-02T02:23:05.939Z",
 		"consecutiveFailures": 0
 	},
+	"https://wiki.wanderinginn.com": {
+		"shot": "shots/0d13c74b03222168.webp",
+		"shotW": 1440,
+		"shotH": 900,
+		"checkedAt": "2027-01-02T02:32:40.940Z",
+		"consecutiveFailures": 0
+	},
+	"https://deathbattle.miraheze.org": {
+		"shot": "shots/1b08554b802a23cb.webp",
+		"shotW": 1440,
+		"shotH": 900,
+		"checkedAt": "2027-01-02T02:32:40.375Z",
+		"consecutiveFailures": 0
+	},
+	"https://starwarsturkiye.com": {
+		"shot": "shots/3fbd557adfa33c51.webp",
+		"shotW": 1440,
+		"shotH": 900,
+		"checkedAt": "2027-01-02T02:32:40.457Z",
+		"consecutiveFailures": 0
+	},
 	"https://theapplewiki.com": {
 		"shot": "shots/fe37700a835c143b.webp",
 		"shotW": 1440,
@@ -291,6 +340,13 @@
 		"shotW": 1440,
 		"shotH": 900,
 		"checkedAt": "2027-01-02T02:23:06.540Z",
+		"consecutiveFailures": 0
+	},
+	"https://itwiki.kr": {
+		"shot": "shots/a858398b6c56bed7.webp",
+		"shotW": 1440,
+		"shotH": 900,
+		"checkedAt": "2027-01-02T02:32:40.376Z",
 		"consecutiveFailures": 0
 	}
 }

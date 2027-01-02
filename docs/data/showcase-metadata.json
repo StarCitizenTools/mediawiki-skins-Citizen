@@ -199,6 +199,38 @@
 		"checkedAt": "2027-01-02T02:21:41.268Z",
 		"consecutiveFailures": 0
 	},
+	"https://wiki.eveuniversity.org": {
+		"articles": 4630,
+		"lang": "en",
+		"generator": "MediaWiki 1.47.2",
+		"defaultSkin": "citizen",
+		"checkedAt": "2027-01-02T02:32:38.202Z",
+		"consecutiveFailures": 0
+	},
+	"https://arcraiders.wiki": {
+		"articles": 1191,
+		"lang": "en",
+		"generator": "MediaWiki 1.43.11",
+		"defaultSkin": "citizen",
+		"checkedAt": "2027-01-02T02:32:38.260Z",
+		"consecutiveFailures": 0
+	},
+	"https://bandori.miraheze.org": {
+		"articles": 8460,
+		"lang": "en",
+		"generator": "MediaWiki 1.47.1",
+		"defaultSkin": "citizen",
+		"checkedAt": "2027-01-02T02:32:38.333Z",
+		"consecutiveFailures": 0
+	},
+	"https://growtopiawiki.com": {
+		"articles": 8613,
+		"lang": "en",
+		"generator": "MediaWiki 1.43.11",
+		"defaultSkin": "citizen",
+		"checkedAt": "2027-01-02T02:32:38.409Z",
+		"consecutiveFailures": 0
+	},
 	"https://tolkiengateway.net": {
 		"checkedAt": "2027-01-02T02:21:41.268Z",
 		"consecutiveFailures": 0,
@@ -295,6 +327,30 @@
 		"checkedAt": "2027-01-02T02:21:41.268Z",
 		"consecutiveFailures": 0
 	},
+	"https://wiki.wanderinginn.com": {
+		"articles": 6377,
+		"lang": "en",
+		"generator": "MediaWiki 1.43.15",
+		"defaultSkin": "citizen",
+		"checkedAt": "2027-01-02T02:32:38.202Z",
+		"consecutiveFailures": 0
+	},
+	"https://deathbattle.miraheze.org": {
+		"articles": 1988,
+		"lang": "en",
+		"generator": "MediaWiki 1.47.1",
+		"defaultSkin": "citizen",
+		"checkedAt": "2027-01-02T02:32:38.260Z",
+		"consecutiveFailures": 0
+	},
+	"https://starwarsturkiye.com": {
+		"articles": 12613,
+		"lang": "tr",
+		"generator": "MediaWiki 1.45.3",
+		"defaultSkin": "citizen",
+		"checkedAt": "2027-01-02T02:32:38.333Z",
+		"consecutiveFailures": 0
+	},
 	"https://theapplewiki.com": {
 		"articles": 6862,
 		"lang": "en",
@@ -329,6 +385,14 @@
 		"generator": "MediaWiki 1.47.2",
 		"defaultSkin": "citizen",
 		"checkedAt": "2027-01-02T02:21:41.268Z",
+		"consecutiveFailures": 0
+	},
+	"https://itwiki.kr": {
+		"articles": 22113,
+		"lang": "ko",
+		"generator": "MediaWiki 1.45.1",
+		"defaultSkin": "citizen",
+		"checkedAt": "2027-01-02T02:32:38.409Z",
 		"consecutiveFailures": 0
 	}
 }
