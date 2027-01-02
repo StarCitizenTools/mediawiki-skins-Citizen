@@ -38,6 +38,8 @@ function createCommandPalette( { document, mw } ) {
 	// whether the bundle has loaded — the palette can be closed and reopened
 	// any number of times while `state` stays 'mounted'.
 	let isOpen = false;
+	/** @type {HTMLElement|null} */
+	let returnFocusTo = null;
 
 	/**
 	 * Show on the button whether the palette is open. The palette also opens
@@ -63,15 +65,42 @@ function createCommandPalette( { document, mw } ) {
 		// inner DOM after the leave transition completes.
 		setOpenState( false );
 		pendingPrefill = null;
-		// Hand focus back to the control that opened the palette. Without
-		// this it lands on <body>, so the next Tab restarts from the top of
-		// the document — the palette's own dismissal keys (Esc, Tab) would
-		// otherwise cost a keyboard user their place on the page.
 		const wasOpen = isOpen;
 		isOpen = false;
-		if ( wasOpen && button ) {
-			button.focus();
+		if ( wasOpen ) {
+			restoreFocus();
 		}
+	}
+
+	/**
+	 * Hand focus back to what had it before the palette took it, so that a
+	 * keyboard user keeps their place on the page. The search button stands
+	 * in when nothing had focus, or when that element can no longer take it.
+	 */
+	function restoreFocus() {
+		const target = returnFocusTo;
+		returnFocusTo = null;
+		// The body stands for "nothing had focus"
+		if ( target && target !== document.body ) {
+			// Closing must not scroll the page, as with a native dialog
+			target.focus( { preventScroll: true } );
+			if ( document.activeElement === target ) {
+				return;
+			}
+		}
+		button?.focus();
+	}
+
+	/**
+	 * @param {string|null} text Prefill for the query
+	 */
+	function openPalette( text ) {
+		// An open palette holds focus itself
+		if ( !isOpen ) {
+			returnFocusTo = /** @type {HTMLElement|null} */ ( document.activeElement );
+		}
+		paletteApp.open( text );
+		isOpen = true;
 	}
 
 	/**
@@ -134,8 +163,7 @@ function createCommandPalette( { document, mw } ) {
 				clearTimeout( timeoutId );
 				mountApp( req );
 				if ( !cancelled ) {
-					paletteApp.open( pendingPrefill );
-					isOpen = true;
+					openPalette( pendingPrefill );
 				}
 				pendingPrefill = null;
 				cancelled = false;
@@ -181,8 +209,7 @@ function createCommandPalette( { document, mw } ) {
 				paletteApp.focus();
 				return;
 			}
-			paletteApp.open( text );
-			isOpen = true;
+			openPalette( text );
 			return;
 		}
 		if ( state === 'loading' ) {
