@@ -332,4 +332,10 @@ function metaFor(entry: ShowcaseEntry): string | undefined {
 	font-size: 12px;
 	font-weight: 600;
 }
+
+@media print {
+	.showcase-controls {
+		display: none;
+	}
+}
 </style>

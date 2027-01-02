@@ -100,4 +100,10 @@ async function copy() {
 .icon-check {
 	color: var(--vp-c-green-1);
 }
+
+@media print {
+	.copy-btn {
+		display: none;
+	}
+}
 </style>

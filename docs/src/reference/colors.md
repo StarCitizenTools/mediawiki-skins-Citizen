@@ -215,4 +215,4 @@ Blue stays the same when your wiki changes its accent. For the accent, use prima
 
 ## Codex tokens
 
-Citizen also sets the rest of Codex's color tokens, so what you find in the [Codex documentation](https://doc.wikimedia.org/codex/main/design-tokens/color.html) works here too. The colors can differ, because Citizen has its own palette.
+Citizen also sets the rest of Codex's color tokens, so what you find in the [Codex documentation](https://doc.wikimedia.org/codex/latest/design-tokens/color.html) works here too. The colors can differ, because Citizen has its own palette.
