@@ -93,4 +93,10 @@ function getKind() {
 		}
 	}
 }
+
+@media print {
+	.color-token__swatch {
+		print-color-adjust: exact;
+	}
+}
 </style>

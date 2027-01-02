@@ -24,3 +24,14 @@ html.dark .VPNavBarTitle .logo {
 	margin: 0 auto;
 	padding: 48px 24px 96px;
 }
+
+@media print {
+	// A closed block would otherwise print as a title with nothing under it
+	details::details-content {
+		content-visibility: visible;
+	}
+
+	details > summary {
+		list-style: none;
+	}
+}
