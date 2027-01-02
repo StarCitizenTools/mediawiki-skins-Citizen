@@ -90,8 +90,10 @@ function pathAfterBase(): string {
 
 async function resolveTarget(targetBase: string, candidate: string): Promise<string> {
 	try {
-		const res = await fetch(candidate, { method: "HEAD", cache: "no-cache" });
-		return res.ok ? candidate : targetBase;
+		const res = await fetch(candidate, { method: "HEAD", cache: "no-cache" }),
+			// A page that only main has redirects there, which would undo the switch.
+			leavesTarget = res.redirected && !new URL(res.url).pathname.startsWith(targetBase);
+		return res.ok && !leavesTarget ? candidate : targetBase;
 	} catch {
 		return targetBase;
 	}

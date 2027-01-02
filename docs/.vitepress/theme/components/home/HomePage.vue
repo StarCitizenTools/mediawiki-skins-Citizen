@@ -1,26 +1,28 @@
 <template>
 	<div class="home">
 		<header class="hero home-width">
-			<a v-if="isLatest" class="hero__news" :href="withBase('/changelogs/')">
+			<a v-if="isMain" class="hero__news" :href="withBase('/changelogs/')">
 				Citizen {{ data.version }} is out
 				<span class="vpi-arrow-right" aria-hidden="true"></span>
 			</a>
 			<h1>Citizen is a modern MediaWiki skin with power tools built in.</h1>
 			<div class="hero__actions">
 				<VPButton size="big" href="/guide/installation" text="Get started" />
-				<a class="more" :href="withBase('/community/showcase')">See the showcase</a>
+				<a class="more" :href="withBase(showcaseLink.link)" :target="showcaseLink.target">
+					See the showcase
+				</a>
 			</div>
 		</header>
 
 		<HomeDemo />
 
-		<section class="block">
+		<section v-if="isMain" class="block">
 			<div class="home-width heading">
 				<div>
 					<h2>What wikis do with it</h2>
 					<p>These wikis all use Citizen, each customized in its own way.</p>
 				</div>
-				<a class="more" :href="withBase('/community/showcase')">
+				<a class="more" :href="withBase(showcaseLink.link)">
 					See all {{ showcase.length }} wikis
 				</a>
 			</div>
@@ -100,8 +102,12 @@ const TASKS = [
 			],
 		},
 	],
-	/** Older docs keep their homepage, long after their release was news. */
-	isLatest = useData().theme.value.docsVersion === "main";
+	{ docsVersion, showcaseLink } = useData().theme.value,
+	/**
+	 * Older docs keep their homepage, long after their release was news. They have
+	 * no showcase either, see SHOWCASE_LINK in config.ts.
+	 */
+	isMain = docsVersion === "main";
 </script>
 
 <style scoped lang="less">

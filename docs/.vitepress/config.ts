@@ -8,7 +8,18 @@ import { changelogIndexPlugin } from "./changelogIndexPlugin.ts";
 import { preferencesReferencePlugin } from "../scripts/generate-preferences-reference.js";
 
 const BASE_URL = process.env.BASE_URL ?? "/",
-	SITE_ORIGIN = process.env.SITE_ORIGIN ?? "https://mwcitizen.skin";
+	SITE_ORIGIN = process.env.SITE_ORIGIN ?? "https://mwcitizen.skin",
+	DOCS_VERSION = process.env.DOCS_VERSION ?? "main",
+	IS_MAIN = DOCS_VERSION === "main",
+	/**
+	 * The showcase lists wikis as they are today, so only main has it. A copy in a
+	 * release's docs would also keep naming screenshots that later refreshes delete.
+	 *
+	 * The target stops VitePress from looking for the page inside the release's docs.
+	 */
+	SHOWCASE_LINK = IS_MAIN
+		? { link: "/community/showcase" }
+		: { link: `${SITE_ORIGIN}/community/showcase`, target: "_self", noIcon: true };
 
 function withBase(path: string): string {
 	return `${BASE_URL}${path}`.replaceAll(/\/+/g, "/");
@@ -31,6 +42,7 @@ export default defineConfig({
 	title: "Citizen",
 	description: "Documentation for Citizen Skin",
 	srcDir: "src",
+	srcExclude: IS_MAIN ? [] : ["community/showcase.md"],
 	cleanUrls: true,
 	lastUpdated: true,
 	// Release notes come from GitHub, so a bad link in one must not block a docs deploy.
@@ -39,7 +51,8 @@ export default defineConfig({
 		hostname: new URL(BASE_URL, SITE_ORIGIN).href,
 	},
 	themeConfig: {
-		docsVersion: process.env.DOCS_VERSION ?? "main",
+		docsVersion: DOCS_VERSION,
+		showcaseLink: SHOWCASE_LINK,
 		logo: "/img/layout.svg",
 		outline: [2, 3],
 		nav: [
@@ -49,7 +62,7 @@ export default defineConfig({
 			},
 			{
 				text: "Showcase",
-				link: "/community/showcase",
+				...SHOWCASE_LINK,
 			},
 			{
 				text: "Resources",
@@ -184,7 +197,7 @@ export default defineConfig({
 				items: [
 					{
 						text: "Showcase",
-						link: "/community/showcase",
+						...SHOWCASE_LINK,
 					},
 				],
 			},
