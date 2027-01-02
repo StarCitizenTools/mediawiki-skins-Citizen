@@ -209,9 +209,10 @@ export function shouldAlert(entry, record) {
 	}
 
 	/**
-	 * Two entries fail forever by nature: Tolkien Gateway's WAF blocks automated
-	 * requests, and Wikven is a static site with no API. Alerting on those every
-	 * week would train the maintainer to ignore the alert that matters.
+	 * Some entries fail every time by nature: a firewall that blocks automated
+	 * requests, as on PZwiki, or a static site with no API, as Wikven is. Alerting
+	 * on those on every run would train the maintainer to ignore the alert that
+	 * matters.
 	 */
 	if (entry.expectUnreachable) {
 		return null;
