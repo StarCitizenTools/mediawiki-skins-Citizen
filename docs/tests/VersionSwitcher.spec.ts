@@ -126,6 +126,27 @@ describe("VersionSwitcher navigation (root deploy)", () => {
 
 		expect(globalThis.location.href).toBe("/v3.15/");
 	});
+
+	it("falls back to target root when the page redirects out of that version", async () => {
+		const moved = new Response(undefined, { status: 200 });
+		Object.defineProperties(moved, {
+			redirected: { value: true },
+			url: { value: "https://docs.example/community/showcase" },
+		});
+		route.path = "/community/showcase";
+		vi.stubGlobal(
+			"fetch",
+			vi.fn((url: string) =>
+				Promise.resolve(url.endsWith("/versions.json") ? manifestResponse() : moved),
+			),
+		);
+
+		const wrapper = await openSwitcher();
+		await wrapper.findAll(".VersionSwitcher__item")[1].trigger("click");
+		await flushPromises();
+
+		expect(globalThis.location.href).toBe("/v3.15/");
+	});
 });
 
 const PROJECT_BASE = "/mediawiki-skins-Citizen/";

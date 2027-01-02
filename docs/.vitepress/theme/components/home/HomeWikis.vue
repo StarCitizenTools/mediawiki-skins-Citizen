@@ -53,7 +53,7 @@ const ALWAYS = "https://starcitizen.tools",
 	current = ref(wikis.value[0]),
 	/** The screenshot waits for this, to not load one that is then swapped out. */
 	isPicked = ref(false),
-	/** Screenshots that are gone, as they are for older docs after a refresh. */
+	/** Screenshots that are gone, as they are in a tab left open during a refresh. */
 	missing = reactive(new Set<string>());
 
 function shotOf({ shot }: ShowcaseEntry): string {

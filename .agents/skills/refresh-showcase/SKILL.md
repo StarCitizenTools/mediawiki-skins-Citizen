@@ -112,6 +112,9 @@ node --env-file=docs/.env docs/scripts/showcase/gc.js
 **Only after the pull request has merged.** While it is open, `main` still
 serves the old screenshots and the preview serves the new ones, so both sets
 have to stay alive. Running this early deletes images the live site is using.
+The same holds until the merge's `📚 Docs deploy` run has finished, because the
+live page is rebuilt there. Docs for a release have no showcase of their own, so
+only the live page needs checking.
 
 It deletes the keys that left the manifest between `HEAD~1` and `HEAD`, which is
 why it wants the merge commit pulled and nothing else on top. If two refreshes
