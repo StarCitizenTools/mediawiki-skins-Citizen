@@ -61,7 +61,7 @@ Previews are built for branches in the main repository. Pull requests from forks
 
 ## Adding a wiki to the showcase
 
-The [showcase](../community/showcase.md) is built from `docs/data/showcase.json`. Wiki owners can ask to be listed with the [submission form](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/issues/new?template=showcase_submission.yml); adding an entry by hand is one line — the wiki's name, its URL and one tag from `games`, `media`, `technology` or `real-world`:
+The [showcase](https://mwcitizen.skin/community/showcase) is built from `docs/data/showcase.json`. Wiki owners can ask to be listed with the [submission form](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/issues/new?template=showcase_submission.yml); adding an entry by hand is one line — the wiki's name, its URL and one tag from `games`, `media`, `technology` or `real-world`:
 
 ```json
 { "name": "Star Citizen Wiki", "url": "https://starcitizen.tools", "tags": ["games"] }

@@ -3,3 +3,6 @@
 # base path and still reference /mediawiki-skins-Citizen/... internally — this
 # also covers external links using the old path shape.
 /mediawiki-skins-Citizen/* /:splat 301
+# Only main has the showcase. Version builds up to v4.0 shipped their own copy,
+# whose screenshots are gone or will be.
+/:version/community/showcase /community/showcase 302
