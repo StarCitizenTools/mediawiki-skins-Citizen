@@ -189,7 +189,7 @@ describe( 'createCommandPalette', () => {
 		expect( mockFocus ).not.toHaveBeenCalled();
 	} );
 
-	it( 'closing returns focus to the search trigger', async () => {
+	it( 'closing returns focus to the search trigger when nothing had it', async () => {
 		const cp = createCommandPalette( { document, mw } );
 		cp.init();
 		cp.triggerOpen();
@@ -200,6 +200,44 @@ describe( 'createCommandPalette', () => {
 		mockInitApp.mock.calls[ 0 ][ 1 ].onClose();
 
 		expect( document.activeElement.id ).toBe( 'citizen-search-button' );
+	} );
+
+	it.each( [
+		[ 'the element that had it before opening', '<a id="target" href="#">link</a>', 'target' ],
+		[ 'the search trigger when that element is gone', '<a id="target" href="#" data-remove>link</a>', 'citizen-search-button' ]
+	] )( 'closing returns focus to %s', async ( _name, html, expected ) => {
+		document.body.insertAdjacentHTML( 'beforeend', html );
+		const target = document.getElementById( 'target' );
+		const cp = createCommandPalette( { document, mw } );
+		cp.init();
+		target.focus();
+		cp.triggerOpen();
+		resolveLoad();
+		await new Promise( ( r ) => setTimeout( r, 0 ) );
+		target.blur();
+		if ( target.hasAttribute( 'data-remove' ) ) {
+			target.remove();
+		}
+
+		mockInitApp.mock.calls[ 0 ][ 1 ].onClose();
+
+		expect( document.activeElement.id ).toBe( expected );
+	} );
+
+	it( 'a repeat trigger on an open palette keeps the original focus target', async () => {
+		document.body.insertAdjacentHTML( 'beforeend', '<a id="target" href="#">link</a><input id="inside">' );
+		const cp = createCommandPalette( { document, mw } );
+		cp.init();
+		document.getElementById( 'target' ).focus();
+		cp.triggerOpen();
+		resolveLoad();
+		await new Promise( ( r ) => setTimeout( r, 0 ) );
+		document.getElementById( 'inside' ).focus();
+		cp.triggerOpen( 'Ship:' );
+
+		mockInitApp.mock.calls[ 0 ][ 1 ].onClose();
+
+		expect( document.activeElement.id ).toBe( 'target' );
 	} );
 
 	it( 'cp.close() from mounted state delegates to paletteApp.close', async () => {
